@@ -395,7 +395,6 @@
     const hudBpm = document.getElementById('spectrum-bpm');
     const nowTitle = document.getElementById('deck-now');
     const stopBtn = document.getElementById('deck-stop-btn');
-    const padBtns = Array.from(document.querySelectorAll('[data-pad]'));
     if (!rowsEl || !canvas) return;
 
     const ctx2d = canvas.getContext('2d');
@@ -485,17 +484,6 @@
       gain.connect(analyser);
       osc.start(now);
       osc.stop(now + dur + 0.02);
-    }
-
-    function triggerPad(kind, el) {
-      if (el) {
-        el.classList.add('is-hit');
-        setTimeout(() => el.classList.remove('is-hit'), 130);
-      }
-      if (kind === 'redoble') playSnare(1);
-      if (kind === 'parche') playParche();
-      if (kind === 'txilibito-1') playFife(783.99, 0.22);
-      if (kind === 'txilibito-2') playFife(1046.5, 0.24);
     }
 
     // Visualizador Canvas 60fps conectado al AnalyserNode real
@@ -603,7 +591,7 @@
         hudStatus.classList.remove('live');
       }
       if (hudBpm) hudBpm.textContent = '-- BPM';
-      if (nowTitle) nowTitle.textContent = 'Elige una marcha o toca los pads';
+      if (nowTitle) nowTitle.textContent = 'Elige una marcha del 30 de junio';
       if (stopBtn) stopBtn.hidden = true;
       renderRows();
     }
@@ -697,20 +685,6 @@
       }
       const m = DATA.MARCHES.find((x) => x.id === id);
       if (m) startMarch(m);
-    });
-
-    padBtns.forEach((btn) => {
-      btn.addEventListener('click', () => triggerPad(btn.dataset.pad, btn));
-    });
-
-    // Atajos de teclado A, S, D, F para tocar los pads
-    const keyMap = { a: 'redoble', s: 'parche', d: 'txilibito-1', f: 'txilibito-2' };
-    document.addEventListener('keydown', (e) => {
-      if (e.target.matches('input, textarea, select')) return;
-      const kind = keyMap[e.key.toLowerCase()];
-      if (!kind) return;
-      const btn = document.querySelector(`[data-pad="${kind}"]`);
-      triggerPad(kind, btn);
     });
 
     stopBtn?.addEventListener('click', stopPlayback);
