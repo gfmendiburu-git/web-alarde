@@ -1,0 +1,1554 @@
+/* ==========================================================================
+   ALARDE DE SAN MARCIAL DE IRUN — APLICACIÓN INTERACTIVA MULTIPÁGINA
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const DATA = window.ALARDE_DATA;
+  const STORAGE_KEY = 'alarde_irun_custom_cantineras_v1';
+  const ALBUMS_KEY = 'alarde_irun_cantinera_albums_v1';
+  const GALLERY_KEY = 'alarde_irun_custom_gallery_v1';
+
+  function normalizeText(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getCompanyOrderIndex(company) {
+    const idx = DATA.COMPANIES_WITH_CANTINERA.indexOf(company);
+    return idx === -1 ? 99 : idx;
+  }
+
+  function loadCustomAlbums() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(ALBUMS_KEY) || '{}');
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveCustomPhotoForCantinera(cantineraKey, photoObj) {
+    try {
+      const all = loadCustomAlbums();
+      const arr = Array.isArray(all[cantineraKey]) ? all[cantineraKey] : [];
+      all[cantineraKey] = [photoObj, ...arr];
+      localStorage.setItem(ALBUMS_KEY, JSON.stringify(all));
+    } catch (_) {}
+  }
+
+  /**
+   * Construye el álbum fotográfico de una Cantinera (fotos subidas por el usuario + selección editorial acorde a su unidad)
+   */
+  function getCantineraAlbum(rec) {
+    const key = `${rec.year}::${rec.company}::${rec.name}`;
+    const custom = loadCustomAlbums()[key] || [];
+    const mounted = rec.company === 'Escolta de Caballería' || rec.company === 'Batería de Artillería';
+    const hash = (rec.year + rec.name.length + getCompanyOrderIndex(rec.company)) % 2;
+
+    const defaults = mounted
+      ? [
+          { src: 'assets/images/cantinera-caballo.jpg', label: `Desfile a caballo · ${rec.company} (${rec.year})` },
+          { src: 'assets/images/cantinera-homenaje.jpg', label: `Retrato tradicional · ${rec.name}` },
+          { src: 'assets/images/plaza-sanjuan-descarga.jpg', label: `Descargas en la Plaza de San Juan (${rec.year})` },
+          { src: 'assets/images/fagina-atardecer.jpg', label: `Cierre del 30 de junio · Fagina` }
+        ]
+      : hash === 0
+      ? [
+          { src: 'assets/images/cantinera-desfile.jpg', label: `Saludo con abanico · ${rec.company} (${rec.year})` },
+          { src: 'assets/images/cantinera-homenaje.jpg', label: `Retrato tradicional · ${rec.name}` },
+          { src: 'assets/images/arrancada-irun.jpg', label: `Subida en la Arrancada · Cuesta de San Marcial` },
+          { src: 'assets/images/ermita-san-marcial.jpg', label: `Renovación del Voto · Monte San Marcial` }
+        ]
+      : [
+          { src: 'assets/images/cantinera-homenaje.jpg', label: `Retrato oficial · ${rec.company} (${rec.year})` },
+          { src: 'assets/images/cantinera-desfile.jpg', label: `Recorrido por el Casco Histórico · ${rec.name}` },
+          { src: 'assets/images/plaza-sanjuan-descarga.jpg', label: `Descargas en Plaza San Juan` },
+          { src: 'assets/images/fagina-atardecer.jpg', label: `Despedida nocturna en San Juan` }
+        ];
+
+    return {
+      key,
+      hasCustom: custom.length > 0,
+      photos: [...custom, ...defaults]
+    };
+  }
+
+  /* ------------------------------------------------------------------------
+     GLOBAL: Cuenta atrás en vivo en la barra superior y portada
+     ------------------------------------------------------------------------ */
+  function initClock() {
+    const chip = document.getElementById('live-clock-chip');
+    const heroClock = document.getElementById('cinema-countdown');
+    const heroYear = document.getElementById('cinema-countdown-year');
+
+    function tick() {
+      const now = new Date();
+      let y = now.getFullYear();
+      let target = new Date(y, 5, 30, 4, 0, 0);
+
+      if (now.getMonth() === 5 && now.getDate() === 30) {
+        if (chip) chip.innerHTML = '30 JUN · <b>¡HOY ES SAN MARCIAL!</b>';
+        if (heroClock) heroClock.textContent = '¡Hoy es San Marcial!';
+        if (heroYear) heroYear.textContent = `30 de junio de ${y}`;
+        return;
+      }
+      if (now > target) {
+        y += 1;
+        target = new Date(y, 5, 30, 4, 0, 0);
+      }
+
+      const diff = target - now;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      if (chip) chip.innerHTML = `SAN MARCIAL ${y} · <b>${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m</b>`;
+      if (heroClock) heroClock.textContent = `${d} días · ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`;
+      if (heroYear) heroYear.textContent = `Hasta la Alborada · 30 jun ${y}`;
+    }
+
+    tick();
+    setInterval(tick, 30000);
+  }
+
+  /* ------------------------------------------------------------------------
+     PORTADA (index.html) — Escenario interactivo 30 de junio + Cantineras
+     ------------------------------------------------------------------------ */
+  function initHome() {
+    // Buscador integrado en la barra del hero
+    const form = document.getElementById('cinema-search-form');
+    const input = document.getElementById('cinema-search-input');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input?.value.trim() || '';
+      window.location.href = q ? `cantineras.html?q=${encodeURIComponent(q)}` : 'cantineras.html';
+    });
+
+    // Escenario interactivo: El 30 de junio, hora a hora
+    const tabsEl = document.getElementById('hour-tabs');
+    const viewportEl = document.getElementById('moment-viewport');
+    if (tabsEl && viewportEl && Array.isArray(DATA.HOME_MOMENTS)) {
+      let currentIdx = 1; // Empieza en La Arrancada (07:40 h)
+
+      function renderMoment() {
+        tabsEl.innerHTML = DATA.HOME_MOMENTS.map(
+          (m, i) => `
+            <button type="button" class="hour-tab ${i === currentIdx ? 'is-active' : ''}" data-m-idx="${i}">
+              <span>${escapeHtml(m.time)}</span> ${escapeHtml(m.title.split(' ').slice(0, 2).join(' '))}
+            </button>
+          `
+        ).join('');
+
+        const m = DATA.HOME_MOMENTS[currentIdx];
+        viewportEl.innerHTML = `
+          <div class="moment-media">
+            <img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.title)}" />
+          </div>
+          <div class="moment-copy">
+            <div>
+              <div class="moment-time-giant">${escapeHtml(m.time)}</div>
+              <h3>${escapeHtml(m.title)}</h3>
+              <p>${escapeHtml(m.description)}</p>
+            </div>
+            <div>
+              <div class="moment-meta-pills" style="margin-bottom:1.35rem;">
+                <span class="moment-pill">${escapeHtml(m.place)}</span>
+                <span class="moment-pill">${escapeHtml(m.music)}</span>
+              </div>
+              <a href="${escapeHtml(m.link)}" class="btn btn--red btn--sm magnetic">${escapeHtml(m.cta)}</a>
+            </div>
+          </div>
+        `;
+      }
+
+      tabsEl.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-m-idx]');
+        if (!b) return;
+        currentIdx = Number(b.dataset.mIdx);
+        renderMoment();
+      });
+
+      renderMoment();
+    }
+
+    // Adelanto visual de 4 Cantineras recientes con foto
+    const previewGrid = document.getElementById('home-cantineras-grid');
+    if (previewGrid) {
+      const picks = [
+        DATA.CANTINERAS.find((c) => c.year === 2026 && c.company === 'Tamborrada'),
+        DATA.CANTINERAS.find((c) => c.year === 2026 && c.company === 'Escolta de Caballería'),
+        DATA.CANTINERAS.find((c) => c.year === 2026 && c.company === 'Bidasoa'),
+        DATA.CANTINERAS.find((c) => c.year === 2026 && c.company === 'Real Unión')
+      ].filter(Boolean);
+
+      previewGrid.innerHTML = picks
+        .map((c) => {
+          const album = getCantineraAlbum(c);
+          return `
+            <a href="cantineras.html?q=${encodeURIComponent(c.name)}" class="hc-card" data-cursor="VER">
+              <img src="${escapeHtml(album.photos[0].src)}" alt="${escapeHtml(c.name)} — ${escapeHtml(c.company)} ${c.year}" loading="lazy" />
+              <div class="hc-card-info">
+                <span>${escapeHtml(c.company)} · ${c.year}</span>
+                <h3>${escapeHtml(c.name)}</h3>
+              </div>
+            </a>
+          `;
+        })
+        .join('');
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     01 · HISTORIA (historia.html) — Dial Temporal Interactivo
+     ------------------------------------------------------------------------ */
+  function initHistoria() {
+    const dial = document.getElementById('era-dial');
+    const showcase = document.getElementById('era-showcase');
+    if (!dial || !showcase) return;
+
+    let idx = 0;
+
+    function render() {
+      dial.innerHTML = DATA.HISTORY_ERAS.map(
+        (era, i) => `
+          <button type="button" class="dial-btn ${i === idx ? 'is-active' : ''}" data-era-idx="${i}">
+            <strong>${escapeHtml(era.year)}</strong>
+            <span>${escapeHtml(era.span)}</span>
+          </button>
+        `
+      ).join('');
+
+      const e = DATA.HISTORY_ERAS[idx];
+      showcase.innerHTML = `
+        <div class="era-reading">
+          <div class="era-reading-top">
+            <span>${escapeHtml(e.span)}</span>
+            <span>${escapeHtml(e.location)}</span>
+          </div>
+          <h2>${escapeHtml(e.title)}</h2>
+          <p class="era-quote-lead">${escapeHtml(e.summary)}</p>
+          <p class="era-copy">${escapeHtml(e.detail)}</p>
+        </div>
+        <aside class="era-aside">
+          <div>
+            <span style="font-family:var(--f-mono); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(255,255,255,0.55);">
+              Hito histórico ${idx + 1} / ${DATA.HISTORY_ERAS.length}
+            </span>
+            <div class="era-giant-year">${escapeHtml(e.year)}</div>
+          </div>
+          <div class="era-facts-stack">
+            ${e.facts
+              .map(
+                (f) => `
+                <div class="era-fact-row">
+                  <span>${escapeHtml(f.label)}</span>
+                  <strong>${escapeHtml(f.value)}</strong>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn btn--outline-dark btn--sm" data-era-step="-1">← Anterior</button>
+            <button type="button" class="btn btn--red btn--sm" data-era-step="1">Siguiente →</button>
+          </div>
+        </aside>
+      `;
+    }
+
+    dial.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-era-idx]');
+      if (!btn) return;
+      idx = Number(btn.dataset.eraIdx);
+      render();
+    });
+
+    showcase.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-era-step]');
+      if (!btn) return;
+      idx = (idx + Number(btn.dataset.eraStep) + DATA.HISTORY_ERAS.length) % DATA.HISTORY_ERAS.length;
+      render();
+    });
+
+    render();
+  }
+
+  /* ------------------------------------------------------------------------
+     02 · COMPOSICIÓN (composicion.html) — Columna + Simulador SVG de Uniforme
+     ------------------------------------------------------------------------ */
+  function initComposicion() {
+    const grid = document.getElementById('column-grid');
+    const inspector = document.getElementById('inspector-card');
+    const filterBtns = Array.from(document.querySelectorAll('[data-unit-filter]'));
+    const modeBtns = Array.from(document.querySelectorAll('[data-uniform-mode]'));
+    const svgStage = document.getElementById('uniform-svg-stage');
+    const callout = document.getElementById('uniform-callout-box');
+    const modeBadge = document.getElementById('uniform-mode-badge');
+    if (!grid || !inspector) return;
+
+    let filter = 'all';
+    let selectedOrder = DATA.UNITS[0].order;
+
+    function render() {
+      const list = DATA.UNITS.filter((u) => filter === 'all' || u.group === filter);
+      if (!list.some((u) => u.order === selectedOrder) && list.length) {
+        selectedOrder = list[0].order;
+      }
+
+      grid.innerHTML = list
+        .map(
+          (u) => `
+          <button type="button" class="u-node spotlight-card ${u.order === selectedOrder ? 'is-selected' : ''}" data-unit-order="${u.order}" data-cursor="VER">
+            <div class="u-node-top">
+              <span class="u-node-num">${u.order}</span>
+              <span>${u.hasCantinera ? 'Cantinera' : 'Mando'}</span>
+            </div>
+            <strong>${escapeHtml(u.name)}</strong>
+          </button>
+        `
+        )
+        .join('');
+
+      const u = DATA.UNITS.find((item) => item.order === selectedOrder) || list[0];
+      if (!u) return;
+      inspector.innerHTML = `
+        <span style="font-family:var(--f-mono); font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:#ff6174;">
+          Orden oficial · N.º ${escapeHtml(u.order)} · ${escapeHtml(u.groupLabel)}
+        </span>
+        <h2>${escapeHtml(u.name)}</h2>
+        <p>${escapeHtml(u.description)}</p>
+        <div class="inspector-spec">
+          <span>Indumentaria de ordenanza</span>
+          <div style="font-size:0.88rem;">${escapeHtml(u.uniform)}</div>
+        </div>
+        ${
+          u.hasCantinera
+            ? `<a href="cantineras.html?company=${encodeURIComponent(u.companyKey)}" class="btn btn--red" style="width:100%;" data-cursor="ABRIR">
+                 Archivo de Cantineras: ${escapeHtml(u.companyKey)} →
+               </a>`
+            : `<div style="font-family:var(--f-mono); font-size:0.72rem; color:rgba(255,255,255,0.58);">
+                 Unidad de cabecera · Desfila sin figura de Cantinera
+               </div>`
+        }
+      `;
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        filter = btn.dataset.unitFilter;
+        render();
+      });
+    });
+
+    grid.addEventListener('click', (e) => {
+      const node = e.target.closest('[data-unit-order]');
+      if (!node) return;
+      selectedOrder = node.dataset.unitOrder;
+      render();
+    });
+
+    const uniformTexts = {
+      manana:
+        '<strong>Por la mañana (06:50 – 11:00):</strong> El pañuelo rojo descansa doblado en el bolsillo superior izquierdo de la chaqueta negra, mientras la corbata roja marca la solemnidad de la Arrancada y la Revista.',
+      tarde:
+        '<strong>Por la tarde (18:30 – 21:30):</strong> Al bajar del Monte San Marcial y retomar el desfile desde Santa Elena, el pañuelo rojo se anuda al cuello sobre la chaqueta negra junto a la corbata, anunciando el clímax festivo.'
+    };
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.uniformMode;
+        modeBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        if (svgStage) svgStage.dataset.mode = mode;
+        if (callout) callout.innerHTML = uniformTexts[mode] || '';
+        if (modeBadge) modeBadge.textContent = mode === 'manana' ? 'PAÑUELO EN EL BOLSILLO · MAÑANA' : 'PAÑUELO AL CUELLO · TARDE';
+      });
+    });
+
+    render();
+  }
+
+  /* ------------------------------------------------------------------------
+     03 · MÚSICA (musica.html) — AnalyserNode Real + Canvas 60fps + Pads
+     ------------------------------------------------------------------------ */
+  function initMusica() {
+    const canvas = document.getElementById('audio-spectrum-canvas');
+    const rowsEl = document.getElementById('track-rows');
+    const filterBtns = Array.from(document.querySelectorAll('[data-music-filter]'));
+    const tempoBtns = Array.from(document.querySelectorAll('[data-tempo]'));
+    const hudStatus = document.getElementById('spectrum-status');
+    const hudBpm = document.getElementById('spectrum-bpm');
+    const nowTitle = document.getElementById('deck-now');
+    const stopBtn = document.getElementById('deck-stop-btn');
+    const padBtns = Array.from(document.querySelectorAll('[data-pad]'));
+    if (!rowsEl || !canvas) return;
+
+    const ctx2d = canvas.getContext('2d');
+    let filter = 'all';
+    let playingId = null;
+    let tempoFactor = 1;
+    let timer = null;
+    let step = 0;
+
+    let audioCtx = null;
+    let analyser = null;
+    let freqData = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 128;
+        analyser.smoothingTimeConstant = 0.78;
+        analyser.connect(audioCtx.destination);
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSnare(intensity = 1) {
+      ensureAudio();
+      if (!audioCtx || intensity <= 0) return;
+      const now = audioCtx.currentTime;
+      const len = Math.floor(audioCtx.sampleRate * 0.09);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1850;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.24 * intensity, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+      src.connect(bp);
+      bp.connect(gain);
+      gain.connect(analyser);
+      src.start(now);
+    }
+
+    function playParche() {
+      ensureAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(145, now);
+      osc.frequency.exponentialRampToValueAtTime(52, now + 0.14);
+
+      gain.gain.setValueAtTime(0.32, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+      osc.connect(gain);
+      gain.connect(analyser);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    }
+
+    function playFife(freq, dur = 0.16) {
+      ensureAudio();
+      if (!audioCtx || !freq) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      osc.connect(gain);
+      gain.connect(analyser);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function triggerPad(kind, el) {
+      if (el) {
+        el.classList.add('is-hit');
+        setTimeout(() => el.classList.remove('is-hit'), 130);
+      }
+      if (kind === 'redoble') playSnare(1);
+      if (kind === 'parche') playParche();
+      if (kind === 'txilibito-1') playFife(783.99, 0.22);
+      if (kind === 'txilibito-2') playFife(1046.5, 0.24);
+    }
+
+    // Visualizador Canvas 60fps conectado al AnalyserNode real
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(canvas.clientWidth * dpr);
+      canvas.height = Math.floor(canvas.clientHeight * dpr);
+      ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    let idlePhase = 0;
+    function drawSpectrum() {
+      idlePhase += 0.028;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const cx = w / 2;
+      const cy = h / 2 + 6;
+      const baseR = Math.min(w, h) * 0.25;
+      ctx2d.clearRect(0, 0, w, h);
+
+      if (analyser && freqData) {
+        analyser.getByteFrequencyData(freqData);
+      }
+
+      // Energía media para latido orgánico del tambor central
+      let energy = 0;
+      if (freqData) {
+        for (let i = 0; i < 16; i++) energy += freqData[i];
+        energy = energy / (16 * 255);
+      }
+
+      // Halo radial suave carmesí
+      const grad = ctx2d.createRadialGradient(cx, cy, baseR * 0.3, cx, cy, baseR * (1.8 + energy * 0.65));
+      grad.addColorStop(0, `rgba(217, 4, 41, ${0.26 + energy * 0.35})`);
+      grad.addColorStop(1, 'rgba(217, 4, 41, 0)');
+      ctx2d.fillStyle = grad;
+      ctx2d.beginPath();
+      ctx2d.arc(cx, cy, baseR * 2.1, 0, Math.PI * 2);
+      ctx2d.fill();
+
+      // Anillo orbital orgánico exterior (curva continua)
+      const points = 64;
+      ctx2d.beginPath();
+      for (let i = 0; i <= points; i++) {
+        const idx = i % points;
+        const angle = (idx / points) * Math.PI * 2 - Math.PI / 2;
+        const bin = freqData ? freqData[idx % Math.min(48, freqData.length)] / 255 : 0;
+        const idle = (Math.sin(idlePhase * 1.4 + idx * 0.35) * 0.5 + 0.5) * 0.1;
+        const r = baseR + (Math.max(bin, idle) * baseR * 0.85);
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (i === 0) ctx2d.moveTo(x, y);
+        else ctx2d.lineTo(x, y);
+      }
+      ctx2d.closePath();
+      ctx2d.fillStyle = 'rgba(217, 4, 41, 0.14)';
+      ctx2d.fill();
+      ctx2d.strokeStyle = '#d90429';
+      ctx2d.lineWidth = 2.4;
+      ctx2d.stroke();
+
+      // Rayos espectrales delicados en blanco y rojo
+      for (let i = 0; i < 48; i++) {
+        const angle = (i / 48) * Math.PI * 2 - Math.PI / 2;
+        const bin = freqData ? freqData[i % freqData.length] / 255 : 0;
+        const idle = (Math.sin(idlePhase + i * 0.5) * 0.5 + 0.5) * 0.08;
+        const len = 8 + Math.max(bin, idle) * baseR * 0.72;
+        const x1 = cx + Math.cos(angle) * (baseR * 0.86);
+        const y1 = cy + Math.sin(angle) * (baseR * 0.86);
+        const x2 = cx + Math.cos(angle) * (baseR * 0.86 + len);
+        const y2 = cy + Math.sin(angle) * (baseR * 0.86 + len);
+
+        ctx2d.beginPath();
+        ctx2d.moveTo(x1, y1);
+        ctx2d.lineTo(x2, y2);
+        ctx2d.strokeStyle = bin > 0.25 ? '#ff4d63' : 'rgba(255, 255, 255, 0.26)';
+        ctx2d.lineWidth = 2;
+        ctx2d.lineCap = 'round';
+        ctx2d.stroke();
+      }
+
+      // Núcleo circular interior (como el parche del tambor)
+      ctx2d.beginPath();
+      ctx2d.arc(cx, cy, baseR * (0.64 + energy * 0.1), 0, Math.PI * 2);
+      ctx2d.fillStyle = '#09090b';
+      ctx2d.fill();
+      ctx2d.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+      ctx2d.lineWidth = 1.5;
+      ctx2d.stroke();
+
+      requestAnimationFrame(drawSpectrum);
+    }
+    requestAnimationFrame(drawSpectrum);
+
+    function stopPlayback() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      playingId = null;
+      if (hudStatus) {
+        hudStatus.textContent = 'ANALYSER · EN ESPERA';
+        hudStatus.classList.remove('live');
+      }
+      if (hudBpm) hudBpm.textContent = '-- BPM';
+      if (nowTitle) nowTitle.textContent = 'Elige una marcha o toca los pads';
+      if (stopBtn) stopBtn.hidden = true;
+      renderRows();
+    }
+
+    function startMarch(march) {
+      stopPlayback();
+      ensureAudio();
+      playingId = march.id;
+      step = 0;
+
+      const bpm = Math.round(march.bpm * tempoFactor);
+      if (hudStatus) {
+        hudStatus.textContent = 'ANALYSER · EN VIVO';
+        hudStatus.classList.add('live');
+      }
+      if (hudBpm) hudBpm.textContent = `${bpm} BPM`;
+      if (nowTitle) nowTitle.textContent = march.title;
+      if (stopBtn) stopBtn.hidden = false;
+
+      const ms = Math.round((60 / bpm / 2) * 1000);
+      function tick() {
+        const i = step % march.notes.length;
+        const note = march.notes[i];
+        const drum = march.drums[i];
+        if (i % 2 === 0 && drum >= 0.8) playParche();
+        playSnare(drum);
+        playFife(note, (ms / 1000) * 0.85);
+        step += 1;
+      }
+      tick();
+      timer = setInterval(tick, ms);
+      renderRows();
+    }
+
+    function renderRows() {
+      const list = DATA.MARCHES.filter((m) => filter === 'all' || m.period === filter || m.period === 'ambos');
+      rowsEl.innerHTML = list
+        .map((m) => {
+          const active = m.id === playingId;
+          return `
+            <article class="t-row ${active ? 'is-playing' : ''}">
+              <button type="button" class="t-play" data-play-id="${m.id}" data-cursor="${active ? 'STOP' : 'PLAY'}" aria-label="${
+            active ? 'Detener' : 'Reproducir'
+          } ${escapeHtml(m.title)}">
+                ${
+                  active
+                    ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14"/></svg>'
+                    : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>'
+                }
+              </button>
+              <div>
+                <div class="t-meta">${escapeHtml(m.time)} · ${escapeHtml(m.place)}</div>
+                <h3>${escapeHtml(m.title)}</h3>
+                <p>${escapeHtml(m.description)}</p>
+              </div>
+              <div class="t-perf">${escapeHtml(m.performers)}</div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    filterBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        filterBtns.forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        filter = b.dataset.musicFilter;
+        renderRows();
+      });
+    });
+
+    tempoBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        tempoBtns.forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        tempoFactor = Number(b.dataset.tempo) || 1;
+        if (playingId) {
+          const m = DATA.MARCHES.find((x) => x.id === playingId);
+          if (m) startMarch(m);
+        }
+      });
+    });
+
+    rowsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-play-id]');
+      if (!btn) return;
+      const id = btn.dataset.playId;
+      if (id === playingId) {
+        stopPlayback();
+        return;
+      }
+      const m = DATA.MARCHES.find((x) => x.id === id);
+      if (m) startMarch(m);
+    });
+
+    padBtns.forEach((btn) => {
+      btn.addEventListener('click', () => triggerPad(btn.dataset.pad, btn));
+    });
+
+    // Atajos de teclado A, S, D, F para tocar los pads
+    const keyMap = { a: 'redoble', s: 'parche', d: 'txilibito-1', f: 'txilibito-2' };
+    document.addEventListener('keydown', (e) => {
+      if (e.target.matches('input, textarea, select')) return;
+      const kind = keyMap[e.key.toLowerCase()];
+      if (!kind) return;
+      const btn = document.querySelector(`[data-pad="${kind}"]`);
+      triggerPad(kind, btn);
+    });
+
+    stopBtn?.addEventListener('click', stopPlayback);
+    renderRows();
+  }
+
+  /* ------------------------------------------------------------------------
+     04 · RECORRIDO (recorrido.html) — Trazado Animado + Autoplay Tour
+     ------------------------------------------------------------------------ */
+  function initRecorrido() {
+    const routeBtns = Array.from(document.querySelectorAll('[data-route-key]'));
+    const prevBtn = document.getElementById('tour-prev');
+    const nextBtn = document.getElementById('tour-next');
+    const autoBtn = document.getElementById('tour-auto');
+    const fillEl = document.getElementById('route-progress-fill');
+    const mapTitle = document.getElementById('map-title');
+    const mapBadge = document.getElementById('map-badge');
+    const svgBasePath = document.getElementById('svg-base-path');
+    const svgActivePath = document.getElementById('svg-active-path');
+    const svgNodes = document.getElementById('svg-nodes');
+    const streetsEl = document.getElementById('map-streets-text');
+    const feedEl = document.getElementById('stops-feed');
+    if (!svgActivePath || !feedEl) return;
+
+    let routeKey = 'manana';
+    let stopIdx = 0;
+    let autoTimer = null;
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+      if (autoBtn) autoBtn.textContent = '▶ Reproducir recorrido';
+    }
+
+    function selectStop(i) {
+      const route = DATA.ROUTES[routeKey];
+      if (!route) return;
+      stopIdx = (i + route.stops.length) % route.stops.length;
+      const pct = ((stopIdx + 1) / route.stops.length) * 100;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      // Animar el trazo SVG proporcional al progreso de paradas
+      const totalLen = svgActivePath.getTotalLength();
+      svgActivePath.style.strokeDasharray = `${totalLen}`;
+      const progressFrac = route.stops.length > 1 ? stopIdx / (route.stops.length - 1) : 1;
+      svgActivePath.style.strokeDashoffset = `${totalLen * (1 - Math.max(0.08, progressFrac))}`;
+
+      const activeId = route.stops[stopIdx].id;
+      svgNodes.querySelectorAll('.map-node-g').forEach((g) => {
+        const active = g.dataset.stopId === activeId;
+        const dot = g.querySelector('.nd');
+        const halo = g.querySelector('.nh');
+        if (dot) {
+          dot.setAttribute('r', active ? '10' : '6.5');
+          dot.setAttribute('fill', active ? '#d90429' : '#ffffff');
+        }
+        if (halo) {
+          halo.setAttribute('r', active ? '20' : '11');
+          halo.setAttribute('fill', active ? 'rgba(217, 4, 41, 0.34)' : 'rgba(255, 255, 255, 0.08)');
+        }
+      });
+
+      feedEl.querySelectorAll('.stop-item').forEach((card) => {
+        card.classList.toggle('is-active', card.dataset.stopId === activeId);
+      });
+    }
+
+    function renderRoute(key) {
+      stopAuto();
+      routeKey = key;
+      stopIdx = 0;
+      const route = DATA.ROUTES[key];
+      if (!route) return;
+
+      mapTitle.textContent = route.title;
+      mapBadge.textContent = route.badge;
+      streetsEl.textContent = route.streets;
+      svgBasePath.setAttribute('d', route.pathD);
+      svgActivePath.setAttribute('d', route.pathD);
+
+      svgNodes.innerHTML = route.stops
+        .map(
+          (s, i) => `
+          <g class="map-node-g" data-stop-id="${s.id}" data-stop-i="${i}" style="cursor:pointer;" tabindex="0" role="button" aria-label="${escapeHtml(
+            s.name
+          )}">
+            <circle class="nh" cx="${s.x}" cy="${s.y}" r="11" fill="rgba(255,255,255,0.08)" />
+            <circle class="nd" cx="${s.x}" cy="${s.y}" r="6.5" fill="#ffffff" stroke="#080809" stroke-width="2" />
+            <text x="${s.x}" y="${s.y - 17}" text-anchor="middle" class="map-node-label-dark">${i + 1}. ${escapeHtml(
+            s.name.split('(')[0].trim()
+          )}</text>
+          </g>
+        `
+        )
+        .join('');
+
+      feedEl.innerHTML = route.stops
+        .map(
+          (s, i) => `
+          <article class="stop-item" data-stop-id="${s.id}" data-stop-i="${i}">
+            <div class="stop-item-top">
+              <span class="tm">0${i + 1} · ${escapeHtml(s.time)}</span>
+              <span>${escapeHtml(s.music)}</span>
+            </div>
+            <h3>${escapeHtml(s.name)}</h3>
+            <p>${escapeHtml(s.desc)}</p>
+          </article>
+        `
+        )
+        .join('');
+
+      selectStop(0);
+    }
+
+    routeBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        routeBtns.forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        renderRoute(b.dataset.routeKey);
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      stopAuto();
+      selectStop(stopIdx - 1);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      stopAuto();
+      selectStop(stopIdx + 1);
+    });
+
+    autoBtn?.addEventListener('click', () => {
+      if (autoTimer) {
+        stopAuto();
+        return;
+      }
+      autoBtn.textContent = '■ Pausar recorrido';
+      autoTimer = setInterval(() => selectStop(stopIdx + 1), 2400);
+    });
+
+    svgNodes.addEventListener('click', (e) => {
+      const g = e.target.closest('.map-node-g');
+      if (g) {
+        stopAuto();
+        selectStop(Number(g.dataset.stopI));
+      }
+    });
+
+    feedEl.addEventListener('click', (e) => {
+      const card = e.target.closest('.stop-item');
+      if (card) {
+        stopAuto();
+        selectStop(Number(card.dataset.stopI));
+      }
+    });
+
+    renderRoute('manana');
+  }
+
+  /* ------------------------------------------------------------------------
+     05 · CANTINERAS (cantineras.html) — Buscador Ctrl+K + Galería/Tabla
+     ------------------------------------------------------------------------ */
+  function initCantineras() {
+    const searchInput = document.getElementById('cantinera-search');
+    const yearSelect = document.getElementById('cantinera-year');
+    const compSelect = document.getElementById('cantinera-company');
+    const resetBtn = document.getElementById('cantinera-reset');
+    const sortSelect = document.getElementById('cantinera-sort');
+    const quickStrip = document.getElementById('quick-strip');
+    const summaryEl = document.getElementById('archive-summary');
+    const alertEl = document.getElementById('suspended-alert');
+    const resultsEl = document.getElementById('cantineras-results');
+    const modeBtns = Array.from(document.querySelectorAll('[data-view-mode]'));
+    const statCount = document.getElementById('kpi-cantineras-count');
+
+    const detailModal = document.getElementById('detail-modal');
+    const detailCard = document.getElementById('detail-modal-card');
+    const addModal = document.getElementById('add-modal');
+    const openAddBtn = document.getElementById('open-add-modal');
+    const exportBtn = document.getElementById('export-json-btn');
+    const addForm = document.getElementById('add-cantinera-form');
+    const addCompSelect = document.getElementById('add-company');
+    const addStatus = document.getElementById('add-form-status');
+    if (!resultsEl) return;
+
+    let viewMode = 'cards';
+    let records = loadRecords();
+
+    function loadRecords() {
+      const base = DATA.CANTINERAS.map((item, idx) => ({ ...item, id: `base-${idx}` }));
+      try {
+        const custom = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(custom)) return [...custom, ...base];
+      } catch (_) {}
+      return base;
+    }
+
+    function saveCustom(rec) {
+      try {
+        const custom = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.isArray(custom) ? [rec, ...custom] : [rec]));
+      } catch (_) {}
+    }
+
+    function syncUrl() {
+      const params = new URLSearchParams();
+      if (searchInput.value.trim()) params.set('q', searchInput.value.trim());
+      if (yearSelect.value !== 'all') params.set('year', yearSelect.value);
+      if (compSelect.value !== 'all') params.set('company', compSelect.value);
+      const qs = params.toString();
+      window.history.replaceState({}, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+    }
+
+    function populateFilters() {
+      const yKeep = yearSelect.value || 'all';
+      const cKeep = compSelect.value || 'all';
+
+      compSelect.innerHTML = [
+        '<option value="all">Todas las compañías (19)</option>',
+        ...DATA.COMPANIES_WITH_CANTINERA.map(
+          (c, i) => `<option value="${escapeHtml(c)}">${String(i + 1).padStart(2, '0')} · ${escapeHtml(c)}</option>`
+        )
+      ].join('');
+      compSelect.value = cKeep;
+
+      if (addCompSelect) {
+        addCompSelect.innerHTML = DATA.COMPANIES_WITH_CANTINERA.map(
+          (c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`
+        ).join('');
+      }
+
+      const years = Array.from(
+        new Set([...records.map((r) => r.year), ...Object.keys(DATA.SUSPENDED_YEARS).map(Number)])
+      ).sort((a, b) => b - a);
+
+      yearSelect.innerHTML = [
+        '<option value="all">Todos los años</option>',
+        ...years.map((y) => `<option value="${y}">${y}${DATA.SUSPENDED_YEARS[y] ? ' (Sin Alarde)' : ''}</option>`)
+      ].join('');
+      yearSelect.value = yKeep;
+
+      const quickYears = [2026, 2025, 2024, 2023, 2022, 2003, 2001, 1901];
+      quickStrip.innerHTML = `
+        <span class="quick-strip-lbl">Acceso rápido:</span>
+        <button type="button" class="chip-btn" data-qy="all">Todos</button>
+        ${quickYears.map((y) => `<button type="button" class="chip-btn" data-qy="${y}">${y}</button>`).join('')}
+      `;
+
+      if (statCount) statCount.textContent = String(records.length);
+    }
+
+    function hydrateFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('q')) searchInput.value = p.get('q');
+      if (p.get('year') && Array.from(yearSelect.options).some((o) => o.value === p.get('year'))) {
+        yearSelect.value = p.get('year');
+      }
+      if (p.get('company') && DATA.COMPANIES_WITH_CANTINERA.includes(p.get('company'))) {
+        compSelect.value = p.get('company');
+      }
+    }
+
+    function render() {
+      const rawQ = searchInput.value.trim();
+      const q = normalizeText(rawQ);
+      const yVal = yearSelect.value;
+      const cVal = compSelect.value;
+      const sortVal = sortSelect.value;
+
+      quickStrip.querySelectorAll('[data-qy]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.qy === yVal);
+      });
+
+      const typedY = /^\d{4}$/.test(rawQ) ? Number(rawQ) : null;
+      const checkY = yVal !== 'all' ? Number(yVal) : typedY;
+      if (checkY && DATA.SUSPENDED_YEARS[checkY]) {
+        const info = DATA.SUSPENDED_YEARS[checkY];
+        alertEl.hidden = false;
+        alertEl.innerHTML = `<strong>${escapeHtml(info.title)}</strong><p>${escapeHtml(info.text)}</p>`;
+      } else {
+        alertEl.hidden = true;
+        alertEl.innerHTML = '';
+      }
+
+      const list = records
+        .filter((r) => {
+          if (yVal !== 'all' && String(r.year) !== yVal) return false;
+          if (cVal !== 'all' && r.company !== cVal) return false;
+          if (q) return normalizeText(`${r.name} ${r.company} ${r.year} ${r.note || ''}`).includes(q);
+          return true;
+        })
+        .sort((a, b) => {
+          if (sortVal === 'year-desc') return b.year - a.year || getCompanyOrderIndex(a.company) - getCompanyOrderIndex(b.company);
+          if (sortVal === 'year-asc') return a.year - b.year || getCompanyOrderIndex(a.company) - getCompanyOrderIndex(b.company);
+          if (sortVal === 'name-asc') return a.name.localeCompare(b.name, 'es');
+          if (sortVal === 'order-asc') return getCompanyOrderIndex(a.company) - getCompanyOrderIndex(b.company) || b.year - a.year;
+          return 0;
+        });
+
+      summaryEl.innerHTML = `Mostrando <strong>${list.length}</strong> ${
+        list.length === 1 ? 'cantinera' : 'cantineras'
+      } de ${records.length} registros en el archivo`;
+      syncUrl();
+
+      if (!list.length) {
+        resultsEl.innerHTML = `
+          <div class="archive-empty-box">
+            <h3 style="font-family:var(--f-display); margin:0 0 0.5rem;">Sin resultados para esta búsqueda</h3>
+            <p style="margin:0 0 1.25rem; color:var(--muted-dark);">Limpia los filtros o añade un nuevo registro histórico al archivo.</p>
+            <button type="button" class="btn btn--black btn--sm" id="empty-reset">Ver todo el archivo</button>
+          </div>
+        `;
+        document.getElementById('empty-reset')?.addEventListener('click', resetAll);
+        return;
+      }
+
+      if (viewMode === 'table') {
+        resultsEl.innerHTML = `
+          <div class="c-table-shell">
+            <table class="c-table">
+              <thead>
+                <tr><th>Año</th><th>Cantinera</th><th>Compañía / Unidad</th><th>Orden</th></tr>
+              </thead>
+              <tbody>
+                ${list
+                  .map(
+                    (c) => `
+                    <tr data-open-id="${escapeHtml(c.id)}">
+                      <td style="font-family:var(--f-mono); font-weight:700; color:var(--red);">${c.year}</td>
+                      <td style="font-family:var(--f-display); font-weight:700; font-size:1.05rem;">${escapeHtml(c.name)}</td>
+                      <td>${escapeHtml(c.company)}</td>
+                      <td style="font-family:var(--f-mono);">#${String(getCompanyOrderIndex(c.company) + 1).padStart(2, '0')}</td>
+                    </tr>
+                  `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        resultsEl.innerHTML = `
+          <div class="cantineras-cards">
+            ${list
+              .map((c) => {
+                const album = getCantineraAlbum(c);
+                const cover = album.photos[0];
+                return `
+                  <article class="c-plate spotlight-card" data-open-id="${escapeHtml(c.id)}" data-cursor="ÁLBUM" tabindex="0" role="button" aria-label="Ver álbum y ficha de ${escapeHtml(
+                    c.name
+                  )}">
+                    <div class="c-plate-photo-wrap">
+                      <img src="${escapeHtml(cover.src)}" alt="${escapeHtml(c.name)} — ${escapeHtml(c.company)} ${c.year}" loading="lazy" />
+                      <div class="c-plate-photo-badges">
+                        <span class="c-plate-year">${c.year}</span>
+                        <span class="c-plate-photo-count">${album.photos.length} fotos</span>
+                      </div>
+                    </div>
+                    <div class="c-plate-content">
+                      <h3 class="c-plate-name">${escapeHtml(c.name)}</h3>
+                      <div class="c-plate-comp">${escapeHtml(c.company)}</div>
+                      ${c.note ? `<p class="c-plate-note">${escapeHtml(c.note)}</p>` : ''}
+                      <span class="c-plate-album-cta">Ver álbum fotográfico y ficha →</span>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+    }
+
+    function resetAll() {
+      searchInput.value = '';
+      yearSelect.value = 'all';
+      compSelect.value = 'all';
+      sortSelect.value = 'year-desc';
+      render();
+    }
+
+    let currentDetailId = null;
+    let currentAlbumIdx = 0;
+
+    function openDetail(id, startPhotoIdx = 0) {
+      const r = records.find((x) => x.id === id);
+      if (!r || !detailModal || !detailCard) return;
+
+      currentDetailId = id;
+      const album = getCantineraAlbum(r);
+      currentAlbumIdx = Math.max(0, Math.min(startPhotoIdx, album.photos.length - 1));
+      const activePhoto = album.photos[currentAlbumIdx];
+
+      const order = getCompanyOrderIndex(r.company) + 1;
+      const yCount = records.filter((x) => x.year === r.year).length;
+      const cCount = records.filter((x) => x.company === r.company).length;
+      const mounted = r.company === 'Escolta de Caballería' || r.company === 'Batería de Artillería';
+
+      detailCard.classList.add('modal-card--wide');
+      detailCard.innerHTML = `
+        <div class="modal-top">
+          <div>
+            <span class="eyebrow" style="margin-bottom:0.25rem;">Álbum y Ficha · ${r.year}</span>
+            <h3>${escapeHtml(r.name)}</h3>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal aria-label="Cerrar">✕</button>
+        </div>
+        <div class="modal-inner">
+          <!-- Apartado dedicado a las fotografías de esta Cantinera -->
+          <div class="cantinera-album">
+            <div class="album-stage">
+              <img src="${escapeHtml(activePhoto.src)}" alt="${escapeHtml(activePhoto.label)}" />
+              <button type="button" class="album-nav-btn album-nav-btn--prev" data-album-step="-1" aria-label="Foto anterior">←</button>
+              <button type="button" class="album-nav-btn album-nav-btn--next" data-album-step="1" aria-label="Siguiente foto">→</button>
+              <div class="album-stage-caption">
+                <span>${escapeHtml(activePhoto.label)}</span>
+                <strong>${currentAlbumIdx + 1} / ${album.photos.length}</strong>
+              </div>
+            </div>
+
+            <div class="album-thumbs" role="list" aria-label="Miniaturas de ${escapeHtml(r.name)}">
+              ${album.photos
+                .map(
+                  (ph, i) => `
+                  <button type="button" class="album-thumb ${i === currentAlbumIdx ? 'is-active' : ''}" data-album-idx="${i}" aria-label="Ver foto ${
+                    i + 1
+                  }">
+                    <img src="${escapeHtml(ph.src)}" alt="${escapeHtml(ph.label)}" />
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+
+            <div class="album-upload-bar">
+              <span>${
+                album.hasCustom
+                  ? 'Álbum personalizado con fotografías añadidas para esta cantinera.'
+                  : '¿Tienes fotografías reales de esta cantinera? Súbelas para añadirlas a su álbum y portada.'
+              }</span>
+              <label class="album-upload-label">
+                + Añadir foto
+                <input type="file" accept="image/*" id="cantinera-photo-upload" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="spec-grid-2">
+            <div class="spec-tile"><span>Compañía / Unidad</span><strong>${escapeHtml(r.company)}</strong></div>
+            <div class="spec-tile"><span>Jornada</span><strong>30 de junio de ${r.year}</strong></div>
+            <div class="spec-tile"><span>Orden oficial</span><strong>${order}.ª Cantinera</strong></div>
+            <div class="spec-tile"><span>Desfile</span><strong>${mounted ? 'A caballo · Fusta' : 'A pie · Abanico y barrilito'}</strong></div>
+          </div>
+
+          <p style="margin:0 0 1.4rem; color:var(--muted-dark); font-size:0.92rem;">
+            ${
+              r.note
+                ? `<strong>Nota histórica:</strong> ${escapeHtml(r.note)}`
+                : `Representó con orgullo a <strong>${escapeHtml(r.company)}</strong> durante el Alarde de San Marcial de ${r.year}, recibiendo el aplauso de toda la ciudad de Irun.`
+            }
+          </p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button type="button" class="btn btn--red btn--sm" data-m-year="${r.year}">Ver las ${yCount} de ${r.year}</button>
+            <button type="button" class="btn btn--outline-light btn--sm" data-m-comp="${escapeHtml(r.company)}">Ver ${escapeHtml(
+        r.company
+      )} (${cCount})</button>
+          </div>
+        </div>
+      `;
+
+      // Subir foto propia al álbum de esta cantinera
+      const uploadInput = document.getElementById('cantinera-photo-upload');
+      uploadInput?.addEventListener('change', (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          saveCustomPhotoForCantinera(album.key, {
+            src: reader.result,
+            label: `${r.name} · Foto añadida (${r.year})`
+          });
+          render();
+          openDetail(id, 0);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      detailModal.classList.add('is-open');
+      detailModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModals() {
+      currentDetailId = null;
+      [detailModal, addModal].forEach((m) => {
+        if (!m) return;
+        m.classList.remove('is-open');
+        m.setAttribute('aria-hidden', 'true');
+      });
+    }
+
+    // Atajos de teclado: Ctrl+K / '/' para buscar, flechas en álbum, Esc para cerrar
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if (e.key === '/' && !e.target.matches('input, textarea, select')) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape') {
+        closeModals();
+      } else if (currentDetailId && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        const r = records.find((x) => x.id === currentDetailId);
+        if (!r) return;
+        const len = getCantineraAlbum(r).photos.length;
+        const step = e.key === 'ArrowRight' ? 1 : -1;
+        openDetail(currentDetailId, (currentAlbumIdx + step + len) % len);
+      }
+    });
+
+    searchInput.addEventListener('input', render);
+    yearSelect.addEventListener('change', render);
+    compSelect.addEventListener('change', render);
+    sortSelect.addEventListener('change', render);
+    resetBtn.addEventListener('click', resetAll);
+
+    quickStrip.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-qy]');
+      if (!b) return;
+      yearSelect.value = b.dataset.qy;
+      render();
+    });
+
+    modeBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        modeBtns.forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        viewMode = b.dataset.viewMode;
+        render();
+      });
+    });
+
+    resultsEl.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-open-id]');
+      if (t) openDetail(t.dataset.openId);
+    });
+
+    detailModal?.addEventListener('click', (e) => {
+      if (e.target === detailModal || e.target.closest('[data-close-modal]')) {
+        closeModals();
+        return;
+      }
+      const thumb = e.target.closest('[data-album-idx]');
+      if (thumb && currentDetailId) {
+        openDetail(currentDetailId, Number(thumb.dataset.albumIdx));
+        return;
+      }
+      const stepBtn = e.target.closest('[data-album-step]');
+      if (stepBtn && currentDetailId) {
+        const r = records.find((x) => x.id === currentDetailId);
+        if (r) {
+          const len = getCantineraAlbum(r).photos.length;
+          openDetail(currentDetailId, (currentAlbumIdx + Number(stepBtn.dataset.albumStep) + len) % len);
+        }
+        return;
+      }
+      const yb = e.target.closest('[data-m-year]');
+      if (yb) {
+        searchInput.value = '';
+        compSelect.value = 'all';
+        yearSelect.value = yb.dataset.mYear;
+        render();
+        closeModals();
+        return;
+      }
+      const cb = e.target.closest('[data-m-comp]');
+      if (cb) {
+        searchInput.value = '';
+        yearSelect.value = 'all';
+        compSelect.value = cb.dataset.mComp;
+        render();
+        closeModals();
+      }
+    });
+
+    openAddBtn?.addEventListener('click', () => {
+      addStatus.className = 'form-status';
+      addStatus.textContent = '';
+      addModal.classList.add('is-open');
+      addModal.setAttribute('aria-hidden', 'false');
+    });
+
+    addModal?.addEventListener('click', (e) => {
+      if (e.target === addModal || e.target.closest('[data-close-modal]')) closeModals();
+    });
+
+    addForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('add-name').value.trim();
+      const year = Number(document.getElementById('add-year').value);
+      const company = addCompSelect.value;
+      const note = document.getElementById('add-note').value.trim();
+
+      if (!name || !year || year < 1880 || year > 2100) {
+        addStatus.className = 'form-status is-err';
+        addStatus.textContent = 'Introduce un nombre completo y un año válido (1880–2100).';
+        return;
+      }
+
+      const rec = { id: `custom-${Date.now()}`, year, company, name, note: note || undefined };
+      saveCustom(rec);
+      records = [rec, ...records];
+      populateFilters();
+      yearSelect.value = String(year);
+      compSelect.value = 'all';
+      searchInput.value = '';
+      render();
+      addForm.reset();
+
+      addStatus.className = 'form-status is-ok';
+      addStatus.textContent = `Registro añadido: ${name} (${company} · ${year}).`;
+    });
+
+    exportBtn?.addEventListener('click', () => {
+      const clean = records.map(({ year, company, name, note }) =>
+        note ? { year, company, name, note } : { year, company, name }
+      );
+      const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cantineras-alarde-irun.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    populateFilters();
+    hydrateFromUrl();
+    render();
+  }
+
+  /* ------------------------------------------------------------------------
+     FOTOGRAFÍAS (fotografias.html) — Mosaico Editorial + Lightbox + Subida
+     ------------------------------------------------------------------------ */
+  function initFotografias() {
+    const mosaicEl = document.getElementById('photo-mosaic');
+    const filterBtns = Array.from(document.querySelectorAll('[data-gallery-cat]'));
+    const lightbox = document.getElementById('photo-lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbCaption = document.getElementById('lb-caption');
+    const lbMeta = document.getElementById('lb-meta');
+    const lbCount = document.getElementById('lb-count');
+    const lbPrev = document.getElementById('lb-prev');
+    const lbNext = document.getElementById('lb-next');
+    const lbClose = document.getElementById('lb-close');
+
+    const openUploadBtn = document.getElementById('open-upload-photo');
+    const uploadModal = document.getElementById('upload-photo-modal');
+    const uploadForm = document.getElementById('upload-photo-form');
+    const uploadStatus = document.getElementById('upload-photo-status');
+    if (!mosaicEl) return;
+
+    let activeCat = 'all';
+    let currentVisible = [];
+    let lbIndex = 0;
+
+    function loadPhotos() {
+      const base = DATA.GALLERY_PHOTOS || [];
+      try {
+        const custom = JSON.parse(localStorage.getItem(GALLERY_KEY) || '[]');
+        if (Array.isArray(custom)) return [...custom, ...base];
+      } catch (_) {}
+      return base;
+    }
+
+    function savePhoto(photo) {
+      try {
+        const custom = JSON.parse(localStorage.getItem(GALLERY_KEY) || '[]');
+        localStorage.setItem(GALLERY_KEY, JSON.stringify(Array.isArray(custom) ? [photo, ...custom] : [photo]));
+      } catch (_) {}
+    }
+
+    let photos = loadPhotos();
+
+    function renderMosaic() {
+      currentVisible = photos.filter((p) => activeCat === 'all' || p.category === activeCat);
+      mosaicEl.innerHTML = currentVisible
+        .map((p, idx) => {
+          const spanClass = p.span === 'wide' ? 'photo-tile--wide' : p.span === 'tall' ? 'photo-tile--tall' : '';
+          return `
+            <figure class="photo-tile ${spanClass}" style="margin:0;" data-lb-idx="${idx}" data-cursor="AMPLIAR" tabindex="0" role="button" aria-label="Ampliar fotografía: ${escapeHtml(
+            p.title
+          )}">
+              <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+              <figcaption class="photo-tile-overlay">
+                <span class="photo-tile-cat">${escapeHtml(p.categoryLabel)}</span>
+                <div class="photo-tile-info">
+                  <h3>${escapeHtml(p.title)}</h3>
+                  <span>${escapeHtml(p.place)} · ${escapeHtml(p.time)}</span>
+                </div>
+              </figcaption>
+            </figure>
+          `;
+        })
+        .join('');
+    }
+
+    function openLightbox(idx) {
+      if (!currentVisible.length || !lightbox) return;
+      lbIndex = (idx + currentVisible.length) % currentVisible.length;
+      const p = currentVisible[lbIndex];
+      lbImg.src = p.src;
+      lbImg.alt = p.title;
+      lbTitle.textContent = p.title;
+      lbCaption.textContent = p.caption;
+      lbMeta.textContent = `${p.categoryLabel} · ${p.place} · ${p.time}`;
+      lbCount.textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(currentVisible.length).padStart(2, '0')}`;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      lightbox?.classList.remove('is-open');
+      lightbox?.setAttribute('aria-hidden', 'true');
+    }
+
+    filterBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        filterBtns.forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        activeCat = b.dataset.galleryCat;
+        renderMosaic();
+      });
+    });
+
+    mosaicEl.addEventListener('click', (e) => {
+      const tile = e.target.closest('[data-lb-idx]');
+      if (tile) openLightbox(Number(tile.dataset.lbIdx));
+    });
+
+    lbPrev?.addEventListener('click', () => openLightbox(lbIndex - 1));
+    lbNext?.addEventListener('click', () => openLightbox(lbIndex + 1));
+    lbClose?.addEventListener('click', closeLightbox);
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox?.classList.contains('is-open')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+      } else if (e.key === 'Escape') {
+        uploadModal?.classList.remove('is-open');
+        uploadModal?.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // Subir nueva fotografía al álbum general
+    openUploadBtn?.addEventListener('click', () => {
+      uploadStatus.className = 'form-status';
+      uploadStatus.textContent = '';
+      uploadModal?.classList.add('is-open');
+      uploadModal?.setAttribute('aria-hidden', 'false');
+    });
+
+    uploadModal?.addEventListener('click', (e) => {
+      if (e.target === uploadModal || e.target.closest('[data-close-modal]')) {
+        uploadModal.classList.remove('is-open');
+        uploadModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    const catLabels = {
+      desfile: 'Desfile y Calles',
+      cantineras: 'Cantineras',
+      monte: 'Monte San Marcial',
+      musica: 'Música y Detalles'
+    };
+
+    uploadForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const file = document.getElementById('up-file')?.files?.[0];
+      const title = document.getElementById('up-title').value.trim();
+      const place = document.getElementById('up-place').value.trim() || 'Irun';
+      const category = document.getElementById('up-cat').value;
+      const caption = document.getElementById('up-caption').value.trim() || 'Fotografía compartida del Alarde de San Marcial.';
+
+      if (!file || !title) {
+        uploadStatus.className = 'form-status is-err';
+        uploadStatus.textContent = 'Selecciona una imagen y escribe un título.';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const newPhoto = {
+          id: `up-${Date.now()}`,
+          src: reader.result,
+          title,
+          category,
+          categoryLabel: catLabels[category] || 'Alarde',
+          place,
+          time: '30 de Junio',
+          span: 'standard',
+          caption
+        };
+        savePhoto(newPhoto);
+        photos = [newPhoto, ...photos];
+        activeCat = 'all';
+        filterBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.galleryCat === 'all'));
+        renderMosaic();
+        uploadForm.reset();
+        uploadStatus.className = 'form-status is-ok';
+        uploadStatus.textContent = `Fotografía añadida al álbum: «${title}».`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    renderMosaic();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initClock();
+    const page = document.body.dataset.page;
+    if (page === 'home') initHome();
+    if (page === 'historia') initHistoria();
+    if (page === 'composicion') initComposicion();
+    if (page === 'musica') initMusica();
+    if (page === 'recorrido') initRecorrido();
+    if (page === 'fotografias') initFotografias();
+    if (page === 'cantineras') initCantineras();
+  });
+})();

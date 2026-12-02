@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alarde de San Marcial de Irun — 30 de Junio</title>
+  <meta name="description" content="Experiencia digital contemporánea sobre el Alarde de San Marcial de Irun: historia desde 1522, composición, estudio sonoro, recorrido, fotografías y archivo especial de Cantineras." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,1;1,9..144,300..600,100,1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="home">
+  <!-- Barra superior de cristal -->
+  <header class="studio-bar">
+    <div class="shell studio-bar-inner">
+      <a href="index.html" class="brand-sig" aria-label="Inicio — Alarde de San Marcial de Irun">
+        <span class="brand-monogram" aria-hidden="true">SM</span>
+        <span class="brand-meta">
+          <strong>Alarde · Irun</strong>
+          <span>1522 — 30 de junio</span>
+        </span>
+      </a>
+      <div class="studio-bar-right">
+        <div class="live-clock-chip" id="live-clock-chip">SAN MARCIAL · <b>--d --h</b></div>
+        <button type="button" class="index-trigger magnetic" id="fs-open-btn" aria-expanded="false" aria-controls="fs-menu" data-cursor="MENÚ">
+          Índice <span>+</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú Fullscreen con vista previa fotográfica interactiva -->
+  <div class="fs-menu" id="fs-menu" aria-hidden="true">
+    <div class="fs-menu-top">
+      <span class="brand-sig">
+        <span class="brand-monogram">SM</span>
+        <span class="brand-meta"><strong>Alarde de San Marcial</strong><span>Navegación</span></span>
+      </span>
+      <button type="button" class="fs-close" id="fs-close-btn">Cerrar [ESC]</button>
+    </div>
+    <div class="fs-menu-body">
+      <ul class="fs-nav-list">
+        <li><a href="index.html" class="is-active" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Portada · El Alarde en Irun"><span class="nav-dot" aria-hidden="true"></span>Portada</a></li>
+        <li><a href="historia.html" data-preview-img="assets/images/ermita-san-marcial.jpg" data-preview-cap="Historia · Peña de Aldabe 1522"><span class="nav-dot" aria-hidden="true"></span>Historia</a></li>
+        <li><a href="composicion.html" data-preview-img="assets/images/plaza-sanjuan-descarga.jpg" data-preview-cap="Composición · 22 Unidades e Indumentaria"><span class="nav-dot" aria-hidden="true"></span>Composición</a></li>
+        <li><a href="musica.html" data-preview-img="assets/images/musica-instrumentos.jpg" data-preview-cap="La Música · Estudio Sonoro y Marchas"><span class="nav-dot" aria-hidden="true"></span>La Música</a></li>
+        <li><a href="recorrido.html" data-preview-img="assets/images/arrancada-irun.jpg" data-preview-cap="El Recorrido · Mañana, Monte y Tarde"><span class="nav-dot" aria-hidden="true"></span>El Recorrido</a></li>
+        <li><a href="fotografias.html" data-preview-img="assets/images/fagina-atardecer.jpg" data-preview-cap="Fotografías · Galería del 30 de Junio"><span class="nav-dot" aria-hidden="true"></span>Fotografías</a></li>
+        <li><a href="cantineras.html" data-preview-img="assets/images/cantinera-desfile.jpg" data-preview-cap="Especial Cantineras · Archivo y Álbumes"><span class="nav-dot" aria-hidden="true"></span>Las Cantineras</a></li>
+        <li><a href="sobre-mi.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Sobre mí · El autor en Irun"><span class="nav-dot" aria-hidden="true"></span>Sobre mí</a></li>
+      </ul>
+      <figure class="fs-preview-box" style="margin:0;">
+        <img id="fs-preview-img" src="assets/images/hero-alarde.jpg" alt="Vista previa del apartado seleccionado" />
+        <figcaption class="fs-preview-caption" id="fs-preview-caption">Portada · El Alarde en Irun</figcaption>
+      </figure>
+    </div>
+    <div class="fs-menu-foot">
+      <span>Blanco · Rojo · Negro</span>
+      <span>Irun · Gipuzkoa</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         ACTO 1 · HERO CINEMATOGRÁFICO A PANTALLA COMPLETA (WEBGL + FOTO)
+         ==================================================================== -->
+    <section class="cinema-hero">
+      <canvas class="webgl-fluid-canvas" aria-hidden="true"></canvas>
+      <img class="cinema-hero-photo" src="assets/images/plaza-sanjuan-descarga.jpg" alt="Descargas del Alarde de San Marcial en la Plaza de San Juan de Irun" />
+      <div class="cinema-hero-veil" aria-hidden="true"></div>
+
+      <div class="shell cinema-hero-content">
+        <div class="cinema-hero-top">
+          <div>
+            <div class="hero-kicker-row">
+              <span>Irun · Gipuzkoa</span>
+              <strong>30 de Junio · Desde 1522</strong>
+              <span>Blanco · Rojo · Negro</span>
+            </div>
+
+            <h1 class="cinema-title">
+              El Alarde de<br /><em>San Marcial</em>
+            </h1>
+
+            <p class="cinema-lead">
+              Pólvora sobre San Juan, redobles en la Cuesta, txapelas rojas y cinco siglos de emoción compartida.
+              Explora cada rincón de las fiestas de Irun y el archivo fotográfico de nuestras Cantineras.
+            </p>
+          </div>
+
+          <div class="cinema-side-stack">
+            <div class="cinema-glass-card">
+              <span id="cinema-countdown-year">Hasta la próxima Alborada</span>
+              <strong id="cinema-countdown">-- días · --h --m</strong>
+              <p>19 compañías con cantinera · 22 unidades · de las 04:00 a la Fagina.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de mando flotante integrada en el Hero -->
+        <div class="cinema-command-bar">
+          <form class="cinema-search-form" id="cinema-search-form">
+            <label for="cinema-search-input" class="sr-only">Buscar cantinera por nombre, año o compañía</label>
+            <input
+              type="search"
+              id="cinema-search-input"
+              placeholder="Busca una Cantinera por nombre, año o compañía (ej.: Elena, 2026, Bidasoa)..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn--red btn--sm magnetic">Buscar Cantinera</button>
+          </form>
+
+          <a href="fotografias.html" class="btn btn--outline-dark btn--sm magnetic" data-cursor="VER">
+            Galería de Fotografías
+          </a>
+          <a href="musica.html" class="btn btn--white btn--sm magnetic" data-cursor="AUDIO">
+            Estudio Musical →
+          </a>
+        </div>
+      </div>
+
+      <div class="kinetic-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>30 DE JUNIO</span><span class="sep">·</span>
+          <span>ALARDE DE SAN MARCIAL DE IRUN</span><span class="sep">·</span>
+          <span>BLANCO · ROJO · NEGRO</span><span class="sep">·</span>
+          <span>19 COMPAÑÍAS CON CANTINERA</span><span class="sep">·</span>
+          <span>DESDE 1522</span><span class="sep">·</span>
+          <span>GORA SAN MARTZIAL</span><span class="sep">·</span>
+          <span>30 DE JUNIO</span><span class="sep">·</span>
+          <span>ALARDE DE SAN MARCIAL DE IRUN</span><span class="sep">·</span>
+          <span>BLANCO · ROJO · NEGRO</span><span class="sep">·</span>
+          <span>19 COMPAÑÍAS CON CANTINERA</span><span class="sep">·</span>
+          <span>DESDE 1522</span><span class="sep">·</span>
+          <span>GORA SAN MARTZIAL</span><span class="sep">·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACTO 2 · ESCENARIO INTERACTIVO: EL 30 DE JUNIO, HORA A HORA
+         ==================================================================== -->
+    <section class="day-stage-section" aria-labelledby="day-stage-heading">
+      <div class="shell">
+        <div class="day-stage-head">
+          <div>
+            <span class="eyebrow">Vive la jornada en directo</span>
+            <h2 id="day-stage-heading">El 30 de junio, <em>hora a hora</em></h2>
+          </div>
+          <p style="margin:0; max-width:42ch; color:var(--muted-dark); font-size:0.96rem;">
+            Pulsa cada instante clave del día grande de Irun para cambiar de escena, descubrir su música y saltar
+            directamente a su apartado.
+          </p>
+        </div>
+
+        <div class="hour-tabs" id="hour-tabs" role="tablist" aria-label="Horas clave del 30 de junio"></div>
+        <div class="moment-viewport" id="moment-viewport" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACTO 3 · MOSAICO EDITORIAL ASIMÉTRICO DE LOS 7 APARTADOS
+         ==================================================================== -->
+    <section class="mosaic-chapters-section" aria-labelledby="mosaic-heading">
+      <div class="shell">
+        <div class="day-stage-head">
+          <div>
+            <span class="eyebrow">Siete espacios dedicados</span>
+            <h2 id="mosaic-heading">Recorre el universo <em>San Marcial</em></h2>
+          </div>
+        </div>
+
+        <div class="editorial-mosaic">
+          <!-- Cantineras: protagonista a gran escala -->
+          <a href="cantineras.html" class="m-card m-card--hero m-card--crimson" data-cursor="SALÓN">
+            <img src="assets/images/cantinera-desfile.jpg" alt="Cantinera saludando con abanico en el Alarde de Irun" loading="lazy" style="object-position:center 18%;" />
+            <span class="m-card-tag">Apartado Muy Especial</span>
+            <div class="m-card-body">
+              <h3>Las Cantineras</h3>
+              <p>Buscador instantáneo por nombre, año y compañía con foto principal en cada tarjeta y álbum fotográfico individual.</p>
+              <span class="m-card-link">Entrar al archivo de Cantineras →</span>
+            </div>
+          </a>
+
+          <!-- Fotografías: nuevo apartado destacado -->
+          <a href="fotografias.html" class="m-card m-card--tall" data-cursor="FOTOS">
+            <img src="assets/images/fagina-atardecer.jpg" alt="Atardecer de la Fagina en la Plaza de San Juan de Irun" loading="lazy" />
+            <span class="m-card-tag">Galería Editorial</span>
+            <div class="m-card-body">
+              <h3>Fotografías</h3>
+              <p>Mosaico visual del Alarde con visor a pantalla completa y espacio para subir tus propias imágenes.</p>
+              <span class="m-card-link">Explorar fotografías →</span>
+            </div>
+          </a>
+
+          <!-- Historia -->
+          <a href="historia.html" class="m-card m-card--third" data-cursor="1522">
+            <img src="assets/images/ermita-san-marcial.jpg" alt="Ermita de San Marcial en el Monte Aldabe" loading="lazy" />
+            <span class="m-card-tag">1522 – Hoy</span>
+            <div class="m-card-body">
+              <h3>Historia</h3>
+              <p>De la Peña de Aldabe y las Antorcheras al V Centenario.</p>
+              <span class="m-card-link">Abrir cronología →</span>
+            </div>
+          </a>
+
+          <!-- Composición -->
+          <a href="composicion.html" class="m-card m-card--third" data-cursor="22 UNIDADES">
+            <img src="assets/images/hero-alarde.jpg" alt="Formación oficial de compañías del Alarde" loading="lazy" />
+            <span class="m-card-tag">Orden de Desfile</span>
+            <div class="m-card-body">
+              <h3>Composición</h3>
+              <p>Las 22 unidades y simulador interactivo de uniforme Mañana y Tarde.</p>
+              <span class="m-card-link">Ver formación →</span>
+            </div>
+          </a>
+
+          <!-- Música -->
+          <a href="musica.html" class="m-card m-card--third" data-cursor="AUDIO">
+            <img src="assets/images/musica-instrumentos.jpg" alt="Tambor, txilibitos y partitura de San Marcial" loading="lazy" />
+            <span class="m-card-tag">Web Audio</span>
+            <div class="m-card-body">
+              <h3>La Música</h3>
+              <p>Anillo espectral en vivo, 9 marchas y pads tocables de redoble y txilibito.</p>
+              <span class="m-card-link">Entrar al estudio →</span>
+            </div>
+          </a>
+
+          <!-- Recorrido -->
+          <a href="recorrido.html" class="m-card m-card--wide" data-cursor="MAPA">
+            <img src="assets/images/arrancada-irun.jpg" alt="Subida de la Arrancada en la Cuesta de San Marcial" loading="lazy" />
+            <span class="m-card-tag">Mañana · Monte · Tarde</span>
+            <div class="m-card-body">
+              <h3>El Recorrido</h3>
+              <p>Mapa topográfico interactivo con trazado animado y reproducción automática parada a parada por Irun.</p>
+              <span class="m-card-link">Seguir el itinerario →</span>
+            </div>
+          </a>
+
+          <!-- Sobre mí -->
+          <a href="sobre-mi.html" class="m-card m-card--third m-card--porcelain" data-cursor="AUTOR">
+            <span class="m-card-tag">Desde Irun</span>
+            <div class="m-card-body">
+              <h3>Sobre mí</h3>
+              <p>El proyecto personal y los tres instantes inolvidables del 30 de junio.</p>
+              <span class="m-card-link">Conocer al autor →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACTO 4 · ADELANTO VISUAL DE CANTINERAS 2026 SOBRE WEBGL
+         ==================================================================== -->
+    <section class="home-cantineras-preview">
+      <canvas class="webgl-fluid-canvas" aria-hidden="true"></canvas>
+      <div class="shell" style="position:relative; z-index:2;">
+        <div class="day-stage-head" style="margin-bottom:0;">
+          <div>
+            <span class="eyebrow">Protagonistas del 30 de junio</span>
+            <h2 style="color:var(--white);">Cantineras con <em>álbum propio</em></h2>
+          </div>
+          <a href="cantineras.html" class="btn btn--red magnetic">Ver todo el archivo (145+) →</a>
+        </div>
+
+        <div class="home-cantineras-grid" id="home-cantineras-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dock flotante multipágina con Fotografías tras Recorrido -->
+  <nav class="floating-dock" aria-label="Dock de navegación">
+    <a href="index.html" class="dock-link is-active"><span class="nav-dot" aria-hidden="true"></span> Inicio</a>
+    <a href="historia.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Historia</a>
+    <a href="composicion.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Composición</a>
+    <a href="musica.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Música</a>
+    <a href="recorrido.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Recorrido</a>
+    <a href="fotografias.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Fotografías</a>
+    <a href="cantineras.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Cantineras</a>
+    <a href="sobre-mi.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Sobre mí</a>
+  </nav>
+
+  <script src="js/data.js"></script>
+  <script src="js/webgl-bg.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

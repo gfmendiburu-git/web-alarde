@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Composición del Alarde de San Marcial de Irun</title>
+  <meta name="description" content="Explora el orden oficial de las 22 unidades y compañías del Alarde de San Marcial de Irun y el simulador interactivo de indumentaria Mañana y Tarde." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,1;1,9..144,300..600,100,1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="composicion" class="surface-light">
+  <header class="studio-bar">
+    <div class="shell studio-bar-inner">
+      <a href="index.html" class="brand-sig">
+        <span class="brand-monogram" aria-hidden="true">SM</span>
+        <span class="brand-meta"><strong>Alarde · Irun</strong><span>Composición</span></span>
+      </a>
+      <div class="studio-bar-right">
+        <div class="live-clock-chip" id="live-clock-chip">SAN MARCIAL · <b>--d --h</b></div>
+        <button type="button" class="index-trigger magnetic" id="fs-open-btn" aria-expanded="false" aria-controls="fs-menu" data-cursor="MENÚ">Índice +</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="fs-menu" id="fs-menu" aria-hidden="true">
+    <div class="fs-menu-top">
+      <span class="brand-sig"><span class="brand-monogram">SM</span><span class="brand-meta"><strong>Alarde de San Marcial</strong><span>Navegación</span></span></span>
+      <button type="button" class="fs-close" id="fs-close-btn">Cerrar [ESC]</button>
+    </div>
+    <div class="fs-menu-body">
+      <ul class="fs-nav-list">
+        <li><a href="index.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Portada"><span class="nav-dot" aria-hidden="true"></span>Portada</a></li>
+        <li><a href="historia.html" data-preview-img="assets/images/ermita-san-marcial.jpg" data-preview-cap="Historia"><span class="nav-dot" aria-hidden="true"></span>Historia</a></li>
+        <li><a href="composicion.html" class="is-active" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Composición"><span class="nav-dot" aria-hidden="true"></span>Composición</a></li>
+        <li><a href="musica.html" data-preview-img="assets/images/musica-instrumentos.jpg" data-preview-cap="La Música"><span class="nav-dot" aria-hidden="true"></span>La Música</a></li>
+        <li><a href="recorrido.html" data-preview-img="assets/images/ermita-san-marcial.jpg" data-preview-cap="El Recorrido"><span class="nav-dot" aria-hidden="true"></span>El Recorrido</a></li>
+        <li><a href="fotografias.html" data-preview-img="assets/images/fagina-atardecer.jpg" data-preview-cap="Fotografías · Galería del 30 de Junio"><span class="nav-dot" aria-hidden="true"></span>Fotografías</a></li>
+        <li><a href="cantineras.html" data-preview-img="assets/images/cantinera-homenaje.jpg" data-preview-cap="Las Cantineras"><span class="nav-dot" aria-hidden="true"></span>Las Cantineras</a></li>
+        <li><a href="sobre-mi.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Sobre mí"><span class="nav-dot" aria-hidden="true"></span>Sobre mí</a></li>
+      </ul>
+      <figure class="fs-preview-box" style="margin:0;">
+        <img id="fs-preview-img" src="assets/images/hero-alarde.jpg" alt="Vista previa" />
+        <figcaption class="fs-preview-caption" id="fs-preview-caption">Composición · 22 Unidades</figcaption>
+      </figure>
+    </div>
+    <div class="fs-menu-foot"><span>Blanco · Rojo · Negro</span><span>Irun · 1522–2026</span></div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-bg-num" aria-hidden="true">02</div>
+      <div class="shell">
+        <span class="eyebrow">Capítulo 02 · Orden de Formación</span>
+        <h1>Composición del <em>Alarde</em></h1>
+        <p>
+          Desde la Escuadra de Hacheros hasta la Batería de Artillería. Selecciona cualquiera de las 22 posiciones
+          en la columna para ver su ficha e ir directamente al historial de sus Cantineras.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-body">
+      <div class="shell">
+        <div class="comp-controls">
+          <div class="pill-switch" role="tablist" aria-label="Filtrar unidades">
+            <button type="button" class="is-active" data-unit-filter="all">Formación completa (22)</button>
+            <button type="button" data-unit-filter="especial">Mandos y Especiales (7)</button>
+            <button type="button" data-unit-filter="infanteria">Infantería (15)</button>
+          </div>
+          <span style="font-family:var(--f-mono); font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted-dark);">
+            Selecciona una unidad para inspeccionar
+          </span>
+        </div>
+
+        <div class="formation-workspace">
+          <div class="column-grid" id="column-grid"></div>
+          <aside class="inspector-card" id="inspector-card" aria-live="polite"></aside>
+        </div>
+
+        <!-- Simulador SVG interactivo de Indumentaria Mañana vs Tarde -->
+        <div class="uniform-lab">
+          <div class="uniform-svg-stage" id="uniform-svg-stage" data-mode="manana">
+            <span id="uniform-mode-badge" style="font-family:var(--f-mono); font-size:0.68rem; letter-spacing:0.14em; color:#ff6174;">
+              PAÑUELO EN EL BOLSILLO · MAÑANA
+            </span>
+            <svg viewBox="0 0 240 280" role="img" aria-label="Esquema interactivo de la indumentaria tradicional en blanco, rojo y negro">
+              <!-- Boina roja (Txapela) -->
+              <path d="M 65 50 Q 120 12 180 44 Q 186 58 164 62 L 76 62 Q 56 60 65 50 Z" fill="#d90429" />
+              <line x1="120" y1="24" x2="120" y2="16" stroke="#d90429" stroke-width="4" stroke-linecap="round" />
+              <!-- Cuello y camisa blanca -->
+              <polygon points="98,86 142,86 120,152" fill="#ffffff" />
+              <!-- Corbata roja -->
+              <polygon points="114,90 126,90 124,142 120,152 116,142" fill="#d90429" />
+              <!-- Chaqueta negra de infantería -->
+              <path d="M 48 112 Q 72 86 98 86 L 120 156 L 142 86 Q 168 86 192 112 L 204 218 L 166 218 L 160 154 L 162 222 L 78 222 L 80 154 L 74 218 L 36 218 Z" fill="#18181c" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <!-- Faja roja -->
+              <rect x="78" y="216" width="84" height="22" fill="#d90429" />
+              <!-- Pantalón blanco -->
+              <path d="M 78 238 L 162 238 L 165 276 L 124 276 L 120 250 L 116 276 L 75 276 Z" fill="#ffffff" />
+              <!-- Pañuelo rojo en el bolsillo (MAÑANA) -->
+              <g class="scarf-pocket">
+                <polygon points="138,136 154,136 146,120" fill="#d90429" />
+                <line x1="134" y1="137" x2="158" y2="137" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+              </g>
+              <!-- Pañuelo rojo al cuello (TARDE) -->
+              <g class="scarf-neck">
+                <path d="M 88 86 Q 120 106 152 86 L 146 112 L 120 128 L 94 112 Z" fill="#d90429" stroke="#ffffff" stroke-width="1" stroke-opacity="0.3" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="uniform-lab-copy">
+            <span class="eyebrow">Simulador de Indumentaria · Blanco · Rojo · Negro</span>
+            <h2>El ritual del pañuelo rojo</h2>
+            <p style="margin:0; color:var(--muted-dark); font-size:0.95rem;">
+              Alterna entre Mañana y Tarde para ver en el diagrama cómo cambia el detalle más emblemático del uniforme
+              de infantería a lo largo del 30 de junio.
+            </p>
+            <div class="pill-switch" role="group" aria-label="Modo de uniforme">
+              <button type="button" class="is-active" data-uniform-mode="manana">Mañana (Bolsillo)</button>
+              <button type="button" data-uniform-mode="tarde">Tarde (Al cuello)</button>
+            </div>
+            <div class="uniform-callout-box" id="uniform-callout-box">
+              <strong>Por la mañana (06:50 – 11:00):</strong> El pañuelo rojo descansa doblado en el bolsillo superior izquierdo de la chaqueta negra, mientras la corbata roja marca la solemnidad de la Arrancada y la Revista.
+            </div>
+            <div>
+              <a href="musica.html" class="btn btn--black btn--sm magnetic">Siguiente: Estudio Musical →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="floating-dock" aria-label="Dock de navegación">
+    <a href="index.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Inicio</a>
+    <a href="historia.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Historia</a>
+    <a href="composicion.html" class="dock-link is-active"><span class="nav-dot" aria-hidden="true"></span> Composición</a>
+    <a href="musica.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Música</a>
+    <a href="recorrido.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Recorrido</a>
+    <a href="fotografias.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Fotografías</a>
+    <a href="cantineras.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Cantineras</a>
+    <a href="sobre-mi.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Sobre mí</a>
+  </nav>
+
+  <script src="js/data.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

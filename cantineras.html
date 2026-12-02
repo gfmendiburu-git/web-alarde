@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Las Cantineras del Alarde de San Marcial de Irun — Archivo Especial</title>
+  <meta name="description" content="Salón y archivo histórico interactivo dedicado a las Cantineras del Alarde de San Marcial de Irun: busca por nombre, año o compañía." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,1;1,9..144,300..600,100,1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="cantineras" class="surface-light">
+  <header class="studio-bar">
+    <div class="shell studio-bar-inner">
+      <a href="index.html" class="brand-sig">
+        <span class="brand-monogram" aria-hidden="true">SM</span>
+        <span class="brand-meta"><strong>Alarde · Irun</strong><span>Especial Cantineras</span></span>
+      </a>
+      <div class="studio-bar-right">
+        <div class="live-clock-chip" id="live-clock-chip">SAN MARCIAL · <b>--d --h</b></div>
+        <button type="button" class="index-trigger magnetic" id="fs-open-btn" aria-expanded="false" aria-controls="fs-menu" data-cursor="MENÚ">Índice +</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="fs-menu" id="fs-menu" aria-hidden="true">
+    <div class="fs-menu-top">
+      <span class="brand-sig"><span class="brand-monogram">SM</span><span class="brand-meta"><strong>Alarde de San Marcial</strong><span>Navegación</span></span></span>
+      <button type="button" class="fs-close" id="fs-close-btn">Cerrar [ESC]</button>
+    </div>
+    <div class="fs-menu-body">
+      <ul class="fs-nav-list">
+        <li><a href="index.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Portada"><span class="nav-dot" aria-hidden="true"></span>Portada</a></li>
+        <li><a href="historia.html" data-preview-img="assets/images/ermita-san-marcial.jpg" data-preview-cap="Historia"><span class="nav-dot" aria-hidden="true"></span>Historia</a></li>
+        <li><a href="composicion.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Composición"><span class="nav-dot" aria-hidden="true"></span>Composición</a></li>
+        <li><a href="musica.html" data-preview-img="assets/images/musica-instrumentos.jpg" data-preview-cap="La Música"><span class="nav-dot" aria-hidden="true"></span>La Música</a></li>
+        <li><a href="recorrido.html" data-preview-img="assets/images/ermita-san-marcial.jpg" data-preview-cap="El Recorrido"><span class="nav-dot" aria-hidden="true"></span>El Recorrido</a></li>
+        <li><a href="fotografias.html" data-preview-img="assets/images/fagina-atardecer.jpg" data-preview-cap="Fotografías · Galería del 30 de Junio"><span class="nav-dot" aria-hidden="true"></span>Fotografías</a></li>
+        <li><a href="cantineras.html" class="is-active" data-preview-img="assets/images/cantinera-homenaje.jpg" data-preview-cap="Las Cantineras"><span class="nav-dot" aria-hidden="true"></span>Las Cantineras</a></li>
+        <li><a href="sobre-mi.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Sobre mí"><span class="nav-dot" aria-hidden="true"></span>Sobre mí</a></li>
+      </ul>
+      <figure class="fs-preview-box" style="margin:0;">
+        <img id="fs-preview-img" src="assets/images/cantinera-homenaje.jpg" alt="Vista previa" />
+        <figcaption class="fs-preview-caption" id="fs-preview-caption">Salón Histórico de Cantineras</figcaption>
+      </figure>
+    </div>
+    <div class="fs-menu-foot"><span>Blanco · Rojo · Negro</span><span>Irun · 1522–2026</span></div>
+  </div>
+
+  <main>
+    <!-- Cabecera monumental sobre Shader WebGL fluido -->
+    <section class="cantineras-banner">
+      <canvas class="webgl-fluid-canvas" aria-hidden="true"></canvas>
+      <div class="shell cantineras-banner-grid">
+        <figure class="cantinera-hero-frame tilt-card" style="margin:0;" data-cursor="HOMENAJE">
+          <img src="assets/images/cantinera-homenaje.jpg" alt="Homenaje a la Cantinera del Alarde de San Marcial de Irun" />
+        </figure>
+        <div>
+          <span class="eyebrow">Capítulo 05 · Apartado Muy Especial</span>
+          <h1 style="font-family:var(--f-display); font-size:clamp(2.6rem,5.5vw,4.9rem); font-weight:800; line-height:0.92; letter-spacing:-0.04em; margin:0 0 1.2rem;">
+            El Salón de las <em style="font-family:var(--f-serif); font-style:italic; font-weight:400; color:var(--red);">Cantineras</em>
+          </h1>
+          <p style="margin:0; color:var(--muted-light); max-width:58ch; font-size:1.02rem;">
+            Homenaje interactivo a todas las mujeres que han desfilado representando a las diecinueve compañías y
+            unidades de Irun. Busca al instante por nombre, apellidos, año o compañía (atajo rápido: pulsa <strong>/</strong> o <strong>Ctrl+K</strong>).
+          </p>
+
+          <div class="cantineras-kpi-row">
+            <div class="kpi-cell">
+              <strong id="kpi-cantineras-count">145</strong>
+              <span>Registros reales en archivo</span>
+            </div>
+            <div class="kpi-cell">
+              <strong>19</strong>
+              <span>Compañías y unidades</span>
+            </div>
+            <div class="kpi-cell">
+              <strong>1901–2026</strong>
+              <span>Memoria viva de Irun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buscador y Archivo -->
+    <section class="page-body">
+      <div class="shell">
+        <div class="cmd-search-panel" aria-label="Buscador de Cantineras">
+          <div class="cmd-grid">
+            <div class="field-col">
+              <label for="cantinera-search">
+                <span>Nombre, apellidos o año</span>
+                <span class="kbd-hint">Ctrl + K</span>
+              </label>
+              <input
+                type="search"
+                id="cantinera-search"
+                class="ctrl-input"
+                placeholder="Ej.: Elena, Eguiazabal, Paulina Saura, 2024..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field-col">
+              <label for="cantinera-year"><span>Año del Alarde</span></label>
+              <select id="cantinera-year" class="ctrl-select">
+                <option value="all">Todos los años</option>
+              </select>
+            </div>
+
+            <div class="field-col">
+              <label for="cantinera-company"><span>Compañía / Unidad</span></label>
+              <select id="cantinera-company" class="ctrl-select">
+                <option value="all">Todas las compañías (19)</option>
+              </select>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn--outline-light" id="cantinera-reset" style="height:48px; width:100%;">
+                Limpiar
+              </button>
+            </div>
+          </div>
+
+          <div class="quick-strip" id="quick-strip" aria-label="Accesos rápidos por año"></div>
+        </div>
+
+        <div class="archive-meta-bar">
+          <div id="archive-summary" aria-live="polite">Cargando archivo...</div>
+          <div class="archive-right-tools">
+            <label for="cantinera-sort" class="sr-only">Ordenar</label>
+            <select id="cantinera-sort" class="sm-select">
+              <option value="year-desc">Año: más reciente</option>
+              <option value="year-asc">Año: más antiguo</option>
+              <option value="name-asc">Nombre: A → Z</option>
+              <option value="order-asc">Orden oficial de compañía</option>
+            </select>
+
+            <div class="mode-switch" role="group" aria-label="Modo de visualización">
+              <button type="button" class="is-active" data-view-mode="cards">Galería</button>
+              <button type="button" data-view-mode="table">Tabla</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="suspended-alert" id="suspended-alert" hidden></div>
+
+        <div id="cantineras-results"></div>
+
+        <div class="archive-collab-bar">
+          <p>
+            <strong>Archivo vivo y ampliable:</strong> añade nuevas cantineras de cualquier año histórico y exporta
+            el JSON actualizado para seguir completando el archivo del Alarde de San Marcial.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button type="button" class="btn btn--red btn--sm magnetic" id="open-add-modal">+ Añadir Cantinera</button>
+            <button type="button" class="btn btn--outline-dark btn--sm" id="export-json-btn">Exportar JSON</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Pase Conmemorativo -->
+  <div class="modal-layer" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Ficha de Cantinera">
+    <div class="modal-card" id="detail-modal-card"></div>
+  </div>
+
+  <!-- Modal Añadir Cantinera -->
+  <div class="modal-layer" id="add-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.25rem;">Archivo Histórico</span>
+          <h3 id="add-title">Añadir Cantinera</h3>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-inner">
+        <form id="add-cantinera-form" class="form-col">
+          <div class="field-col">
+            <label for="add-name"><span>Nombre y apellidos</span></label>
+            <input type="text" id="add-name" class="ctrl-input" placeholder="Ej.: Maider Etxebarria Lopetegi" required />
+          </div>
+          <div class="form-split">
+            <div class="field-col">
+              <label for="add-year"><span>Año</span></label>
+              <input type="number" id="add-year" class="ctrl-input" min="1880" max="2100" placeholder="Ej.: 1995" required />
+            </div>
+            <div class="field-col">
+              <label for="add-company"><span>Compañía</span></label>
+              <select id="add-company" class="ctrl-select" required></select>
+            </div>
+          </div>
+          <div class="field-col">
+            <label for="add-note"><span>Nota opcional</span></label>
+            <input type="text" id="add-note" class="ctrl-input" placeholder="Ej.: Recuerdo familiar, edición especial..." />
+          </div>
+          <div class="form-status" id="add-form-status" role="status"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button type="submit" class="btn btn--red">Guardar en el archivo</button>
+            <button type="button" class="btn btn--outline-light" data-close-modal>Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <nav class="floating-dock" aria-label="Dock de navegación">
+    <a href="index.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Inicio</a>
+    <a href="historia.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Historia</a>
+    <a href="composicion.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Composición</a>
+    <a href="musica.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Música</a>
+    <a href="recorrido.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Recorrido</a>
+    <a href="fotografias.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Fotografías</a>
+    <a href="cantineras.html" class="dock-link is-active"><span class="nav-dot" aria-hidden="true"></span> Cantineras</a>
+    <a href="sobre-mi.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Sobre mí</a>
+  </nav>
+
+  <script src="js/data.js"></script>
+  <script src="js/webgl-bg.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
