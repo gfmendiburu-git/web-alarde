@@ -57,8 +57,8 @@
         <span class="eyebrow">Estudio Sonoro · El Alma del 30 de Junio</span>
         <h1>La <em>Música</em> del Alarde</h1>
         <p>
-          Escucha la cadencia de cada marcha con el analizador espectral en tiempo real, ajusta la velocidad de ensayo
-          y descubre en qué rincón y a qué hora suena cada toque en Irun.
+          Escucha cada marcha del 30 de junio con el analizador espectral en tiempo real y descubre en qué rincón
+          y a qué hora suena cada toque en las calles de Irun.
         </p>
       </div>
     </section>
@@ -75,13 +75,12 @@
           </div>
 
           <div class="deck-controls">
-            <h2 class="deck-now" id="deck-now">Elige una marcha del 30 de junio</h2>
-
-            <div class="tempo-row" style="border-bottom:none; padding-bottom:0; margin-bottom:0;">
-              <div class="tempo-group" role="group" aria-label="Control de velocidad">
-                <button type="button" data-tempo="0.78">0.78× Ensayo</button>
-                <button type="button" class="is-active" data-tempo="1">1.0× Desfile</button>
-                <button type="button" data-tempo="1.18">1.18× Arrancada</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+              <div>
+                <h2 class="deck-now" id="deck-now" style="margin-bottom:0.25rem;">Elige una marcha del 30 de junio</h2>
+                <p id="deck-meta" style="margin:0; font-size:0.84rem; color:var(--muted-light);">
+                  Pulsa el botón de reproducción en cualquier marcha de la lista.
+                </p>
               </div>
               <button type="button" class="btn btn--red btn--sm" id="deck-stop-btn" hidden>Detener</button>
             </div>

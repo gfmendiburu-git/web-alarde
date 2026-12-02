@@ -390,17 +390,16 @@
     const canvas = document.getElementById('audio-spectrum-canvas');
     const rowsEl = document.getElementById('track-rows');
     const filterBtns = Array.from(document.querySelectorAll('[data-music-filter]'));
-    const tempoBtns = Array.from(document.querySelectorAll('[data-tempo]'));
     const hudStatus = document.getElementById('spectrum-status');
     const hudBpm = document.getElementById('spectrum-bpm');
     const nowTitle = document.getElementById('deck-now');
+    const deckMeta = document.getElementById('deck-meta');
     const stopBtn = document.getElementById('deck-stop-btn');
     if (!rowsEl || !canvas) return;
 
     const ctx2d = canvas.getContext('2d');
     let filter = 'all';
     let playingId = null;
-    let tempoFactor = 1;
     let timer = null;
     let step = 0;
 
@@ -592,6 +591,7 @@
       }
       if (hudBpm) hudBpm.textContent = '-- BPM';
       if (nowTitle) nowTitle.textContent = 'Elige una marcha del 30 de junio';
+      if (deckMeta) deckMeta.textContent = 'Pulsa el botón de reproducción en cualquier marcha de la lista.';
       if (stopBtn) stopBtn.hidden = true;
       renderRows();
     }
@@ -602,13 +602,14 @@
       playingId = march.id;
       step = 0;
 
-      const bpm = Math.round(march.bpm * tempoFactor);
+      const bpm = march.bpm;
       if (hudStatus) {
         hudStatus.textContent = 'ANALYSER · EN VIVO';
         hudStatus.classList.add('live');
       }
       if (hudBpm) hudBpm.textContent = `${bpm} BPM`;
       if (nowTitle) nowTitle.textContent = march.title;
+      if (deckMeta) deckMeta.textContent = `${march.time} · ${march.place} · ${march.performers}`;
       if (stopBtn) stopBtn.hidden = false;
 
       const ms = Math.round((60 / bpm / 2) * 1000);
@@ -660,18 +661,6 @@
         b.classList.add('is-active');
         filter = b.dataset.musicFilter;
         renderRows();
-      });
-    });
-
-    tempoBtns.forEach((b) => {
-      b.addEventListener('click', () => {
-        tempoBtns.forEach((x) => x.classList.remove('is-active'));
-        b.classList.add('is-active');
-        tempoFactor = Number(b.dataset.tempo) || 1;
-        if (playingId) {
-          const m = DATA.MARCHES.find((x) => x.id === playingId);
-          if (m) startMarch(m);
-        }
       });
     });
 
