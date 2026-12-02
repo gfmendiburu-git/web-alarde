@@ -1,72 +1,232 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
-   version="1.0"
-   width="473.16129pt"
-   height="727.82178pt"
-   viewBox="0 0 473.16129 727.82178"
-   preserveAspectRatio="xMidYMid"
-   id="svg9"
-   sodipodi:docname="logo.svg"
-   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs9" />
-  <sodipodi:namedview
-     id="namedview9"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="pt"
-     inkscape:zoom="1.233871"
-     inkscape:cx="314.05229"
-     inkscape:cy="481.41176"
-     inkscape:window-width="2520"
-     inkscape:window-height="1400"
-     inkscape:window-x="0"
-     inkscape:window-y="0"
-     inkscape:window-maximized="0"
-     inkscape:current-layer="svg9" />
-  <path
-     d="M 317.4,0.98637483 C 299.9,3.1863748 277.5,10.586375 255.5,21.286375 l -13,6.3 -2.1,-2.5 c -2.7,-3.1 -4.6,-2.7 -13.5,2.7 -6.8,4.1 -7.6,5.7 -5.6,11.6 0.6,1.7 -0.2,2.7 -3.9,5.4 -7.1,5.1 -21.8,19.4 -30.3,29.5 -19.8,23.7 -34.1,52.899995 -31.8,65.099995 0.9,4.7 5,8.9 10.2,10.5 6,1.8 26.2,2.4 37.2,1 38.8,-4.7 84.7,-22.1 130,-49.3 30.2,-18.099995 56.1,-40.099995 62.6,-52.999995 7.6,-15.3 0.5,-30.5 -18.8,-39.6000002 -16.3,-7.8 -37.6,-10.7 -59.1,-7.99999997 z"
-     id="path1"
-     style="fill:#d40000;stroke:none;stroke-width:0.1" />
-  <path
-     d="m 369.5,90.986375 c -44.3,33.399995 -105.3,60.999995 -152.8,69.199995 -7.1,1.2 -12.8,2.5 -12.8,3 0,1.9 7.4,12.1 13.6,18.6 9.3,9.9 18,16.3 30.9,22.6 16.1,7.8 22,9.6 66.7,20 21.1,4.9 31.3,9.8 41.3,19.8 8.5,8.5 14.4,19.4 17.1,31.3 2.1,9.7 1.5,24 -1.5,33.4 -4.3,13.4 -25.1,46.4 -45.3,71.7 -17.1,21.4 -34.3,40.2 -75.7,82.8 -49.6,51 -72.4,79.5 -86,107.8 -10.9,22.4 -15.4,40.8 -15.3,61.7 0.1,31 10.4,62.3 28.5,86.9 4.6,6.2 3.8,6.9 8.1,-6.6 l 2.7,-8.2 -4,-7.8 c -10.9,-21.8 -17.1,-49.2 -15.8,-70.2 1.1,-17 5.1,-31.9 13.6,-49.6 12.4,-25.9 31.6,-49.9 83.2,-103.5 37.4,-38.9 49.3,-51.9 62.6,-68.5 22.2,-27.6 37.6,-54.4 48.4,-84.5 2.8,-8 8,-20.1 11.4,-27 21.4,-42.8 30,-72.6 31.2,-107.5 1,-30.1 -5.9,-56.9 -21.3,-82.4 -5,-8.199995 -15.2,-22.099995 -16.3,-21.999995 -0.3,0 -5.9,4 -12.5,9 z"
-     id="path2"
-     style="fill:#000000;stroke:none;stroke-width:0.1" />
-  <path
-     d="m 163.4,288.58637 c -15.8,1 -42.2,6.5 -43.2,8.9 -0.6,1.7 5.7,24.3 22.4,79.4 7.4,24.5 14.9,49.1 16.5,54.8 l 3.1,10.3 7.1,-0.7 c 3.9,-0.4 7.2,-0.8 7.4,-0.9 0.6,-0.5 2.1,-70.9 2.4,-110.5 l 0.3,-41.5 -5.5,-0.1 c -3,0 -7.7,0.1 -10.5,0.3 z"
-     id="path3"
-     style="fill:#000000;stroke:none;stroke-width:0.1" />
-  <path
-     d="m 188.8,300.98637 c 0,6.8 -0.2,13.7 -0.4,15.4 -0.2,1.6 -0.6,18.3 -0.9,37 -0.3,18.7 -0.9,46.2 -1.3,61 l -0.6,27 6.9,1.6 c 3.8,0.9 7,1.6 7,1.5 0.2,-0.1 21.9,-60 36.9,-101.6 5.8,-16.2 11.3,-31.2 12.1,-33.3 2.1,-5.5 1.8,-6.5 -2.3,-8.3 -13.9,-6 -32.7,-10.6 -49,-12 l -8.3,-0.7 z"
-     id="path4"
-     style="fill:#000000;stroke:none;stroke-width:0.1" />
-  <path
-     d="m 93.7,305.28637 c -5.9,2.4 -13.3,5.8 -16.5,7.6 -6.9,3.8 -27.3,17.3 -27.3,18 0,0.3 15.6,20.7 34.5,45.5 53.5,69.7 55.7,72.5 56.3,72.5 2,0 11.2,-4.6 11.2,-5.5 0,-1.2 -1,-4.6 -12.1,-40 -10.7,-34.1 -33.5,-101.9 -34.5,-102.2 -0.5,-0.1 -5.7,1.7 -11.6,4.1 z"
-     id="path5"
-     style="fill:#000000;stroke:none;stroke-width:0.1" />
-  <path
-     d="m 263.5,310.78637 c -1.3,2 -23,57.7 -37.6,96.3 l -15.8,41.7 3.2,1.9 3.2,1.9 9.5,-12 c 5.2,-6.6 20.8,-26.5 34.7,-44.1 35.3,-44.7 45.2,-57.4 45.2,-57.9 0,-1.4 -20.4,-16.7 -29.6,-22.3 -11.1,-6.6 -11.9,-7 -12.8,-5.5 z"
-     id="path6"
-     style="fill:#000000;stroke:none;stroke-width:0.1" />
-  <path
-     d="m 30.8,346.08637 c -6.8,5.9 -24.8,25.1 -29,30.9 l -1.8,2.6 4.3,3 c 13.2,9.3 116.6,78.3 117.3,78.3 0.4,-0.1 2.3,-1.4 4.2,-2.9 2.3,-2 3,-3.3 2.5,-4.3 -6.8,-11 -87.6,-113.8 -89.4,-113.8 -0.5,0 -4.1,2.8 -8.1,6.2 z"
-     id="path7"
-     style="fill:#000000;stroke:none;stroke-width:0.1" />
-  <path
-     d="m 398.7,380.08637 c 1.2,60.7 -19,108.9 -70.9,169.2 -5.7,6.6 -24.6,26.5 -42,44.2 -48.7,49.6 -63.2,66.1 -79.4,90.4 -9.2,13.9 -15.3,25.4 -18.4,35 -3.4,10.4 -3.7,10.2 8.2,7 27,-7.3 59.8,-18.1 85.7,-28.3 61.8,-24.3 108.9,-53.5 141,-87.4 36.9,-39 53.3,-81.2 49.8,-127.7 -3,-40.1 -23.4,-75.2 -64.6,-111.2 -4.6,-4.1 -8.7,-7.4 -9.1,-7.4 -0.3,0 -0.5,7.3 -0.3,16.2 z"
-     id="path8"
-     style="fill:#000000;stroke:none;stroke-width:0.1" />
-  <path
-     d="m 161,455.48637 c -9,2.4 -18,7.5 -24.5,13.7 l -6.1,5.9 22.5,21.8 c 12.3,12 22.8,21.6 23.2,21.4 0.4,-0.2 4.2,-5.5 8.4,-11.7 4.3,-6.1 12.2,-17.3 17.6,-24.8 5.4,-7.5 9.8,-14.1 9.8,-14.5 0,-1 -6.3,-5.1 -12.7,-8.3 -9.8,-4.9 -27.1,-6.5 -38.2,-3.5 z"
-     id="path9"
-     style="fill:#000000;stroke:none;stroke-width:0.1" />
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 760" width="500" height="760" fill="none">
+  <title>Alarde de San Marcial de Irun — Emblema</title>
+  <defs>
+    <!-- Terciopelo carmesí Rojo San Marcial (Txapela) -->
+    <radialGradient id="txapelaVelvet" cx="275" cy="48" r="158" fx="258" fy="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5203f" />
+      <stop offset="52%" stop-color="#d90429" />
+      <stop offset="88%" stop-color="#9c001c" />
+      <stop offset="100%" stop-color="#7a0015" />
+    </radialGradient>
+
+    <linearGradient id="txapelaRim" x1="175" y1="142" x2="390" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff6b81" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#ff8da1" stop-opacity="0.40" />
+      <stop offset="100%" stop-color="#ff6b81" stop-opacity="0.12" />
+    </linearGradient>
+
+    <!-- Banda / faja carmesí de la Cantinera -->
+    <linearGradient id="fajaGrad" x1="392" y1="355" x2="195" y2="682" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f21d3c" />
+      <stop offset="55%" stop-color="#d90429" />
+      <stop offset="100%" stop-color="#870017" />
+    </linearGradient>
+
+    <!-- Seda porcelana / obsidiana de la silueta principal -->
+    <linearGradient id="bodySilk" x1="220" y1="95" x2="340" y2="725" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#25252c" />
+      <stop offset="58%" stop-color="#0d0d11" />
+      <stop offset="100%" stop-color="#040406" />
+    </linearGradient>
+
+    <!-- Vuelo escultórico de la falda -->
+    <linearGradient id="skirtSilk" x1="455" y1="390" x2="195" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2a2a33" />
+      <stop offset="62%" stop-color="#101015" />
+      <stop offset="100%" stop-color="#050507" />
+    </linearGradient>
+
+    <!-- Pliegues del abanico con volumen alterno -->
+    <linearGradient id="fanLight" x1="65" y1="285" x2="215" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#272730" />
+      <stop offset="100%" stop-color="#0c0c10" />
+    </linearGradient>
+
+    <linearGradient id="fanShade" x1="80" y1="290" x2="225" y2="485" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191920" />
+      <stop offset="100%" stop-color="#050507" />
+    </linearGradient>
+
+    <linearGradient id="pivotSilk" x1="150" y1="452" x2="202" y2="514" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2b2b34" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+
+    <!-- Brillo editorial sutil -->
+    <linearGradient id="crestSheen" x1="395" y1="110" x2="380" y2="275" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="skirtSheen" x1="452" y1="410" x2="225" y2="710" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(13, 16)">
+    <!-- 1. TXAPELA ROJA DE SAN MARCIAL (terciopelo carmesí escultórico) -->
+    <g id="txapela">
+      <path
+        d="M 317.4 1.0
+           C 299.9 3.2, 277.5 10.6, 255.5 21.3
+           L 242.5 27.6
+           L 240.4 25.1
+           C 237.7 22.0, 235.8 22.4, 226.9 27.8
+           C 220.1 31.9, 219.3 33.5, 221.3 39.4
+           C 221.9 41.1, 221.1 42.1, 217.4 44.8
+           C 210.3 49.9, 195.6 64.2, 187.1 74.3
+           C 167.3 98.0, 153.0 127.2, 155.3 139.4
+           C 156.2 144.1, 160.3 148.3, 165.5 149.9
+           C 171.5 151.7, 191.7 152.3, 202.7 150.9
+           C 241.5 146.2, 287.4 128.8, 332.7 101.6
+           C 362.9 83.5, 388.8 61.5, 395.3 48.6
+           C 402.9 33.3, 395.8 18.1, 376.5 9.0
+           C 360.2 1.2, 338.9 -1.7, 317.4 1.0 Z"
+        fill="url(#txapelaVelvet)"
+      />
+      <!-- Filete luminoso suave en el borde inferior de la boina -->
+      <path
+        d="M 176 143.5
+           C 226 142.5, 286 121.5, 338 89.5
+           C 363 74.5, 382 56.5, 390 43.5"
+        stroke="url(#txapelaRim)"
+        stroke-width="2.4"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- 2. SILUETA ORGÁNICA EN S DE LA CANTINERA -->
+    <g id="cantinera-silueta">
+      <path
+        d="M 369.5 91.0
+           C 325.2 124.4, 264.2 152.0, 216.7 160.2
+           C 209.6 161.4, 203.9 162.7, 203.9 163.2
+           C 203.9 165.1, 211.3 175.3, 217.5 181.8
+           C 226.8 191.7, 235.5 198.1, 248.4 204.4
+           C 264.5 212.2, 270.4 214.0, 315.1 224.4
+           C 336.2 229.3, 346.4 234.2, 356.4 244.2
+           C 364.9 252.7, 370.8 263.6, 373.5 275.5
+           C 375.6 285.2, 375.0 299.5, 372.0 308.9
+           C 367.7 322.3, 346.9 355.3, 326.7 380.6
+           C 309.6 402.0, 292.4 420.8, 251.0 463.4
+           C 201.4 514.4, 178.6 542.9, 165.0 571.2
+           C 154.1 593.6, 149.6 612.0, 149.7 632.9
+           C 149.8 663.9, 160.1 695.2, 178.2 719.8
+           C 182.8 726.0, 182.0 726.7, 186.3 713.2
+           L 189.0 705.0
+           L 185.0 697.2
+           C 174.1 675.4, 167.9 648.0, 169.2 627.0
+           C 170.3 610.0, 174.3 595.1, 182.8 577.4
+           C 195.2 551.5, 214.4 527.5, 266.0 473.9
+           C 303.4 435.0, 315.3 422.0, 328.6 405.4
+           C 350.8 377.8, 366.2 351.0, 377.0 320.9
+           C 379.8 312.9, 385.0 300.8, 388.4 293.9
+           C 409.8 251.1, 418.4 221.3, 419.6 186.4
+           C 420.6 156.3, 413.7 129.5, 398.3 104.0
+           C 393.3 95.8, 383.1 81.9, 382.0 82.0
+           C 381.7 82.0, 376.1 86.0, 369.5 91.0 Z"
+        fill="url(#bodySilk)"
+      />
+      <!-- Perfil luminoso sutil en la curva superior del tocado -->
+      <path
+        d="M 384 106
+           C 405 142, 410 185, 399 229
+           C 395 247, 388 265, 381 280"
+        stroke="url(#crestSheen)"
+        stroke-width="3.0"
+        stroke-linecap="round"
+      />
+      <!-- Pliegue suave interior bajo la cabeza -->
+      <path
+        d="M 222 172
+           C 266 164, 320 140, 364 108"
+        stroke="#ffffff"
+        stroke-opacity="0.10"
+        stroke-width="2.4"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- 3. BANDA / FAJA ROJA SAN MARCIAL (cinta de seda carmesí encajada con aire limpio) -->
+    <g id="banda-roja">
+      <path
+        d="M 384.5 352
+           C 372.5 408, 342.5 466, 294.5 524
+           C 258.5 567, 222.0 607, 195.5 660
+           C 191.0 669, 189.0 676, 191.5 681
+           C 202.0 660, 232.0 622, 276.0 574
+           C 324.0 521, 367.5 466, 385.0 407
+           C 389.5 390, 390.0 370, 384.5 352 Z"
+        fill="url(#fajaGrad)"
+      />
+      <!-- Destello fino sobre la faja carmesí -->
+      <path
+        d="M 379 376
+           C 366 426, 336 480, 288 536
+           C 254 576, 224 612, 202 652"
+        stroke="#ff758f"
+        stroke-opacity="0.42"
+        stroke-width="1.9"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- 4. VUELO ESCULTÓRICO INFERIOR (falda / manto) -->
+    <g id="falda-vuelo">
+      <path
+        d="M 398.7 380.1
+           C 399.9 440.8, 379.7 489.0, 327.8 549.3
+           C 322.1 555.9, 303.2 575.8, 285.8 593.5
+           C 237.1 643.1, 222.6 659.6, 206.4 683.9
+           C 197.2 697.8, 191.1 709.3, 188.0 718.9
+           C 184.6 729.3, 184.3 729.1, 196.2 725.9
+           C 223.2 718.6, 256.0 707.8, 281.9 697.6
+           C 343.7 673.3, 390.8 644.1, 422.9 610.2
+           C 459.8 571.2, 476.2 529.0, 472.7 482.5
+           C 469.7 442.4, 449.3 407.3, 408.1 371.3
+           C 403.5 367.2, 399.4 363.9, 399.0 363.9
+           C 398.7 363.9, 398.5 371.2, 398.7 380.1 Z"
+        fill="url(#skirtSilk)"
+      />
+      <!-- Filo luminoso siguiendo el arco del vuelo -->
+      <path
+        d="M 412 394
+           C 450 432, 463 472, 455 516
+           C 445 566, 405 615, 332 659
+           C 294 682, 250 700, 212 712"
+        stroke="url(#skirtSheen)"
+        stroke-width="2.6"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- 5. ABANICO EDITORIAL (varillas festoneadas con calado transparente evenodd y clavillo carmesí) -->
+    <g id="abanico">
+      <!-- 5 varillas simétricas con calado de encaje transparente -->
+      <path d="M 137.64 454.61 L 11.72 371.27 Q 19.81 338.13 52.02 326.90 L 147.05 444.25 Q 143.80 450.75 137.64 454.61 Z M 43.50 359.65 Q 61.85 363.64 68.67 382.51 Q 49.24 377.53 43.50 359.65 Z" fill="url(#fanLight)" fill-rule="evenodd" />
+      <path d="M 149.29 442.55 L 61.60 319.62 Q 81.03 291.58 115.12 292.64 L 161.79 436.25 Q 156.42 441.16 149.29 442.55 Z M 95.43 320.16 Q 111.13 330.46 110.74 350.52 Q 94.38 338.91 95.43 320.16 Z" fill="url(#fanShade)" fill-rule="evenodd" />
+      <path d="M 164.48 435.47 L 126.68 289.27 Q 154.86 270.06 186.31 283.27 L 178.41 434.06 Q 171.64 436.72 164.48 435.47 Z M 158.07 301.90 Q 169.03 317.15 161.47 335.73 Q 150.36 319.03 158.07 301.90 Z" fill="url(#fanLight)" fill-rule="evenodd" />
+      <path d="M 181.21 434.30 L 198.30 284.27 Q 231.50 276.43 256.13 300.03 L 194.71 437.98 Q 187.44 438.03 181.21 434.30 Z M 223.08 307.30 Q 227.86 325.47 214.14 340.11 Q 209.75 320.53 223.08 307.30 Z" fill="url(#fanShade)" fill-rule="evenodd" />
+      <path d="M 197.24 439.20 L 266.96 305.26 Q 300.02 309.30 314.08 339.49 L 208.24 447.19 Q 201.57 444.81 197.24 439.20 Z M 281.21 335.19 Q 279.24 353.86 261.23 362.69 Q 264.06 342.83 281.21 335.19 Z" fill="url(#fanLight)" fill-rule="evenodd" />
+
+      <!-- Nervaduras interiores sutiles -->
+      <line x1="131.59" y1="439.66" x2="76.07" y2="389.23" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="148.99" y1="426.42" x2="115.24" y2="359.45" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="169.99" y1="420.30" x2="162.47" y2="345.68" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="191.78" y1="422.11" x2="211.51" y2="349.75" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="211.27" y1="431.46" x2="255.35" y2="370.78" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.2" stroke-linecap="round" />
+
+      <!-- Arco carmesí en el collar del abanico -->
+      <path d="M 145.27 455.99 A 39.00 39.00 0 0 1 201.07 450.12" stroke="#d90429" stroke-width="4.4" stroke-linecap="round" />
+
+      <!-- Base del abanico (clavillo escultórico) -->
+      <path d="M 152.30 460.81 Q 172.29 444.69 195.19 456.30 L 179.24 510.83 Z" fill="url(#pivotSilk)" />
+      <!-- Punto joya Rojo San Marcial en el eje del clavillo -->
+      <circle cx="175.27" cy="473.04" r="5.8" fill="#d90429" />
+      <circle cx="173.77" cy="471.54" r="1.7" fill="#ffffff" fill-opacity="0.72" />
+    </g>
+  </g>
 </svg>
