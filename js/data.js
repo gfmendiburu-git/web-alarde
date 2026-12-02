@@ -508,7 +508,7 @@ window.ALARDE_DATA = {
   ],
 
   /**
-   * Repertorio musical del 30 de junio con cadencias sintetizadas didácticas
+   * Repertorio musical oficial del 30 de junio con grabaciones reales en MP3
    */
   MARCHES: [
     {
@@ -518,10 +518,8 @@ window.ALARDE_DATA = {
       time: '04:00 h',
       place: 'Barrios de Irun',
       performers: 'Trompetas y tambor',
-      description: 'Rompe el silencio de la madrugada desde 1942, cuando Julio Esteban Tife y Dionisio Zabala la interpretaron por primera vez anunciando que ya es San Marcial.',
-      bpm: 88,
-      notes: [523.25, 0, 659.25, 783.99, 659.25, 0, 783.99, 1046.5],
-      drums: [1, 0, 0.5, 0, 1, 0, 0.7, 0.4]
+      audio: 'assets/audio/alborada.mp3',
+      description: 'Rompe el silencio de la madrugada desde 1942, cuando Julio Esteban Tife y Dionisio Zabala la interpretaron por primera vez anunciando que ya es San Marcial.'
     },
     {
       id: 'diana-villarrobledo',
@@ -530,10 +528,8 @@ window.ALARDE_DATA = {
       time: '06:00 h',
       place: 'Plaza de San Juan',
       performers: 'Banda de Música Ciudad de Irun',
-      description: 'El despertar solemne de la ciudad al alba. La Banda de Música interpreta la Diana de Villarrobledo en la Plaza de San Juan anunciando el comienzo de la gran jornada.',
-      bpm: 108,
-      notes: [587.33, 659.25, 783.99, 783.99, 880, 783.99, 659.25, 587.33],
-      drums: [1, 0.4, 0.9, 0.4, 1, 0.5, 0.8, 0.4]
+      audio: 'assets/audio/diana-villarrobledo.mp3',
+      description: 'El despertar solemne de la ciudad al alba. La Banda de Música interpreta la Diana de Villarrobledo en la Plaza de San Juan anunciando el comienzo de la gran jornada.'
     },
     {
       id: 'diana-tamborrada',
@@ -542,10 +538,8 @@ window.ALARDE_DATA = {
       time: '06:05 h',
       place: 'Plaza de San Juan',
       performers: 'Tamborrada',
-      description: 'Nada más concluir la Banda, la Tamborrada responde con su propia Diana, haciendo retumbar la Plaza de San Juan con el redoble vibrante de tambores y pífanos.',
-      bpm: 116,
-      notes: [659.25, 783.99, 880, 783.99, 987.77, 880, 783.99, 659.25],
-      drums: [1, 0.6, 1, 0.5, 1, 0.7, 0.9, 0.6]
+      audio: 'assets/audio/diana-tamborrada.mp3',
+      description: 'Nada más concluir la Banda, la Tamborrada responde con su propia Diana, haciendo retumbar la Plaza de San Juan con el redoble vibrante de tambores y pífanos.'
     },
     {
       id: 'arrancada',
@@ -554,10 +548,8 @@ window.ALARDE_DATA = {
       time: '07:40 h · 18:30 h',
       place: 'Cuesta de San Marcial · Santa Elena',
       performers: 'Tamborrada y Compañías',
-      description: 'Uno de los instantes más sobrecogedores del año: la subida a paso ligero de la Cuesta de San Marcial entre el redoble cerrado de tambores, txilibitos y aplausos.',
-      bpm: 136,
-      notes: [783.99, 783.99, 880, 987.77, 1046.5, 987.77, 880, 783.99],
-      drums: [1, 0.8, 1, 0.8, 1, 0.8, 1, 1]
+      audio: 'assets/audio/arrancada.mp3',
+      description: 'Uno de los instantes más sobrecogedores del año: la subida a paso ligero de la Cuesta de San Marcial entre el redoble cerrado de tambores, txilibitos y aplausos.'
     },
     {
       id: 'tteiro',
@@ -566,22 +558,28 @@ window.ALARDE_DATA = {
       time: 'Mañana y Tarde',
       place: 'Ayuntamiento · Plaza San Juan',
       performers: 'Tamborrada y Compañía Bidasoa',
-      description: 'Toque ceremonial que escolta a la Compañía Bidasoa al recoger la Bandera de la Ciudad por la mañana y al devolverla al Ayuntamiento al caer la tarde.',
-      bpm: 108,
-      notes: [659.25, 0, 659.25, 783.99, 659.25, 587.33, 523.25, 0],
-      drums: [1, 0.4, 0.9, 0.4, 1, 0.5, 0.9, 0.3]
+      audio: 'assets/audio/tteiro.mp3',
+      description: 'Toque ceremonial que escolta a la Compañía Bidasoa al recoger la Bandera de la Ciudad por la mañana y al devolverla al Ayuntamiento al caer la tarde.'
     },
     {
-      id: 'himno',
+      id: 'himno-san-marcial',
       title: 'Himno de San Marcial',
       period: 'ambos',
       time: 'Todo el día',
+      place: 'Plaza de San Juan · Todo el recorrido',
+      performers: 'Banda de Música Ciudad de Irun',
+      audio: 'assets/audio/himno-san-marcial.mp3',
+      description: 'El corazón sonoro de la fiesta interpretado por la Banda de Música Ciudad de Irun. Acompaña la entrega de la Bandera y los momentos más solemnes del Alarde.'
+    },
+    {
+      id: 'marcha-san-marcial',
+      title: 'Marcha de San Marcial',
+      period: 'ambos',
+      time: 'Todo el día',
       place: 'Todo el recorrido',
-      performers: 'Banda y las 15 Compañías',
-      description: 'El corazón sonoro de la fiesta. Acompaña la entrega de la bandera y resuena sin descanso en los txilibitos, redobles y parches de cada compañía de infantería.',
-      bpm: 120,
-      notes: [523.25, 659.25, 783.99, 1046.5, 987.77, 880, 783.99, 659.25],
-      drums: [1, 0.5, 0.8, 0.5, 1, 0.5, 0.9, 0.6]
+      performers: 'Las Compañías (txilibitos, redobles y parches)',
+      audio: 'assets/audio/marcha-san-marcial.mp3',
+      description: 'La misma melodía inmortal del Himno, pero interpretada a pie de calle por las bandas de txilibitos, redobles y parches de las compañías durante todo el desfile.'
     },
     {
       id: 'jolo',
@@ -590,22 +588,18 @@ window.ALARDE_DATA = {
       time: 'Mañana',
       place: 'San Juan → Juncal → Urdanibia',
       performers: 'Banda de Música y Tamborrada',
-      description: 'Estalla inmediatamente tras la tercera descarga de la mañana en la Plaza San Juan. Su compás luminoso y marcial llena las calles del casco histórico.',
-      bpm: 124,
-      notes: [659.25, 783.99, 880, 783.99, 987.77, 880, 783.99, 659.25],
-      drums: [1, 0.4, 0.9, 0.6, 1, 0.4, 0.9, 0.7]
+      audio: 'assets/audio/jolo.mp3',
+      description: 'Estalla inmediatamente tras la tercera descarga de la mañana en la Plaza San Juan. Su compás luminoso y marcial llena las calles del casco histórico.'
     },
     {
-      id: 'subida',
+      id: 'subida-iglesia',
       title: 'Subida a la Iglesia',
       period: 'ambos',
       time: 'Mañana y Tarde',
       place: 'Plazoleta del Juncal → Fermín Calbetón',
       performers: 'Tamborrada y Compañías',
-      description: 'Marcha enérgica y reconocible al instante que acompaña la salida de la Iglesia Parroquial de Santa María del Juncal hasta enlazar con Fermín Calbetón.',
-      bpm: 132,
-      notes: [783.99, 880, 987.77, 783.99, 1046.5, 987.77, 880, 783.99],
-      drums: [1, 0.7, 0.9, 0.7, 1, 0.7, 1, 0.8]
+      audio: 'assets/audio/subida-iglesia.mp3',
+      description: 'Marcha enérgica y reconocible al instante que acompaña la salida de la Iglesia Parroquial de Santa María del Juncal hasta enlazar con Fermín Calbetón.'
     },
     {
       id: 'rataplan',
@@ -614,10 +608,8 @@ window.ALARDE_DATA = {
       time: 'Tarde',
       place: 'Larretxipi → Juncal → Paseo de Colón → San Juan',
       performers: 'Banda de Música y Tamborrada',
-      description: 'La gran marcha vespertina. Con el pañuelo rojo ya anudado al cuello, el Rataplán envuelve el Paseo de Colón y la Avenida de Gipuzkoa en un clamor festivo.',
-      bpm: 122,
-      notes: [587.33, 783.99, 783.99, 880, 987.77, 880, 783.99, 659.25],
-      drums: [1, 0.6, 1, 0.5, 1, 0.6, 0.9, 0.7]
+      audio: 'assets/audio/rataplan.mp3',
+      description: 'La gran marcha vespertina. Con el pañuelo rojo ya anudado al cuello, el Rataplán envuelve el Paseo de Colón y la Avenida de Gipuzkoa en un clamor festivo.'
     },
     {
       id: 'descarga',
@@ -626,10 +618,8 @@ window.ALARDE_DATA = {
       time: 'Mañana y Tarde',
       place: 'Plaza de San Juan',
       performers: 'Banda, Tamborrada, Infantería y Artillería',
-      description: 'El momento de máxima solemnidad en la Plaza de San Juan: al toque de cornetín responden las descargas cerradas de fusilería y los cañonazos de la Batería de Artillería.',
-      bpm: 112,
-      notes: [783.99, 0, 783.99, 1046.5, 0, 880, 783.99, 0],
-      drums: [1, 0.7, 1, 0.9, 0.3, 1, 0.8, 0.4]
+      audio: 'assets/audio/descarga.mp3',
+      description: 'El momento de máxima solemnidad en la Plaza de San Juan: al toque de cornetín responden las descargas cerradas de fusilería y los cañonazos de la Batería de Artillería.'
     },
     {
       id: 'fagina',
@@ -638,10 +628,8 @@ window.ALARDE_DATA = {
       time: 'Final de la tarde',
       place: 'Plaza de San Juan → Barrios',
       performers: 'Banda de Música y Tamborrada',
-      description: 'El cierre más emotivo del 30 de junio. Tras la devolución de la Bandera al Ayuntamiento, suena la Fagina mientras cada compañía rompe filas y regresa a casa de su cantinera.',
-      bpm: 116,
-      notes: [1046.5, 987.77, 880, 783.99, 659.25, 783.99, 523.25, 523.25],
-      drums: [1, 0.5, 0.8, 0.5, 1, 0.6, 1, 0]
+      audio: 'assets/audio/fagina.mp3',
+      description: 'El cierre más emotivo del 30 de junio. Tras la devolución de la Bandera al Ayuntamiento, suena la Fagina mientras cada compañía rompe filas y regresa a casa de su cantinera.'
     }
   ],
 

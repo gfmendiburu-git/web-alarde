@@ -391,101 +391,70 @@
     const rowsEl = document.getElementById('track-rows');
     const filterBtns = Array.from(document.querySelectorAll('[data-music-filter]'));
     const hudStatus = document.getElementById('spectrum-status');
-    const hudBpm = document.getElementById('spectrum-bpm');
+    const hudTime = document.getElementById('spectrum-time');
     const nowTitle = document.getElementById('deck-now');
     const deckMeta = document.getElementById('deck-meta');
+    const progressWrap = document.getElementById('deck-progress-wrap');
+    const progressInput = document.getElementById('deck-progress');
+    const toggleBtn = document.getElementById('deck-toggle-btn');
     const stopBtn = document.getElementById('deck-stop-btn');
     if (!rowsEl || !canvas) return;
 
     const ctx2d = canvas.getContext('2d');
     let filter = 'all';
     let playingId = null;
-    let timer = null;
-    let step = 0;
+    let isSeeking = false;
+
+    // Reproductor HTML5 Audio conectado al AnalyserNode real de Web Audio API
+    const audioEl = new Audio();
+    audioEl.preload = 'metadata';
+    audioEl.crossOrigin = 'anonymous';
 
     let audioCtx = null;
     let analyser = null;
+    let sourceNode = null;
     let freqData = null;
 
-    function ensureAudio() {
+    function ensureAudioGraph() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
         audioCtx = new AC();
         analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 128;
-        analyser.smoothingTimeConstant = 0.78;
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.8;
+        sourceNode = audioCtx.createMediaElementSource(audioEl);
+        sourceNode.connect(analyser);
         analyser.connect(audioCtx.destination);
         freqData = new Uint8Array(analyser.frequencyBinCount);
       }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
     }
 
-    function playSnare(intensity = 1) {
-      ensureAudio();
-      if (!audioCtx || intensity <= 0) return;
-      const now = audioCtx.currentTime;
-      const len = Math.floor(audioCtx.sampleRate * 0.09);
-      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
-
-      const src = audioCtx.createBufferSource();
-      src.buffer = buf;
-
-      const bp = audioCtx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.value = 1850;
-
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.24 * intensity, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-
-      src.connect(bp);
-      bp.connect(gain);
-      gain.connect(analyser);
-      src.start(now);
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '--:--';
+      const total = Math.floor(sec);
+      const mins = Math.floor(total / 60);
+      const rem = total % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
     }
 
-    function playParche() {
-      ensureAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(145, now);
-      osc.frequency.exponentialRampToValueAtTime(52, now + 0.14);
-
-      gain.gain.setValueAtTime(0.32, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-
-      osc.connect(gain);
-      gain.connect(analyser);
-      osc.start(now);
-      osc.stop(now + 0.16);
+    function updateProgressUI() {
+      const cur = audioEl.currentTime || 0;
+      const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 0;
+      if (hudTime) {
+        hudTime.textContent = `${formatTime(cur)} / ${dur ? formatTime(dur) : '--:--'}`;
+      }
+      if (progressInput && !isSeeking) {
+        const pct = dur ? Math.min(100, (cur / dur) * 100) : 0;
+        progressInput.value = String(Math.round(pct * 10));
+        progressInput.style.setProperty('--progress', `${pct.toFixed(2)}%`);
+      }
     }
 
-    function playFife(freq, dur = 0.16) {
-      ensureAudio();
-      if (!audioCtx || !freq) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.11, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-      osc.connect(gain);
-      gain.connect(analyser);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
-    }
-
-    // Visualizador Canvas 60fps conectado al AnalyserNode real
+    // Visualizador Canvas 60fps conectado al AnalyserNode real de los MP3
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(canvas.clientWidth * dpr);
@@ -505,35 +474,38 @@
       const baseR = Math.min(w, h) * 0.25;
       ctx2d.clearRect(0, 0, w, h);
 
+      const isActive = Boolean(playingId && !audioEl.paused && !audioEl.ended);
       if (analyser && freqData) {
         analyser.getByteFrequencyData(freqData);
       }
 
-      // Energía media para latido orgánico del tambor central
+      // Energía de graves/parches para latido orgánico del tambor central
       let energy = 0;
-      if (freqData) {
-        for (let i = 0; i < 16; i++) energy += freqData[i];
-        energy = energy / (16 * 255);
+      if (freqData && isActive) {
+        for (let i = 1; i < 14; i++) energy += freqData[i];
+        energy = energy / (13 * 255);
       }
 
       // Halo radial suave carmesí
-      const grad = ctx2d.createRadialGradient(cx, cy, baseR * 0.3, cx, cy, baseR * (1.8 + energy * 0.65));
-      grad.addColorStop(0, `rgba(217, 4, 41, ${0.26 + energy * 0.35})`);
+      const grad = ctx2d.createRadialGradient(cx, cy, baseR * 0.3, cx, cy, baseR * (1.8 + energy * 0.72));
+      grad.addColorStop(0, `rgba(217, 4, 41, ${0.26 + energy * 0.38})`);
       grad.addColorStop(1, 'rgba(217, 4, 41, 0)');
       ctx2d.fillStyle = grad;
       ctx2d.beginPath();
       ctx2d.arc(cx, cy, baseR * 2.1, 0, Math.PI * 2);
       ctx2d.fill();
 
-      // Anillo orbital orgánico exterior (curva continua)
+      // Anillo orbital orgánico exterior (curva continua con rango real graves→agudos)
       const points = 64;
+      const usableBins = freqData ? Math.min(72, freqData.length - 2) : 0;
       ctx2d.beginPath();
       for (let i = 0; i <= points; i++) {
         const idx = i % points;
         const angle = (idx / points) * Math.PI * 2 - Math.PI / 2;
-        const bin = freqData ? freqData[idx % Math.min(48, freqData.length)] / 255 : 0;
+        const binIndex = usableBins ? 2 + Math.floor((idx / points) * usableBins) : 0;
+        const bin = freqData && isActive ? freqData[binIndex] / 255 : 0;
         const idle = (Math.sin(idlePhase * 1.4 + idx * 0.35) * 0.5 + 0.5) * 0.1;
-        const r = baseR + (Math.max(bin, idle) * baseR * 0.85);
+        const r = baseR + Math.max(bin, idle) * baseR * 0.88;
         const x = cx + Math.cos(angle) * r;
         const y = cy + Math.sin(angle) * r;
         if (i === 0) ctx2d.moveTo(x, y);
@@ -549,9 +521,10 @@
       // Rayos espectrales delicados en blanco y rojo
       for (let i = 0; i < 48; i++) {
         const angle = (i / 48) * Math.PI * 2 - Math.PI / 2;
-        const bin = freqData ? freqData[i % freqData.length] / 255 : 0;
+        const binIndex = usableBins ? 2 + Math.floor((i / 48) * usableBins) : 0;
+        const bin = freqData && isActive ? freqData[binIndex] / 255 : 0;
         const idle = (Math.sin(idlePhase + i * 0.5) * 0.5 + 0.5) * 0.08;
-        const len = 8 + Math.max(bin, idle) * baseR * 0.72;
+        const len = 8 + Math.max(bin, idle) * baseR * 0.74;
         const x1 = cx + Math.cos(angle) * (baseR * 0.86);
         const y1 = cy + Math.sin(angle) * (baseR * 0.86);
         const x2 = cx + Math.cos(angle) * (baseR * 0.86 + len);
@@ -560,7 +533,7 @@
         ctx2d.beginPath();
         ctx2d.moveTo(x1, y1);
         ctx2d.lineTo(x2, y2);
-        ctx2d.strokeStyle = bin > 0.25 ? '#ff4d63' : 'rgba(255, 255, 255, 0.26)';
+        ctx2d.strokeStyle = bin > 0.32 ? '#ff4d63' : 'rgba(255, 255, 255, 0.26)';
         ctx2d.lineWidth = 2;
         ctx2d.lineCap = 'round';
         ctx2d.stroke();
@@ -568,7 +541,7 @@
 
       // Núcleo circular interior (como el parche del tambor)
       ctx2d.beginPath();
-      ctx2d.arc(cx, cy, baseR * (0.64 + energy * 0.1), 0, Math.PI * 2);
+      ctx2d.arc(cx, cy, baseR * (0.64 + energy * 0.12), 0, Math.PI * 2);
       ctx2d.fillStyle = '#09090b';
       ctx2d.fill();
       ctx2d.strokeStyle = 'rgba(255, 255, 255, 0.24)';
@@ -579,67 +552,120 @@
     }
     requestAnimationFrame(drawSpectrum);
 
-    function stopPlayback() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-      playingId = null;
-      if (hudStatus) {
+    function setLiveHUD(state) {
+      if (!hudStatus) return;
+      if (state === 'live') {
+        hudStatus.textContent = 'ANALYSER · EN VIVO';
+        hudStatus.classList.add('live');
+      } else if (state === 'paused') {
+        hudStatus.textContent = 'ANALYSER · EN PAUSA';
+        hudStatus.classList.remove('live');
+      } else {
         hudStatus.textContent = 'ANALYSER · EN ESPERA';
         hudStatus.classList.remove('live');
       }
-      if (hudBpm) hudBpm.textContent = '-- BPM';
+    }
+
+    function stopPlayback() {
+      audioEl.pause();
+      try {
+        audioEl.currentTime = 0;
+      } catch (_) {}
+      playingId = null;
+      setLiveHUD('idle');
+      if (hudTime) hudTime.textContent = '00:00 / --:--';
       if (nowTitle) nowTitle.textContent = 'Elige una marcha del 30 de junio';
       if (deckMeta) deckMeta.textContent = 'Pulsa el botón de reproducción en cualquier marcha de la lista.';
-      if (stopBtn) stopBtn.hidden = true;
+      if (progressWrap) progressWrap.hidden = true;
+      if (progressInput) {
+        progressInput.value = '0';
+        progressInput.style.setProperty('--progress', '0%');
+      }
+      if (toggleBtn) toggleBtn.textContent = 'Pausar';
       renderRows();
     }
 
     function startMarch(march) {
-      stopPlayback();
-      ensureAudio();
-      playingId = march.id;
-      step = 0;
+      ensureAudioGraph();
+      const sameTrack = playingId === march.id;
 
-      const bpm = march.bpm;
-      if (hudStatus) {
-        hudStatus.textContent = 'ANALYSER · EN VIVO';
-        hudStatus.classList.add('live');
+      if (sameTrack && audioEl.paused) {
+        audioEl.play().catch(() => {});
+        setLiveHUD('live');
+        if (toggleBtn) toggleBtn.textContent = 'Pausar';
+        renderRows();
+        return;
       }
-      if (hudBpm) hudBpm.textContent = `${bpm} BPM`;
+
+      playingId = march.id;
       if (nowTitle) nowTitle.textContent = march.title;
       if (deckMeta) deckMeta.textContent = `${march.time} · ${march.place} · ${march.performers}`;
-      if (stopBtn) stopBtn.hidden = false;
+      if (progressWrap) progressWrap.hidden = false;
+      if (toggleBtn) toggleBtn.textContent = 'Pausar';
+      setLiveHUD('live');
 
-      const ms = Math.round((60 / bpm / 2) * 1000);
-      function tick() {
-        const i = step % march.notes.length;
-        const note = march.notes[i];
-        const drum = march.drums[i];
-        if (i % 2 === 0 && drum >= 0.8) playParche();
-        playSnare(drum);
-        playFife(note, (ms / 1000) * 0.85);
-        step += 1;
-      }
-      tick();
-      timer = setInterval(tick, ms);
+      audioEl.src = march.audio;
+      audioEl.currentTime = 0;
+      updateProgressUI();
+      audioEl.play().catch(() => {
+        setLiveHUD('paused');
+        if (toggleBtn) toggleBtn.textContent = 'Reanudar';
+      });
       renderRows();
+    }
+
+    function togglePauseResume() {
+      if (!playingId) return;
+      ensureAudioGraph();
+      if (audioEl.paused) {
+        audioEl.play().catch(() => {});
+        setLiveHUD('live');
+        if (toggleBtn) toggleBtn.textContent = 'Pausar';
+      } else {
+        audioEl.pause();
+        setLiveHUD('paused');
+        if (toggleBtn) toggleBtn.textContent = 'Reanudar';
+      }
+      renderRows();
+    }
+
+    audioEl.addEventListener('timeupdate', updateProgressUI);
+    audioEl.addEventListener('loadedmetadata', updateProgressUI);
+    audioEl.addEventListener('ended', stopPlayback);
+
+    if (progressInput) {
+      progressInput.addEventListener('input', () => {
+        isSeeking = true;
+        const pct = Number(progressInput.value) / 10;
+        progressInput.style.setProperty('--progress', `${pct.toFixed(2)}%`);
+        if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+          const target = (pct / 100) * audioEl.duration;
+          if (hudTime) hudTime.textContent = `${formatTime(target)} / ${formatTime(audioEl.duration)}`;
+        }
+      });
+      progressInput.addEventListener('change', () => {
+        if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+          audioEl.currentTime = (Number(progressInput.value) / 1000) * audioEl.duration;
+        }
+        isSeeking = false;
+        updateProgressUI();
+      });
     }
 
     function renderRows() {
       const list = DATA.MARCHES.filter((m) => filter === 'all' || m.period === filter || m.period === 'ambos');
       rowsEl.innerHTML = list
         .map((m) => {
-          const active = m.id === playingId;
+          const isCurrent = m.id === playingId;
+          const isPlaying = isCurrent && !audioEl.paused;
           return `
-            <article class="t-row ${active ? 'is-playing' : ''}">
-              <button type="button" class="t-play" data-play-id="${m.id}" data-cursor="${active ? 'STOP' : 'PLAY'}" aria-label="${
-            active ? 'Detener' : 'Reproducir'
+            <article class="t-row ${isCurrent ? 'is-playing' : ''}">
+              <button type="button" class="t-play" data-play-id="${m.id}" data-cursor="${isPlaying ? 'PAUSA' : 'PLAY'}" aria-label="${
+            isPlaying ? 'Pausar' : 'Reproducir'
           } ${escapeHtml(m.title)}">
                 ${
-                  active
-                    ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14"/></svg>'
+                  isPlaying
+                    ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>'
                     : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>'
                 }
               </button>
@@ -669,13 +695,14 @@
       if (!btn) return;
       const id = btn.dataset.playId;
       if (id === playingId) {
-        stopPlayback();
+        togglePauseResume();
         return;
       }
       const m = DATA.MARCHES.find((x) => x.id === id);
       if (m) startMarch(m);
     });
 
+    toggleBtn?.addEventListener('click', togglePauseResume);
     stopBtn?.addEventListener('click', stopPlayback);
     renderRows();
   }
