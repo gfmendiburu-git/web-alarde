@@ -524,16 +524,28 @@ window.ALARDE_DATA = {
       drums: [1, 0, 0.5, 0, 1, 0, 0.7, 0.4]
     },
     {
-      id: 'diana',
-      title: 'Diana de Villarrobledo y Diana de la Tamborrada',
+      id: 'diana-villarrobledo',
+      title: 'Diana de Villarrobledo',
       period: 'manana',
       time: '06:00 h',
       place: 'Plaza de San Juan',
-      performers: 'Banda de Música y Tamborrada',
-      description: 'El despertar solemne y vibrante de la ciudad. Primero suena la Diana de Villarrobledo interpretada por la Banda y, a continuación, responde la Tamborrada.',
-      bpm: 112,
+      performers: 'Banda de Música Ciudad de Irun',
+      description: 'El despertar solemne de la ciudad al alba. La Banda de Música interpreta la Diana de Villarrobledo en la Plaza de San Juan anunciando el comienzo de la gran jornada.',
+      bpm: 108,
       notes: [587.33, 659.25, 783.99, 783.99, 880, 783.99, 659.25, 587.33],
-      drums: [1, 0.5, 1, 0.4, 1, 0.6, 0.8, 0.5]
+      drums: [1, 0.4, 0.9, 0.4, 1, 0.5, 0.8, 0.4]
+    },
+    {
+      id: 'diana-tamborrada',
+      title: 'Diana de la Tamborrada',
+      period: 'manana',
+      time: '06:05 h',
+      place: 'Plaza de San Juan',
+      performers: 'Tamborrada',
+      description: 'Nada más concluir la Banda, la Tamborrada responde con su propia Diana, haciendo retumbar la Plaza de San Juan con el redoble vibrante de tambores y pífanos.',
+      bpm: 116,
+      notes: [659.25, 783.99, 880, 783.99, 987.77, 880, 783.99, 659.25],
+      drums: [1, 0.6, 1, 0.5, 1, 0.7, 0.9, 0.6]
     },
     {
       id: 'arrancada',
@@ -608,13 +620,25 @@ window.ALARDE_DATA = {
       drums: [1, 0.6, 1, 0.5, 1, 0.6, 0.9, 0.7]
     },
     {
+      id: 'descarga',
+      title: 'Descarga',
+      period: 'ambos',
+      time: 'Mañana y Tarde',
+      place: 'Plaza de San Juan',
+      performers: 'Banda, Tamborrada, Infantería y Artillería',
+      description: 'El momento de máxima solemnidad en la Plaza de San Juan: al toque de cornetín responden las descargas cerradas de fusilería y los cañonazos de la Batería de Artillería.',
+      bpm: 112,
+      notes: [783.99, 0, 783.99, 1046.5, 0, 880, 783.99, 0],
+      drums: [1, 0.7, 1, 0.9, 0.3, 1, 0.8, 0.4]
+    },
+    {
       id: 'fagina',
-      title: 'Descarga y Fagina',
+      title: 'Fagina',
       period: 'tarde',
       time: 'Final de la tarde',
       place: 'Plaza de San Juan → Barrios',
       performers: 'Banda de Música y Tamborrada',
-      description: 'Tras las últimas salvas de fusilería y cañón y la devolución de la Bandera, suena la emocionante Fagina mientras cada compañía rompe filas y regresa a casa de su cantinera.',
+      description: 'El cierre más emotivo del 30 de junio. Tras la devolución de la Bandera al Ayuntamiento, suena la Fagina mientras cada compañía rompe filas y regresa a casa de su cantinera.',
       bpm: 116,
       notes: [1046.5, 987.77, 880, 783.99, 659.25, 783.99, 523.25, 523.25],
       drums: [1, 0.5, 0.8, 0.5, 1, 0.6, 1, 0]

@@ -30,7 +30,7 @@ Orden oficial de navegación en el dock flotante y menú Índice:
    - Adelanto visual de Cantineras 2026 con foto.
 2. **`historia.html` — Historia:** Dial temporal interactivo (`1522` a `2022–Hoy`) + bloque de la Ermita del Monte Aldabe.
 3. **`composicion.html` — Composición:** Explorador interactivo de las 22 unidades en orden oficial + simulador SVG animado de indumentaria **Mañana (pañuelo en el bolsillo) vs. Tarde (pañuelo al cuello)**.
-4. **`musica.html` — La Música:** Estudio sonoro Web Audio API con `AnalyserNode` real dibujando un **anillo radial pulsante** en Canvas 60fps y las 9 marchas del 30 de junio.
+4. **`musica.html` — La Música:** Estudio sonoro Web Audio API con `AnalyserNode` real dibujando un **anillo radial pulsante** en Canvas 60fps y las 11 marchas del 30 de junio.
 5. **`recorrido.html` — El Recorrido:** Mapa topográfico oscuro con curvas orgánicas, trazado animado (`stroke-dashoffset`), selector Mañana / Monte San Marcial / Tarde y modo **«Reproducir recorrido» automático**.
 6. **`fotografias.html` — Fotografías (colocada justo después de Recorrido):** Mosaico editorial asimétrico con filtros por categoría (*Desfile y Calles, Cantineras, Monte San Marcial, Música y Detalles*), Lightbox a pantalla completa y subida de fotos.
 7. **`cantineras.html` — Las Cantineras (Apartado Muy Especial):**
