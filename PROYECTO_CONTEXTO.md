@@ -24,11 +24,12 @@ Sitio web multipágina dedicado exclusivamente al **Alarde Tradicional de San Ma
 ## 3. Estructura Actual del Proyecto (8 páginas)
 Orden oficial de navegación en el dock flotante y menú Índice:
 
-1. **`index.html` — Portada cinematográfica:**
-   - Hero a pantalla completa con foto de descargas en San Juan + shader WebGL fluido + cuenta atrás al 30 de junio + barra de mando integrada (buscador directo de Cantineras, acceso a Fotografías y Música) + cinta de cifras clave (`1522`, `~8.000`, `22·19`, `12 MP3`).
-   - Escenario interactivo **«El 30 de junio, hora a hora»** (`04:00`, `06:00`, `07:40`, `08:15`, `11:45`, `21:00`).
-   - Mosaico editorial asimétrico de los 7 apartados.
-   - Adelanto visual de Cantineras 2026 con foto.
+1. **`index.html` — Portada editorial radical en 5 actos:**
+   - **Acto 1 (Póster monumental):** tipografía escultórica *Fraunces*, reproductor real de *La Arrancada* con mini ecualizador vivo en Canvas, cronómetro en directo con segundos hasta la Alborada y **baraja fotográfica 3D interactiva** (4 escenas que actualizan también la atmósfera del fondo).
+   - **Acto 2 (Manifiesto en tres colores):** tres monolitos arquitectónicos expandibles (**Blanco · Rojo · Negro**) con fotografía y lectura histórica.
+   - **Acto 3 (El 30 de junio, escena a escena):** película interactiva sobre fondo obsidiana con hora gigante de agua, raíl de progreso, reproducción directa de la marcha real MP3 de cada momento y libro mayor tipográfico (`1522`, `~8.000`, `22 / 19`, `12 MP3`).
+   - **Acto 4 (Índice editorial vivo):** listado tipográfico en blanco porcelana de los 7 apartados conectado a un marco fotográfico fijo con cambio en directo.
+   - **Acto 5 (Pasarela Cantineras 2026 + Buscador en vivo):** buscador instantáneo con resultados en directo sobre los 221 registros, pasarela escalonada de 6 Cantineras 2026 y cierre monumental con el logotipo propio.
 2. **`historia.html` — Historia:** Dial temporal interactivo de **8 hitos** (`1522`, `1804`, `1881`, `1919`, `1942–72`, **`1976`**, **`1996–98`** incluyendo el conflicto de 1996, el recorrido alternativo de 1997 desde Dunboa a las 08:15 h y la autogestión de 1998, y `2022–Hoy`), bloque de pilares del Alarde Tradicional (Junta de Mandos, Junta del Alarde y Ordenanzas 2016, Alardealdia, Antorcheras de Pagoki), bloque sobre Santa María del Juncal / Bandera / Remington, cronología de los **Generales del Alarde Tradicional** (`1982–2026`) y Ermita del Monte Aldabe.
 3. **`composicion.html` — Composición:** Explorador interactivo de las **22 unidades** en orden oficial (con efectivos, lugar de Revista de Armas y uniforme), los **4 Ayudantes del General**, claves de formación/Remington/Hacheros y simulador SVG animado de indumentaria **Mañana (pañuelo en el bolsillo) vs. Tarde (pañuelo al cuello)**.
 4. **`musica.html` — La Música:** Estudio sonoro Web Audio API con `AnalyserNode` real (`decodeAudioData`) dibujando un **anillo radial pulsante** en Canvas 60fps conectado a las **12 marchas reales en MP3** (`assets/audio/`, sin pads ni selector de velocidad), con origen histórico documentado (Oudrid, Figuerido, Apolinar Rodríguez, Julio Esteban Tife & Dionisio Zabala, Antonio Aranburu, Ángel Briz Lazcoz) y diferenciación entre **Himno de San Marcial** (Banda) y **Marcha de San Marcial** (Compañías).

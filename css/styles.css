@@ -4103,3 +4103,1455 @@ body:not(.surface-light) .lore-card p {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   REDISEÑO RADICAL PORTADA (index.html) — 5 ACTOS EDITORIALES E INTERACTIVOS
+   Blanco porcelana (#F5F4F0) · Rojo San Marcial (#D90429) · Negro (#09090B)
+   ========================================================================== */
+
+/* ---- ACTO 1: PÓSTER MONUMENTAL + BARAJA 3D + AUDIO EN VIVO ---- */
+.poster-hero {
+  position: relative;
+  min-height: calc(100svh - 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--black);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.poster-ambient-photo {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: grayscale(35%) contrast(1.12) brightness(0.65);
+  transition: opacity 700ms var(--ease), transform 900ms var(--ease);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.poster-ambient-photo.is-fading {
+  opacity: 0.06;
+  transform: scale(1.04);
+}
+
+.poster-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 76% 42%, rgba(217, 4, 41, 0.28), transparent 52%),
+    linear-gradient(110deg, rgba(9, 9, 11, 0.94) 0%, rgba(9, 9, 11, 0.72) 52%, rgba(9, 9, 11, 0.88) 100%);
+  pointer-events: none;
+}
+
+.poster-hero-shell {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(1.4rem, 3vw, 2.4rem) clamp(2.2rem, 4.5vw, 3.6rem);
+  gap: clamp(1.8rem, 3.5vw, 3rem);
+}
+
+.poster-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.poster-coords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.poster-coords i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+  display: inline-block;
+}
+
+.hero-audio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.48rem 0.95rem 0.48rem 0.55rem;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  color: var(--white);
+  text-align: left;
+  transition: background-color 260ms var(--ease), border-color 260ms ease, transform 240ms var(--ease), box-shadow 260ms ease;
+}
+
+.hero-audio-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.hero-audio-pill.is-playing {
+  background: rgba(217, 4, 41, 0.28);
+  border-color: rgba(255, 92, 114, 0.62);
+  box-shadow: 0 12px 34px rgba(217, 4, 41, 0.32);
+}
+
+.hero-audio-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+  transition: transform 240ms var(--ease), background-color 200ms ease;
+}
+
+.hero-audio-pill.is-playing .hero-audio-icon {
+  background: var(--white);
+  color: var(--red);
+}
+
+.hero-audio-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.hero-audio-copy strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hero-audio-copy small {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.hero-eq-canvas {
+  display: block;
+  width: 44px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.poster-stage-grid {
+  display: grid;
+  grid-template-columns: 1.14fr 0.86fr;
+  gap: clamp(2rem, 5vw, 4.75rem);
+  align-items: center;
+  flex: 1;
+}
+
+.poster-title {
+  font-family: var(--f-display);
+  font-size: clamp(3.6rem, 8.6vw, 7.8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin: 0 0 1.45rem;
+}
+
+.poster-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.poster-line > span {
+  display: inline-block;
+  animation: maskUp 860ms var(--ease) both;
+}
+
+.poster-line--accent > span {
+  animation-delay: 140ms;
+}
+
+.poster-title em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: #ff3b56;
+  letter-spacing: -0.03em;
+}
+
+.poster-lead {
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 50ch;
+  margin: 0 0 1.9rem;
+}
+
+.poster-lead strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Cronómetro escultórico */
+.poster-chrono {
+  padding: 1.15rem 0 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 1.8rem;
+  max-width: 520px;
+}
+
+.chrono-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.6rem;
+}
+
+.chrono-digits {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(0.6rem, 1.6vw, 1.15rem);
+}
+
+.chrono-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.chrono-unit strong {
+  font-family: var(--f-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+}
+
+.chrono-unit--accent strong {
+  color: #ff475e;
+  font-style: italic;
+}
+
+.chrono-unit span {
+  margin-top: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.chrono-sep {
+  font-family: var(--f-display);
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.25);
+  align-self: flex-start;
+  margin-top: 0.35rem;
+}
+
+.poster-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Baraja Fotográfica 3D Interactiva */
+.poster-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-deck-wrap {
+  width: 100%;
+  max-width: 470px;
+}
+
+.hero-deck {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.55;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.deck-card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #141418;
+  box-shadow: 0 36px 80px rgba(0, 0, 0, 0.62);
+  transform-origin: center 80%;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease, filter 520ms ease;
+  user-select: none;
+}
+
+.deck-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 700ms var(--ease);
+}
+
+.deck-card[data-pos="0"] {
+  z-index: 4;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  opacity: 1;
+  filter: brightness(1);
+}
+
+.deck-card[data-pos="0"]:hover img {
+  transform: scale(1.035);
+}
+
+.deck-card[data-pos="1"] {
+  z-index: 3;
+  transform: translate3d(22px, 14px, -40px) rotate(4.2deg) scale(0.95);
+  opacity: 0.82;
+  filter: brightness(0.68);
+}
+
+.deck-card[data-pos="2"] {
+  z-index: 2;
+  transform: translate3d(-18px, 24px, -80px) rotate(-4.5deg) scale(0.9);
+  opacity: 0.56;
+  filter: brightness(0.5);
+}
+
+.deck-card[data-pos="3"] {
+  z-index: 1;
+  transform: translate3d(8px, 34px, -120px) rotate(1.8deg) scale(0.85);
+  opacity: 0.25;
+  filter: brightness(0.35);
+}
+
+.deck-caption {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 20px;
+  background: rgba(9, 9, 11, 0.72);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.deck-caption span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff5c72;
+}
+
+.deck-caption strong {
+  font-family: var(--f-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.hero-deck-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.85rem;
+}
+
+.deck-counter {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.deck-arrows {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.deck-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms var(--ease);
+}
+
+.deck-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  transform: scale(1.06);
+}
+
+/* ---- ACTO 2: MANIFIESTO TRICOLOR INTERACTIVO (BLANCO · ROJO · NEGRO) ---- */
+.tricolor-section {
+  background: var(--paper);
+  color: var(--black);
+  padding-block: clamp(4.5rem, 8vw, 7rem) clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.tricolor-intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.tricolor-intro h2 {
+  font-family: var(--f-display);
+  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.tricolor-intro h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--red);
+}
+
+.tricolor-intro p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--muted-dark);
+}
+
+.tricolor-stage {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 3rem);
+  display: flex;
+  gap: 1rem;
+  min-height: 520px;
+}
+
+.tricolor-panel {
+  position: relative;
+  flex: 0.72;
+  border-radius: 30px;
+  overflow: hidden;
+  padding: 2rem;
+  display: flex;
+  align-items: stretch;
+  cursor: pointer;
+  transition: flex 650ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 450ms ease;
+  outline: none;
+}
+
+.tricolor-panel.is-expanded {
+  flex: 2.45;
+  cursor: default;
+}
+
+.tricolor-panel--white {
+  background: var(--white);
+  color: var(--black);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+}
+
+.tricolor-panel--red {
+  background: linear-gradient(150deg, #e10a2f 0%, #a3001c 100%);
+  color: var(--white);
+  box-shadow: 0 24px 60px rgba(217, 4, 41, 0.24);
+}
+
+.tricolor-panel--black {
+  background: radial-gradient(circle at 80% 18%, rgba(217, 4, 41, 0.24), transparent 55%), var(--black);
+  color: var(--white);
+  box-shadow: var(--shadow-dark);
+}
+
+.tricolor-spine {
+  position: absolute;
+  inset: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 280ms ease;
+}
+
+.tricolor-panel.is-expanded .tricolor-spine {
+  opacity: 0;
+}
+
+.tricolor-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.tricolor-panel--red .tricolor-dot {
+  background: var(--white);
+}
+
+.tricolor-spine strong {
+  font-family: var(--f-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.tricolor-content {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2rem;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 360ms ease 120ms, transform 520ms var(--ease) 120ms;
+}
+
+.tricolor-panel.is-expanded .tricolor-content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.tricolor-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  opacity: 0.74;
+}
+
+.tricolor-panel--white .tricolor-kicker {
+  color: var(--red);
+  opacity: 1;
+}
+
+.tricolor-text h3 {
+  font-family: var(--f-display);
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+}
+
+.tricolor-text h3 em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.tricolor-panel--white .tricolor-text h3 em {
+  color: var(--red);
+}
+
+.tricolor-text p {
+  font-size: 0.95rem;
+  line-height: 1.66;
+  margin: 0 0 1.65rem;
+  opacity: 0.86;
+}
+
+.tricolor-photo {
+  margin: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.6;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+}
+
+.tricolor-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---- ACTO 3: PELÍCULA DEL 30 DE JUNIO + AUDIO POR MOMENTO ---- */
+.day-cinema-section {
+  position: relative;
+  background: var(--black);
+  color: var(--white);
+  padding-block: clamp(5rem, 9vw, 8rem);
+  overflow: hidden;
+}
+
+.cinema-bg-hour {
+  position: absolute;
+  top: 6%;
+  right: -2%;
+  font-family: var(--f-display);
+  font-size: clamp(10rem, 26vw, 24rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.035);
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 380ms ease, transform 520ms var(--ease);
+}
+
+.day-cinema-shell {
+  position: relative;
+  z-index: 2;
+}
+
+.day-cinema-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.day-cinema-head h2 {
+  font-family: var(--f-display);
+  font-size: clamp(2.15rem, 4.4vw, 3.7rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.day-cinema-head h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: #ff475e;
+}
+
+.cinema-nav-arrows {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.cinema-arrow-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  transition: all 220ms var(--ease);
+}
+
+.cinema-arrow-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  transform: scale(1.06);
+}
+
+/* Raíl cronológico */
+.cinema-rail-wrap {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.cinema-rail-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.cinema-rail-fill {
+  height: 100%;
+  width: 40%;
+  background: var(--red);
+  border-radius: 2px;
+  transition: width 480ms var(--ease);
+}
+
+.cinema-stops {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+
+.cinema-stop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: left;
+  cursor: pointer;
+  transition: color 220ms ease;
+}
+
+.cinema-stop-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  display: grid;
+  place-items: center;
+  transition: all 260ms var(--ease);
+}
+
+.cinema-stop-dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: all 260ms var(--ease);
+}
+
+.cinema-stop:hover {
+  color: var(--white);
+}
+
+.cinema-stop.is-active {
+  color: var(--white);
+}
+
+.cinema-stop.is-active .cinema-stop-dot {
+  border-color: var(--red);
+  background: rgba(217, 4, 41, 0.22);
+  transform: scale(1.12);
+}
+
+.cinema-stop.is-active .cinema-stop-dot::after {
+  background: var(--red);
+  transform: scale(1.25);
+}
+
+.cinema-stop strong {
+  font-family: var(--f-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.cinema-stop span {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+/* Visor cinematográfico */
+.cinema-viewport {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(1.8rem, 4vw, 3.6rem);
+  align-items: center;
+  padding: clamp(1.35rem, 2.8vw, 2.2rem);
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.cinema-media-frame {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+.cinema-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: cinemaReveal 620ms var(--ease) both;
+}
+
+@keyframes cinemaReveal {
+  from { opacity: 0.3; transform: scale(1.05); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.cinema-place-pill {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--r-pill);
+  background: rgba(9, 9, 11, 0.76);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.cinema-copy-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.cinema-time-tag {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  color: #ff475e;
+  line-height: 1;
+}
+
+.cinema-copy-col h3 {
+  font-family: var(--f-display);
+  font-size: clamp(1.85rem, 3.1vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.cinema-copy-col p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cinema-music-line {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.cinema-music-line strong {
+  color: var(--white);
+}
+
+.cinema-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.moment-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: var(--r-pill);
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.84rem;
+  font-weight: 700;
+  border: 1.5px solid transparent;
+  box-shadow: 0 12px 30px rgba(217, 4, 41, 0.3);
+  transition: all 240ms var(--ease);
+}
+
+.moment-audio-btn:hover {
+  background: var(--red-deep);
+}
+
+.moment-audio-btn.is-playing {
+  background: var(--white);
+  color: var(--red);
+  box-shadow: 0 12px 30px rgba(255, 255, 255, 0.22);
+}
+
+/* Libro mayor tipográfico sin cajas */
+.editorial-ledger {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 3.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ledger-item {
+  padding: 1.85rem 1.5rem 0.5rem 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ledger-item:not(:first-child) {
+  padding-left: 1.75rem;
+}
+
+.ledger-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.ledger-item strong {
+  display: block;
+  font-family: var(--f-display);
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--white);
+}
+
+.ledger-item strong em {
+  font-style: italic;
+  color: #ff475e;
+}
+
+.ledger-item span {
+  display: block;
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* ---- ACTO 4: ÍNDICE EDITORIAL VIVO (PORCELANA) ---- */
+.chapters-index-section {
+  background: var(--paper);
+  color: var(--black);
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.chapters-index-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.chapters-index-head h2 {
+  font-family: var(--f-display);
+  font-size: clamp(2.2rem, 4.4vw, 3.7rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.chapters-index-head h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--red);
+}
+
+.chapters-index-head p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--muted-dark);
+}
+
+.chapters-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.chapters-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(9, 9, 11, 0.16);
+}
+
+.chapter-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 1.45rem 0.65rem;
+  border-bottom: 1px solid rgba(9, 9, 11, 0.14);
+  color: var(--black);
+  transition: background-color 240ms ease, padding-left 280ms var(--ease), color 220ms ease;
+  border-radius: 14px;
+}
+
+.chapter-row-title {
+  font-family: var(--f-display);
+  font-size: clamp(1.8rem, 3.3vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  transition: color 220ms ease;
+}
+
+.chapter-row-meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  white-space: nowrap;
+}
+
+.chapter-row-arrow {
+  font-size: 1.45rem;
+  transition: transform 280ms var(--ease), color 220ms ease;
+}
+
+.chapter-row:hover,
+.chapter-row.is-active {
+  background: var(--white);
+  padding-left: 1.35rem;
+}
+
+.chapter-row:hover .chapter-row-title,
+.chapter-row.is-active .chapter-row-title {
+  color: var(--red);
+  font-style: italic;
+}
+
+.chapter-row:hover .chapter-row-arrow,
+.chapter-row.is-active .chapter-row-arrow {
+  color: var(--red);
+  transform: translateX(6px);
+}
+
+.chapters-preview-col {
+  position: sticky;
+  top: 96px;
+}
+
+.chapters-preview-card {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.75;
+  background: var(--black);
+  box-shadow: 0 34px 76px rgba(9, 9, 11, 0.18);
+}
+
+.chapters-preview-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 320ms ease, transform 620ms var(--ease);
+}
+
+.chapters-preview-card.is-switching img {
+  opacity: 0.35;
+  transform: scale(1.04);
+}
+
+.chapters-preview-overlay {
+  position: absolute;
+  inset: auto 1rem 1rem 1rem;
+  padding: 1.35rem 1.45rem;
+  border-radius: 22px;
+  background: rgba(9, 9, 11, 0.78);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--white);
+}
+
+.chapters-preview-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #ff5c72;
+  margin-bottom: 0.45rem;
+}
+
+.chapters-preview-overlay p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ---- ACTO 5: PASARELA CANTINERAS 2026 + BUSCADOR EN VIVO + CIERRE ---- */
+.cantineras-spotlight-section {
+  position: relative;
+  background: var(--black);
+  color: var(--white);
+  padding-top: clamp(5rem, 9vw, 8rem);
+  padding-bottom: 7.5rem;
+  overflow: hidden;
+}
+
+.spotlight-shell {
+  position: relative;
+  z-index: 2;
+}
+
+.spotlight-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: end;
+  margin-bottom: 3.25rem;
+}
+
+.spotlight-stat-block h2 {
+  font-family: var(--f-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.85rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.spotlight-stat-block h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: #ff475e;
+}
+
+.spotlight-giant-num {
+  font-size: 1.18em;
+  font-weight: 600;
+  margin-right: 0.15em;
+}
+
+.spotlight-finder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.spotlight-search-form {
+  display: flex;
+  gap: 0.55rem;
+  padding: 0.45rem;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+.spotlight-search-form input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  padding: 0.65rem 1rem;
+  font-size: 0.92rem;
+}
+
+.spotlight-search-form input::placeholder {
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.spotlight-live-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 36px;
+}
+
+.live-result-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  font-size: 0.8rem;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms var(--ease);
+}
+
+.live-result-chip span {
+  color: #ff6b7f;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+.live-result-chip:hover {
+  background: var(--red);
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+.live-result-chip:hover span {
+  color: var(--white);
+}
+
+/* Pasarela escalonada de 6 Cantineras 2026 */
+.spotlight-ribbon {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.spot-card {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4.2;
+  background: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.48);
+  display: block;
+  transition: transform 420ms var(--ease), border-color 260ms ease, box-shadow 420ms ease;
+}
+
+.spot-card:nth-child(even) {
+  margin-top: 2.25rem;
+}
+
+.spot-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 92, 114, 0.65);
+  box-shadow: 0 34px 74px rgba(217, 4, 41, 0.24);
+}
+
+.spot-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+  transition: transform 680ms var(--ease);
+}
+
+.spot-card:hover img {
+  transform: scale(1.06);
+}
+
+.spot-card-info {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.6rem 1rem 1rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(9, 9, 11, 0.92) 72%);
+}
+
+.spot-card-info span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #ff6b7f;
+  margin-bottom: 0.2rem;
+}
+
+.spot-card-info h3 {
+  font-family: var(--f-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--white);
+  margin: 0;
+}
+
+.spotlight-more-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 3.5rem;
+}
+
+/* Cierre monumental */
+.home-finale {
+  margin-top: clamp(4.5rem, 8vw, 7rem);
+  padding-top: clamp(3.5rem, 6vw, 5rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.home-finale-logo {
+  height: 108px;
+  width: auto;
+  opacity: 0.95;
+  display: block;
+}
+
+.home-finale-chant {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.home-finale-chant em {
+  font-style: italic;
+  font-weight: 400;
+  color: #ff475e;
+}
+
+.home-finale-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+/* ---- RESPONSIVE PORTADA 5 ACTOS ---- */
+@media (max-width: 1180px) {
+  .spotlight-ribbon {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .spot-card:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .tricolor-content {
+    grid-template-columns: 1fr;
+  }
+
+  .tricolor-photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 960px) {
+  .poster-stage-grid,
+  .cinema-viewport,
+  .chapters-split,
+  .spotlight-top {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-deck-wrap {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .tricolor-stage {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .tricolor-panel,
+  .tricolor-panel.is-expanded {
+    flex: none;
+  }
+
+  .tricolor-spine {
+    display: none;
+  }
+
+  .tricolor-content {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .cinema-stops {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem 0.65rem;
+  }
+
+  .cinema-rail-line {
+    display: none;
+  }
+
+  .editorial-ledger {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ledger-item {
+    border-right: none;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .ledger-item:not(:first-child) {
+    padding-left: 0;
+  }
+
+  .chapters-preview-col {
+    position: static;
+    order: -1;
+  }
+
+  .chapters-preview-card {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 640px) {
+  .tricolor-content {
+    grid-template-columns: 1fr;
+  }
+
+  .spotlight-ribbon {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chapter-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .chapter-row-meta {
+    display: none;
+  }
+
+  .spotlight-search-form {
+    flex-direction: column;
+    border-radius: 22px;
+    padding: 0.55rem;
+  }
+
+  .editorial-ledger {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -88,12 +88,15 @@
   }
 
   /* ------------------------------------------------------------------------
-     GLOBAL: Cuenta atrás en vivo en la barra superior y portada
+     GLOBAL: Cuenta atrás en vivo en la barra superior y portada (con segundos)
      ------------------------------------------------------------------------ */
   function initClock() {
     const chip = document.getElementById('live-clock-chip');
-    const heroClock = document.getElementById('cinema-countdown');
     const heroYear = document.getElementById('cinema-countdown-year');
+    const cdDays = document.getElementById('cd-days');
+    const cdHours = document.getElementById('cd-hours');
+    const cdMins = document.getElementById('cd-mins');
+    const cdSecs = document.getElementById('cd-secs');
 
     function tick() {
       const now = new Date();
@@ -102,8 +105,11 @@
 
       if (now.getMonth() === 5 && now.getDate() === 30) {
         if (chip) chip.innerHTML = '30 JUN · <b>¡HOY ES SAN MARCIAL!</b>';
-        if (heroClock) heroClock.textContent = '¡Hoy es San Marcial!';
-        if (heroYear) heroYear.textContent = `30 de junio de ${y}`;
+        if (heroYear) heroYear.textContent = `30 de junio de ${y} · ¡Hoy es San Marcial!`;
+        if (cdDays) cdDays.textContent = '00';
+        if (cdHours) cdHours.textContent = '00';
+        if (cdMins) cdMins.textContent = '00';
+        if (cdSecs) cdSecs.textContent = '00';
         return;
       }
       if (now > target) {
@@ -111,64 +117,321 @@
         target = new Date(y, 5, 30, 4, 0, 0);
       }
 
-      const diff = target - now;
+      const diff = Math.max(0, target - now);
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff / 3600000) % 24);
       const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
       if (chip) chip.innerHTML = `SAN MARCIAL ${y} · <b>${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m</b>`;
-      if (heroClock) heroClock.textContent = `${d} días · ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`;
-      if (heroYear) heroYear.textContent = `Hasta la Alborada · 30 jun ${y}`;
+      if (heroYear) heroYear.textContent = `Hasta la Alborada · 30 de junio de ${y} (04:00 h)`;
+      if (cdDays) cdDays.textContent = String(d);
+      if (cdHours) cdHours.textContent = String(h).padStart(2, '0');
+      if (cdMins) cdMins.textContent = String(m).padStart(2, '0');
+      if (cdSecs) cdSecs.textContent = String(s).padStart(2, '0');
     }
 
     tick();
-    setInterval(tick, 30000);
+    setInterval(tick, cdSecs ? 1000 : 30000);
   }
 
   /* ------------------------------------------------------------------------
-     PORTADA (index.html) — Escenario interactivo 30 de junio + Cantineras
+     PORTADA (index.html) — 5 Actos Interactivos
      ------------------------------------------------------------------------ */
   function initHome() {
-    // Buscador integrado en la barra del hero
-    const form = document.getElementById('cinema-search-form');
-    const input = document.getElementById('cinema-search-input');
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const q = input?.value.trim() || '';
-      window.location.href = q ? `cantineras.html?q=${encodeURIComponent(q)}` : 'cantineras.html';
+    /* 1. Motor de audio real ligero para Portada (Hero + Escenas del 30 de junio) */
+    let homeCtx = null;
+    let homeAnalyser = null;
+    let homeSource = null;
+    let homeFallbackAudio = null;
+    let homePlayingUrl = null;
+    let homeLoadingToken = 0;
+    const homeBufferCache = new Map();
+
+    const heroAudioBtn = document.getElementById('hero-audio-btn');
+    const heroAudioIcon = document.getElementById('hero-audio-icon');
+    const heroAudioLabel = document.getElementById('hero-audio-label');
+    const heroAudioSub = document.getElementById('hero-audio-sub');
+    const eqCanvas = document.getElementById('hero-eq-canvas');
+    const eqCtx = eqCanvas ? eqCanvas.getContext('2d') : null;
+    let eqData = null;
+
+    function stopHomeAudio() {
+      homeLoadingToken += 1;
+      if (homeSource) {
+        try {
+          homeSource.onended = null;
+          homeSource.stop();
+          homeSource.disconnect();
+        } catch (_) {}
+        homeSource = null;
+      }
+      if (homeFallbackAudio) {
+        try {
+          homeFallbackAudio.pause();
+          homeFallbackAudio.currentTime = 0;
+        } catch (_) {}
+        homeFallbackAudio = null;
+      }
+      homePlayingUrl = null;
+      syncHomeAudioUI();
+    }
+
+    function syncHomeAudioUI() {
+      const isHeroArrancada = homePlayingUrl === 'assets/audio/arrancada.mp3';
+      if (heroAudioBtn) {
+        heroAudioBtn.classList.toggle('is-playing', Boolean(homePlayingUrl));
+        heroAudioBtn.setAttribute('aria-pressed', homePlayingUrl ? 'true' : 'false');
+      }
+      if (heroAudioIcon) heroAudioIcon.textContent = homePlayingUrl ? '❚❚' : '▶';
+      if (heroAudioLabel) {
+        if (!homePlayingUrl) {
+          heroAudioLabel.textContent = 'Escuchar La Arrancada';
+        } else if (isHeroArrancada) {
+          heroAudioLabel.textContent = 'Sonando · La Arrancada';
+        } else {
+          heroAudioLabel.textContent = 'Sonando en portada';
+        }
+      }
+      if (heroAudioSub) {
+        heroAudioSub.textContent = homePlayingUrl ? 'Pulsa para pausar · Audio real' : 'Audio real · 30 de junio';
+      }
+
+      const momentBtn = document.getElementById('moment-play-btn');
+      if (momentBtn) {
+        const active = homePlayingUrl && momentBtn.dataset.audio === homePlayingUrl;
+        momentBtn.classList.toggle('is-playing', Boolean(active));
+        momentBtn.innerHTML = active
+          ? '<span aria-hidden="true">❚❚</span> Pausar marcha'
+          : '<span aria-hidden="true">▶</span> Escuchar esta marcha';
+      }
+    }
+
+    async function toggleHomeAudio(url) {
+      if (!url) return;
+      if (homePlayingUrl === url) {
+        stopHomeAudio();
+        return;
+      }
+      stopHomeAudio();
+      const token = ++homeLoadingToken;
+      homePlayingUrl = url;
+      syncHomeAudioUI();
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!homeCtx) {
+          homeCtx = new AudioCtx();
+          homeAnalyser = homeCtx.createAnalyser();
+          homeAnalyser.fftSize = 64;
+          homeAnalyser.smoothingTimeConstant = 0.78;
+          homeAnalyser.connect(homeCtx.destination);
+          eqData = new Uint8Array(homeAnalyser.frequencyBinCount);
+        }
+        if (homeCtx.state === 'suspended') await homeCtx.resume();
+
+        let buffer = homeBufferCache.get(url);
+        if (!buffer) {
+          const resp = await fetch(url, { credentials: 'same-origin' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const arr = await resp.arrayBuffer();
+          buffer = await homeCtx.decodeAudioData(arr);
+          homeBufferCache.set(url, buffer);
+        }
+        if (token !== homeLoadingToken) return;
+
+        const src = homeCtx.createBufferSource();
+        src.buffer = buffer;
+        src.connect(homeAnalyser);
+        src.onended = () => {
+          if (homeSource === src) {
+            homeSource = null;
+            homePlayingUrl = null;
+            syncHomeAudioUI();
+          }
+        };
+        homeSource = src;
+        src.start(0);
+        syncHomeAudioUI();
+      } catch (_) {
+        if (token !== homeLoadingToken) return;
+        try {
+          const a = new Audio(url);
+          homeFallbackAudio = a;
+          a.onended = () => {
+            if (homeFallbackAudio === a) {
+              homeFallbackAudio = null;
+              homePlayingUrl = null;
+              syncHomeAudioUI();
+            }
+          };
+          await a.play();
+          syncHomeAudioUI();
+        } catch (__) {
+          homePlayingUrl = null;
+          syncHomeAudioUI();
+        }
+      }
+    }
+
+    heroAudioBtn?.addEventListener('click', () => {
+      if (homePlayingUrl) {
+        stopHomeAudio();
+      } else {
+        toggleHomeAudio('assets/audio/arrancada.mp3');
+      }
     });
 
-    // Escenario interactivo: El 30 de junio, hora a hora
+    // Mini ecualizador vivo del Hero
+    if (eqCtx && eqCanvas) {
+      let phase = 0;
+      const drawEq = () => {
+        const w = eqCanvas.width;
+        const h = eqCanvas.height;
+        eqCtx.clearRect(0, 0, w, h);
+        const bars = 7;
+        const gap = 3;
+        const bw = (w - gap * (bars - 1)) / bars;
+
+        if (homeAnalyser && eqData && homePlayingUrl && homeSource) {
+          homeAnalyser.getByteFrequencyData(eqData);
+        }
+        phase += 0.14;
+
+        for (let i = 0; i < bars; i++) {
+          let level = 0.16;
+          if (homePlayingUrl) {
+            if (homeSource && eqData) {
+              level = Math.max(0.22, (eqData[i + 1] || 0) / 255);
+            } else {
+              level = 0.3 + Math.abs(Math.sin(phase + i * 0.7)) * 0.65;
+            }
+          }
+          const bh = Math.max(3, Math.round(level * h));
+          const x = i * (bw + gap);
+          const y = (h - bh) / 2;
+          eqCtx.fillStyle = homePlayingUrl ? '#ff475e' : 'rgba(255,255,255,0.42)';
+          eqCtx.beginPath();
+          if (typeof eqCtx.roundRect === 'function') {
+            eqCtx.roundRect(x, y, bw, bh, 2);
+          } else {
+            eqCtx.rect(x, y, bw, bh);
+          }
+          eqCtx.fill();
+        }
+        requestAnimationFrame(drawEq);
+      };
+      requestAnimationFrame(drawEq);
+    }
+
+    /* 2. Baraja Fotográfica 3D Interactiva del Hero */
+    const deckEl = document.getElementById('hero-deck');
+    const deckCounter = document.getElementById('hero-deck-counter');
+    const ambientImg = document.getElementById('poster-ambient-photo');
+    if (deckEl) {
+      const cards = Array.from(deckEl.querySelectorAll('.deck-card'));
+      let topIdx = 0;
+
+      function renderDeck() {
+        const total = cards.length;
+        cards.forEach((card, i) => {
+          const pos = (i - topIdx + total) % total;
+          card.setAttribute('data-pos', String(pos));
+        });
+        if (deckCounter) {
+          deckCounter.textContent = `${String(topIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')} · Pulsa la foto para cambiar de escena`;
+        }
+        const activeImg = cards[topIdx]?.querySelector('img');
+        if (ambientImg && activeImg && ambientImg.getAttribute('src') !== activeImg.getAttribute('src')) {
+          ambientImg.classList.add('is-fading');
+          setTimeout(() => {
+            ambientImg.src = activeImg.getAttribute('src');
+            ambientImg.classList.remove('is-fading');
+          }, 240);
+        }
+      }
+
+      const stepDeck = (delta) => {
+        topIdx = (topIdx + delta + cards.length) % cards.length;
+        renderDeck();
+      };
+
+      deckEl.addEventListener('click', () => stepDeck(1));
+      document.getElementById('deck-prev')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepDeck(-1);
+      });
+      document.getElementById('deck-next')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepDeck(1);
+      });
+
+      renderDeck();
+    }
+
+    /* 3. Manifiesto Tricolor Interactivo (Blanco · Rojo · Negro) */
+    const tricolorStage = document.getElementById('tricolor-stage');
+    if (tricolorStage) {
+      const panels = Array.from(tricolorStage.querySelectorAll('.tricolor-panel'));
+      const activatePanel = (panel) => {
+        panels.forEach((p) => p.classList.toggle('is-expanded', p === panel));
+      };
+      panels.forEach((panel) => {
+        panel.addEventListener('mouseenter', () => {
+          if (window.matchMedia('(hover: hover)').matches) activatePanel(panel);
+        });
+        panel.addEventListener('click', () => activatePanel(panel));
+        panel.addEventListener('focus', () => activatePanel(panel));
+      });
+    }
+
+    /* 4. Acto 3 · Película cronológica del 30 de junio con audio real */
     const tabsEl = document.getElementById('hour-tabs');
     const viewportEl = document.getElementById('moment-viewport');
+    const bgHourEl = document.getElementById('cinema-bg-hour');
+    const railFillEl = document.getElementById('cinema-rail-fill');
     if (tabsEl && viewportEl && Array.isArray(DATA.HOME_MOMENTS)) {
-      let currentIdx = 1; // Empieza en La Arrancada (07:40 h)
+      let currentIdx = 2; // Empieza en La Arrancada (07:40 h)
 
       function renderMoment() {
+        const total = DATA.HOME_MOMENTS.length;
         tabsEl.innerHTML = DATA.HOME_MOMENTS.map(
           (m, i) => `
-            <button type="button" class="hour-tab ${i === currentIdx ? 'is-active' : ''}" data-m-idx="${i}">
-              <span>${escapeHtml(m.time)}</span> ${escapeHtml(m.title.split(' ').slice(0, 2).join(' '))}
+            <button type="button" class="cinema-stop ${i === currentIdx ? 'is-active' : ''}" data-m-idx="${i}" role="tab" aria-selected="${i === currentIdx ? 'true' : 'false'}">
+              <span class="cinema-stop-dot" aria-hidden="true"></span>
+              <strong>${escapeHtml(m.shortTime || m.time)}</strong>
+              <span>${escapeHtml(m.label || m.title.split(' ')[0])}</span>
             </button>
           `
         ).join('');
 
         const m = DATA.HOME_MOMENTS[currentIdx];
+        if (bgHourEl) bgHourEl.textContent = m.shortTime || m.time;
+        if (railFillEl) {
+          const pct = total > 1 ? (currentIdx / (total - 1)) * 100 : 0;
+          railFillEl.style.width = `${pct}%`;
+        }
+
+        const isPlayingThis = homePlayingUrl && m.audio === homePlayingUrl;
         viewportEl.innerHTML = `
-          <div class="moment-media">
+          <div class="cinema-media-frame">
             <img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.title)}" />
+            <span class="cinema-place-pill">${escapeHtml(m.place)}</span>
           </div>
-          <div class="moment-copy">
-            <div>
-              <div class="moment-time-giant">${escapeHtml(m.time)}</div>
-              <h3>${escapeHtml(m.title)}</h3>
-              <p>${escapeHtml(m.description)}</p>
-            </div>
-            <div>
-              <div class="moment-meta-pills" style="margin-bottom:1.35rem;">
-                <span class="moment-pill">${escapeHtml(m.place)}</span>
-                <span class="moment-pill">${escapeHtml(m.music)}</span>
-              </div>
-              <a href="${escapeHtml(m.link)}" class="btn btn--red btn--sm magnetic">${escapeHtml(m.cta)}</a>
+          <div class="cinema-copy-col">
+            <div class="cinema-time-tag">${escapeHtml(m.time)}</div>
+            <h3>${escapeHtml(m.title)}</h3>
+            <p>${escapeHtml(m.description)}</p>
+            <div class="cinema-music-line">Música en este instante: <strong>${escapeHtml(m.music)}</strong></div>
+            <div class="cinema-actions">
+              ${
+                m.audio
+                  ? `<button type="button" class="moment-audio-btn magnetic ${isPlayingThis ? 'is-playing' : ''}" id="moment-play-btn" data-audio="${escapeHtml(m.audio)}">
+                       <span aria-hidden="true">${isPlayingThis ? '❚❚' : '▶'}</span> ${isPlayingThis ? 'Pausar marcha' : 'Escuchar esta marcha'}
+                     </button>`
+                  : ''
+              }
+              <a href="${escapeHtml(m.link)}" class="btn btn--outline-dark btn--sm magnetic">${escapeHtml(m.cta)}</a>
             </div>
           </div>
         `;
@@ -181,26 +444,130 @@
         renderMoment();
       });
 
+      viewportEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('#moment-play-btn');
+        if (!btn) return;
+        toggleHomeAudio(btn.dataset.audio);
+      });
+
+      document.getElementById('moment-prev')?.addEventListener('click', () => {
+        currentIdx = (currentIdx - 1 + DATA.HOME_MOMENTS.length) % DATA.HOME_MOMENTS.length;
+        renderMoment();
+      });
+
+      document.getElementById('moment-next')?.addEventListener('click', () => {
+        currentIdx = (currentIdx + 1) % DATA.HOME_MOMENTS.length;
+        renderMoment();
+      });
+
       renderMoment();
     }
 
-    // Adelanto visual de 4 Cantineras recientes con foto
+    /* 5. Acto 4 · Índice Editorial Vivo de los 7 Espacios */
+    const chaptersList = document.getElementById('chapters-list');
+    const previewCard = document.getElementById('chapters-preview-card');
+    const previewImg = document.getElementById('chapters-preview-img');
+    const previewTag = document.getElementById('chapters-preview-tag');
+    const previewDesc = document.getElementById('chapters-preview-desc');
+    if (chaptersList && previewCard && previewImg) {
+      const rows = Array.from(chaptersList.querySelectorAll('.chapter-row'));
+      let switchTimer = null;
+
+      const showChapter = (row) => {
+        rows.forEach((r) => r.classList.toggle('is-active', r === row));
+        const img = row.dataset.chImg;
+        const pos = row.dataset.chPos || 'center center';
+        const tag = row.dataset.chTag || '';
+        const desc = row.dataset.chDesc || '';
+
+        if (previewTag) previewTag.textContent = tag;
+        if (previewDesc) previewDesc.textContent = desc;
+
+        if (img && previewImg.getAttribute('src') !== img) {
+          previewCard.classList.add('is-switching');
+          clearTimeout(switchTimer);
+          switchTimer = setTimeout(() => {
+            previewImg.src = img;
+            previewImg.style.objectPosition = pos;
+            previewCard.classList.remove('is-switching');
+          }, 140);
+        }
+      };
+
+      rows.forEach((row) => {
+        row.addEventListener('mouseenter', () => showChapter(row));
+        row.addEventListener('focus', () => showChapter(row));
+      });
+    }
+
+    /* 6. Acto 5 · Buscador Instantáneo en Vivo + Pasarela de 6 Cantineras 2026 */
+    const form = document.getElementById('cinema-search-form');
+    const input = document.getElementById('cinema-search-input');
+    const liveBox = document.getElementById('spotlight-live-results');
+
+    function renderLiveMatches(raw) {
+      if (!liveBox) return;
+      const q = normalizeText(raw);
+      if (!q) {
+        const quick = ['Bidasoa', 'Tamborrada', 'Caballería', '2026', '2016'];
+        liveBox.innerHTML = quick
+          .map(
+            (term) =>
+              `<a href="cantineras.html?q=${encodeURIComponent(term)}" class="live-result-chip"><span>Sugerencia</span> ${escapeHtml(term)}</a>`
+          )
+          .join('');
+        return;
+      }
+
+      const hits = DATA.CANTINERAS.filter((c) =>
+        normalizeText(`${c.name} ${c.company} ${c.year}`).includes(q)
+      ).slice(0, 5);
+
+      if (!hits.length) {
+        liveBox.innerHTML = `<span class="live-result-chip" style="opacity:0.75;">Sin coincidencias directas · Pulsa «Abrir archivo» para explorar los 221 registros</span>`;
+        return;
+      }
+
+      liveBox.innerHTML = hits
+        .map(
+          (c) => `
+            <a href="cantineras.html?q=${encodeURIComponent(c.name)}" class="live-result-chip">
+              <span>${escapeHtml(c.company)} · ${c.year}</span> ${escapeHtml(c.name)}
+            </a>
+          `
+        )
+        .join('');
+    }
+
+    if (input) {
+      input.addEventListener('input', () => renderLiveMatches(input.value));
+      renderLiveMatches('');
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input?.value.trim() || '';
+      window.location.href = q ? `cantineras.html?q=${encodeURIComponent(q)}` : 'cantineras.html';
+    });
+
     const previewGrid = document.getElementById('home-cantineras-grid');
     if (previewGrid) {
       const picks = [
         DATA.CANTINERAS.find((c) => c.year === 2026 && c.company === 'Tamborrada'),
         DATA.CANTINERAS.find((c) => c.year === 2026 && c.company === 'Escolta de Caballería'),
         DATA.CANTINERAS.find((c) => c.year === 2026 && c.company === 'Bidasoa'),
-        DATA.CANTINERAS.find((c) => c.year === 2026 && c.company === 'Real Unión')
+        DATA.CANTINERAS.find((c) => c.year === 2026 && c.company === 'Batería de Artillería'),
+        DATA.CANTINERAS.find((c) => c.year === 2026 && c.company === 'Real Unión'),
+        DATA.CANTINERAS.find((c) => c.year === 2026 && c.company === 'Anaka')
       ].filter(Boolean);
 
       previewGrid.innerHTML = picks
         .map((c) => {
           const album = getCantineraAlbum(c);
           return `
-            <a href="cantineras.html?q=${encodeURIComponent(c.name)}" class="hc-card" data-cursor="VER">
+            <a href="cantineras.html?q=${encodeURIComponent(c.name)}" class="spot-card" data-cursor="ÁLBUM">
               <img src="${escapeHtml(album.photos[0].src)}" alt="${escapeHtml(c.name)} — ${escapeHtml(c.company)} ${c.year}" loading="lazy" />
-              <div class="hc-card-info">
+              <div class="spot-card-info">
                 <span>${escapeHtml(c.company)} · ${c.year}</span>
                 <h3>${escapeHtml(c.name)}</h3>
               </div>
