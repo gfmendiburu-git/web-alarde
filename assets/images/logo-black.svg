@@ -16,13 +16,6 @@
       <stop offset="100%" stop-color="#ff6b81" stop-opacity="0.12" />
     </linearGradient>
 
-    <!-- Banda / faja carmesí de la Cantinera -->
-    <linearGradient id="fajaGrad" x1="392" y1="355" x2="195" y2="682" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f21d3c" />
-      <stop offset="55%" stop-color="#d90429" />
-      <stop offset="100%" stop-color="#870017" />
-    </linearGradient>
-
     <!-- Seda porcelana / obsidiana de la silueta principal -->
     <linearGradient id="bodySilk" x1="220" y1="95" x2="340" y2="725" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#25252c" />
@@ -150,31 +143,7 @@
       />
     </g>
 
-    <!-- 3. BANDA / FAJA ROJA SAN MARCIAL (cinta de seda carmesí encajada con aire limpio) -->
-    <g id="banda-roja">
-      <path
-        d="M 384.5 352
-           C 372.5 408, 342.5 466, 294.5 524
-           C 258.5 567, 222.0 607, 195.5 660
-           C 191.0 669, 189.0 676, 191.5 681
-           C 202.0 660, 232.0 622, 276.0 574
-           C 324.0 521, 367.5 466, 385.0 407
-           C 389.5 390, 390.0 370, 384.5 352 Z"
-        fill="url(#fajaGrad)"
-      />
-      <!-- Destello fino sobre la faja carmesí -->
-      <path
-        d="M 379 376
-           C 366 426, 336 480, 288 536
-           C 254 576, 224 612, 202 652"
-        stroke="#ff758f"
-        stroke-opacity="0.42"
-        stroke-width="1.9"
-        stroke-linecap="round"
-      />
-    </g>
-
-    <!-- 4. VUELO ESCULTÓRICO INFERIOR (falda / manto) -->
+    <!-- 3. VUELO ESCULTÓRICO INFERIOR (falda / manto) -->
     <g id="falda-vuelo">
       <path
         d="M 398.7 380.1
