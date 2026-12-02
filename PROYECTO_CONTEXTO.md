@@ -25,7 +25,7 @@ Sitio web multipágina dedicado exclusivamente al **Alarde Tradicional de San Ma
 Orden oficial de navegación en el dock flotante y menú Índice:
 
 1. **`index.html` — Portada editorial radical en 5 actos:**
-   - **Acto 1 (Póster monumental):** tipografía escultórica *Fraunces*, reproductor real de *La Arrancada* con mini ecualizador vivo en Canvas, cronómetro en directo con segundos hasta la Alborada y **baraja fotográfica 3D interactiva** (4 escenas que actualizan también la atmósfera del fondo).
+   - **Acto 1 (Póster monumental):** tipografía escultórica *Fraunces*, cronómetro en directo con segundos hasta la Alborada y **baraja fotográfica 3D interactiva** (4 escenas que actualizan también la atmósfera del fondo).
    - **Acto 2 (Manifiesto en tres colores):** tres monolitos arquitectónicos expandibles (**Blanco · Rojo · Negro**) con fotografía y lectura histórica.
    - **Acto 3 (El 30 de junio, escena a escena):** película interactiva sobre fondo obsidiana con hora gigante de agua, raíl de progreso, reproducción directa de la marcha real MP3 de cada momento y libro mayor tipográfico (`1522`, `~8.000`, `22 / 19`, `12 MP3`).
    - **Acto 4 (Índice editorial vivo):** listado tipográfico en blanco porcelana de los 7 apartados conectado a un marco fotográfico fijo con cambio en directo.

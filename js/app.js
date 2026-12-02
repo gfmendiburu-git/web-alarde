@@ -139,22 +139,13 @@
      PORTADA (index.html) — 5 Actos Interactivos
      ------------------------------------------------------------------------ */
   function initHome() {
-    /* 1. Motor de audio real ligero para Portada (Hero + Escenas del 30 de junio) */
+    /* 1. Motor de audio real ligero para las escenas del 30 de junio en Portada */
     let homeCtx = null;
-    let homeAnalyser = null;
     let homeSource = null;
     let homeFallbackAudio = null;
     let homePlayingUrl = null;
     let homeLoadingToken = 0;
     const homeBufferCache = new Map();
-
-    const heroAudioBtn = document.getElementById('hero-audio-btn');
-    const heroAudioIcon = document.getElementById('hero-audio-icon');
-    const heroAudioLabel = document.getElementById('hero-audio-label');
-    const heroAudioSub = document.getElementById('hero-audio-sub');
-    const eqCanvas = document.getElementById('hero-eq-canvas');
-    const eqCtx = eqCanvas ? eqCanvas.getContext('2d') : null;
-    let eqData = null;
 
     function stopHomeAudio() {
       homeLoadingToken += 1;
@@ -178,25 +169,6 @@
     }
 
     function syncHomeAudioUI() {
-      const isHeroArrancada = homePlayingUrl === 'assets/audio/arrancada.mp3';
-      if (heroAudioBtn) {
-        heroAudioBtn.classList.toggle('is-playing', Boolean(homePlayingUrl));
-        heroAudioBtn.setAttribute('aria-pressed', homePlayingUrl ? 'true' : 'false');
-      }
-      if (heroAudioIcon) heroAudioIcon.textContent = homePlayingUrl ? '❚❚' : '▶';
-      if (heroAudioLabel) {
-        if (!homePlayingUrl) {
-          heroAudioLabel.textContent = 'Escuchar La Arrancada';
-        } else if (isHeroArrancada) {
-          heroAudioLabel.textContent = 'Sonando · La Arrancada';
-        } else {
-          heroAudioLabel.textContent = 'Sonando en portada';
-        }
-      }
-      if (heroAudioSub) {
-        heroAudioSub.textContent = homePlayingUrl ? 'Pulsa para pausar · Audio real' : 'Audio real · 30 de junio';
-      }
-
       const momentBtn = document.getElementById('moment-play-btn');
       if (momentBtn) {
         const active = homePlayingUrl && momentBtn.dataset.audio === homePlayingUrl;
@@ -220,14 +192,7 @@
 
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!homeCtx) {
-          homeCtx = new AudioCtx();
-          homeAnalyser = homeCtx.createAnalyser();
-          homeAnalyser.fftSize = 64;
-          homeAnalyser.smoothingTimeConstant = 0.78;
-          homeAnalyser.connect(homeCtx.destination);
-          eqData = new Uint8Array(homeAnalyser.frequencyBinCount);
-        }
+        if (!homeCtx) homeCtx = new AudioCtx();
         if (homeCtx.state === 'suspended') await homeCtx.resume();
 
         let buffer = homeBufferCache.get(url);
@@ -242,7 +207,7 @@
 
         const src = homeCtx.createBufferSource();
         src.buffer = buffer;
-        src.connect(homeAnalyser);
+        src.connect(homeCtx.destination);
         src.onended = () => {
           if (homeSource === src) {
             homeSource = null;
@@ -272,56 +237,6 @@
           syncHomeAudioUI();
         }
       }
-    }
-
-    heroAudioBtn?.addEventListener('click', () => {
-      if (homePlayingUrl) {
-        stopHomeAudio();
-      } else {
-        toggleHomeAudio('assets/audio/arrancada.mp3');
-      }
-    });
-
-    // Mini ecualizador vivo del Hero
-    if (eqCtx && eqCanvas) {
-      let phase = 0;
-      const drawEq = () => {
-        const w = eqCanvas.width;
-        const h = eqCanvas.height;
-        eqCtx.clearRect(0, 0, w, h);
-        const bars = 7;
-        const gap = 3;
-        const bw = (w - gap * (bars - 1)) / bars;
-
-        if (homeAnalyser && eqData && homePlayingUrl && homeSource) {
-          homeAnalyser.getByteFrequencyData(eqData);
-        }
-        phase += 0.14;
-
-        for (let i = 0; i < bars; i++) {
-          let level = 0.16;
-          if (homePlayingUrl) {
-            if (homeSource && eqData) {
-              level = Math.max(0.22, (eqData[i + 1] || 0) / 255);
-            } else {
-              level = 0.3 + Math.abs(Math.sin(phase + i * 0.7)) * 0.65;
-            }
-          }
-          const bh = Math.max(3, Math.round(level * h));
-          const x = i * (bw + gap);
-          const y = (h - bh) / 2;
-          eqCtx.fillStyle = homePlayingUrl ? '#ff475e' : 'rgba(255,255,255,0.42)';
-          eqCtx.beginPath();
-          if (typeof eqCtx.roundRect === 'function') {
-            eqCtx.roundRect(x, y, bw, bh, 2);
-          } else {
-            eqCtx.rect(x, y, bw, bh);
-          }
-          eqCtx.fill();
-        }
-        requestAnimationFrame(drawEq);
-      };
-      requestAnimationFrame(drawEq);
     }
 
     /* 2. Baraja Fotográfica 3D Interactiva del Hero */
