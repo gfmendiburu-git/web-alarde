@@ -3755,3 +3755,351 @@ body.surface-light .page-hero p {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   MÓDULOS EDITORIALES ENRIQUECIDOS (ALARDE TRADICIONAL DE IRUN)
+   Tarjetas orgánicas, cifras, Junta/Mandos, Generales, Ayudantes y Revista
+   ========================================================================== */
+
+.lore-section {
+  margin-top: 3.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--hair-light-2);
+}
+
+body:not(.surface-light) .lore-section {
+  border-top-color: var(--hair-dark);
+}
+
+.lore-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.lore-head h2 {
+  font-family: var(--f-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  margin: 0;
+}
+
+.lore-head h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--red);
+}
+
+.lore-head p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.95rem;
+  color: var(--muted-dark);
+}
+
+body:not(.surface-light) .lore-head p {
+  color: var(--muted-light);
+}
+
+.lore-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+}
+
+.lore-card {
+  grid-column: span 6;
+  padding: 1.85rem;
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.lore-card--third {
+  grid-column: span 4;
+}
+
+.lore-card--full {
+  grid-column: span 12;
+}
+
+.lore-card--dark {
+  background: radial-gradient(circle at 85% 15%, rgba(217, 4, 41, 0.2), transparent 55%), var(--black);
+  color: var(--white);
+  border-color: var(--hair-dark-2);
+  box-shadow: var(--shadow-dark);
+}
+
+.lore-card--crimson {
+  background: linear-gradient(145deg, #d90429 0%, #9b001c 100%);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 54px rgba(217, 4, 41, 0.26);
+}
+
+body:not(.surface-light) .lore-card:not(.lore-card--crimson) {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--white);
+  border-color: var(--hair-dark);
+  box-shadow: none;
+}
+
+.lore-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.lore-card--dark .lore-tag {
+  color: #ff6b7f;
+}
+
+.lore-card--crimson .lore-tag {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.lore-card h3 {
+  font-family: var(--f-display);
+  font-size: clamp(1.22rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.lore-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--muted-dark);
+}
+
+.lore-card--dark p,
+body:not(.surface-light) .lore-card p {
+  color: var(--muted-light);
+}
+
+.lore-card--crimson p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.lore-list {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.lore-list li {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.lore-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.lore-card--crimson .lore-list li::before {
+  background: var(--white);
+}
+
+/* Banda de cifras del Alarde Tradicional (Portada) */
+.stat-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.stat-pill {
+  padding: 1.35rem 1.45rem;
+  border-radius: var(--r-md);
+  background: var(--white);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+}
+
+.stat-pill strong {
+  display: block;
+  font-family: var(--f-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--black);
+}
+
+.stat-pill strong em {
+  font-style: normal;
+  color: var(--red);
+}
+
+.stat-pill span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--muted-dark);
+}
+
+/* Línea de Generales del Alarde Tradicional */
+.generals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.general-chip {
+  padding: 1rem 1.15rem;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hair-dark);
+}
+
+.general-chip span {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff6b7f;
+  font-weight: 600;
+}
+
+.general-chip strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--f-display);
+  font-size: 1rem;
+  color: var(--white);
+}
+
+/* Rejilla de los 4 Ayudantes del General */
+.aides-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.aide-chip {
+  padding: 1.25rem;
+  border-radius: var(--r-md);
+  background: var(--paper);
+  border: 1px solid var(--hair-light-2);
+}
+
+.aide-chip span {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.35rem;
+}
+
+.aide-chip h4 {
+  font-family: var(--f-display);
+  font-size: 1.08rem;
+  margin: 0 0 0.4rem;
+  color: var(--black);
+}
+
+.aide-chip p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted-dark);
+}
+
+/* Horario oficial de la Revista de Armas (29 de junio) */
+.revista-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.revista-item {
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  border: 1px solid var(--hair-light-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.revista-item time {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--red);
+}
+
+.revista-item strong {
+  font-family: var(--f-display);
+  font-size: 0.98rem;
+  color: var(--black);
+}
+
+.revista-item span {
+  font-size: 0.8rem;
+  color: var(--muted-dark);
+}
+
+/* Nota de autoría/origen en las filas de música */
+.t-origin {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: #ff8090;
+  line-height: 1.45;
+}
+
+@media (max-width: 1080px) {
+  .lore-card,
+  .lore-card--third {
+    grid-column: span 6;
+  }
+
+  .stat-ribbon,
+  .generals-grid,
+  .aides-grid,
+  .revista-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .lore-card,
+  .lore-card--third,
+  .lore-card--full {
+    grid-column: span 12;
+  }
+
+  .stat-ribbon,
+  .generals-grid,
+  .aides-grid,
+  .revista-grid {
+    grid-template-columns: 1fr;
+  }
+}

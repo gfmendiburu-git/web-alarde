@@ -3,10 +3,11 @@
 Este documento sirve como guía de continuidad para retomar el desarrollo en una nueva conversación o entorno local sin perder ninguna decisión de diseño ni funcionalidad.
 
 ## 1. Visión General
-Sitio web multipágina dedicado a las fiestas de Irun y el **Alarde de San Marcial (30 de junio)**, desarrollado en **HTML5, CSS3 moderno y JavaScript Vanilla** (sin frameworks ni pasos de compilación).
+Sitio web multipágina dedicado exclusivamente al **Alarde Tradicional de San Marcial de Irun (30 de junio)** —el Alarde histórico organizado por la Junta de Mandos y la Junta del Alarde—, desarrollado en **HTML5, CSS3 moderno y JavaScript Vanilla** (sin frameworks ni pasos de compilación).
 
 - **Repositorio GitHub:** `https://github.com/gfmendiburu-git/web-alarde` (rama `main`)
 - **Colores oficiales obligatorios:** **Blanco porcelana** (`#FFFFFF` / `#F5F4F0`), **Rojo San Marcial** (`#D90429` / `#A3001C`) y **Negro obsidiana** (`#09090B`).
+- **Identidad visual:** logotipo vectorial propio sin marco (`assets/images/logo-white.svg` y `assets/images/logo-black.svg`, `500×760`, Cantinera con txapela carmesí aterciopelada y abanico calado).
 
 ---
 
@@ -24,31 +25,33 @@ Sitio web multipágina dedicado a las fiestas de Irun y el **Alarde de San Marci
 Orden oficial de navegación en el dock flotante y menú Índice:
 
 1. **`index.html` — Portada cinematográfica:**
-   - Hero a pantalla completa con foto de descargas en San Juan + shader WebGL fluido + cuenta atrás al 30 de junio + barra de mando integrada (buscador directo de Cantineras, acceso a Fotografías y Música).
-   - Escenario interactivo **«El 30 de junio, hora a hora»** (`04:00`, `07:40`, `08:15`, `12:00`, `21:00`).
+   - Hero a pantalla completa con foto de descargas en San Juan + shader WebGL fluido + cuenta atrás al 30 de junio + barra de mando integrada (buscador directo de Cantineras, acceso a Fotografías y Música) + cinta de cifras clave (`1522`, `~8.000`, `22·19`, `12 MP3`).
+   - Escenario interactivo **«El 30 de junio, hora a hora»** (`04:00`, `06:00`, `07:40`, `08:15`, `11:45`, `21:00`).
    - Mosaico editorial asimétrico de los 7 apartados.
    - Adelanto visual de Cantineras 2026 con foto.
-2. **`historia.html` — Historia:** Dial temporal interactivo (`1522` a `2022–Hoy`) + bloque de la Ermita del Monte Aldabe.
-3. **`composicion.html` — Composición:** Explorador interactivo de las 22 unidades en orden oficial + simulador SVG animado de indumentaria **Mañana (pañuelo en el bolsillo) vs. Tarde (pañuelo al cuello)**.
-4. **`musica.html` — La Música:** Estudio sonoro Web Audio API con `AnalyserNode` real dibujando un **anillo radial pulsante** en Canvas 60fps conectado a las **12 marchas reales en MP3** (`assets/audio/`) del 30 de junio (incluyendo Himno de San Marcial por la Banda y Marcha de San Marcial por las Compañías).
-5. **`recorrido.html` — El Recorrido:** Mapa topográfico oscuro con curvas orgánicas, trazado animado (`stroke-dashoffset`), selector Mañana / Monte San Marcial / Tarde y modo **«Reproducir recorrido» automático**.
-6. **`fotografias.html` — Fotografías (colocada justo después de Recorrido):** Mosaico editorial asimétrico con filtros por categoría (*Desfile y Calles, Cantineras, Monte San Marcial, Música y Detalles*), Lightbox a pantalla completa y subida de fotos.
+2. **`historia.html` — Historia:** Dial temporal interactivo de **8 hitos** (`1522`, `1804`, `1881`, `1919`, `1942–72`, **`1976`**, **`1996–98`** incluyendo el conflicto de 1996, el recorrido alternativo de 1997 desde Dunboa a las 08:15 h y la autogestión de 1998, y `2022–Hoy`), bloque de pilares del Alarde Tradicional (Junta de Mandos, Junta del Alarde y Ordenanzas 2016, Alardealdia, Antorcheras de Pagoki), bloque sobre Santa María del Juncal / Bandera / Remington, cronología de los **Generales del Alarde Tradicional** (`1982–2026`) y Ermita del Monte Aldabe.
+3. **`composicion.html` — Composición:** Explorador interactivo de las **22 unidades** en orden oficial (con efectivos, lugar de Revista de Armas y uniforme), los **4 Ayudantes del General**, claves de formación/Remington/Hacheros y simulador SVG animado de indumentaria **Mañana (pañuelo en el bolsillo) vs. Tarde (pañuelo al cuello)**.
+4. **`musica.html` — La Música:** Estudio sonoro Web Audio API con `AnalyserNode` real (`decodeAudioData`) dibujando un **anillo radial pulsante** en Canvas 60fps conectado a las **12 marchas reales en MP3** (`assets/audio/`, sin pads ni selector de velocidad), con origen histórico documentado (Oudrid, Figuerido, Apolinar Rodríguez, Julio Esteban Tife & Dionisio Zabala, Antonio Aranburu, Ángel Briz Lazcoz) y diferenciación entre **Himno de San Marcial** (Banda) y **Marcha de San Marcial** (Compañías).
+5. **`recorrido.html` — El Recorrido:** Mapa topográfico oscuro con curvas orgánicas, trazado animado (`stroke-dashoffset`), selector Mañana / Monte San Marcial (`11:45 h` Renovación del Voto) / Tarde, modo **«Reproducir recorrido» automático**, bloque de **Ensayos, Presentación de Cantineras y Antorcheras** y horario completo de las **16 Revistas de Armas** del 29 de junio (`16:00` a `20:45 h`).
+6. **`fotografias.html` — Fotografías (colocada justo después de Recorrido):** Mosaico editorial asimétrico con filtros por categoría (*Desfile y Calles, Cantineras, Monte San Marcial, Música y Detalles*), guía de los encuadres eternos del 30 de junio, Lightbox a pantalla completa y subida de fotos.
 7. **`cantineras.html` — Las Cantineras (Apartado Muy Especial):**
-   - Buscador instantáneo (`Ctrl+K` / `/`) por nombre/apellidos (sin distinguir tildes), año y compañía (19 compañías con cantinera), sincronizado con parámetros de URL (`?q=&year=&company=`).
+   - Buscador instantáneo (`Ctrl+K` / `/`) por nombre/apellidos (sin distinguir tildes), año y compañía (19 compañías con cantinera), sincronizado con parámetros de URL (`?q=&year=&company=`), con **221 registros reales verificados** (ediciones completas 2026–2022, 2018–2015, 2003, 2001, más 2019 y pioneras 1901–1954).
    - **Cada tarjeta tiene foto principal** y contador de fotos del álbum.
    - Al abrir cualquier cantinera, el modal muestra su **álbum fotográfico interactivo** (visor grande, flechas, miniaturas y botón `+ Añadir foto`) + ficha conmemorativa + filtro por año/compañía.
+   - Bloque editorial sobre la figura de la Cantinera (requisitos, traje pieza a pieza, excepciones a la amazona de Caballería 1901 y Artillería 1959, y ofrenda de los 13 huevos en las Siervas de Jesús).
    - Incluye avisos automáticos para años sin Alarde (`2020–2021`, `1937–1938`, `1915–1918`, `1898`) y exportación a JSON.
-8. **`sobre-mi.html` — Sobre mí:** Tarjeta de perfil personal y manifiesto del autor (pendiente de personalizar con el nombre real y texto del propietario).
+8. **`sobre-mi.html` — Sobre mí:** Tarjeta de perfil personal y manifiesto del autor centrado en el Alarde Tradicional de San Marcial de Irun (pendiente de personalizar con el nombre real y texto del propietario).
 
 ---
 
 ## 4. Archivos Clave
-- `css/styles.css` — Sistema de diseño completo.
-- `js/data.js` — Datos base (`HOME_MOMENTS`, `GALLERY_PHOTOS`, `HISTORY_ERAS`, `UNITS`, `MARCHES`, `ROUTES`, `SUSPENDED_YEARS` y 145 registros reales de `CANTINERAS`).
+- `css/styles.css` — Sistema de diseño completo incluyendo módulos editoriales (`.lore-section`, `.stat-ribbon`, `.generals-grid`, `.aides-grid`, `.revista-grid`).
+- `js/data.js` — Datos verificados del Alarde Tradicional de Irun (`HOME_MOMENTS`, `GALLERY_PHOTOS`, `HISTORY_ERAS`, `GENERALES_TRADICIONAL`, `UNITS`, `REVISTA_DE_ARMAS`, `MARCHES`, `ROUTES`, `SUSPENDED_YEARS` y 221 registros reales de `CANTINERAS`).
 - `js/webgl-bg.js` — Shader WebGL GLSL fluido en tiempo real.
 - `js/fx.js` — Cursor magnético, 3D tilt, spotlight y menú fullscreen.
-- `js/app.js` — Toda la lógica interactiva por página (`data-page`), álbumes por cantinera y persistencia temporal en `localStorage`.
-- `assets/images/` — 9 fotografías editoriales base generadas para la web.
+- `js/app.js` — Toda la lógica interactiva por página (`data-page`), reproductor MP3 con `AnalyserNode`, álbumes por cantinera y persistencia temporal en `localStorage`.
+- `assets/images/` — 9 fotografías editoriales base + logotipos `logo-white.svg` y `logo-black.svg`.
+- `assets/audio/` — 12 marchas reales en MP3 del Alarde de San Marcial de Irun.
 
 ---
 

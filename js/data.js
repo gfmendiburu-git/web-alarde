@@ -1,5 +1,7 @@
 /* ==========================================================================
-   EL ALARDE DE SAN MARCIAL DE IRUN — BASE DE DATOS EDITORIAL Y ARCHIVO
+   EL ALARDE TRADICIONAL DE SAN MARCIAL DE IRUN — BASE DE DATOS EDITORIAL
+   Datos verificados sobre el Alarde Tradicional de Irun (Junta de Mandos y
+   Junta del Alarde de San Marcial) · 1522–2026
    ========================================================================== */
 
 window.ALARDE_DATA = {
@@ -12,53 +14,64 @@ window.ALARDE_DATA = {
       time: '04:00 h',
       title: 'La Alborada rompe el silencio',
       place: 'Barrios de Irun',
-      music: 'Toque de Alborada',
+      music: 'La Alborada',
       image: 'assets/images/musica-instrumentos.jpg',
-      description: 'Cuando la ciudad todavía duerme, las trompetas y el tambor recorren los barrios desde 1942 anunciando que ha llegado el 30 de junio.',
+      description: 'Cuando la ciudad todavía duerme, las trompetas y el tambor recorren los barrios desde 1942–1943 —cuando Julio Esteban Tife y Dionisio Zabala la improvisaron por primera vez— anunciando que ya es San Marcial.',
       link: 'musica.html',
-      cta: 'Escuchar en el Estudio Musical →'
+      cta: 'Escuchar La Alborada real →'
+    },
+    {
+      id: 'dianas',
+      time: '06:00 h',
+      title: 'Las dos Dianas al alba',
+      place: 'Plaza de San Juan Harria',
+      music: 'Diana de Villarrobledo · Diana de la Tamborrada',
+      image: 'assets/images/hero-alarde.jpg',
+      description: 'El despertar solemne y vibrante de Irun: primero la Banda de Música del Alarde interpreta la Diana de Villarrobledo y, acto seguido, responde la Tamborrada con su propia Diana.',
+      link: 'musica.html',
+      cta: 'Escuchar ambas Dianas →'
     },
     {
       id: 'arrancada',
       time: '07:40 h',
       title: 'La Arrancada en la Cuesta',
       place: 'Plaza Urdanibia → Cuesta de San Marcial',
-      music: 'Marcha de la Arrancada',
+      music: 'La Arrancada',
       image: 'assets/images/arrancada-irun.jpg',
-      description: 'El instante más sobrecogedor del año: redobles cerrados, txilibitos y paso ligero subiendo la cuesta entre balcones abarrotados de blanco y rojo.',
+      description: 'Tras la llamada del Cornetín de Órdenes del Comandante, las compañías del Alarde Tradicional ascienden a paso ligero la Cuesta de San Marcial entre redobles cerrados, txilibitos y balcones teñidos de blanco y rojo.',
       link: 'recorrido.html',
       cta: 'Seguir el recorrido animado →'
     },
     {
       id: 'descargas',
       time: '08:15 h',
-      title: 'Las Descargas en San Juan',
+      title: 'Revista y Descargas en San Juan',
       place: 'Plaza de San Juan Harria',
-      music: 'Tteiro · Himno · Joló',
+      music: 'Tteiro · Himno de San Marcial · Joló',
       image: 'assets/images/plaza-sanjuan-descarga.jpg',
-      description: 'El General toma el mando, la Compañía Bidasoa incorpora la Bandera de la Ciudad y el cielo se tiñe de humo blanco tras las tres descargas.',
+      description: 'El General asume el mando y pasa revista, el Abanderado de la Compañía Bidasoa incorpora la Bandera de la Ciudad con los honores del Tteiro y el cielo se cubre de humo blanco con las tres descargas y los cañones.',
       link: 'composicion.html',
       cta: 'Explorar las 22 unidades →'
     },
     {
       id: 'monte',
-      time: '12:00 h',
-      title: 'El Voto en el Monte San Marcial',
+      time: '11:45 h',
+      title: 'Renovación del Voto en el Monte',
       place: 'Ermita de San Marcial · Peña de Aldabe',
-      music: 'Salvas y Trikitixas',
+      music: 'Salvas de Bidasoa y Artillería · Romería',
       image: 'assets/images/ermita-san-marcial.jpg',
-      description: 'Sobre la colina de la batalla de 1522, Irun renueva cada año el voto secular de sus antepasados antes de celebrar la tradicional romería.',
+      description: 'En la cima donde las milicias irunesas vencieron en 1522, se forma desde las campas hasta la ermita para la renovación del Voto, ofrenda floral, descargas de honor y la tradicional romería familiar.',
       link: 'historia.html',
-      cta: 'Viajar a la historia desde 1522 →'
+      cta: 'Recorrer la historia desde 1522 →'
     },
     {
       id: 'fagina',
       time: '21:00 h',
-      title: 'Emoción nocturna y Fagina',
+      title: 'Entrega de Bandera y Fagina',
       place: 'Plaza de San Juan · Casco Histórico',
-      music: 'Rataplán · Fagina',
+      music: 'Rataplán · Descarga · Tteiro · Fagina',
       image: 'assets/images/fagina-atardecer.jpg',
-      description: 'Con el pañuelo rojo al cuello y las farolas encendidas, Irun despide el Alarde entre abrazos, devolución de la Bandera y el adiós de la Fagina.',
+      description: 'Con el pañuelo rojo anudado al cuello y tras recorrer el Paseo de Colón y la Avenida de Gipuzkoa al son del Rataplán, Irun despide el 30 de junio devolviendo la Bandera y rompiendo filas con la emocionante Fagina.',
       link: 'fotografias.html',
       cta: 'Abrir galería de Fotografías →'
     }
@@ -77,51 +90,51 @@ window.ALARDE_DATA = {
       place: 'Cuesta de San Marcial',
       time: '07:40 h',
       span: 'wide',
-      caption: 'Tambores y txilibitos avanzando entre el aplauso incesante de los balcones irundarras.'
+      caption: 'A las 07:40 h las tropas ascienden la Cuesta de San Marcial al paso de la Arrancada; incluso la Banda sube en silencio para dejar sonar solo a la Tamborrada.'
     },
     {
       id: 'ph-2',
       src: 'assets/images/cantinera-desfile.jpg',
-      title: 'Saludo con abanico en pleno desfile',
+      title: 'Saludo con abanico en la Calle Mayor',
       category: 'cantineras',
       categoryLabel: 'Cantineras',
-      place: 'Calle Mayor · Irun',
+      place: 'Calle Mayor · Casco Histórico',
       time: '09:45 h',
       span: 'tall',
-      caption: 'Sonrisa, terciopelo negro, boina roja y barrilito recibiendo el cariño de toda la ciudad.'
+      caption: 'Boina roja, terciopelo negro con galones dorados, falda blanca plisada, banda bordada con barrilito y el saludo inconfundible con el abanico semiabierto.'
     },
     {
       id: 'ph-3',
       src: 'assets/images/plaza-sanjuan-descarga.jpg',
-      title: 'Pólvora sobre el Ayuntamiento',
+      title: 'Tres descargas sobre San Juan Harria',
       category: 'desfile',
       categoryLabel: 'Desfile y Calles',
       place: 'Plaza de San Juan Harria',
       time: '08:25 h',
       span: 'wide',
-      caption: 'Las descargas de infantería tras la incorporación de la Bandera de la Ciudad de Irun.'
+      caption: 'Tras incorporar la Bandera de la Ciudad portada por la Compañía Bidasoa, retumban las tres descargas de fusilería Remington y las salvas de la Batería de Artillería.'
     },
     {
       id: 'ph-4',
       src: 'assets/images/cantinera-caballo.jpg',
-      title: 'Cantinera a caballo saludando con fusta',
+      title: 'Cantinera a la amazona saludando con fusta',
       category: 'cantineras',
       categoryLabel: 'Cantineras',
-      place: 'Casco Histórico',
+      place: 'Casco Histórico de Irun',
       time: '08:50 h',
       span: 'tall',
-      caption: 'Elegancia ecuestre en la Escolta de Caballería y la Batería de Artillería.'
+      caption: 'La Escolta de Caballería (con corpiño azul pastel y banda roja desde 1901) y la Batería de Artillería (azul marino a caballo desde 1959) saludan con fusta.'
     },
     {
       id: 'ph-5',
       src: 'assets/images/ermita-san-marcial.jpg',
-      title: 'Amanecer en la Peña de Aldabe',
+      title: 'La Ermita sobre la Peña de Aldabe',
       category: 'monte',
       categoryLabel: 'Monte San Marcial',
-      place: 'Ermita de San Marcial',
-      time: '12:00 h',
+      place: 'Monte San Marcial (Aldabe)',
+      time: '11:45 h',
       span: 'standard',
-      caption: 'La ermita histórica vigilando el valle del Bidasoa en el escenario de la batalla de 1522.'
+      caption: 'Escenario de la victoria del 30 de junio de 1522 donde cada año Irun sube a renovar el Voto y realizar la ofrenda floral mirando sobre el valle del Bidasoa.'
     },
     {
       id: 'ph-6',
@@ -132,7 +145,7 @@ window.ALARDE_DATA = {
       place: 'Ensayos y Alborada',
       time: '04:00 h',
       span: 'standard',
-      caption: 'Los objetos esenciales que guardan la melodía y los colores de la fiesta: blanco, rojo y negro.'
+      caption: 'Los instrumentos esenciales de las quince compañías de infantería —txilibitos, redobles y parches— que hacen vibrar la Marcha de San Marcial todo el día.'
     },
     {
       id: 'ph-7',
@@ -140,10 +153,10 @@ window.ALARDE_DATA = {
       title: 'El abrazo final de la Fagina',
       category: 'desfile',
       categoryLabel: 'Desfile y Calles',
-      place: 'Plaza de San Juan',
+      place: 'Plaza de San Juan Harria',
       time: '21:00 h',
       span: 'wide',
-      caption: 'Caída la noche, con el pañuelo rojo al cuello, Irun canta y celebra el cierre del 30 de junio.'
+      caption: 'Con el pañuelo rojo anudado al cuello y tras la devolución de la Bandera, las compañías desfilan ante el General escuchando la Fagina antes de volver a sus barrios.'
     },
     {
       id: 'ph-8',
@@ -154,109 +167,151 @@ window.ALARDE_DATA = {
       place: 'Homenaje de estudio',
       time: '30 de Junio',
       span: 'tall',
-      caption: 'Detalle de los galones dorados, el delantal bordado, la falda blanca plisada y el barrilito.'
+      caption: 'Cada detalle del traje fijado desde 1919: corpiño de terciopelo negro, festones dorados, delantal bordado, botas altas de lona blanca y guantes blancos.'
     },
     {
       id: 'ph-9',
       src: 'assets/images/hero-alarde.jpg',
-      title: 'Marea de blanco, rojo y negro',
+      title: 'Formación de blanco, rojo y negro',
       category: 'desfile',
       categoryLabel: 'Desfile y Calles',
       place: 'Casco Histórico de Irun',
       time: '09:30 h',
       span: 'standard',
-      caption: 'Las compañías de infantería en formación perfecta llenando las calles empedradas de Irun.'
+      caption: 'Cerca de 8.000 participantes agrupados en 22 unidades y 19 compañías con cantinera llenando las calles empedradas de Irun en orden de Ordenanza.'
     }
   ],
 
   /**
-   * Capítulos interactivos de la Historia del Alarde (1522–Hoy)
+   * Capítulos interactivos de la Historia del Alarde Tradicional de Irun (1522–Hoy)
    */
   HISTORY_ERAS: [
     {
       id: '1522',
       year: '1522',
-      span: '30 de junio de 1522',
+      span: '28 – 30 de junio de 1522',
       title: 'La Batalla de la Peña de Aldabe y las Antorcheras',
-      location: 'Monte Aldabe (San Marcial) y Gazteluzar',
-      summary: 'Apenas 400 milicianos iruneses al mando de Juan Pérez de Azcue y Miguel de Ambulodi, reforzados por las tropas de Beltrán de la Cueva, derrotan al ejército franco-alemán en la madrugada del 30 de junio.',
-      detail: 'El ingenio popular resultó decisivo: guiados por Mosén Pedro de Hirizar, las mujeres y niños de Irun —las célebres Antorcheras— marcharon en silencio por el Camino Real portando más de cuatrocientas hachas encendidas para hacer creer al enemigo que el grueso de la defensa permanecía en el casco urbano, mientras las tropas rodeaban la Peña de Aldabe. En 1523 el alcalde Lope de Irigoyen encabezó la primera conmemoración y el pueblo formuló el Voto perpetuo a San Marcial.',
+      location: 'Peña de Aldabe (San Marcial), Gazteluzar y Camino Real',
+      summary: 'En la madrugada del 30 de junio de 1522, las milicias irunesas al mando de Juan Pérez de Azcue y Miguel de Ambulodi —apoyadas por Beltrán de la Cueva— derrotan a 4.500 mercenarios franco-alemanes y formulan el Voto perpetuo a San Marcial.',
+      detail: 'El 28 de junio de 1522 un ejército de 4.500 mercenarios (labortanos y alemanes) cruzó el Bidasoa tomando la Peña de Aldabe y, el 29, el castillo de Gazteluzar. Los capitanes Juan Pérez de Azcue y Miguel de Ambulodi reunieron a 400 vecinos y acudieron a Donostia en busca del Capitán General Beltrán de la Cueva, quien aportó 1.500 infantes y 150 caballos. En el valle de Saroya de Aguinaga, el señor del caserío Burutaran aconsejó silenciar los cascos y atar las lenguas de los caballos. Mientras tanto, el clérigo Mosén Pedro de Hirizar distribuyó más de 400 «hachas de palo» encendidas entre las mujeres y niños de Irun —las Antorcheras— para que marcharan en silencio por el Camino Real engañando al enemigo mientras las tropas atacaban por sorpresa la Peña de Aldabe. En 1523 el alcalde Lope de Irigoyen encabezó la primera conmemoración y se erigió la ermita del Voto.',
       facts: [
-        { label: 'Capitanes iruneses', value: 'Azcue y Ambulodi' },
-        { label: 'Estratagema', value: '+400 antorchas en el Camino Real' },
-        { label: 'Primer Voto', value: '30 de junio de 1523' }
+        { label: 'Capitanes locales', value: 'Juan Pérez de Azcue y Miguel de Ambulodi' },
+        { label: 'Estratagema', value: '+400 antorchas en silencio por el Camino Real' },
+        { label: 'Primer Voto', value: '30 de junio de 1523 (alcalde Lope de Irigoyen)' }
       ]
     },
     {
       id: '1804',
       year: '1804',
       span: 'Siglos XVI – XIX',
-      title: 'Del alarde foral de armas a la unificación de 1804',
+      title: 'De los alardes forales a la unificación de 1804',
       location: 'Irun-Uranzu y Ermita de San Marcial',
-      summary: 'Durante siglos coexistieron dos actos distintos: la muestra obligatoria de armas del día de San Pedro (29 de junio) y la procesión religiosa del día de San Marcial (30 de junio).',
-      detail: 'De acuerdo con los fueros guipuzcoanos, los pueblos debían pasar revista anual de sus milicias locales. En Irun, aquella obligación militar fue transformándose en un rito de autoafirmación colectiva. En 1804 los cabildos eclesiástico y secular decidieron unificar el alarde y el cumplimiento del Voto en la jornada del 30 de junio, apareciendo ese mismo año las primeras referencias documentales a los gastadores (Hacheros).',
+      summary: 'Durante siglos se celebraron dos actos distintos: el alarde foral obligatorio el día de San Pedro (29 de junio) y la procesión armada del Voto el día de San Marcial (30 de junio).',
+      detail: 'La palabra «alarde» deriva de la raíz «ard-» (revista de tropas). Bajo los fueros de Gipuzkoa, todos los varones de entre 18 y 60 años debían acudir periódicamente con sus armas a las muestras forales, enviándose certificación a la Diputación. Por privilegio tras la victoria de 1522, Irun trasladó su alarde del 24 de junio (San Juan) al 29 de junio (San Pedro), origen directo de la actual Revista de Armas. En 1804, los cabildos eclesiástico y secular unificaron la procesión y el alarde de armas en el 30 de junio; ese mismo año aparecen las primeras referencias a la Escuadra de Hacheros y en la primera mitad del siglo XIX consta ya la presencia de la Banda de Música.',
       facts: [
-        { label: 'Etimología', value: 'Raíz «ard-»: revista de tropas' },
-        { label: 'Hito clave', value: 'Unificación de actos en 1804' },
-        { label: 'Banda de música', value: 'Primera mención en 1844' }
+        { label: 'Milicias forales', value: 'Varones de 18 a 60 años bajo los fueros' },
+        { label: 'Unificación', value: 'Año 1804 (Cabildos secular y eclesiástico)' },
+        { label: 'Primeras unidades', value: 'Hacheros (1804) y Banda de Música (s. XIX)' }
       ]
     },
     {
       id: '1881',
       year: '1881',
-      span: '1880 – 1901',
+      span: '1876 – 1901',
       title: 'Nacimiento del Alarde de San Marcial moderno',
-      location: 'Plaza de San Juan y Ayuntamiento',
-      summary: 'Tras desaparecer la obligatoriedad militar foral, el Alarde renace definitivamente como patrimonio cívico-festivo y recibe su denominación oficial en 1881.',
-      detail: 'En 1881 el Gobierno Civil de Gipuzkoa expide la primera autorización bajo el nombre «Alarde de San Marcial». En 1887 queda documentada en acta municipal la Revista de Armas a las cinco de la tarde del 29 de junio, día de San Pedro. En 1901 Paulina Saura hace historia como la primera cantinera documentada de la Escolta de Caballería.',
+      location: 'Plaza de San Juan Harria y Ayuntamiento',
+      summary: 'Abolidas las obligaciones forales tras la Segunda Guerra Carlista (1872–1876), el Alarde renace como patrimonio popular y adopta su estructura contemporánea.',
+      detail: 'Desde 1880 existen actas y permisos escritos que acreditan ya las figuras esenciales del desfile actual. En 1881 el Gobierno Civil expide la autorización oficial bajo la denominación «Alarde de San Marcial», y según el historiador local Antonio Aranburu, a partir de entonces comienzan a sumarse nuevas marchas a la histórica Marcha de San Marcial. En 1887 queda recogida en acta la Revista de Armas del 29 de junio a las cinco de la tarde. Al menos desde 1901 el Ayuntamiento obsequiaba a cada compañía con una peseta por soldado —o su equivalente en especie— que se entregaba a la cantinera; en 1901 Paulina Saura se convierte en la primera cantinera documentada de la Escolta de Caballería.',
       facts: [
-        { label: 'Nombre oficial', value: 'Autorización civil de 1881' },
-        { label: 'Revista de Armas', value: 'Documentada desde 1887' },
-        { label: 'Pionera', value: 'Paulina Saura · Caballería 1901' }
+        { label: 'Denominación oficial', value: 'Alarde de San Marcial (1881)' },
+        { label: 'Revista de Armas', value: 'Documentada en acta desde 1887' },
+        { label: 'Pionera', value: 'Paulina Saura · Caballería (1901)' }
       ]
     },
     {
       id: '1919',
       year: '1919',
       span: '1915 – 1939',
-      title: 'El renacimiento de 1919 y el traje de Cantinera',
-      location: 'Casco Histórico e Iglesia del Juncal',
-      summary: 'Tras cuatro años de pausa por la Primera Guerra Mundial (1915–1918), Irun impulsa una gran campaña popular para rehabilitar su fiesta más querida.',
-      detail: 'Nace la publicación quincenal «El Alarde» y en 1919 el desfile regresa con la presencia simbólica de representantes de Hendaya en el monte. Ese mismo año el Ayuntamiento sufraga la confección de 17 trajes y botas de cantinera, fijando la estética de terciopelo negro, franela blanca y boina roja. Durante la Guerra Civil (1937–1938) no hubo desfile armado, pero el pueblo volvió a subir en procesión al monte para no romper el Voto.',
+      title: 'Renacimiento de 1919, Tamborrada y Guerra Civil',
+      location: 'Casco Histórico, Monte San Marcial y Hendaya',
+      summary: 'Tras el paréntesis de la Primera Guerra Mundial (1915–1918), Irun rehabilita con fuerza su fiesta: nace la Tamborrada independiente, se fija el traje de Cantinera y el General se separa del cargo de Alcalde.',
+      detail: 'De 1915 a 1918 no hubo desfile armado por respeto a Francia durante la Gran Guerra. Impulsada por la publicación quincenal «El Alarde» (con Francisco Garayalde entre sus promotores), la fiesta regresó en 1919 invitando al Ayuntamiento de Hendaya a la misa del monte. Ese 1919 desfiló por primera vez la Tamborrada separada de la Banda («la de la música») y el Ayuntamiento sufragó 17 trajes y botas de cantinera. En 1921 un incendio destruyó los uniformes de Caballería y Ayudantes, y desde 1924 el General dejó de coincidir con el Alcalde. En 1937 y 1938 no hubo desfile armado por la Guerra Civil, pero el pueblo subió en procesión a las 10:00 h al monte para no romper el Voto. En 1939 se celebró el «Alarde de la Paz» y en 1940 regresó al completo (Lapice perdió su puesto anterior al no poder reunir efectivos en 1939, reflejo del estricto respeto a las Ordenanzas).',
       facts: [
-        { label: 'Paréntesis', value: '1915–1918 y 1937–1938' },
-        { label: 'Uniformidad', value: '17 trajes de cantinera en 1919' },
-        { label: 'Hermandad', value: 'Invitación a Hendaya en 1919' }
+        { label: 'Hitos de 1919', value: 'Tamborrada propia · 17 trajes de cantinera · Hendaya' },
+        { label: 'Cargo de General', value: 'Separado de la Alcaldía desde 1924' },
+        { label: 'Voto inquebrantable', value: 'Mantenido en procesión en 1937 y 1938' }
       ]
     },
     {
       id: '1942',
-      year: '1942–76',
-      span: 'Siglo XX',
-      title: 'La Alborada, los cañones de Lesaka y 1976',
+      year: '1942–72',
+      span: 'Mediados del siglo XX',
+      title: 'La Alborada, Ordenanza de 1944 y Cañones de Lesaka',
       location: 'Barrios de Irun y Plaza San Juan',
-      summary: 'El siglo XX consolida las señas sonoras y visuales del Alarde actual, convirtiéndolo en un símbolo irrenunciable de la vida irundarra.',
-      detail: 'En 1942 Julio Esteban Tife y Dionisio Zabala tocan por primera vez la Alborada de madrugada. En 1944 se reconstruyen los uniformes históricos de Caballería y Ayudantes perdidos en un incendio de 1921. En 1954 la Artillería estrena los dos cañones de Lesaka y en 1959 su cantinera desfila por primera vez a caballo. En 1972 se conmemora el 450.º aniversario, y en 1976 las compañías protagonizan un gesto inolvidable desfilando con las txapelas en la mano y en silencio como muestra de dignidad ciudadana.',
+      summary: 'Tres décadas decisivas que consolidan la música de madrugada, la estética histórica reconstruida y los símbolos más queridos de la Batería de Artillería.',
+      detail: 'En la madrugada de 1942–1943 nació de manera espontánea la tradicional Alborada cuando los toques de trompeta de Julio Esteban Tife fueron acompañados por el redoble de Dionisio Zabala. En 1944 se redactó la primera Ordenanza formal y se reconstruyeron los uniformes históricos de los Ayudantes del General y la Escolta de Caballería perdidos en el incendio de 1921. En 1954 la Batería de Artillería estrenó los dos célebres cañones traídos de Lesaka y en 1959 su cantinera —que hasta 1958 desfilaba sentada en el armón— comenzó a recorrer el Alarde montada a caballo a la amazona. En 1972 Irun celebró el 450.º aniversario de la batalla con retransmisión de Televisión Española.',
       facts: [
-        { label: 'Primera Alborada', value: '30 de junio de 1942' },
-        { label: 'Artillería', value: 'Cañones (1954) · Cantinera a caballo (1959)' },
-        { label: 'Alarde de 1976', value: 'Txapelas en la mano por la ciudad' }
+        { label: 'La Alborada', value: 'Julio Esteban Tife y Dionisio Zabala (1942–43)' },
+        { label: 'Estética y norma', value: 'Reconstrucción de uniformes y Ordenanza (1944)' },
+        { label: 'Artillería', value: 'Cañones de Lesaka (1954) · Cantinera a caballo (1959)' }
+      ]
+    },
+    {
+      id: '1976',
+      year: '1976',
+      span: '30 de junio de 1976 · Transición',
+      title: 'El Alarde de 1976: tensión, sentada y txapelas en la mano',
+      location: 'Plaza de San Juan y Calle Santa Elena',
+      summary: 'Uno de los 30 de junio más conflictivos y recordados del siglo XX: fuerte presencia policial, la «sentada» de San Juan, la detención de un soldado en Santa Elena y una marcha silenciosa con las txapelas en la mano.',
+      detail: 'El primer Alarde tras la muerte de Franco, en plena Transición política, estuvo marcado por un despliegue constante de policía armada flanqueando todo el recorrido y por la célebre «sentada» en la Plaza de San Juan. Por la tarde, durante la concentración en la calle Santa Elena, un jeep de la Guardia Civil trató de abrirse paso entre los soldados formados y uno de ellos, al no percatarse, fue detenido acusado de obstruir el paso. La Batería de Artillería avisó al General, quien medió para lograr la libertad del soldado y el permiso para salir. A las 18:40 h —con cuarenta minutos de retraso— las compañías de infantería iniciaron el desfile en señal de protesta: desfilaron con las txapelas en la mano, en absoluto silencio (sin música) y con las armas bajadas, recibiendo el aplauso cerrado y el respaldo emocionado de todo el público de Irun.',
+      facts: [
+        { label: 'Incidente clave', value: '«Sentada» en San Juan y detención en Santa Elena' },
+        { label: 'Salida de la tarde', value: '18:40 h (40 min de retraso tras mediar el General)' },
+        { label: 'Gesto histórico', value: 'Txapelas en la mano, sin música y armas bajadas' }
+      ]
+    },
+    {
+      id: '1996-98',
+      year: '1996–98',
+      span: '1996 · 1997 · 1998',
+      title: 'Conflicto de 1996, recorrido alternativo de 1997 y autoorganización',
+      location: 'Dunboa · Irun · Junta de Mandos y Junta del Alarde',
+      summary: 'En 1996 estalla el conflicto que dio lugar a dos desfiles en Irun; en 1997 el Alarde Tradicional desfiló por un recorrido alternativo desde Dunboa, y en 1998 nació su actual estructura autónoma.',
+      detail: 'En junio de 1996 comenzó el conflicto en torno a la configuración del Alarde de Irun, abriendo un periodo de gran tensión social y judicial. El momento más insólito llegó el 30 de junio de 1997: tras el auto cautelar del TSJPV del 24 de junio y la dimisión de mandos y miembros de la Junta en la víspera de San Pedro, las compañías y unidades tradicionales decidieron no acudir a la concentración habitual de la Plaza Urdanibia y realizaron un multitudinario desfile por un recorrido alternativo que partió a las 08:15 h desde el barrio de Dunboa, encabezado por el General Javier Vergara y el Comandante Beñardo Urtizberea. A partir de 1998, el Alarde Tradicional se reorganizó de forma plenamente ciudadana y autónoma bajo la Junta de Mandos y la Junta del Alarde, se independizó la Banda de Música del Alarde, nació el Alardealdia para su autofinanciación y la asociación Pagoki recuperó la Rememoración de las Antorcheras cada 29 de junio.',
+      facts: [
+        { label: 'Inicio del conflicto', value: 'Junio de 1996 (origen de los dos desfiles en Irun)' },
+        { label: '30 de junio de 1997', value: 'Recorrido alternativo multitudinario desde Dunboa (08:15 h)' },
+        { label: 'Desde 1998', value: 'Junta de Mandos, Banda del Alarde, Alardealdia y Antorcheras' }
       ]
     },
     {
       id: '2022',
       year: '2022–Hoy',
       span: 'Siglo XXI · V Centenario',
-      title: '500 años de tradición viva (1522–2022)',
-      location: 'Toda la ciudad de Irun',
-      summary: 'Superado el paréntesis global de 2020 y 2021 por la pandemia de COVID-19, Irun celebró el 500.º Aniversario con una intensidad histórica.',
-      detail: 'Medio milenio después de la batalla de la Peña de Aldabe, miles de participantes, 19 cantineras, músicos y familias enteras continúan tiñendo Irun de blanco, rojo y negro cada 30 de junio. Desde la Alborada a las 4:00 hasta la emotiva Fagina nocturna en San Juan, el Alarde sigue siendo el gran latido compartido de la ciudad.',
+      title: '500 años de tradición viva (1522–2026)',
+      location: 'Toda la ciudad de Irun y Monte San Marcial',
+      summary: 'Superada la pausa sanitaria de 2020 y 2021, el Alarde Tradicional conmemoró el V Centenario (1522–2022) y mantiene hoy más viva que nunca la promesa heredada de generación en generación.',
+      detail: 'Tras dos años sin desfile armado por la pandemia de COVID-19 (2020 y 2021) en los que Irun siguió cumpliendo el Voto en el monte y engalanó sus balcones, el 500.º Aniversario de 2022 devolvió toda su fuerza a la ciudad. Hoy el Alarde Tradicional de San Marcial reúne cada 30 de junio a cerca de 8.000 participantes organizados en 22 unidades y 19 compañías con cantinera, regidos por la Ordenanza aprobada por la Junta de Mandos (revisión de noviembre de 2016) y equipados cada vez más con la escopeta histórica Remington homologada.',
       facts: [
-        { label: 'V Centenario', value: '1522 – 2022 (500 años)' },
-        { label: 'Pausa sanitaria', value: '2020 y 2021 (Voto mantenido)' },
-        { label: 'Legado vivo', value: 'Más de cinco siglos de memoria' }
+        { label: 'V Centenario', value: '1522 – 2022 (500 años de Voto en Aldabe)' },
+        { label: 'Participación actual', value: '~8.000 participantes · 22 unidades · 19 cantineras' },
+        { label: 'Marco vigente', value: 'Ordenanza de 2016 · Junta de Mandos y Junta del Alarde' }
       ]
     }
+  ],
+
+  /**
+   * Generales del Alarde Tradicional de San Marcial de Irun (etapa contemporánea)
+   */
+  GENERALES_TRADICIONAL: [
+    { period: '1982 – 1993', name: 'José Antonio Apalategui' },
+    { period: '1994 – 1997', name: 'Javier Vergara' },
+    { period: '1998 – 2001', name: 'Beñardo Urtizberea' },
+    { period: '2002 – 2011', name: 'Satur Ibargoyen' },
+    { period: '2012 – 2015', name: 'Iñaki Arruabarrena' },
+    { period: '2016 – 2023', name: 'Paco Carrillo Etxeberria' },
+    { period: '2024 – 2025', name: 'Asier Etxepare Iza' },
+    { period: '2026 – Act.', name: 'Javier García Nieto' }
   ],
 
   /**
@@ -285,226 +340,292 @@ window.ALARDE_DATA = {
   ],
 
   /**
-   * Composición completa del Alarde de San Marcial en orden oficial de desfile
+   * Composición completa del Alarde Tradicional de San Marcial en orden oficial de desfile
    */
   UNITS: [
     {
       order: '01',
       name: 'Escuadra de Hacheros',
       group: 'especial',
-      groupLabel: 'Unidad Especial',
+      groupLabel: 'Unidad de Participación Restringida',
       hasCantinera: false,
-      uniform: 'Mandil de cuero, polainas, gorro de piel, hacha y pañuelo blanco (rojo en el Cabo).',
-      description: 'Gastadores que abren solemnemente el paso del Alarde desde sus primeras menciones documentadas en 1804. Es la única unidad que desfila sin cantinera.'
+      strength: '51 – 55 gastadores · Talla mín. 1,87 m · +21 años',
+      revista: 'Unidad de cabecera · Sin revista de barrio',
+      uniform: 'Mandil de cuero cortado simulando piel animal, polainas negras abotonadas sobre el pantalón blanco, gorro de piel, sin corbata y pañuelo blanco al cuello (encarnado en el Cabo). Portan hachas, picos o palas; el Cabo porta serrucho.',
+      description: 'Zapadores que abren solemnemente el Alarde desde sus primeras menciones documentadas en 1804, evocando a quienes abrían paso y trincheras al ejército. Es la única compañía que desfila sin cantinera y escolta también la recogida de la Bandera junto a la Compañía Bidasoa.'
     },
     {
       order: '02',
       name: 'Tamborrada',
       group: 'especial',
-      groupLabel: 'Música y Unidad Especial',
+      groupLabel: 'Unidad de Participación Restringida',
       hasCantinera: true,
       companyKey: 'Tamborrada',
-      uniform: 'Boina roja, chaqueta negra, pantalón blanco, faja roja y tambores, parches y txilibitos.',
-      description: 'Dirigida por el Tambor Mayor y sus ayudantes. Interpreta la Diana de la Tamborrada, la Arrancada, el Tteiro y marca el pulso de toda la ciudad.'
+      strength: '~115 integrantes · Tambor Mayor y 3 Ayudantes',
+      revista: 'Ensayo oficial: 26 de junio · 22:00 h en Plaza Urdanibia',
+      uniform: 'Boina roja, camisa blanca, chaqueta negra, pantalón blanco, faja y corbata rojas, pañuelo rojo (bolsillo por la mañana, cuello por la tarde) y alpargatas blancas con cintas negras. Portan txilibitos, redobles y parches.',
+      description: 'Se independizó en 1919 al separarse de «la de la música» (cuando Banda y Tamborrada formaban una sola unidad). Interpreta la Diana de la Tamborrada, lidera en solitario la Arrancada y la Subida a la Iglesia, escolta el Tteiro y dialoga todo el día con la Banda.'
     },
     {
       order: '03',
       name: 'Banda de Música',
       group: 'especial',
-      groupLabel: 'Música y Unidad Especial',
+      groupLabel: 'Unidad de Participación Restringida',
       hasCantinera: true,
       companyKey: 'Banda de Música',
-      uniform: 'Traje tradicional de infantería en blanco, rojo y negro con instrumentación de banda sinfónica de calle.',
-      description: 'Reúne a más de 180 músicos iruneses. Llena Irun con la Diana de Villarrobledo, el Himno de San Marcial, el Joló por la mañana y el Rataplán y Fagina por la tarde.'
+      strength: '+180 músicos · Director, Subdirector y Cantinera',
+      revista: 'Ensayo oficial: 26 de junio · 22:00 h en Plaza Urdanibia',
+      uniform: 'Traje tradicional de infantería en blanco, rojo y negro con instrumentación completa de banda sinfónica de calle (flautas, oboes, clarinetes, saxos, trompas, trompetas, fliscornos, trombones, bombardinos, tubas y percusión).',
+      description: 'Con presencia documentada desde la primera mitad del siglo XIX y constituida en 1998 como Banda de Música del Alarde. Interpreta la Diana de Villarrobledo, el Himno de San Marcial, el Joló por la mañana, y el Rataplán, Descarga y Fagina por la tarde. Solo calla en la Arrancada y la Subida a la Iglesia.'
     },
     {
       order: '04',
       name: 'General y Estado Mayor',
       group: 'especial',
-      groupLabel: 'Mando Supremo',
+      groupLabel: 'Mando Supremo a Caballo',
       hasCantinera: false,
-      uniform: 'General de frac negro y bicornio; Ayudantes a caballo con uniformes históricos de las cuatro armas.',
-      description: 'Máxima autoridad del desfile. El General asume el mando en la Plaza San Juan acompañado por los cuatro Ayudantes (Infantería, Caballería, Artillería y Estado Mayor) y el Cornetín de Órdenes.'
+      strength: 'General + 4 Ayudantes + Cornetín de Órdenes',
+      revista: 'Pasa revista a las 16 compañías/unidades el 29 de junio (16:00–20:45 h)',
+      uniform: 'General: frac y pantalón negros, fajín encarnado con borlas doradas, bicornio negro, guantes blancos, botas de montar con espolines y bastón de mando. Los 4 Ayudantes visten trajes históricos propios (Estado Mayor azul/verde, Infantería rojo/amarillo, Caballería blanco/azul y Artillería azul/rojo); el Cornetín viste de infantería con escopeta al hombro.',
+      description: 'Máxima autoridad del Alarde Tradicional. Hasta 1924 el cargo coincidía con el Alcalde de Irun; hoy es elegido por la Junta de Mandos para un mandato de 4 años. Asume el mando en la Plaza San Juan acompañado por los 4 Ayudantes de las cuatro armas y el Cornetín de Órdenes.'
     },
     {
       order: '05',
       name: 'Escolta de Caballería',
       group: 'especial',
-      groupLabel: 'Unidad Montada',
+      groupLabel: 'Unidad de Participación Restringida',
       hasCantinera: true,
       companyKey: 'Escolta de Caballería',
-      uniform: 'Guerrera blanca con vivos azules, pantalón azul con franja blanca, boina roja y sable curvo.',
-      description: 'Escolta montada que acompaña al General. Su cantinera desfila a caballo y saluda al público con fusta; Paulina Saura fue la primera en 1901.'
+      strength: '21 jinetes (Capitán, Teniente, Sargento, 2 Alféreces, Cabo, Cantinera y 15 soldados)',
+      revista: 'Acompaña al General y Estado Mayor',
+      uniform: 'Guerrera blanca con bocamangas, cuello y cinco alamares y vivos azules, pantalón azul con doble franja blanca, guantes y cinturón blancos, boina roja, botas de montar negras y sable curvo. Su cantinera monta a la amazona con corpiño azul pastel, banda roja, botas negras y fusta.',
+      description: 'Escolta montada que ocupa un lugar privilegiado inmediatamente detrás del General y sus cuatro Ayudantes. Sus uniformes originales ardieron en 1921 y se reconstruyeron en 1944. Paulina Saura fue su primera cantinera documentada en 1901.'
     },
     {
       order: '06',
       name: 'Comandante de Infantería',
       group: 'especial',
-      groupLabel: 'Mando de Infantería',
+      groupLabel: 'Mando de Infantería a Caballo',
       hasCantinera: false,
-      uniform: 'Uniforme de oficial a caballo con dos galones de oro y plata en la bocamanga.',
-      description: 'Dirige la concentración en la Plaza Urdanibia y encabeza la columna de las quince compañías de infantería a lo largo del recorrido.'
+      strength: 'Jefe directo de las 15 Compañías de Infantería',
+      revista: 'Dirige la concentración matinal en Plaza Urdanibia (06:50 h)',
+      uniform: 'Boina roja, chaqueta negra con dos galones de «panecillo» (uno de oro y otro de plata de 18 y 14 mm) en la bocamanga, camisa y guantes blancos, pantalón de montar blanco, botas negras con espuelas, faja y corbata rojas y sable recto de Infantería.',
+      description: 'Nombrado por el General previa consulta a los Capitanes de Infantería (debiendo ser miembro activo de Infantería). Organiza la concentración en la Plaza Urdanibia, ordena la Arrancada hasta San Juan y sustituye al General en caso de ausencia.'
     },
     {
       order: '07',
       name: 'Compañía Behobia',
       group: 'infanteria',
-      groupLabel: 'Infantería · 1.ª',
+      groupLabel: 'Infantería · 1.ª Compañía',
       hasCantinera: true,
       companyKey: 'Behobia',
-      uniform: 'Uniforme tradicional de infantería: boina, faja, corbata y pañuelo rojos; chaqueta negra y pantalón blanco.',
-      description: 'Representa al histórico barrio fronterizo de Behobia, a orillas del Bidasoa. Abre la formación de las compañías de infantería.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 16:25 h · C/ María Junkal Labandibar',
+      uniform: 'Uniforme tradicional de infantería: txapela roja, camisa y pantalón blancos, chaqueta negra, corbata, faja y pañuelo rojos (bolsillo mañana / cuello tarde), alpargatas blancas con cintas negras y escopeta o fusil Remington.',
+      description: 'Representa al histórico barrio fronterizo de Behobia, a orillas del río Bidasoa junto al puente internacional. Ostenta el honor de abrir la columna de las quince compañías de infantería tras el Comandante.'
     },
     {
       order: '08',
       name: 'Compañía Ventas',
       group: 'infanteria',
-      groupLabel: 'Infantería · 2.ª',
+      groupLabel: 'Infantería · 2.ª Compañía',
       hasCantinera: true,
       companyKey: 'Ventas',
-      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro con su banda de txilibitos y parches.',
-      description: 'Compañía del barrio de Ventas de Irun (Landetxa), con profundo arraigo vecinal y una de las formaciones más antiguas del Alarde.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 19:55 h · C/ Ezurriki (Landetxa)',
+      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro con su banda de txilibitos, redobles y parches y banderín del barrio.',
+      description: 'Compañía del barrio de Ventas de Irun (Landetxa), una de las formaciones de mayor solera y arraigo vecinal del municipio, segunda en el orden oficial de la Infantería.'
     },
     {
       order: '09',
       name: 'Compañía Meaka',
       group: 'infanteria',
-      groupLabel: 'Infantería · 3.ª',
+      groupLabel: 'Infantería · 3.ª Compañía',
       hasCantinera: true,
       companyKey: 'Meaka',
-      uniform: 'Uniforme tradicional de infantería y banderín representativo del barrio de Meaka.',
-      description: 'Lleva el nombre de uno de los barrios rurales más entrañables de Irun, a las faldas de Peñas de Aya.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 17:45 h · Ibarrola (Meaka)',
+      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro con banderín representativo del barrio rural de Meaka.',
+      description: 'Lleva el nombre de uno de los barrios rurales más entrañables y antiguos de Irun, enclavado a las faldas de Peñas de Aya (Aiako Harria) y unido estrechamente al paso del Alardealdia.'
     },
     {
       order: '10',
       name: 'Compañía Bidasoa',
       group: 'infanteria',
-      groupLabel: 'Infantería · 4.ª · Bandera',
+      groupLabel: 'Infantería · 4.ª · Custodia de la Bandera',
       hasCantinera: true,
       companyKey: 'Bidasoa',
-      uniform: 'Uniforme tradicional de infantería; escolta y porta la Bandera de la Ciudad de Irun.',
-      description: 'Ostenta por derecho histórico el honor de recoger y custodiar la Bandera de la Ciudad de Irun en el Ayuntamiento al son del Tteiro.'
+      strength: 'Incluye la figura única del Abanderado (grado de Teniente)',
+      revista: '29 de junio · 16:50 h · Alunda',
+      uniform: 'Uniforme tradicional de infantería; su Abanderado (con grado de Teniente) porta la Bandera de la Ciudad de Irun.',
+      description: 'Ostenta por derecho histórico el privilegio de recoger y custodiar la Bandera de la Ciudad de Irun en el Ayuntamiento al son del Tteiro (escoltada por Tamborrada y Hacheros) y dirigir las descargas de honor en el acto del Voto del Monte San Marcial.'
     },
     {
       order: '11',
       name: 'Compañía San Miguel',
       group: 'infanteria',
-      groupLabel: 'Infantería · 5.ª',
+      groupLabel: 'Infantería · 5.ª Compañía',
       hasCantinera: true,
       companyKey: 'San Miguel',
-      uniform: 'Uniforme tradicional de infantería con banda propia de pífanos, redobles y parches.',
-      description: 'Una de las compañías más numerosas y emblemáticas, arraigada en el popular barrio irunés de San Miguel.'
+      strength: 'Una de las compañías más numerosas de la ciudad',
+      revista: '29 de junio · 20:30 h · Plaza Alberto Anguera',
+      uniform: 'Uniforme tradicional de infantería con numerosa banda propia de txilibitos, redobles y parches y filas de escopeteros.',
+      description: 'Arraigada en el popular y populoso barrio irunés de San Miguel, es una de las compañías más numerosas y emblemáticas del Alarde Tradicional.'
     },
     {
       order: '12',
       name: 'Compañía Olaberria',
       group: 'infanteria',
-      groupLabel: 'Infantería · 6.ª',
+      groupLabel: 'Infantería · 6.ª Compañía',
       hasCantinera: true,
       companyKey: 'Olaberria',
-      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro.',
-      description: 'Representa al valle de Olaberria, enclave de caseríos e historia ferrona que conserva un vínculo íntimo con el monte San Marcial.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 18:35 h · Estebenea (Olaberria)',
+      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro con el banderín histórico del valle de Olaberria.',
+      description: 'Representa al valle rural de Olaberria, tierra de caseríos y antiguas ferrerías que guarda un vínculo histórico y geográfico íntimo con las laderas del monte San Marcial.'
     },
     {
       order: '13',
       name: 'Compañía Ama Shantalen',
       group: 'infanteria',
-      groupLabel: 'Infantería · 7.ª',
+      groupLabel: 'Infantería · 7.ª Compañía',
       hasCantinera: true,
       companyKey: 'Ama Shantalen',
-      uniform: 'Uniforme tradicional de infantería y banderín de Santa Elena.',
-      description: 'Vinculada a la calle Santa Elena y su ermita romana, punto clave donde se rompen filas por la mañana y arranca el Alarde de la tarde.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 16:05 h · Plaza Urdanibia',
+      uniform: 'Uniforme tradicional de infantería y banderín vinculado a la ermita de Santa Elena.',
+      description: 'Ligada a la histórica calle Santa Elena y a su ermita de raíces romanas, lugar exacto donde las fuerzas rompen filas al concluir el Alarde de la mañana y donde arranca el desfile de la tarde a las 18:30 h.'
     },
     {
       order: '14',
       name: 'Compañía Anaka',
       group: 'infanteria',
-      groupLabel: 'Infantería · 8.ª',
+      groupLabel: 'Infantería · 8.ª Compañía',
       hasCantinera: true,
       companyKey: 'Anaka',
-      uniform: 'Uniforme tradicional de infantería; interpreta su célebre Diana propia en la madrugada del 30.',
-      description: 'Histórica compañía del barrio de Anaka, reconocida por su tradición musical, su disciplina en formación y el calor de su barrio.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 20:15 h · C/ Aiako Harriak',
+      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro con su banda de txilibitos, redobles y parches.',
+      description: 'Representa al barrio de Anaka, uno de los núcleos históricos tradicionales de Irun con intensa vida cultural y cofrade en torno al 30 de junio.'
     },
     {
       order: '15',
       name: 'Compañía Buenos Amigos',
       group: 'infanteria',
-      groupLabel: 'Infantería · 9.ª',
+      groupLabel: 'Infantería · 9.ª Compañía',
       hasCantinera: true,
       companyKey: 'Buenos Amigos',
-      uniform: 'Uniforme tradicional de infantería con banda de txilibitos y tambores.',
-      description: 'Compañía singular nacida del espíritu de fraternidad irundarra, muy querida por su ambiente festivo y su tradicional Diana.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 17:35 h · Puente de Artía',
+      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro y banderín propio de la compañía.',
+      description: 'Nacida del espíritu de cuadrilla y hermandad irundarra —sin circunscribirse únicamente a un barrio rural—, es una de las compañías con mayor carisma y compañerismo del desfile.'
     },
     {
       order: '16',
       name: 'Compañía Uranzu',
       group: 'infanteria',
-      groupLabel: 'Infantería · 10.ª',
+      groupLabel: 'Infantería · 10.ª Compañía',
       hasCantinera: true,
       companyKey: 'Uranzu',
-      uniform: 'Uniforme tradicional de infantería y banderín con el histórico topónimo Uranzu.',
-      description: 'Toma el antiguo nombre medieval de Irun («Irun-Uranzu»), uniendo el corazón de la Parte Vieja con la memoria de 1522.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 16:00 h · C/ Uranzu (abre la Revista de Armas)',
+      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro con el emblema de Uranzu.',
+      description: 'Toma el antiguo nombre histórico de la villa (Irun-Uranzu) y abre cada 29 de junio el recorrido de la Revista de Armas a las 16:00 h en la calle Uranzu.'
     },
     {
       order: '17',
       name: 'Compañía Santiago',
       group: 'infanteria',
-      groupLabel: 'Infantería · 11.ª',
+      groupLabel: 'Infantería · 11.ª Compañía',
       hasCantinera: true,
       companyKey: 'Santiago',
-      uniform: 'Uniforme tradicional de infantería; con Diana tradicional propia la mañana de San Marcial.',
-      description: 'Representa al barrio de Santiago, junto al puente internacional y la vega del Bidasoa.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 18:50 h · C/ Prudencia Arbide',
+      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro y banderín del barrio de Santiago.',
+      description: 'Representa al popular barrio de Santiago, junto a la ribera del Bidasoa y el puente de Santiago, con un ambiente inconfundible en sus ensayos y despedidas.'
     },
     {
       order: '18',
       name: 'Compañía Lapice',
       group: 'infanteria',
-      groupLabel: 'Infantería · 12.ª',
+      groupLabel: 'Infantería · 12.ª Compañía',
       hasCantinera: true,
       companyKey: 'Lapice',
-      uniform: 'Uniforme tradicional de infantería con banda propia y Diana tradicional.',
-      description: 'Compañía del barrio de Lapitze, ejemplo histórico de fidelidad a las ordenanzas del Alarde desde principios del siglo XX.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 19:25 h · Parque Alai Txoko',
+      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro y banderín del barrio de Lapice.',
+      description: 'Histórica compañía del barrio de Lapice. Su posición actual en la columna es testimonio del respeto estricto a las Ordenanzas: al no poder reunir efectivos en el «Alarde de la Paz» de 1939, perdió su puesto anterior y se reincorporó siguiendo el orden reglamentario.'
     },
     {
       order: '19',
       name: 'Compañía Real Unión',
       group: 'infanteria',
-      groupLabel: 'Infantería · 13.ª',
+      groupLabel: 'Infantería · 13.ª Compañía',
       hasCantinera: true,
       companyKey: 'Real Unión',
-      uniform: 'Uniforme tradicional de infantería vinculado a la memoria deportiva e histórica de Irun.',
-      description: 'Nacida al calor del histórico club txuribeltz, une el orgullo deportivo irundarra con la tradición sanmarcialera.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 20:45 h · Plaza del Ensanche (cierra la Revista de Armas)',
+      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro con el banderín vinculado al histórico club irundarra.',
+      description: 'Hija del centenario Real Unión Club de Irun y su afición txuribeltz. Cierra la tarde de la Revista de Armas del 29 de junio en la céntrica Plaza del Ensanche.'
     },
     {
       order: '20',
       name: 'Compañía Azken Portu',
       group: 'infanteria',
-      groupLabel: 'Infantería · 14.ª',
+      groupLabel: 'Infantería · 14.ª Compañía',
       hasCantinera: true,
       companyKey: 'Azken Portu',
-      uniform: 'Uniforme tradicional de infantería con fuerte participación juvenil y familiar.',
-      description: 'Compañía del barrio de Azken Portu, cuya incorporación amplió el latido del Alarde hacia los nuevos barrios de la ciudad.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 17:20 h · C/ Darío de Regoyos',
+      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro y banderín del barrio de Azken Portu.',
+      description: 'Compañía del barrio de Azken Portu (Artía), muy participativa y con gran cantera de músicos de txilibito y tambor.'
     },
     {
       order: '21',
       name: 'Compañía Belaskoenea',
       group: 'infanteria',
-      groupLabel: 'Infantería · 15.ª',
+      groupLabel: 'Infantería · 15.ª Compañía',
       hasCantinera: true,
       companyKey: 'Belaskoenea',
-      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro.',
-      description: 'Cierra la columna de las quince compañías de infantería, aportando la energía y el entusiasmo del barrio de Belaskoenea.'
+      strength: 'Capitán, Teniente, Alférez, 2 Sargentos, 3 Cabos, Cantinera, Banda y Escopeteros',
+      revista: '29 de junio · 19:40 h · Colegio Belaskoenea',
+      uniform: 'Uniforme tradicional de infantería en blanco, rojo y negro con el emblema del barrio de Belaskoenea.',
+      description: 'Cierra la formación de las quince compañías de infantería representando al populoso barrio de Belaskoenea, justo antes de la entrada de la Batería de Artillería.'
     },
     {
       order: '22',
       name: 'Batería de Artillería',
       group: 'especial',
-      groupLabel: 'Cierre · Artillería',
+      groupLabel: 'Unidad de Participación Restringida · Cierre',
       hasCantinera: true,
       companyKey: 'Batería de Artillería',
-      uniform: 'Guerrera azul pastel con botones dorados, pantalón blanco con franja azul, polaina negra y boina roja.',
-      description: 'Cierra el Alarde con dos cañones históricos tirados por caballos y su cantinera montada (desde 1959). Sus salvas estremecen Irun tras cada descarga.'
+      strength: '28 – 31 artilleros y mandos · 2 cañones históricos de Lesaka (1954)',
+      revista: '29 de junio · 19:00 h · Plaza de San Juan',
+      uniform: 'Boina roja, guerrera de paño azul marino con botones dorados y dos bombitas en el cuello, pantalón blanco con franja azul, polaina negra, cinturón blanco y machete. Su cantinera monta a la amazona desde 1959 con corpiño azul marino, botas negras y fusta.',
+      description: 'Cierra solemnemente el Alarde Tradicional disparando las salvas de cañón que acompañan las descargas en San Juan, en la trasera de la Iglesia del Juncal y en el Monte San Marcial. Sus dos cañones traídos de Lesaka se estrenaron en 1954; hasta 1958 su cantinera desfilaba sentada en el primer armón.'
     }
+  ],
+
+  /**
+   * Revista de Armas del 29 de junio (Día de San Pedro) — Horario oficial cronológico
+   */
+  REVISTA_DE_ARMAS: [
+    { time: '16:00 h', company: 'Uranzu', place: 'C/ Uranzu' },
+    { time: '16:05 h', company: 'Ama Shantalen', place: 'Plaza Urdanibia' },
+    { time: '16:25 h', company: 'Behobia', place: 'C/ María Junkal Labandibar' },
+    { time: '16:50 h', company: 'Bidasoa', place: 'Alunda' },
+    { time: '17:20 h', company: 'Azken Portu', place: 'C/ Darío de Regoyos' },
+    { time: '17:35 h', company: 'Buenos Amigos', place: 'Puente de Artía' },
+    { time: '17:45 h', company: 'Meaka', place: 'Ibarrola' },
+    { time: '18:35 h', company: 'Olaberria', place: 'Estebenea' },
+    { time: '18:50 h', company: 'Santiago', place: 'C/ Prudencia Arbide' },
+    { time: '19:00 h', company: 'Batería de Artillería', place: 'Plaza San Juan' },
+    { time: '19:25 h', company: 'Lapice', place: 'Parque Alai Txoko' },
+    { time: '19:40 h', company: 'Belaskoenea', place: 'Colegio Belaskoenea' },
+    { time: '19:55 h', company: 'Ventas', place: 'C/ Ezurriki' },
+    { time: '20:15 h', company: 'Anaka', place: 'C/ Aiako Harriak' },
+    { time: '20:30 h', company: 'San Miguel', place: 'Plaza Alberto Anguera' },
+    { time: '20:45 h', company: 'Real Unión', place: 'Plaza del Ensanche' }
   ],
 
   /**
@@ -518,164 +639,176 @@ window.ALARDE_DATA = {
       time: '04:00 h',
       place: 'Barrios de Irun',
       performers: 'Trompetas y tambor',
+      origin: 'Nacida espontáneamente de madrugada en 1942–43 (Julio Esteban Tife y Dionisio Zabala)',
       audio: 'assets/audio/alborada.mp3',
-      description: 'Rompe el silencio de la madrugada desde 1942, cuando Julio Esteban Tife y Dionisio Zabala la interpretaron por primera vez anunciando que ya es San Marcial.'
+      description: 'Rompe el silencio de la madrugada por los barrios anunciando que ya es 30 de junio. Nació de forma improvisada cuando los toques de trompeta de Julio Esteban Tife fueron acompañados por el redoble de Dionisio Zabala.'
     },
     {
       id: 'diana-villarrobledo',
       title: 'Diana de Villarrobledo',
       period: 'manana',
       time: '06:00 h',
-      place: 'Plaza de San Juan',
-      performers: 'Banda de Música Ciudad de Irun',
+      place: 'Plaza de San Juan Harria',
+      performers: 'Banda de Música del Alarde',
+      origin: 'Atribuida hacia 1844 a Cristóbal Oudrid (compases afines a «El sitio de Zaragoza»)',
       audio: 'assets/audio/diana-villarrobledo.mp3',
-      description: 'El despertar solemne de la ciudad al alba. La Banda de Música interpreta la Diana de Villarrobledo en la Plaza de San Juan anunciando el comienzo de la gran jornada.'
+      description: 'El despertar solemne de Irun al alba. La Banda de Música interpreta la Diana de Villarrobledo en la Plaza de San Juan marcando el inicio musical oficial de la gran jornada.'
     },
     {
       id: 'diana-tamborrada',
       title: 'Diana de la Tamborrada',
       period: 'manana',
       time: '06:05 h',
-      place: 'Plaza de San Juan',
+      place: 'Plaza de San Juan Harria',
       performers: 'Tamborrada',
+      origin: 'Toque tradicional propio de la Tamborrada de Irun (independiente desde 1919)',
       audio: 'assets/audio/diana-tamborrada.mp3',
-      description: 'Nada más concluir la Banda, la Tamborrada responde con su propia Diana, haciendo retumbar la Plaza de San Juan con el redoble vibrante de tambores y pífanos.'
+      description: 'Nada más concluir la Banda de Música, la Tamborrada responde en la Plaza de San Juan con su propia Diana, haciendo retumbar los adoquines con el redoble vibrante de tambores, parches y txilibitos.'
     },
     {
       id: 'arrancada',
       title: 'La Arrancada',
       period: 'ambos',
       time: '07:40 h · 18:30 h',
-      place: 'Cuesta de San Marcial · Santa Elena',
-      performers: 'Tamborrada y Compañías',
+      place: 'Urdanibia → Cuesta de San Marcial · Santa Elena → Larretxipi',
+      performers: 'Tamborrada y Compañías (Banda en silencio)',
+      origin: 'Toque de txilibitos, redobles y parches · En la Arrancada la Banda desfila sin tocar',
       audio: 'assets/audio/arrancada.mp3',
-      description: 'Uno de los instantes más sobrecogedores del año: la subida a paso ligero de la Cuesta de San Marcial entre el redoble cerrado de tambores, txilibitos y aplausos.'
+      description: 'Uno de los instantes más sobrecogedores del año: la subida a paso ligero de la Cuesta de San Marcial por la mañana (y desde Santa Elena hasta Larretxipi por la tarde). Es uno de los dos únicos momentos en que la Banda desfila en silencio.'
     },
     {
       id: 'tteiro',
       title: 'Tteiro',
       period: 'ambos',
       time: 'Mañana y Tarde',
-      place: 'Ayuntamiento · Plaza San Juan',
+      place: 'Ayuntamiento · Plaza de San Juan Harria',
       performers: 'Tamborrada y Compañía Bidasoa',
+      origin: 'Toque ceremonial exclusivo de escolta a la Bandera de la Ciudad de Irun',
       audio: 'assets/audio/tteiro.mp3',
-      description: 'Toque ceremonial que escolta a la Compañía Bidasoa al recoger la Bandera de la Ciudad por la mañana y al devolverla al Ayuntamiento al caer la tarde.'
+      description: 'Acompañada por la Tamborrada y una fila de Hacheros, la Compañía Bidasoa acude al Ayuntamiento al son del Tteiro para recoger la Bandera de Irun por la mañana y devolverla al finalizar la tarde.'
     },
     {
       id: 'himno-san-marcial',
       title: 'Himno de San Marcial',
       period: 'ambos',
       time: 'Todo el día',
-      place: 'Plaza de San Juan · Todo el recorrido',
-      performers: 'Banda de Música Ciudad de Irun',
+      place: 'Plaza de San Juan · Recogida y devolución de Bandera',
+      performers: 'Banda de Música del Alarde',
+      origin: 'Base melódica histórica del Alarde · Armonizaciones de banda (Apolinar Rodríguez / Ángel Briz)',
       audio: 'assets/audio/himno-san-marcial.mp3',
-      description: 'El corazón sonoro de la fiesta interpretado por la Banda de Música Ciudad de Irun. Acompaña la entrega de la Bandera y los momentos más solemnes del Alarde.'
+      description: 'El corazón sonoro de la fiesta interpretado con toda la fuerza instrumental de la Banda de Música del Alarde al incorporarse y devolverse la Bandera de Irun, y en el regreso final a casa de su cantinera.'
     },
     {
       id: 'marcha-san-marcial',
       title: 'Marcha de San Marcial',
       period: 'ambos',
       time: 'Todo el día',
-      place: 'Todo el recorrido',
-      performers: 'Las Compañías (txilibitos, redobles y parches)',
+      place: 'Todo el recorrido de Irun',
+      performers: 'Las 15 Compañías (txilibitos, redobles y parches)',
+      origin: 'Según Antonio Aranburu, la única marcha documentada en el Alarde hasta 1881',
       audio: 'assets/audio/marcha-san-marcial.mp3',
-      description: 'La misma melodía inmortal del Himno, pero interpretada a pie de calle por las bandas de txilibitos, redobles y parches de las compañías durante todo el desfile.'
+      description: 'La misma melodía inmortal que el Himno, pero interpretada a pie de calle por los txilibitos, redobles y parches de cada compañía desde que recogen a su cantinera hasta el final del 30 de junio (excepto en Arrancada y Subida a la Iglesia).'
     },
     {
       id: 'jolo',
       title: 'Joló',
       period: 'manana',
       time: 'Mañana',
-      place: 'San Juan → Juncal → Urdanibia',
+      place: 'San Juan → Juncal → Fermín Calbetón → Urdanibia',
       performers: 'Banda de Música y Tamborrada',
+      origin: 'Atribuida a Miguel o César Figuerido · Interpretada en el Alarde desde 1900',
       audio: 'assets/audio/jolo.mp3',
-      description: 'Estalla inmediatamente tras la tercera descarga de la mañana en la Plaza San Juan. Su compás luminoso y marcial llena las calles del casco histórico.'
+      description: 'Estalla inmediatamente tras la tercera descarga de la mañana en la Plaza San Juan y acompaña a la Banda y la Tamborrada durante todo el recorrido matinal (salvo en la Subida de la Iglesia).'
     },
     {
       id: 'subida-iglesia',
       title: 'Subida a la Iglesia',
       period: 'ambos',
       time: 'Mañana y Tarde',
-      place: 'Plazoleta del Juncal → Fermín Calbetón',
-      performers: 'Tamborrada y Compañías',
+      place: 'Iglesia del Juncal → Escuelas → Fermín Calbetón',
+      performers: 'Tamborrada y Compañías (Banda en silencio)',
+      origin: 'Toque tradicional de txilibitos y tambores para remontar la cuesta del Juncal',
       audio: 'assets/audio/subida-iglesia.mp3',
-      description: 'Marcha enérgica y reconocible al instante que acompaña la salida de la Iglesia Parroquial de Santa María del Juncal hasta enlazar con Fermín Calbetón.'
+      description: 'Marcha enérgica y reconocible al instante que impulsa la salida desde la plazoleta de Santa María del Juncal hasta enlazar con Fermín Calbetón, tras lo cual los capitanes dan aviso para retomar la Marcha de San Marcial.'
     },
     {
       id: 'rataplan',
       title: 'Rataplán',
       period: 'tarde',
       time: 'Tarde',
-      place: 'Larretxipi → Juncal → Paseo de Colón → San Juan',
+      place: 'Larretxipi → Juncal → Paseo de Colón → Avda. Gipuzkoa → San Juan',
       performers: 'Banda de Música y Tamborrada',
+      origin: 'Vinculada a Apolinar Rodríguez, histórico armonizador de las músicas de la Banda',
       audio: 'assets/audio/rataplan.mp3',
-      description: 'La gran marcha vespertina. Con el pañuelo rojo ya anudado al cuello, el Rataplán envuelve el Paseo de Colón y la Avenida de Gipuzkoa en un clamor festivo.'
+      description: 'La gran marcha vespertina del Alarde. Con el pañuelo rojo ya anudado al cuello, el Rataplán envuelve la Parte Vieja, el Paseo de Colón, la Avenida de Gipuzkoa, Artaleku y la Calle Mayor en un clamor festivo.'
     },
     {
       id: 'descarga',
       title: 'Descarga',
       period: 'ambos',
       time: 'Mañana y Tarde',
-      place: 'Plaza de San Juan',
-      performers: 'Banda, Tamborrada, Infantería y Artillería',
+      place: 'Plaza de San Juan Harria e Iglesia del Juncal',
+      performers: 'Tamborrada y Banda (tras cada salva de Infantería y Artillería)',
+      origin: 'Toque de respuesta inmediata tras las salvas de ordenanza hasta el corte del Cornetín',
       audio: 'assets/audio/descarga.mp3',
-      description: 'El momento de máxima solemnidad en la Plaza de San Juan: al toque de cornetín responden las descargas cerradas de fusilería y los cañonazos de la Batería de Artillería.'
+      description: 'Cada vez que la Infantería y los cañones de la Batería de Artillería efectúan una descarga de ordenanza en San Juan o el Juncal, la Tamborrada y la Banda responden al instante con esta marcha hasta que el Cornetín ordena el alto.'
     },
     {
       id: 'fagina',
       title: 'Fagina',
       period: 'tarde',
       time: 'Final de la tarde',
-      place: 'Plaza de San Juan → Barrios',
+      place: 'Plaza de San Juan Harria → Barrios de origen',
       performers: 'Banda de Música y Tamborrada',
+      origin: 'Atribuida a Apolinar Rodríguez · Inspirada en el toque militar de retirada a cuarteles',
       audio: 'assets/audio/fagina.mp3',
-      description: 'El cierre más emotivo del 30 de junio. Tras la devolución de la Bandera al Ayuntamiento, suena la Fagina mientras cada compañía rompe filas y regresa a casa de su cantinera.'
+      description: 'El cierre más emotivo del 30 de junio. Tras las tres últimas descargas, la devolución de la Bandera por Bidasoa y la orden de «Rompan Filas», cada compañía desfila ante el General escuchando la Fagina antes de regresar a su barrio.'
     }
   ],
 
   /**
-   * Itinerarios del 30 de junio (Mañana, Monte San Marcial y Tarde)
+   * Itinerarios oficiales del Alarde Tradicional (30 de junio: Mañana, Monte y Tarde)
    */
   ROUTES: {
     manana: {
       title: 'Alarde de la Mañana',
       badge: '06:50 h — 11:00 h',
-      streets: 'Plaza Urdanibia → Cuesta de San Marcial → Plaza San Juan Harria → Calle Iglesia → Escuelas → Plazoleta del Juncal → Fermín Calbetón → Plaza Jenaro Etxeandia → Fueros → Calle Mayor → Plaza San Juan → San Marcial → Sargía → Larretxipi → Plaza Urdanibia → Calle Santa Elena.',
+      streets: 'Concentración en Plaza Urdanibia → Cuesta de San Marcial (Arrancada) → Plaza de San Juan Harria → Calle Iglesia → Escuelas → Plazoleta del Juncal → Escuelas → Fermín Calbetón → Plaza de Genaro Echeandía → Fueros → Calle Mayor → Plaza de San Juan Harria → San Marcial → Sargía → Larretxipi → Plaza Urdanibia → Calle Santa Elena (Rompan filas).',
       pathD: 'M 120 320 L 245 235 L 365 135 L 485 160 L 445 250 L 295 255 L 180 315 L 85 350',
       stops: [
         {
           id: 'urdanibia',
           time: '06:50 h',
-          name: 'Plaza Urdanibia',
-          music: 'Concentración',
-          desc: 'Las compañías van llegando con el Himno de San Marcial para formar bajo las órdenes del Comandante de Infantería.',
+          name: 'Plaza Urdanibia (Concentración)',
+          music: 'Marcha de San Marcial',
+          desc: 'Tras recoger a sus cantineras en cada barrio, las compañías llegan a Urdanibia y forman bajo las órdenes del Comandante de Infantería, que realiza la Llamada a Capitanes y Jefes de Unidad.',
           x: 120,
           y: 320
         },
         {
           id: 'arrancada-m',
           time: '07:40 h',
-          name: 'Cuesta de San Marcial (Arrancada)',
+          name: 'Cuesta de San Marcial (La Arrancada)',
           music: 'Arrancada',
-          desc: 'A la señal del Cornetín y tras el redoble inicial, las tropas ascienden la empinada cuesta en uno de los momentos más emocionantes del día.',
+          desc: 'Al toque del Cornetín de Órdenes, las 22 unidades del Alarde Tradicional remontan la empinada cuesta entre redobles cerrados, txilibitos y aplausos incesantes hacia la Plaza San Juan.',
           x: 195,
           y: 268
         },
         {
           id: 'sanjuan-m',
           time: '08:15 h',
-          name: 'Plaza San Juan Harria',
-          music: 'Tteiro · Himno · Joló',
-          desc: 'El General toma el mando, pasa revista, la Compañía Bidasoa incorpora la Bandera de la Ciudad y retumban las tres descargas de ordenanza.',
+          name: 'Plaza de San Juan Harria',
+          music: 'Tteiro · Himno · Descarga · Joló',
+          desc: 'El General se hace cargo de las fuerzas, pasa revista y ordena incorporar la Bandera de Irun (Compañía Bidasoa). Suenan tres descargas de infantería y salvas de cañón antes de estallar el Joló.',
           x: 245,
           y: 235
         },
         {
           id: 'juncal-m',
           time: '09:00 h',
-          name: 'Iglesia de Santa María del Juncal',
-          music: 'Subida a la Iglesia',
-          desc: 'Nuevas descargas de infantería y salvas de artillería en la histórica plazoleta antes de emprender la Subida de la Iglesia.',
+          name: 'Iglesia Parroquial de Santa María del Juncal',
+          music: 'Descarga · Subida a la Iglesia',
+          desc: 'Llegada por Iglesia y Escuelas. Nuevas descargas de ordenanza acompañadas por la Artillería desde la trasera del templo (y recogida del Pendón), antes de emprender la Subida a la Iglesia.',
           x: 365,
           y: 135
         },
@@ -683,17 +816,17 @@ window.ALARDE_DATA = {
           id: 'mayor-m',
           time: '09:45 h',
           name: 'Fermín Calbetón, Fueros y Calle Mayor',
-          music: 'Joló · Himno',
-          desc: 'El desfile serpentea por el corazón histórico de Irun abarrotado de público que vitorea sin cesar a las 19 cantineras.',
+          music: 'Joló · Marcha de San Marcial',
+          desc: 'El desfile recorre el corazón histórico de Irun por Genaro Echeandía, Fueros, Mayor y vuelve por San Juan, San Marcial, Sargía y Larretxipi entre el cariño a las 19 cantineras.',
           x: 465,
           y: 205
         },
         {
           id: 'santaelena',
           time: '10:30 h',
-          name: 'Calle Santa Elena',
+          name: 'Calle Santa Elena (Rompan Filas)',
           music: 'Rompan Filas',
-          desc: 'Tras pasar de nuevo por San Juan, Sargía, Larretxipi y Urdanibia, las tropas rompen filas para ascender al monte San Marcial.',
+          desc: 'Tras pasar de nuevo por la Plaza Urdanibia, las tropas rompen filas en la calle Santa Elena para ascender al monte San Marcial y cumplir el Voto de 1522.',
           x: 85,
           y: 350
         }
@@ -702,7 +835,7 @@ window.ALARDE_DATA = {
     monte: {
       title: 'Monte San Marcial y Cumplimiento del Voto',
       badge: '11:35 h — 17:00 h',
-      streets: 'Ascenso al Monte Aldabe (San Marcial) → Formación en la campa → Ermita de San Marcial → Renovación del Voto de 1522 → Misa de campaña → Tradicional Romería.',
+      streets: 'Ascenso a la Peña de Aldabe (Monte San Marcial) → Formación en las campas → Desfile hasta la Ermita de San Marcial → Acto de Renovación del Voto y Ofrenda Floral (11:45 h) → Descargas de Bidasoa y Artillería → Romería popular y descenso.',
       pathD: 'M 95 330 Q 220 265 320 200 T 485 105',
       stops: [
         {
@@ -710,34 +843,34 @@ window.ALARDE_DATA = {
           time: '11:00 h',
           name: 'Ascenso a la Peña de Aldabe',
           music: 'Camino al Monte',
-          desc: 'Cantineras, mandos, compañías y miles de iruneses suben al escenario histórico de la batalla del 30 de junio de 1522.',
+          desc: 'Cantineras, mandos, compañías y miles de iruneses ascienden al escenario histórico de la batalla de la madrugada del 30 de junio de 1522.',
           x: 135,
           y: 305
         },
         {
           id: 'campa',
           time: '11:35 h',
-          name: 'Formación en la Campa',
-          music: 'Himno de San Marcial',
-          desc: 'Las fuerzas vuelven a formar en lo alto del monte junto a la representación de Hacheros, mandos, cantineras y la Compañía Bidasoa con la Bandera.',
+          name: 'Formación en las Campas del Monte',
+          music: 'Marcha de San Marcial',
+          desc: 'Las fuerzas vuelven a formar en las campas de San Marcial con representación de Hacheros, mandos, cantineras y la Compañía Bidasoa custodiando la Bandera de la Ciudad.',
           x: 320,
           y: 200
         },
         {
           id: 'ermita',
-          time: '12:00 h',
+          time: '11:45 h – 12:00 h',
           name: 'Ermita de San Marcial (Renovación del Voto)',
-          music: 'Salvas de Honor',
-          desc: 'Se cumple el Voto secular de 1522 en acción de gracias por la victoria. El eco de las descargas domina todo el valle del Bidasoa.',
+          music: 'Descargas de Bidasoa y Artillería',
+          desc: 'Comienza a las 11:45 h el acto de Renovación del Voto de 1522 y ofrenda floral con rezos, lecturas, descargas dirigidas por el capitán de Bidasoa y salvas de cañón de la Artillería.',
           x: 485,
           y: 105
         },
         {
           id: 'romeria',
           time: '13:00 h — 17:00 h',
-          name: 'Romería y Descenso',
-          music: 'Trikitixas y Panderos',
-          desc: 'Comida popular en las campas del monte con familias y cuadrillas hasta que, una hora antes de la tarde, suena la llamada para descender a la ciudad.',
+          name: 'Romería y Llamada de Descenso',
+          music: 'Trikitixas y Txoznas',
+          desc: 'Comida popular en las campas entre familias y cuadrillas hasta que, una hora antes de reanudar el Alarde de la tarde, suena la llamada de Ordenanza para bajar a Santa Elena.',
           x: 390,
           y: 155
         }
@@ -746,7 +879,7 @@ window.ALARDE_DATA = {
     tarde: {
       title: 'Alarde de la Tarde',
       badge: '18:30 h — 21:30 h',
-      streets: 'Calle Santa Elena → Plaza Urdanibia → Larretxipi → Sargía → San Marcial → Plaza San Juan → Iglesia del Juncal → Paseo de Colón → Avenida de Gipuzkoa → Artaleku → Calle Mayor → Plaza San Juan Harria.',
+      streets: 'Calle Santa Elena → Plaza Urdanibia → Contracalle → Travesía Larretxipi → Sargía → San Marcial → Calle Mayor → Fueros → Plaza Genaro Echeandía → Fermín Calbetón → Escuelas → Iglesia del Juncal → Escuelas → Fermín Calbetón → Genaro Echeandía → Paseo de Colón → Avenida de Gipuzkoa → Artaleku → Calle Mayor → Plaza de San Juan Harria (Entrega de Bandera y Fagina).',
       pathD: 'M 90 345 L 145 310 L 235 245 L 350 135 L 495 190 L 520 305 L 380 315 L 255 240',
       stops: [
         {
@@ -754,25 +887,25 @@ window.ALARDE_DATA = {
           time: '18:30 h',
           name: 'Arrancada de la Tarde (Santa Elena)',
           music: 'Arrancada',
-          desc: 'Con el pañuelo rojo anudado al cuello —seña inconfundible de la tarde—, se reanuda el Alarde desde Santa Elena hacia Urdanibia y Larretxipi.',
+          desc: 'Con el pañuelo rojo anudado al cuello —seña inconfundible de la tarde— y previa llamada a Capitanes, se reanuda el Alarde por Urdanibia, Contracalle y Travesía Larretxipi.',
           x: 90,
           y: 345
         },
         {
           id: 'juncal-t',
           time: '19:15 h',
-          name: 'Iglesia del Juncal',
-          music: 'Rataplán · Descarga',
-          desc: 'Al son del Rataplán llegan las compañías al Juncal, donde se repiten las tres descargas acompañadas por los cañones de la Batería de Artillería.',
+          name: 'Iglesia de Santa María del Juncal',
+          music: 'Rataplán · Descarga · Subida a la Iglesia',
+          desc: 'Tras remontar Sargía, San Marcial, Mayor, Fueros y Fermín Calbetón al son del Rataplán, resuenan de nuevo las tres descargas de infantería y artillería en el Juncal.',
           x: 350,
           y: 135
         },
         {
           id: 'colon',
           time: '19:50 h',
-          name: 'Paseo de Colón y Avda. Gipuzkoa',
-          music: 'Rataplán · Himno',
-          desc: 'La arteria principal de Irun se convierte en un pasillo infinito de blanco, rojo y negro repleto de aplausos y confeti.',
+          name: 'Paseo de Colón y Avda. de Gipuzkoa',
+          music: 'Rataplán · Marcha de San Marcial',
+          desc: 'El Ensanche y la gran arteria de Irun se transforman en un corredor infinito de aplausos, blanco, rojo y negro vitoreando a cada compañía y cantinera.',
           x: 505,
           y: 250
         },
@@ -781,7 +914,7 @@ window.ALARDE_DATA = {
           time: '20:30 h',
           name: 'Artaleku y Calle Mayor',
           music: 'Rataplán',
-          desc: 'El Alarde regresa al casco histórico en los compases finales del recorrido, arropado por la emoción del atardecer sanmarcialero.',
+          desc: 'El Alarde regresa al casco histórico en los compases finales del atardecer, bajo los balcones engalanados y el clamor de toda la ciudad.',
           x: 380,
           y: 315
         },
@@ -789,8 +922,8 @@ window.ALARDE_DATA = {
           id: 'sanjuan-fin',
           time: '21:00 h',
           name: 'Plaza San Juan (Entrega de Bandera y Fagina)',
-          music: 'Tteiro · Fagina',
-          desc: 'Últimas descargas, devolución de la Bandera de la Ciudad por la Compañía Bidasoa, orden de «Rompan Filas» y emotiva despedida al son de Fagina.',
+          music: 'Descarga · Tteiro · Himno · Fagina',
+          desc: 'Últimas tres descargas, devolución solemne de la Bandera por la Compañía Bidasoa, orden de «Rompan Filas» y desfile final ante el General escuchando la Fagina rumbo a cada barrio.',
           x: 255,
           y: 240
         }
@@ -804,31 +937,31 @@ window.ALARDE_DATA = {
   SUSPENDED_YEARS: {
     2021: {
       title: 'Año 2021 — Alarde suspendido por la pandemia de COVID-19',
-      text: 'Por segundo año consecutivo no se celebró el desfile tradicional debido a las restricciones sanitarias, manteniéndose los actos simbólicos y la renovación del Voto en San Marcial.'
+      text: 'Por segundo año consecutivo no se celebró el desfile armado debido a las restricciones sanitarias, manteniéndose los actos simbólicos y la renovación del Voto en San Marcial.'
     },
     2020: {
       title: 'Año 2020 — Alarde suspendido por la pandemia de COVID-19',
-      text: 'La emergencia sanitaria obligó a suspender el Alarde del 30 de junio por primera vez desde 1938. Irun engalanó sus balcones de blanco, rojo y negro.'
+      text: 'La emergencia sanitaria obligó a suspender el Alarde del 30 de junio por primera vez desde 1938. Irun engalanó sus balcones de blanco, rojo y negro y renovó el Voto.'
     },
     1938: {
       title: 'Año 1938 — Guerra Civil Española',
-      text: 'No se celebró el desfile de armas, pero el pueblo de Irun mantuvo el cumplimiento del Voto subiendo en procesión a la Ermita de San Marcial.'
+      text: 'No se celebró el desfile de armas, pero el pueblo de Irun mantuvo el cumplimiento del Voto llevando en procesión a San Marcial hasta el monte para la misa de campaña de las 10:00 h.'
     },
     1937: {
       title: 'Año 1937 — Guerra Civil Española',
-      text: 'Al igual que en 1938, se suspendió el desfile armado pero se celebró la misa y procesión al monte el 30 de junio.'
+      text: 'Al igual que en 1938, se suspendió el desfile armado pero el 29 de junio hubo misa mayor y el 30 se subió en procesión a la Ermita de San Marcial.'
     },
     1918: {
       title: 'Años 1915–1918 — Primera Guerra Mundial',
-      text: 'Por respeto al país vecino durante la Gran Guerra y prudencia económica municipal, no hubo desfile de armas aunque sí Diana, procesión al monte y romería.'
+      text: 'Por respeto al país vecino durante la Gran Guerra —pese a la neutralidad de España—, no hubo desfile armado hasta su gran recuperación en 1919.'
     },
     1917: {
       title: 'Años 1915–1918 — Primera Guerra Mundial',
-      text: 'No se celebró el desfile de armas durante la Primera Guerra Mundial; la fiesta se recuperaría con enorme impulso popular en 1919.'
+      text: 'No se celebró el desfile de armas durante la Primera Guerra Mundial; la fiesta se rehabilitaría con enorme impulso popular en 1919.'
     },
     1916: {
       title: 'Años 1915–1918 — Primera Guerra Mundial',
-      text: 'No se celebró el desfile de armas durante la Primera Guerra Mundial; la tradición volvió en 1919 invitando a representantes de Hendaya.'
+      text: 'No se celebró el desfile de armas durante la Primera Guerra Mundial; la tradición regresó en 1919 invitando a representantes de Hendaya.'
     },
     1915: {
       title: 'Años 1915–1918 — Primera Guerra Mundial',
@@ -841,8 +974,8 @@ window.ALARDE_DATA = {
   },
 
   /**
-   * ARCHIVO HISTÓRICO Y CONTEMPORÁNEO DE CANTINERAS (Datos reales verificados)
-   * Estructura preparada para ampliarse indefinidamente año a año.
+   * ARCHIVO HISTÓRICO Y CONTEMPORÁNEO DE CANTINERAS DEL ALARDE TRADICIONAL DE IRUN
+   * 221 registros reales verificados (2026–2015, 2003, 2001 y pioneras 1901–1954).
    */
   CANTINERAS: [
     // ==================== 2026 ====================
@@ -949,9 +1082,93 @@ window.ALARDE_DATA = {
     { year: 2022, company: 'Azken Portu', name: 'Sandra Arocena Lopesino', note: 'Edición del 500.º Aniversario (1522–2022).' },
     { year: 2022, company: 'Belaskoenea', name: 'Celia Gravina Cortijo', note: 'Edición del 500.º Aniversario (1522–2022).' },
 
-    // ==================== 2019 (Registros destacados) ====================
-    { year: 2019, company: 'Tamborrada', name: 'Zoila Zaragüeta Aramburu', note: 'Último Alarde previo al paréntesis de 2020–2021.' },
-    { year: 2019, company: 'Batería de Artillería', name: 'Míriam Amunarriz Larrañaga', note: 'Último Alarde previo al paréntesis de 2020–2021.' },
+    // ==================== 2019 ====================
+    { year: 2019, company: 'Tamborrada', name: 'Zoila Zaragüeta Aramburu', note: 'Último Alarde previo al paréntesis sanitario de 2020–2021.' },
+    { year: 2019, company: 'Batería de Artillería', name: 'Míriam Amunarriz Larrañaga', note: 'Último Alarde previo al paréntesis sanitario de 2020–2021.' },
+
+    // ==================== 2018 ====================
+    { year: 2018, company: 'Tamborrada', name: 'Juncal Fernández de Casadevante Zabala' },
+    { year: 2018, company: 'Banda de Música', name: 'Miren Sánchez García' },
+    { year: 2018, company: 'Escolta de Caballería', name: 'Arantzazu Telleria Casado' },
+    { year: 2018, company: 'Behobia', name: 'Ainara López Fernández' },
+    { year: 2018, company: 'Ventas', name: 'Maitane San Sebastian Ansa' },
+    { year: 2018, company: 'Meaka', name: 'Ana Orozco Urtizberea' },
+    { year: 2018, company: 'Bidasoa', name: 'Elda Etxebeste Agudo' },
+    { year: 2018, company: 'San Miguel', name: 'Maialen Del Rio Ugartemendia' },
+    { year: 2018, company: 'Olaberria', name: 'Irati Formoso Herrero' },
+    { year: 2018, company: 'Ama Shantalen', name: 'June Parra Aramburu' },
+    { year: 2018, company: 'Anaka', name: 'Leire Villimar San Martín' },
+    { year: 2018, company: 'Buenos Amigos', name: 'Amaia Bereciartua Rocha' },
+    { year: 2018, company: 'Uranzu', name: 'Itsaso Aranburu Bernal' },
+    { year: 2018, company: 'Santiago', name: 'Ana Echepare Cano' },
+    { year: 2018, company: 'Lapice', name: 'Izaskun Salgado Uranga' },
+    { year: 2018, company: 'Real Unión', name: 'Amaia Garcia Berasategui' },
+    { year: 2018, company: 'Azken Portu', name: 'Julene Gorrón Jiménez' },
+    { year: 2018, company: 'Belaskoenea', name: 'Uxue Oyarzun García' },
+    { year: 2018, company: 'Batería de Artillería', name: 'Cecilia Charro Lasagabaster' },
+
+    // ==================== 2017 ====================
+    { year: 2017, company: 'Tamborrada', name: 'Elena Garayalde Aseguinolaza' },
+    { year: 2017, company: 'Banda de Música', name: 'Amaia Aranburu Escamochero' },
+    { year: 2017, company: 'Escolta de Caballería', name: 'Marina García Fernández' },
+    { year: 2017, company: 'Behobia', name: 'Amaiur Ugarte Moso' },
+    { year: 2017, company: 'Ventas', name: 'Maider Beltrán Erquicia' },
+    { year: 2017, company: 'Meaka', name: 'Saioa Iriarte Etxegia' },
+    { year: 2017, company: 'Bidasoa', name: 'Ane Rekarte Toledo' },
+    { year: 2017, company: 'San Miguel', name: 'Cristina Ramajo Gutiérrez' },
+    { year: 2017, company: 'Olaberria', name: 'June Sánchez Martínez de Iturrate' },
+    { year: 2017, company: 'Ama Shantalen', name: 'Junkal Susperregui Gamboa' },
+    { year: 2017, company: 'Anaka', name: 'Shandra Ordoñez García' },
+    { year: 2017, company: 'Buenos Amigos', name: 'Juncal Calderón Vesga' },
+    { year: 2017, company: 'Uranzu', name: 'Maitane Mindegia Urroz' },
+    { year: 2017, company: 'Santiago', name: 'Sara Moreno Madrid' },
+    { year: 2017, company: 'Lapice', name: 'Leire Legorburu Gallego' },
+    { year: 2017, company: 'Real Unión', name: 'Elena Murga Martínez' },
+    { year: 2017, company: 'Azken Portu', name: 'Casandra Gamindez Alonso' },
+    { year: 2017, company: 'Belaskoenea', name: 'María Macarro Barroso' },
+    { year: 2017, company: 'Batería de Artillería', name: 'Miriam Martínez Serrano' },
+
+    // ==================== 2016 ====================
+    { year: 2016, company: 'Tamborrada', name: 'Irene Berridi Quesada' },
+    { year: 2016, company: 'Banda de Música', name: 'Ainhoa Izquierdo Iribarren' },
+    { year: 2016, company: 'Escolta de Caballería', name: 'Junkal Torres Vitoria' },
+    { year: 2016, company: 'Behobia', name: 'Andrea Iturria Imaz' },
+    { year: 2016, company: 'Ventas', name: 'Eva Sanchez Cambra' },
+    { year: 2016, company: 'Meaka', name: 'Miren Nagore Tejedor Davila' },
+    { year: 2016, company: 'Bidasoa', name: 'Maria Victoria Oronoz Biurrarena' },
+    { year: 2016, company: 'San Miguel', name: 'Laura Mayoral Miguel' },
+    { year: 2016, company: 'Olaberria', name: 'Aitziber Martiarena Arocena' },
+    { year: 2016, company: 'Ama Shantalen', name: 'Edurne Aramburu Iruretagoiena' },
+    { year: 2016, company: 'Anaka', name: 'Maider Amundarain Atienza' },
+    { year: 2016, company: 'Buenos Amigos', name: 'Sonia Villaverde Duque' },
+    { year: 2016, company: 'Uranzu', name: 'Estibaliz González Ariztimuño' },
+    { year: 2016, company: 'Santiago', name: 'Maialen Belzunce Martín' },
+    { year: 2016, company: 'Lapice', name: 'Marta Martínez Macho' },
+    { year: 2016, company: 'Real Unión', name: 'Iciar Gallastegui Beltran de Heredia' },
+    { year: 2016, company: 'Azken Portu', name: 'Laura Guillén García' },
+    { year: 2016, company: 'Belaskoenea', name: 'Alba Aguado Palacios' },
+    { year: 2016, company: 'Batería de Artillería', name: 'Mónica Indias Alza' },
+
+    // ==================== 2015 ====================
+    { year: 2015, company: 'Tamborrada', name: 'Nerea Alegre Etxepare' },
+    { year: 2015, company: 'Banda de Música', name: 'Kizkitza Gonzalez Munduate' },
+    { year: 2015, company: 'Escolta de Caballería', name: 'Paula Amantegui Guezala' },
+    { year: 2015, company: 'Behobia', name: 'Nekane Franco Urra' },
+    { year: 2015, company: 'Ventas', name: 'Maialen Egiazabal Arruabarrena' },
+    { year: 2015, company: 'Meaka', name: 'Oihana Elosegui Calvo' },
+    { year: 2015, company: 'Bidasoa', name: 'Naroa Etxeberria Muñoa' },
+    { year: 2015, company: 'San Miguel', name: 'Maider Garcia de Alba' },
+    { year: 2015, company: 'Olaberria', name: 'Sheila González Hernández' },
+    { year: 2015, company: 'Ama Shantalen', name: 'Judith Espinal Jaramillo' },
+    { year: 2015, company: 'Anaka', name: 'Leire González Vila' },
+    { year: 2015, company: 'Buenos Amigos', name: 'Loiola Zuazu Iñarra' },
+    { year: 2015, company: 'Uranzu', name: 'Itziar Gamero Yenes' },
+    { year: 2015, company: 'Santiago', name: 'Lorena Etxepare Tello' },
+    { year: 2015, company: 'Lapice', name: 'Maria Chacon Alonso' },
+    { year: 2015, company: 'Real Unión', name: 'Ainhoa Iglesias Garbizu' },
+    { year: 2015, company: 'Azken Portu', name: 'Irati San Sebastián Vázquez' },
+    { year: 2015, company: 'Belaskoenea', name: 'Noelia Matilla García' },
+    { year: 2015, company: 'Batería de Artillería', name: 'Maria Errazquin Irigoyen' },
 
     // ==================== 2003 ====================
     { year: 2003, company: 'Tamborrada', name: 'Ana Fernández Fernández' },

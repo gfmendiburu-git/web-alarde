@@ -283,6 +283,18 @@
       render();
     });
 
+    const generalsGrid = document.getElementById('generals-grid');
+    if (generalsGrid && Array.isArray(DATA.GENERALES_TRADICIONAL)) {
+      generalsGrid.innerHTML = DATA.GENERALES_TRADICIONAL.map(
+        (g) => `
+          <div class="general-chip">
+            <span>${escapeHtml(g.period)}</span>
+            <strong>${escapeHtml(g.name)}</strong>
+          </div>
+        `
+      ).join('');
+    }
+
     render();
   }
 
@@ -330,6 +342,22 @@
         </span>
         <h2>${escapeHtml(u.name)}</h2>
         <p>${escapeHtml(u.description)}</p>
+        ${
+          u.strength
+            ? `<div class="inspector-spec">
+                 <span>Efectivos y estructura</span>
+                 <div style="font-size:0.88rem;">${escapeHtml(u.strength)}</div>
+               </div>`
+            : ''
+        }
+        ${
+          u.revista
+            ? `<div class="inspector-spec">
+                 <span>Revista de Armas / Cita previa</span>
+                 <div style="font-size:0.88rem;">${escapeHtml(u.revista)}</div>
+               </div>`
+            : ''
+        }
         <div class="inspector-spec">
           <span>Indumentaria de ordenanza</span>
           <div style="font-size:0.88rem;">${escapeHtml(u.uniform)}</div>
@@ -841,6 +869,7 @@
                 <div class="t-meta">${escapeHtml(m.time)} · ${escapeHtml(m.place)}</div>
                 <h3>${escapeHtml(m.title)}</h3>
                 <p>${escapeHtml(m.description)}</p>
+                ${m.origin ? `<div class="t-origin">${escapeHtml(m.origin)}</div>` : ''}
               </div>
               <div class="t-perf">${escapeHtml(m.performers)}</div>
             </article>
@@ -1028,6 +1057,19 @@
       }
     });
 
+    const revistaGrid = document.getElementById('revista-grid');
+    if (revistaGrid && Array.isArray(DATA.REVISTA_DE_ARMAS)) {
+      revistaGrid.innerHTML = DATA.REVISTA_DE_ARMAS.map(
+        (item) => `
+          <div class="revista-item">
+            <time>${escapeHtml(item.time)}</time>
+            <strong>${escapeHtml(item.company)}</strong>
+            <span>${escapeHtml(item.place)}</span>
+          </div>
+        `
+      ).join('');
+    }
+
     renderRoute('manana');
   }
 
@@ -1113,7 +1155,7 @@
       ].join('');
       yearSelect.value = yKeep;
 
-      const quickYears = [2026, 2025, 2024, 2023, 2022, 2003, 2001, 1901];
+      const quickYears = [2026, 2025, 2024, 2023, 2022, 2018, 2017, 2016, 2015, 2003, 2001, 1901];
       quickStrip.innerHTML = `
         <span class="quick-strip-lbl">Acceso rápido:</span>
         <button type="button" class="chip-btn" data-qy="all">Todos</button>
