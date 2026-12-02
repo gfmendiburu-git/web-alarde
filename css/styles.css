@@ -266,30 +266,28 @@ body.surface-light .studio-bar {
 }
 
 .brand-monogram {
-  width: 56px;
-  height: 56px;
-  padding: 6px;
-  border-radius: 50%;
-  background-color: var(--white);
+  height: 54px;
+  width: auto;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
   border: none;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-  transition: transform 240ms var(--ease), box-shadow 240ms var(--ease);
+  box-shadow: none;
+  transition: transform 240ms var(--ease);
 }
 
 .brand-sig:hover .brand-monogram {
   transform: scale(1.06);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
 }
 
 .brand-monogram img {
-  width: auto;
   height: 100%;
-  max-width: 100%;
-  max-height: 100%;
+  width: auto;
+  max-height: 54px;
   object-fit: contain;
   display: block;
 }
