@@ -403,33 +403,54 @@
     const ctx2d = canvas.getContext('2d');
     let filter = 'all';
     let playingId = null;
+    let isPlaying = false;
     let isSeeking = false;
+    let loadToken = 0;
 
-    // Reproductor HTML5 Audio conectado al AnalyserNode real de Web Audio API
-    const audioEl = new Audio();
-    audioEl.preload = 'metadata';
-    audioEl.crossOrigin = 'anonymous';
-
+    // Motor principal: Web Audio API (fetch + decodeAudioData -> BufferSource -> AnalyserNode)
+    // Funciona con cualquier proxy/servidor estático (sin depender de CORS ni HTTP Range 206)
     let audioCtx = null;
     let analyser = null;
-    let sourceNode = null;
     let freqData = null;
+    const bufferCache = new Map();
+
+    let activeSource = null;
+    let currentBuffer = null;
+    let startedAt = 0;
+    let pauseOffset = 0;
+
+    // Respaldo HTMLAudio sin crossOrigin (por si se abre localmente vía file://)
+    let usingFallback = false;
+    const fallbackAudio = new Audio();
+    fallbackAudio.preload = 'auto';
 
     function ensureAudioGraph() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
+        if (!AC) return false;
         audioCtx = new AC();
         analyser = audioCtx.createAnalyser();
         analyser.fftSize = 256;
         analyser.smoothingTimeConstant = 0.8;
-        sourceNode = audioCtx.createMediaElementSource(audioEl);
-        sourceNode.connect(analyser);
         analyser.connect(audioCtx.destination);
         freqData = new Uint8Array(analyser.frequencyBinCount);
       }
       if (audioCtx.state === 'suspended') {
         audioCtx.resume().catch(() => {});
+      }
+      return true;
+    }
+
+    function stopBufferSource() {
+      if (activeSource) {
+        activeSource.onended = null;
+        try {
+          activeSource.stop();
+        } catch (_) {}
+        try {
+          activeSource.disconnect();
+        } catch (_) {}
+        activeSource = null;
       }
     }
 
@@ -441,9 +462,25 @@
       return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
     }
 
+    function getDuration() {
+      if (usingFallback) {
+        return Number.isFinite(fallbackAudio.duration) && fallbackAudio.duration > 0 ? fallbackAudio.duration : 0;
+      }
+      return currentBuffer ? currentBuffer.duration : 0;
+    }
+
+    function getCurrentTime() {
+      if (usingFallback) return fallbackAudio.currentTime || 0;
+      if (!currentBuffer) return 0;
+      if (isPlaying && audioCtx) {
+        return Math.min(currentBuffer.duration, pauseOffset + Math.max(0, audioCtx.currentTime - startedAt));
+      }
+      return Math.min(currentBuffer.duration, pauseOffset);
+    }
+
     function updateProgressUI() {
-      const cur = audioEl.currentTime || 0;
-      const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 0;
+      const dur = getDuration();
+      const cur = getCurrentTime();
       if (hudTime) {
         hudTime.textContent = `${formatTime(cur)} / ${dur ? formatTime(dur) : '--:--'}`;
       }
@@ -452,6 +489,46 @@
         progressInput.value = String(Math.round(pct * 10));
         progressInput.style.setProperty('--progress', `${pct.toFixed(2)}%`);
       }
+    }
+
+    function setLiveHUD(state) {
+      if (!hudStatus) return;
+      if (state === 'live') {
+        hudStatus.textContent = 'ANALYSER · EN VIVO';
+        hudStatus.classList.add('live');
+      } else if (state === 'loading') {
+        hudStatus.textContent = 'CARGANDO MARCHA…';
+        hudStatus.classList.add('live');
+      } else if (state === 'paused') {
+        hudStatus.textContent = 'ANALYSER · EN PAUSA';
+        hudStatus.classList.remove('live');
+      } else {
+        hudStatus.textContent = 'ANALYSER · EN ESPERA';
+        hudStatus.classList.remove('live');
+      }
+    }
+
+    function startBufferFrom(offsetSec) {
+      if (!audioCtx || !analyser || !currentBuffer) return;
+      stopBufferSource();
+      const safeOffset = Math.max(0, Math.min(offsetSec, Math.max(0, currentBuffer.duration - 0.05)));
+      const src = audioCtx.createBufferSource();
+      src.buffer = currentBuffer;
+      src.connect(analyser);
+      src.onended = () => {
+        if (activeSource === src && isPlaying) {
+          stopPlayback();
+        }
+      };
+      activeSource = src;
+      pauseOffset = safeOffset;
+      startedAt = audioCtx.currentTime;
+      isPlaying = true;
+      src.start(0, safeOffset);
+      setLiveHUD('live');
+      if (toggleBtn) toggleBtn.textContent = 'Pausar';
+      updateProgressUI();
+      renderRows();
     }
 
     // Visualizador Canvas 60fps conectado al AnalyserNode real de los MP3
@@ -474,16 +551,21 @@
       const baseR = Math.min(w, h) * 0.25;
       ctx2d.clearRect(0, 0, w, h);
 
-      const isActive = Boolean(playingId && !audioEl.paused && !audioEl.ended);
+      if (isPlaying && !usingFallback) {
+        updateProgressUI();
+      }
+
       if (analyser && freqData) {
         analyser.getByteFrequencyData(freqData);
       }
 
       // Energía de graves/parches para latido orgánico del tambor central
       let energy = 0;
-      if (freqData && isActive) {
+      if (freqData && isPlaying && !usingFallback) {
         for (let i = 1; i < 14; i++) energy += freqData[i];
         energy = energy / (13 * 255);
+      } else if (isPlaying && usingFallback) {
+        energy = 0.22 + (Math.sin(idlePhase * 3.1) * 0.5 + 0.5) * 0.28;
       }
 
       // Halo radial suave carmesí
@@ -503,7 +585,12 @@
         const idx = i % points;
         const angle = (idx / points) * Math.PI * 2 - Math.PI / 2;
         const binIndex = usableBins ? 2 + Math.floor((idx / points) * usableBins) : 0;
-        const bin = freqData && isActive ? freqData[binIndex] / 255 : 0;
+        const bin =
+          freqData && isPlaying && !usingFallback
+            ? freqData[binIndex] / 255
+            : isPlaying && usingFallback
+              ? (Math.sin(idlePhase * 3.6 + idx * 0.45) * 0.5 + 0.5) * 0.42
+              : 0;
         const idle = (Math.sin(idlePhase * 1.4 + idx * 0.35) * 0.5 + 0.5) * 0.1;
         const r = baseR + Math.max(bin, idle) * baseR * 0.88;
         const x = cx + Math.cos(angle) * r;
@@ -522,7 +609,12 @@
       for (let i = 0; i < 48; i++) {
         const angle = (i / 48) * Math.PI * 2 - Math.PI / 2;
         const binIndex = usableBins ? 2 + Math.floor((i / 48) * usableBins) : 0;
-        const bin = freqData && isActive ? freqData[binIndex] / 255 : 0;
+        const bin =
+          freqData && isPlaying && !usingFallback
+            ? freqData[binIndex] / 255
+            : isPlaying && usingFallback
+              ? (Math.sin(idlePhase * 4.2 + i * 0.65) * 0.5 + 0.5) * 0.4
+              : 0;
         const idle = (Math.sin(idlePhase + i * 0.5) * 0.5 + 0.5) * 0.08;
         const len = 8 + Math.max(bin, idle) * baseR * 0.74;
         const x1 = cx + Math.cos(angle) * (baseR * 0.86);
@@ -552,26 +644,18 @@
     }
     requestAnimationFrame(drawSpectrum);
 
-    function setLiveHUD(state) {
-      if (!hudStatus) return;
-      if (state === 'live') {
-        hudStatus.textContent = 'ANALYSER · EN VIVO';
-        hudStatus.classList.add('live');
-      } else if (state === 'paused') {
-        hudStatus.textContent = 'ANALYSER · EN PAUSA';
-        hudStatus.classList.remove('live');
-      } else {
-        hudStatus.textContent = 'ANALYSER · EN ESPERA';
-        hudStatus.classList.remove('live');
-      }
-    }
-
     function stopPlayback() {
-      audioEl.pause();
+      loadToken += 1;
+      stopBufferSource();
+      fallbackAudio.pause();
       try {
-        audioEl.currentTime = 0;
+        fallbackAudio.currentTime = 0;
       } catch (_) {}
+      usingFallback = false;
+      currentBuffer = null;
       playingId = null;
+      isPlaying = false;
+      pauseOffset = 0;
       setLiveHUD('idle');
       if (hudTime) hudTime.textContent = '00:00 / --:--';
       if (nowTitle) nowTitle.textContent = 'Elige una marcha del 30 de junio';
@@ -585,67 +669,151 @@
       renderRows();
     }
 
-    function startMarch(march) {
-      ensureAudioGraph();
-      const sameTrack = playingId === march.id;
+    async function startMarch(march) {
+      const ready = ensureAudioGraph();
+      loadToken += 1;
+      const myToken = loadToken;
 
-      if (sameTrack && audioEl.paused) {
-        audioEl.play().catch(() => {});
-        setLiveHUD('live');
-        if (toggleBtn) toggleBtn.textContent = 'Pausar';
-        renderRows();
-        return;
-      }
-
+      stopBufferSource();
+      fallbackAudio.pause();
+      usingFallback = false;
+      currentBuffer = null;
+      isPlaying = false;
+      pauseOffset = 0;
       playingId = march.id;
+
       if (nowTitle) nowTitle.textContent = march.title;
       if (deckMeta) deckMeta.textContent = `${march.time} · ${march.place} · ${march.performers}`;
       if (progressWrap) progressWrap.hidden = false;
+      if (progressInput) {
+        progressInput.value = '0';
+        progressInput.style.setProperty('--progress', '0%');
+      }
+      if (hudTime) hudTime.textContent = '00:00 / --:--';
       if (toggleBtn) toggleBtn.textContent = 'Pausar';
-      setLiveHUD('live');
+      setLiveHUD('loading');
+      renderRows();
 
-      audioEl.src = march.audio;
-      audioEl.currentTime = 0;
-      updateProgressUI();
-      audioEl.play().catch(() => {
+      if (ready && audioCtx) {
+        try {
+          let decoded = bufferCache.get(march.id);
+          if (!decoded) {
+            const resp = await fetch(march.audio, { credentials: 'same-origin' });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const raw = await resp.arrayBuffer();
+            decoded = await audioCtx.decodeAudioData(raw.slice(0));
+            bufferCache.set(march.id, decoded);
+          }
+          if (myToken !== loadToken) return;
+          if (audioCtx.state === 'suspended') {
+            await audioCtx.resume();
+          }
+          currentBuffer = decoded;
+          startBufferFrom(0);
+          return;
+        } catch (err) {
+          if (myToken !== loadToken) return;
+          // Respaldo limpio sin crossOrigin (por ejemplo al abrir desde file://)
+          console.warn('Usando reproductor de respaldo para', march.audio, err);
+        }
+      }
+
+      usingFallback = true;
+      fallbackAudio.src = march.audio;
+      fallbackAudio.currentTime = 0;
+      try {
+        await fallbackAudio.play();
+        if (myToken !== loadToken) {
+          fallbackAudio.pause();
+          return;
+        }
+        isPlaying = true;
+        setLiveHUD('live');
+        if (toggleBtn) toggleBtn.textContent = 'Pausar';
+        updateProgressUI();
+        renderRows();
+      } catch (err) {
+        if (myToken !== loadToken) return;
+        isPlaying = false;
         setLiveHUD('paused');
         if (toggleBtn) toggleBtn.textContent = 'Reanudar';
-      });
-      renderRows();
+        if (deckMeta) {
+          deckMeta.textContent = `No se pudo reproducir ${march.audio}. Comprueba el volumen o recarga la página.`;
+        }
+        renderRows();
+      }
     }
 
     function togglePauseResume() {
       if (!playingId) return;
       ensureAudioGraph();
-      if (audioEl.paused) {
-        audioEl.play().catch(() => {});
-        setLiveHUD('live');
-        if (toggleBtn) toggleBtn.textContent = 'Pausar';
-      } else {
-        audioEl.pause();
+
+      if (usingFallback) {
+        if (fallbackAudio.paused) {
+          fallbackAudio.play().then(() => {
+            isPlaying = true;
+            setLiveHUD('live');
+            if (toggleBtn) toggleBtn.textContent = 'Pausar';
+            renderRows();
+          }).catch(() => {});
+        } else {
+          fallbackAudio.pause();
+          isPlaying = false;
+          setLiveHUD('paused');
+          if (toggleBtn) toggleBtn.textContent = 'Reanudar';
+          renderRows();
+        }
+        return;
+      }
+
+      if (!currentBuffer) return;
+
+      if (isPlaying) {
+        pauseOffset = getCurrentTime();
+        stopBufferSource();
+        isPlaying = false;
         setLiveHUD('paused');
         if (toggleBtn) toggleBtn.textContent = 'Reanudar';
+        updateProgressUI();
+        renderRows();
+      } else {
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        startBufferFrom(pauseOffset);
       }
-      renderRows();
     }
 
-    audioEl.addEventListener('timeupdate', updateProgressUI);
-    audioEl.addEventListener('loadedmetadata', updateProgressUI);
-    audioEl.addEventListener('ended', stopPlayback);
+    fallbackAudio.addEventListener('timeupdate', () => {
+      if (usingFallback) updateProgressUI();
+    });
+    fallbackAudio.addEventListener('loadedmetadata', () => {
+      if (usingFallback) updateProgressUI();
+    });
+    fallbackAudio.addEventListener('ended', () => {
+      if (usingFallback) stopPlayback();
+    });
 
     if (progressInput) {
       progressInput.addEventListener('input', () => {
         isSeeking = true;
         const pct = Number(progressInput.value) / 10;
         progressInput.style.setProperty('--progress', `${pct.toFixed(2)}%`);
-        if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
-          const target = (pct / 100) * audioEl.duration;
-          if (hudTime) hudTime.textContent = `${formatTime(target)} / ${formatTime(audioEl.duration)}`;
+        const dur = getDuration();
+        if (dur > 0 && hudTime) {
+          hudTime.textContent = `${formatTime((pct / 100) * dur)} / ${formatTime(dur)}`;
         }
       });
       progressInput.addEventListener('change', () => {
-        if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
-          audioEl.currentTime = (Number(progressInput.value) / 1000) * audioEl.duration;
+        const dur = getDuration();
+        if (dur > 0) {
+          const target = (Number(progressInput.value) / 1000) * dur;
+          if (usingFallback) {
+            fallbackAudio.currentTime = target;
+          } else if (currentBuffer) {
+            pauseOffset = target;
+            if (isPlaying) startBufferFrom(target);
+          }
         }
         isSeeking = false;
         updateProgressUI();
@@ -657,14 +825,14 @@
       rowsEl.innerHTML = list
         .map((m) => {
           const isCurrent = m.id === playingId;
-          const isPlaying = isCurrent && !audioEl.paused;
+          const rowPlaying = isCurrent && isPlaying;
           return `
             <article class="t-row ${isCurrent ? 'is-playing' : ''}">
-              <button type="button" class="t-play" data-play-id="${m.id}" data-cursor="${isPlaying ? 'PAUSA' : 'PLAY'}" aria-label="${
-            isPlaying ? 'Pausar' : 'Reproducir'
+              <button type="button" class="t-play" data-play-id="${m.id}" data-cursor="${rowPlaying ? 'PAUSA' : 'PLAY'}" aria-label="${
+            rowPlaying ? 'Pausar' : 'Reproducir'
           } ${escapeHtml(m.title)}">
                 ${
-                  isPlaying
+                  rowPlaying
                     ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>'
                     : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>'
                 }
