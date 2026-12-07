@@ -7,47 +7,52 @@
   <meta name="description" content="Guía completa de la composición e historia viva de las 22 unidades del Alarde Tradicional de San Marcial de Irun: explorador oficial, simulador de pañuelo, Estado Mayor, 5 unidades restringidas, biografía histórica de las 15 compañías, compañías desaparecidas (1889–1957) y fusil Remington." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,1;1,9..144,300..600,100,1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,50,0;1,9..144,400..600,50,0&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
 </head>
-<body data-page="composicion" class="surface-light">
-  <header class="studio-bar">
-    <div class="shell studio-bar-inner">
-      <a href="index.html" class="brand-sig">
-        <span class="brand-monogram"><img src="assets/images/logo-black.svg" alt="Logo Alarde de San Marcial de Irun" /></span>
-        <span class="brand-meta"><strong>Alarde · Irun</strong><span>Composición</span></span>
+<body data-page="composicion">
+  <header class="site-header">
+    <div class="shell site-header-inner">
+      <a href="index.html" class="site-brand" aria-label="Inicio — Alarde Tradicional de San Marcial de Irun">
+        <span class="site-brand-mark"><img src="assets/images/logo-black.svg" alt="Escudo Alarde de San Marcial de Irun" /></span>
+        <span class="site-brand-text">
+          <strong>Alarde de San Marcial</strong>
+          <span>Irun · Desde 1522</span>
+        </span>
       </a>
-      <div class="studio-bar-right">
-        <div class="live-clock-chip" id="live-clock-chip">SAN MARCIAL · <b>--d --h</b></div>
-        <button type="button" class="index-trigger magnetic" id="fs-open-btn" aria-expanded="false" aria-controls="fs-menu" data-cursor="MENÚ">Índice +</button>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="historia.html">Historia</a>
+        <a href="composicion.html" class="is-active">Composición</a>
+        <a href="musica.html">Música</a>
+        <a href="recorrido.html">Recorrido</a>
+        <a href="fotografias.html">Fotografías</a>
+        <a href="cantineras.html">Cantineras</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+      </nav>
+
+      <div class="site-header-meta">
+        <div class="nav-countdown" id="live-clock-chip">30 JUN · <b>--d --h</b></div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menú ☰</button>
       </div>
     </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Navegación móvil">
+      <div class="shell mobile-drawer-links">
+        <a href="index.html">Inicio</a>
+        <a href="historia.html">Historia</a>
+        <a href="composicion.html" class="is-active">Composición</a>
+        <a href="musica.html">Música</a>
+        <a href="recorrido.html">Recorrido</a>
+        <a href="fotografias.html">Fotografías</a>
+        <a href="cantineras.html">Cantineras</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+      </div>
+    </nav>
   </header>
 
-  <div class="fs-menu" id="fs-menu" aria-hidden="true">
-    <div class="fs-menu-top">
-      <span class="brand-sig"><span class="brand-monogram"><img src="assets/images/logo-white.svg" alt="Logo Alarde de San Marcial de Irun" /></span><span class="brand-meta"><strong>Alarde de San Marcial</strong><span>Navegación</span></span></span>
-      <button type="button" class="fs-close" id="fs-close-btn">Cerrar [ESC]</button>
-    </div>
-    <div class="fs-menu-body">
-      <ul class="fs-nav-list">
-        <li><a href="index.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Portada"><span class="nav-dot" aria-hidden="true"></span>Portada</a></li>
-        <li><a href="historia.html" data-preview-img="assets/images/ermita-san-marcial.jpg" data-preview-cap="Historia"><span class="nav-dot" aria-hidden="true"></span>Historia</a></li>
-        <li><a href="composicion.html" class="is-active" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Composición"><span class="nav-dot" aria-hidden="true"></span>Composición</a></li>
-        <li><a href="musica.html" data-preview-img="assets/images/musica-instrumentos.jpg" data-preview-cap="La Música"><span class="nav-dot" aria-hidden="true"></span>La Música</a></li>
-        <li><a href="recorrido.html" data-preview-img="assets/images/arrancada-irun.jpg" data-preview-cap="El Recorrido"><span class="nav-dot" aria-hidden="true"></span>El Recorrido</a></li>
-        <li><a href="fotografias.html" data-preview-img="assets/images/fagina-atardecer.jpg" data-preview-cap="Fotografías"><span class="nav-dot" aria-hidden="true"></span>Fotografías</a></li>
-        <li><a href="cantineras.html" data-preview-img="assets/images/cantinera-homenaje.jpg" data-preview-cap="Las Cantineras"><span class="nav-dot" aria-hidden="true"></span>Las Cantineras</a></li>
-        <li><a href="sobre-mi.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Sobre mí"><span class="nav-dot" aria-hidden="true"></span>Sobre mí</a></li>
-      </ul>
-      <figure class="fs-preview-box" style="margin:0;">
-        <img id="fs-preview-img" src="assets/images/hero-alarde.jpg" alt="Vista previa" />
-        <figcaption class="fs-preview-caption" id="fs-preview-caption">Composición · 22 Unidades</figcaption>
-      </figure>
-    </div>
-    <div class="fs-menu-foot"><span>Blanco · Rojo · Negro</span><span>Irun · 1522–2026</span></div>
-  </div>
 
   <main>
     <section class="page-hero">
@@ -65,7 +70,16 @@
     </section>
 
     <section class="page-body">
-      <div class="shell">
+      <div class="shell" data-tab-group="composicion">
+        <nav class="page-tabs" role="tablist" aria-label="Apartados de Composición">
+          <button type="button" role="tab" class="is-active" data-tab-btn="orden">Orden y Explorador (22)</button>
+          <button type="button" role="tab" data-tab-btn="indumentaria">Indumentaria y Fusil</button>
+          <button type="button" role="tab" data-tab-btn="unidades-especiales">Estado Mayor y Unidades (5)</button>
+          <button type="button" role="tab" data-tab-btn="historia-companias">Las 15 Compañías</button>
+          <button type="button" role="tab" data-tab-btn="companias-desaparecidas">Desaparecidas (1889–1957)</button>
+        </nav>
+
+        <div class="tab-panel" data-tab-panel="orden" role="tabpanel">
         <!-- 1. Explorador interactivo de las 22 unidades -->
         <div class="comp-controls">
           <div class="pill-switch" role="tablist" aria-label="Filtrar unidades">
@@ -83,6 +97,89 @@
           <aside class="inspector-card" id="inspector-card" aria-live="polite"></aside>
         </div>
 
+
+        <!-- 5. Anatomía de una Compañía de Infantería y Tabla Oficial -->
+        <div class="lore-section">
+          <div class="lore-head">
+            <div>
+              <span class="eyebrow">El Corazón Popular · 15 Compañías de Barrio y Sociedad</span>
+              <h2>Anatomía de la <em>Infantería</em> y orden oficial</h2>
+            </div>
+            <p>
+              Cada compañía de infantería está formada por Capitán, Teniente, Alférez (uno o dos), dos Sargentos, tres
+              Cabos, Cantinera, Banda propia (txilibitos, redobles y parches) y filas de cinco escopeteros.
+            </p>
+          </div>
+
+          <div class="lore-grid" style="margin-bottom:1.5rem;">
+            <article class="lore-card lore-card--third">
+              <span class="lore-tag">Vanguardia de Compañía</span>
+              <h3>Capitán, Banda y Banderín</h3>
+              <p>
+                El <strong>Capitán</strong> marcha en cabeza —con guantes blancos y sable, igual que Teniente y
+                Alférez— dando las órdenes precisas a las tres secciones musicales (txilibitos, redobles y parches) para
+                cambiar de marcha en cada esquina. Inmediatamente detrás desfila el <strong>Cabo Abanderado</strong>
+                portando el banderín identificativo de la compañía.
+              </p>
+            </article>
+            <article class="lore-card lore-card--third">
+              <span class="lore-tag">Lugar de honor</span>
+              <h3>La Cantinera y su Escolta</h3>
+              <p>
+                Tras la música y abriendo paso a los escopeteros desfila la <strong>Cantinera</strong>, escoltada por un
+                <strong>Sargento</strong> y un <strong>Cabo</strong> elegidos personalmente por ella. Tras ella, el
+                <strong>Teniente</strong> forma entre las diez primeras filas de escopeteros, el <strong>Alférez</strong>
+                en el centro y un Sargento y un Cabo cierran vigilando las últimas filas.
+              </p>
+            </article>
+            <article class="lore-card lore-card--third lore-card--dark">
+              <span class="lore-tag">Privilegios únicos</span>
+              <h3>El Abanderado y El Pendón</h3>
+              <p>
+                Como única excepción recogida en la Ordenanza, la <strong>Compañía Bidasoa</strong> cuenta con un
+                segundo Teniente —el <strong>Abanderado</strong>— que custodia la <strong>Bandera de Irun</strong> (con
+                Meaka como suplente histórica). Además, en el Juncal se recoge <strong>El Pendón</strong> eclesiástico,
+                portado cada año por un representante rotatorio cerrando el desfile.
+              </p>
+            </article>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Orden</th>
+                  <th>Compañía</th>
+                  <th>Año / Origen</th>
+                  <th>Revista (29 de junio)</th>
+                  <th>Seña de identidad</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>07</strong></td><td><strong>Behobia</strong></td><td>1881</td><td>16:25 h · C/ M.ª Junkal Labandibar</td><td>Abre la Infantería; paso fronterizo del Bidasoa y Gazteluzar (1522).</td></tr>
+                <tr><td><strong>08</strong></td><td><strong>Ventas</strong></td><td>1881</td><td>19:55 h · C/ Ezurriki</td><td>Histórico barrio rural y ferroviario del oeste de Irun (Landetxa-Ventas).</td></tr>
+                <tr><td><strong>09</strong></td><td><strong>Meaka</strong></td><td>1881</td><td>17:45 h · Ibarrola</td><td>Suplente oficial de Bidasoa para la Bandera; cantinera en Errota Zahar.</td></tr>
+                <tr><td><strong>10</strong></td><td><strong>Bidasoa</strong></td><td>1881</td><td>16:50 h · Alunda</td><td>Custodia la <strong>Bandera de Irun</strong> (Teniente Abanderado) y dirige las salvas en el Monte.</td></tr>
+                <tr><td><strong>11</strong></td><td><strong>San Miguel</strong></td><td>1901 (125 años)</td><td>20:30 h · Plaza Alberto Anguera</td><td>1.ª Compañía del Pueblo; primera en entrar en Plaza Urdanibia con la Tamborrada.</td></tr>
+                <tr><td><strong>12</strong></td><td><strong>Olaberria</strong></td><td>Ergoien / 1896</td><td>18:35 h · Estebenea</td><td>Valle histórico y Casco Viejo; salvó su puesto en 1939 en el caserío Makatza.</td></tr>
+                <tr><td><strong>13</strong></td><td><strong>Ama Shantalen</strong></td><td>1919</td><td>16:05 h · Plaza Urdanibia</td><td>2.ª Compañía del Pueblo, fundada por Ángel Martín junto a la Ermita de Santa Elena.</td></tr>
+                <tr><td><strong>14</strong></td><td><strong>Anaka</strong></td><td>1881</td><td>20:15 h · C/ Aiako Harriak</td><td>Barrio histórico con Diana propia (Joxe Mari Irastorza) y corbatín del 125.º aniversario.</td></tr>
+                <tr><td><strong>15</strong></td><td><strong>Buenos Amigos</strong></td><td>1934</td><td>17:35 h · Puente de Artía</td><td>3.ª Compañía del Pueblo, nacida de la Sociedad de Los Buenos Amigos.</td></tr>
+                <tr><td><strong>16</strong></td><td><strong>Uranzu</strong></td><td>1922</td><td>16:00 h · C/ Uranzu</td><td>Debutó en el IV Centenario; inaugura cada 29 de junio la Revista de Armas (16:00 h).</td></tr>
+                <tr><td><strong>17</strong></td><td><strong>Santiago</strong></td><td>1930</td><td>18:50 h · C/ Prudencia Arbide</td><td>Ribera del Bidasoa y puente de Santiago; debutó con Pedro Enjuto y Marcela Inciarte.</td></tr>
+                <tr><td><strong>18</strong></td><td><strong>Lapice</strong></td><td>1881 / 1942</td><td>19:25 h · Parque Alai Txoko</td><td>Restablecida en 1942 por Santi Méndez; cuna de los Generales Patxo y Satur.</td></tr>
+                <tr><td><strong>19</strong></td><td><strong>Real Unión</strong></td><td>1919 / 1945</td><td>20:45 h · Plaza del Ensanche</td><td>6.ª Compañía del Pueblo; cierra la Revista de Armas del 29 de junio.</td></tr>
+                <tr><td><strong>20</strong></td><td><strong>Azken Portu</strong></td><td>1907 / 1980</td><td>17:20 h · C/ Darío de Regoyos</td><td>Raíces centenarias redescubiertas (1907–1923) y refundación en Artía en 1980.</td></tr>
+                <tr><td><strong>21</strong></td><td><strong>Belaskoenea</strong></td><td>1982</td><td>19:40 h · Colegio Belaskoenea</td><td>La compañía más joven; nacida desde Lapice, cierra la Infantería ante Artillería.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+
+        </div>
+
+        <div class="tab-panel" data-tab-panel="indumentaria" role="tabpanel" hidden>
         <!-- 2. Simulador SVG interactivo de Indumentaria Mañana vs Tarde -->
         <div class="uniform-lab">
           <div class="uniform-svg-stage" id="uniform-svg-stage" data-mode="manana">
@@ -125,6 +222,59 @@
           </div>
         </div>
 
+
+        <!-- 8. Manual del Paisano Armado: Remington y Seguridad -->
+        <div class="lore-section">
+          <div class="lore-head">
+            <div>
+              <span class="eyebrow">Alarde de Armas · Normativa y Seguridad</span>
+              <h2>El fusil <em>Remington</em> y el protocolo de descargas</h2>
+            </div>
+          </div>
+
+          <div class="lore-grid">
+            <article class="lore-card lore-card--dark">
+              <span class="lore-tag">Arma oficial homologada</span>
+              <h3>El fusil Remington del Alarde</h3>
+              <p>
+                El Alarde es un Alarde de Armas y el paisano armado es su protagonista esencial. Para sustituir de forma
+                segura, homogénea y económica a las tradicionales escopetas de caza, se homologó el <strong>fusil
+                Remington</strong> específico para el desfile:
+              </p>
+              <ul class="lore-list">
+                <li><strong>Sin licencia de armas:</strong> no requiere licencia de armas, únicamente inscripción personal y trazabilidad tramitada a través del capitán de cada compañía.</li>
+                <li><strong>Armas de caza inutilizadas:</strong> tras los cambios legales adaptados en abril de 2024, quienes desfilen con escopetas de caza inutilizadas deben contar con certificado expedido por la Intervención de Armas de la Guardia Civil en el cuartel de Belaskoenea.</li>
+              </ul>
+              <div class="source-ref">
+                <strong>Fuente</strong>
+                <span>Comunicado de la Junta de Mandos (22 abril 2024) · <a href="https://www.alardedeirun.com/el-alarde-de-san-marcial-se-adapta-para-poder-seguir-desfilando-con-armas-tras-los-ultimos-cambios-legales/" target="_blank" rel="noopener noreferrer">Adaptación legal de armas — Web Oficial</a></span>
+              </div>
+            </article>
+
+            <article class="lore-card">
+              <span class="lore-tag">Compromiso con la seguridad</span>
+              <h3>Reglas estrictas en las descargas</h3>
+              <p>
+                La Junta de Mandos ha desarrollado planes específicos de seguridad —incluyendo una guía detallada de 15
+                páginas difundida a todas las compañías— para proteger tanto a participantes como a espectadores:
+              </p>
+              <ul class="lore-list">
+                <li><strong>Zonas y horarios acotados:</strong> únicamente se efectúan descargas bajo orden expresa del General en Plaza de San Juan Harria, Plazoleta del Juncal y Monte San Marcial.</li>
+                <li><strong>Prohibición absoluta de tiros sueltos</strong> fuera de las salvas coordinadas.</li>
+                <li><strong>Distancias de seguridad</strong> respecto a los caballos de Estado Mayor, Caballería y Artillería, más normativa específica para las salvas de los dos cañones.</li>
+              </ul>
+              <div class="source-ref">
+                <strong>Fuente</strong>
+                <span>Guía de Seguridad de Armas (Junta de Mandos, 2024) y <a href="https://www.alardedeirun.com/ordenanzas-alarde/" target="_blank" rel="noopener noreferrer">Ordenanzas del Alarde de San Marcial</a></span>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        </div>
+
+        <div class="tab-panel" data-tab-panel="unidades-especiales" role="tabpanel" hidden>
         <!-- 3. Escalafón de Mando y Estado Mayor a Caballo -->
         <div class="lore-section">
           <div class="lore-head">
@@ -197,6 +347,7 @@
             </article>
           </div>
         </div>
+
 
         <!-- 4. Dossier Histórico de las 5 Unidades de Participación Restringida -->
         <div class="lore-section" id="unidades-especiales">
@@ -309,84 +460,10 @@
           </div>
         </div>
 
-        <!-- 5. Anatomía de una Compañía de Infantería y Tabla Oficial -->
-        <div class="lore-section">
-          <div class="lore-head">
-            <div>
-              <span class="eyebrow">El Corazón Popular · 15 Compañías de Barrio y Sociedad</span>
-              <h2>Anatomía de la <em>Infantería</em> y orden oficial</h2>
-            </div>
-            <p>
-              Cada compañía de infantería está formada por Capitán, Teniente, Alférez (uno o dos), dos Sargentos, tres
-              Cabos, Cantinera, Banda propia (txilibitos, redobles y parches) y filas de cinco escopeteros.
-            </p>
-          </div>
 
-          <div class="lore-grid" style="margin-bottom:1.5rem;">
-            <article class="lore-card lore-card--third">
-              <span class="lore-tag">Vanguardia de Compañía</span>
-              <h3>Capitán, Banda y Banderín</h3>
-              <p>
-                El <strong>Capitán</strong> marcha en cabeza —con guantes blancos y sable, igual que Teniente y
-                Alférez— dando las órdenes precisas a las tres secciones musicales (txilibitos, redobles y parches) para
-                cambiar de marcha en cada esquina. Inmediatamente detrás desfila el <strong>Cabo Abanderado</strong>
-                portando el banderín identificativo de la compañía.
-              </p>
-            </article>
-            <article class="lore-card lore-card--third">
-              <span class="lore-tag">Lugar de honor</span>
-              <h3>La Cantinera y su Escolta</h3>
-              <p>
-                Tras la música y abriendo paso a los escopeteros desfila la <strong>Cantinera</strong>, escoltada por un
-                <strong>Sargento</strong> y un <strong>Cabo</strong> elegidos personalmente por ella. Tras ella, el
-                <strong>Teniente</strong> forma entre las diez primeras filas de escopeteros, el <strong>Alférez</strong>
-                en el centro y un Sargento y un Cabo cierran vigilando las últimas filas.
-              </p>
-            </article>
-            <article class="lore-card lore-card--third lore-card--dark">
-              <span class="lore-tag">Privilegios únicos</span>
-              <h3>El Abanderado y El Pendón</h3>
-              <p>
-                Como única excepción recogida en la Ordenanza, la <strong>Compañía Bidasoa</strong> cuenta con un
-                segundo Teniente —el <strong>Abanderado</strong>— que custodia la <strong>Bandera de Irun</strong> (con
-                Meaka como suplente histórica). Además, en el Juncal se recoge <strong>El Pendón</strong> eclesiástico,
-                portado cada año por un representante rotatorio cerrando el desfile.
-              </p>
-            </article>
-          </div>
-
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Orden</th>
-                  <th>Compañía</th>
-                  <th>Año / Origen</th>
-                  <th>Revista (29 de junio)</th>
-                  <th>Seña de identidad</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>07</strong></td><td><strong>Behobia</strong></td><td>1881</td><td>16:25 h · C/ M.ª Junkal Labandibar</td><td>Abre la Infantería; paso fronterizo del Bidasoa y Gazteluzar (1522).</td></tr>
-                <tr><td><strong>08</strong></td><td><strong>Ventas</strong></td><td>1881</td><td>19:55 h · C/ Ezurriki</td><td>Histórico barrio rural y ferroviario del oeste de Irun (Landetxa-Ventas).</td></tr>
-                <tr><td><strong>09</strong></td><td><strong>Meaka</strong></td><td>1881</td><td>17:45 h · Ibarrola</td><td>Suplente oficial de Bidasoa para la Bandera; cantinera en Errota Zahar.</td></tr>
-                <tr><td><strong>10</strong></td><td><strong>Bidasoa</strong></td><td>1881</td><td>16:50 h · Alunda</td><td>Custodia la <strong>Bandera de Irun</strong> (Teniente Abanderado) y dirige las salvas en el Monte.</td></tr>
-                <tr><td><strong>11</strong></td><td><strong>San Miguel</strong></td><td>1901 (125 años)</td><td>20:30 h · Plaza Alberto Anguera</td><td>1.ª Compañía del Pueblo; primera en entrar en Plaza Urdanibia con la Tamborrada.</td></tr>
-                <tr><td><strong>12</strong></td><td><strong>Olaberria</strong></td><td>Ergoien / 1896</td><td>18:35 h · Estebenea</td><td>Valle histórico y Casco Viejo; salvó su puesto en 1939 en el caserío Makatza.</td></tr>
-                <tr><td><strong>13</strong></td><td><strong>Ama Shantalen</strong></td><td>1919</td><td>16:05 h · Plaza Urdanibia</td><td>2.ª Compañía del Pueblo, fundada por Ángel Martín junto a la Ermita de Santa Elena.</td></tr>
-                <tr><td><strong>14</strong></td><td><strong>Anaka</strong></td><td>1881</td><td>20:15 h · C/ Aiako Harriak</td><td>Barrio histórico con Diana propia (Joxe Mari Irastorza) y corbatín del 125.º aniversario.</td></tr>
-                <tr><td><strong>15</strong></td><td><strong>Buenos Amigos</strong></td><td>1934</td><td>17:35 h · Puente de Artía</td><td>3.ª Compañía del Pueblo, nacida de la Sociedad de Los Buenos Amigos.</td></tr>
-                <tr><td><strong>16</strong></td><td><strong>Uranzu</strong></td><td>1922</td><td>16:00 h · C/ Uranzu</td><td>Debutó en el IV Centenario; inaugura cada 29 de junio la Revista de Armas (16:00 h).</td></tr>
-                <tr><td><strong>17</strong></td><td><strong>Santiago</strong></td><td>1930</td><td>18:50 h · C/ Prudencia Arbide</td><td>Ribera del Bidasoa y puente de Santiago; debutó con Pedro Enjuto y Marcela Inciarte.</td></tr>
-                <tr><td><strong>18</strong></td><td><strong>Lapice</strong></td><td>1881 / 1942</td><td>19:25 h · Parque Alai Txoko</td><td>Restablecida en 1942 por Santi Méndez; cuna de los Generales Patxo y Satur.</td></tr>
-                <tr><td><strong>19</strong></td><td><strong>Real Unión</strong></td><td>1919 / 1945</td><td>20:45 h · Plaza del Ensanche</td><td>6.ª Compañía del Pueblo; cierra la Revista de Armas del 29 de junio.</td></tr>
-                <tr><td><strong>20</strong></td><td><strong>Azken Portu</strong></td><td>1907 / 1980</td><td>17:20 h · C/ Darío de Regoyos</td><td>Raíces centenarias redescubiertas (1907–1923) y refundación en Artía en 1980.</td></tr>
-                <tr><td><strong>21</strong></td><td><strong>Belaskoenea</strong></td><td>1982</td><td>19:40 h · Colegio Belaskoenea</td><td>La compañía más joven; nacida desde Lapice, cierra la Infantería ante Artillería.</td></tr>
-              </tbody>
-            </table>
-          </div>
         </div>
 
+        <div class="tab-panel" data-tab-panel="historia-companias" role="tabpanel" hidden>
         <!-- 6. HISTORIA VIVA DE LAS 15 COMPAÑÍAS DE INFANTERÍA (Integrada con filtro interactivo) -->
         <div class="lore-section" id="historia-companias">
           <div class="lore-head">
@@ -685,6 +762,10 @@
           </div>
         </div>
 
+
+        </div>
+
+        <div class="tab-panel" data-tab-panel="companias-desaparecidas" role="tabpanel" hidden>
         <!-- 7. MEMORIA URBANA: COMPAÑÍAS DESAPARECIDAS (1889 – 1957) -->
         <div class="lore-section" id="companias-desaparecidas">
           <div class="lore-head">
@@ -705,75 +786,72 @@
           </div>
         </div>
 
-        <!-- 8. Manual del Paisano Armado: Remington y Seguridad -->
-        <div class="lore-section">
-          <div class="lore-head">
-            <div>
-              <span class="eyebrow">Alarde de Armas · Normativa y Seguridad</span>
-              <h2>El fusil <em>Remington</em> y el protocolo de descargas</h2>
-            </div>
-          </div>
 
-          <div class="lore-grid">
-            <article class="lore-card lore-card--dark">
-              <span class="lore-tag">Arma oficial homologada</span>
-              <h3>El fusil Remington del Alarde</h3>
-              <p>
-                El Alarde es un Alarde de Armas y el paisano armado es su protagonista esencial. Para sustituir de forma
-                segura, homogénea y económica a las tradicionales escopetas de caza, se homologó el <strong>fusil
-                Remington</strong> específico para el desfile:
-              </p>
-              <ul class="lore-list">
-                <li><strong>Sin licencia de armas:</strong> no requiere licencia de armas, únicamente inscripción personal y trazabilidad tramitada a través del capitán de cada compañía.</li>
-                <li><strong>Armas de caza inutilizadas:</strong> tras los cambios legales adaptados en abril de 2024, quienes desfilen con escopetas de caza inutilizadas deben contar con certificado expedido por la Intervención de Armas de la Guardia Civil en el cuartel de Belaskoenea.</li>
-              </ul>
-              <div class="source-ref">
-                <strong>Fuente</strong>
-                <span>Comunicado de la Junta de Mandos (22 abril 2024) · <a href="https://www.alardedeirun.com/el-alarde-de-san-marcial-se-adapta-para-poder-seguir-desfilando-con-armas-tras-los-ultimos-cambios-legales/" target="_blank" rel="noopener noreferrer">Adaptación legal de armas — Web Oficial</a></span>
-              </div>
-            </article>
-
-            <article class="lore-card">
-              <span class="lore-tag">Compromiso con la seguridad</span>
-              <h3>Reglas estrictas en las descargas</h3>
-              <p>
-                La Junta de Mandos ha desarrollado planes específicos de seguridad —incluyendo una guía detallada de 15
-                páginas difundida a todas las compañías— para proteger tanto a participantes como a espectadores:
-              </p>
-              <ul class="lore-list">
-                <li><strong>Zonas y horarios acotados:</strong> únicamente se efectúan descargas bajo orden expresa del General en Plaza de San Juan Harria, Plazoleta del Juncal y Monte San Marcial.</li>
-                <li><strong>Prohibición absoluta de tiros sueltos</strong> fuera de las salvas coordinadas.</li>
-                <li><strong>Distancias de seguridad</strong> respecto a los caballos de Estado Mayor, Caballería y Artillería, más normativa específica para las salvas de los dos cañones.</li>
-              </ul>
-              <div class="source-ref">
-                <strong>Fuente</strong>
-                <span>Guía de Seguridad de Armas (Junta de Mandos, 2024) y <a href="https://www.alardedeirun.com/ordenanzas-alarde/" target="_blank" rel="noopener noreferrer">Ordenanzas del Alarde de San Marcial</a></span>
-              </div>
-            </article>
-          </div>
-
-          <div style="margin-top:2.25rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem;">
-            <a href="historia.html" class="btn btn--outline-light btn--sm">← Volver a Historia</a>
-            <a href="musica.html" class="btn btn--black btn--sm magnetic">Siguiente: Estudio Musical (12 MP3) →</a>
-          </div>
         </div>
+
+        <nav class="chapter-pager" aria-label="Navegación entre secciones">
+          <a href="historia.html" class="btn btn--outline-light btn--sm">← Volver a Historia</a>
+          <a href="musica.html" class="btn btn--black btn--sm">Siguiente: La Música (12 Marchas) →</a>
+        </nav>
       </div>
     </section>
   </main>
 
-  <nav class="floating-dock" aria-label="Dock de navegación">
-    <a href="index.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Inicio</a>
-    <a href="historia.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Historia</a>
-    <a href="composicion.html" class="dock-link is-active"><span class="nav-dot" aria-hidden="true"></span> Composición</a>
-    <a href="musica.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Música</a>
-    <a href="recorrido.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Recorrido</a>
-    <a href="fotografias.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Fotografías</a>
-    <a href="cantineras.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Cantineras</a>
-    <a href="sobre-mi.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Sobre mí</a>
-  </nav>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="site-footer-grid">
+        <div class="site-footer-brand">
+          <a href="index.html" class="site-brand">
+            <span class="site-brand-mark"><img src="assets/images/logo-black.svg" alt="Escudo Alarde de San Marcial de Irun" /></span>
+            <span class="site-brand-text">
+              <strong>Alarde de San Marcial</strong>
+              <span>Irun · Gipuzkoa · Desde 1522</span>
+            </span>
+          </a>
+          <p>
+            Archivo documental, histórico y sonoro dedicado íntegramente al Alarde Tradicional de San Marcial de Irun.
+          </p>
+        </div>
 
-  <script src="js/data.js?v=7"></script>
-  <script src="js/fx.js"></script>
-  <script src="js/app.js?v=8"></script>
+        <div class="site-footer-col">
+          <h3>Secciones</h3>
+          <ul>
+            <li><a href="historia.html">Historia (5 Tomos)</a></li>
+            <li><a href="composicion.html">Composición y Compañías</a></li>
+            <li><a href="musica.html">La Música (12 Marchas)</a></li>
+            <li><a href="recorrido.html">El Recorrido</a></li>
+            <li><a href="fotografias.html">Fotografías</a></li>
+            <li><a href="cantineras.html">Las Cantineras</a></li>
+            <li><a href="sobre-mi.html">Sobre mí</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer-col">
+          <h3>Enciclopedia de Historia</h3>
+          <ul>
+            <li><a href="historia-1522.html">Tomo I · 1522, 1813 y la Ermita</a></li>
+            <li><a href="historia-foral.html">Tomo II · Milicias y Siglos XVI–XX</a></li>
+            <li><a href="historia-contemporanea.html">Tomo III · 1976, 1996–1998 y Hoy</a></li>
+            <li><a href="historia-instituciones.html">Tomo IV · Juntas, Símbolos y Mandos</a></li>
+            <li><a href="historia-anecdotario.html">Tomo V · Anecdotario y Glosario</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <span>Alarde Tradicional de San Marcial de Irun · 30 de junio</span>
+        <span class="footer-tricolor">
+          <i style="background:#ffffff; border:1px solid #cfc8ba;"></i>
+          <i style="background:#c40c2a;"></i>
+          <i style="background:#141413;"></i>
+          Blanco · Rojo · Negro
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js?v=10"></script>
+  <script src="js/fx.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>

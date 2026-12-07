@@ -7,51 +7,55 @@
   <meta name="description" content="Estudio sonoro interactivo del Alarde Tradicional de San Marcial de Irun con analizador espectral Web Audio en tiempo real, las 12 marchas reales en MP3, guion musical tramo a tramo, organología y directores de la Banda (1823–2026)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,1;1,9..144,300..600,100,1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,50,0;1,9..144,400..600,50,0&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
 </head>
 <body data-page="musica">
-  <header class="studio-bar">
-    <div class="shell studio-bar-inner">
-      <a href="index.html" class="brand-sig">
-        <span class="brand-monogram"><img src="assets/images/logo-white.svg" alt="Logo Alarde de San Marcial de Irun" /></span>
-        <span class="brand-meta"><strong>Alarde · Irun</strong><span>Estudio Musical</span></span>
+  <header class="site-header">
+    <div class="shell site-header-inner">
+      <a href="index.html" class="site-brand" aria-label="Inicio — Alarde Tradicional de San Marcial de Irun">
+        <span class="site-brand-mark"><img src="assets/images/logo-black.svg" alt="Escudo Alarde de San Marcial de Irun" /></span>
+        <span class="site-brand-text">
+          <strong>Alarde de San Marcial</strong>
+          <span>Irun · Desde 1522</span>
+        </span>
       </a>
-      <div class="studio-bar-right">
-        <div class="live-clock-chip" id="live-clock-chip">SAN MARCIAL · <b>--d --h</b></div>
-        <button type="button" class="index-trigger magnetic" id="fs-open-btn" aria-expanded="false" aria-controls="fs-menu" data-cursor="MENÚ">Índice +</button>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="historia.html">Historia</a>
+        <a href="composicion.html">Composición</a>
+        <a href="musica.html" class="is-active">Música</a>
+        <a href="recorrido.html">Recorrido</a>
+        <a href="fotografias.html">Fotografías</a>
+        <a href="cantineras.html">Cantineras</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+      </nav>
+
+      <div class="site-header-meta">
+        <div class="nav-countdown" id="live-clock-chip">30 JUN · <b>--d --h</b></div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menú ☰</button>
       </div>
     </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Navegación móvil">
+      <div class="shell mobile-drawer-links">
+        <a href="index.html">Inicio</a>
+        <a href="historia.html">Historia</a>
+        <a href="composicion.html">Composición</a>
+        <a href="musica.html" class="is-active">Música</a>
+        <a href="recorrido.html">Recorrido</a>
+        <a href="fotografias.html">Fotografías</a>
+        <a href="cantineras.html">Cantineras</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+      </div>
+    </nav>
   </header>
 
-  <div class="fs-menu" id="fs-menu" aria-hidden="true">
-    <div class="fs-menu-top">
-      <span class="brand-sig"><span class="brand-monogram"><img src="assets/images/logo-white.svg" alt="Logo Alarde de San Marcial de Irun" /></span><span class="brand-meta"><strong>Alarde de San Marcial</strong><span>Navegación</span></span></span>
-      <button type="button" class="fs-close" id="fs-close-btn">Cerrar [ESC]</button>
-    </div>
-    <div class="fs-menu-body">
-      <ul class="fs-nav-list">
-        <li><a href="index.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Portada"><span class="nav-dot" aria-hidden="true"></span>Portada</a></li>
-        <li><a href="historia.html" data-preview-img="assets/images/ermita-san-marcial.jpg" data-preview-cap="Historia"><span class="nav-dot" aria-hidden="true"></span>Historia</a></li>
-        <li><a href="composicion.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Composición"><span class="nav-dot" aria-hidden="true"></span>Composición</a></li>
-        <li><a href="musica.html" class="is-active" data-preview-img="assets/images/musica-instrumentos.jpg" data-preview-cap="La Música"><span class="nav-dot" aria-hidden="true"></span>La Música</a></li>
-        <li><a href="recorrido.html" data-preview-img="assets/images/arrancada-irun.jpg" data-preview-cap="El Recorrido"><span class="nav-dot" aria-hidden="true"></span>El Recorrido</a></li>
-        <li><a href="fotografias.html" data-preview-img="assets/images/fagina-atardecer.jpg" data-preview-cap="Fotografías"><span class="nav-dot" aria-hidden="true"></span>Fotografías</a></li>
-        <li><a href="cantineras.html" data-preview-img="assets/images/cantinera-homenaje.jpg" data-preview-cap="Las Cantineras"><span class="nav-dot" aria-hidden="true"></span>Las Cantineras</a></li>
-        <li><a href="sobre-mi.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Sobre mí"><span class="nav-dot" aria-hidden="true"></span>Sobre mí</a></li>
-      </ul>
-      <figure class="fs-preview-box" style="margin:0;">
-        <img id="fs-preview-img" src="assets/images/musica-instrumentos.jpg" alt="Vista previa" />
-        <figcaption class="fs-preview-caption" id="fs-preview-caption">Estudio Sonoro del 30 de Junio</figcaption>
-      </figure>
-    </div>
-    <div class="fs-menu-foot"><span>Blanco · Rojo · Negro</span><span>Irun · 1522–2026</span></div>
-  </div>
 
   <main>
     <section class="page-hero">
-      <canvas class="webgl-fluid-canvas" aria-hidden="true" style="opacity:0.62;"></canvas>
       <div class="page-hero-bg-num" aria-hidden="true" style="z-index:1;">03</div>
       <div class="shell" style="position:relative; z-index:2;">
         <span class="eyebrow">Estudio Sonoro · El Alma del Alarde Tradicional de Irun</span>
@@ -65,8 +69,17 @@
     </section>
 
     <section class="page-body">
+      <div class="shell" data-tab-group="musica">
+        <nav class="page-tabs" role="tablist" aria-label="Apartados de Música">
+          <button type="button" role="tab" class="is-active" data-tab-btn="marchas">Escuchar las 12 Marchas</button>
+          <button type="button" role="tab" data-tab-btn="guion">Guion del 30 de Junio</button>
+          <button type="button" role="tab" data-tab-btn="partituras">Instrumentos y Partituras</button>
+          <button type="button" role="tab" data-tab-btn="directores">Directores (1823–2026)</button>
+        </nav>
+
+        <div class="tab-panel" data-tab-panel="marchas" role="tabpanel">
       <!-- 1. Estudio interactivo con 12 MP3 y AnalyserNode radial -->
-      <div class="shell audio-studio-grid">
+      <div class="audio-studio-grid">
         <aside class="visualizer-deck" aria-live="polite">
           <div class="spectrum-wrap">
             <canvas id="audio-spectrum-canvas"></canvas>
@@ -78,7 +91,7 @@
 
           <div class="deck-controls">
             <h2 class="deck-now" id="deck-now" style="margin-bottom:0.3rem;">Elige una marcha del 30 de junio</h2>
-            <p id="deck-meta" style="margin:0; font-size:0.84rem; color:var(--muted-light);">
+            <p id="deck-meta" style="margin:0; font-size:0.84rem; color:var(--muted);">
               Pulsa el botón de reproducción en cualquier marcha de la lista.
             </p>
 
@@ -103,8 +116,10 @@
         </div>
       </div>
 
-      <!-- 2. Guion musical oficial tramo a tramo del 30 de junio -->
-      <div class="shell">
+
+        </div>
+
+        <div class="tab-panel" data-tab-panel="guion" role="tabpanel" hidden>
         <div class="lore-section">
           <div class="lore-head">
             <div>
@@ -215,6 +230,10 @@
           </div>
         </div>
 
+
+        </div>
+
+        <div class="tab-panel" data-tab-panel="partituras" role="tabpanel" hidden>
         <!-- 3. Organología y Plantilla Instrumental Completa -->
         <div class="lore-section">
           <div class="lore-head">
@@ -301,6 +320,7 @@
           </div>
         </div>
 
+
         <!-- 4. Historia documentada de las partituras y compositores -->
         <div class="lore-section">
           <div class="lore-head">
@@ -364,6 +384,10 @@
           </div>
         </div>
 
+
+        </div>
+
+        <div class="tab-panel" data-tab-panel="directores" role="tabpanel" hidden>
         <!-- 5. Directores históricos de la Banda (1823–2026) -->
         <div class="lore-section">
           <div class="lore-head">
@@ -383,29 +407,74 @@
             <span>Relación histórica de Directores de la Banda (1823–2026) · <a href="https://veteranosescoltadecaballeria.com/directores-de-la-banda-de-musica-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Archivo Veteranos Escolta de Caballería</a> · <a href="https://www.alardedeirun.com/figuras-alarde-irun/" target="_blank" rel="noopener noreferrer">Banda del Alarde (1998)</a></span>
           </div>
 
-          <div style="margin-top:2.5rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem;">
-            <a href="composicion.html" class="btn btn--outline-dark btn--sm">← Volver a Composición</a>
-            <a href="recorrido.html" class="btn btn--white btn--sm magnetic">Siguiente: Recorrido Interactivo →</a>
-          </div>
         </div>
+
+        </div>
+
+        <nav class="chapter-pager" aria-label="Navegación entre secciones">
+          <a href="composicion.html" class="btn btn--outline-light btn--sm">← Volver a Composición</a>
+          <a href="recorrido.html" class="btn btn--black btn--sm">Siguiente: El Recorrido →</a>
+        </nav>
       </div>
     </section>
   </main>
 
-  <nav class="floating-dock" aria-label="Dock de navegación">
-    <a href="index.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Inicio</a>
-    <a href="historia.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Historia</a>
-    <a href="composicion.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Composición</a>
-    <a href="musica.html" class="dock-link is-active"><span class="nav-dot" aria-hidden="true"></span> Música</a>
-    <a href="recorrido.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Recorrido</a>
-    <a href="fotografias.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Fotografías</a>
-    <a href="cantineras.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Cantineras</a>
-    <a href="sobre-mi.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Sobre mí</a>
-  </nav>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="site-footer-grid">
+        <div class="site-footer-brand">
+          <a href="index.html" class="site-brand">
+            <span class="site-brand-mark"><img src="assets/images/logo-black.svg" alt="Escudo Alarde de San Marcial de Irun" /></span>
+            <span class="site-brand-text">
+              <strong>Alarde de San Marcial</strong>
+              <span>Irun · Gipuzkoa · Desde 1522</span>
+            </span>
+          </a>
+          <p>
+            Archivo documental, histórico y sonoro dedicado íntegramente al Alarde Tradicional de San Marcial de Irun.
+          </p>
+        </div>
 
-  <script src="js/data.js?v=6"></script>
+        <div class="site-footer-col">
+          <h3>Secciones</h3>
+          <ul>
+            <li><a href="historia.html">Historia (5 Tomos)</a></li>
+            <li><a href="composicion.html">Composición y Compañías</a></li>
+            <li><a href="musica.html">La Música (12 Marchas)</a></li>
+            <li><a href="recorrido.html">El Recorrido</a></li>
+            <li><a href="fotografias.html">Fotografías</a></li>
+            <li><a href="cantineras.html">Las Cantineras</a></li>
+            <li><a href="sobre-mi.html">Sobre mí</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer-col">
+          <h3>Enciclopedia de Historia</h3>
+          <ul>
+            <li><a href="historia-1522.html">Tomo I · 1522, 1813 y la Ermita</a></li>
+            <li><a href="historia-foral.html">Tomo II · Milicias y Siglos XVI–XX</a></li>
+            <li><a href="historia-contemporanea.html">Tomo III · 1976, 1996–1998 y Hoy</a></li>
+            <li><a href="historia-instituciones.html">Tomo IV · Juntas, Símbolos y Mandos</a></li>
+            <li><a href="historia-anecdotario.html">Tomo V · Anecdotario y Glosario</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <span>Alarde Tradicional de San Marcial de Irun · 30 de junio</span>
+        <span class="footer-tricolor">
+          <i style="background:#ffffff; border:1px solid #cfc8ba;"></i>
+          <i style="background:#c40c2a;"></i>
+          <i style="background:#141413;"></i>
+          Blanco · Rojo · Negro
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js?v=10"></script>
   <script src="js/webgl-bg.js"></script>
-  <script src="js/fx.js"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/fx.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>

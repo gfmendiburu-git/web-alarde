@@ -1,282 +1,222 @@
 /* ==========================================================================
-   ALARDE DE SAN MARCIAL — MOTOR DE MICRO-INTERACCIONES Y CANVAS CREATIVO
+   ALARDE TRADICIONAL DE SAN MARCIAL DE IRUN
+   Interacciones Editoriales: Navegación móvil, Pestañas con deep-link y Scroll-Spy
    ========================================================================== */
 
 (function () {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. Cursor Magnético Contextual (solo puntero fino)
+     1. Menú móvil limpio (solo visible en pantallas <= 1080px)
      ------------------------------------------------------------------------ */
-  function initCustomCursor() {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  function initMobileNav() {
+    const toggleBtn = document.getElementById('nav-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    if (!toggleBtn || !drawer) return;
 
-    const dot = document.createElement('div');
-    dot.className = 'cursor-dot';
-    const ring = document.createElement('div');
-    ring.className = 'cursor-ring';
-    document.body.append(dot, ring);
-
-    let mx = window.innerWidth / 2;
-    let my = window.innerHeight / 2;
-    let rx = mx;
-    let ry = my;
-    let visible = false;
-
-    window.addEventListener('mousemove', (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      if (!visible) {
-        visible = true;
-        dot.style.opacity = '1';
-        ring.style.opacity = '1';
-      }
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-
-      const target = e.target.closest('[data-cursor]');
-      if (target) {
-        ring.textContent = target.dataset.cursor;
-        ring.classList.add('is-expanded');
-      } else {
-        ring.textContent = '';
-        ring.classList.remove('is-expanded');
-      }
-    });
-
-    document.addEventListener('mouseleave', () => {
-      visible = false;
-      dot.style.opacity = '0';
-      ring.style.opacity = '0';
-    });
-
-    function animate() {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      requestAnimationFrame(animate);
+    function setOpen(open) {
+      drawer.classList.toggle('is-open', open);
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.textContent = open ? 'Cerrar ✕' : 'Menú ☰';
     }
-    requestAnimationFrame(animate);
 
-    // Efecto magnético sutil en botones .magnetic
-    document.querySelectorAll('.magnetic').forEach((el) => {
-      el.addEventListener('mousemove', (e) => {
-        const rect = el.getBoundingClientRect();
-        const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
-        const y = (e.clientY - rect.top - rect.height / 2) * 0.18;
-        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      });
-      el.addEventListener('mouseleave', () => {
-        el.style.transform = '';
-      });
+    toggleBtn.addEventListener('click', () => {
+      setOpen(!drawer.classList.contains('is-open'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        setOpen(false);
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setOpen(false));
     });
   }
 
   /* ------------------------------------------------------------------------
-     2. Canvas Cinético de Pólvora y Ondas Carmesí (Portada)
+     2. Pestañas editoriales con soporte de deep-link por hash (#id)
      ------------------------------------------------------------------------ */
-  function initHeroCanvas() {
-    const canvas = document.getElementById('hero-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+  function initPageTabs() {
+    const groups = Array.from(document.querySelectorAll('[data-tab-group]'));
+    if (!groups.length) return;
 
-    let w = 0;
-    let h = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const mouse = { x: -999, y: -999, active: false };
-    const particles = [];
+    groups.forEach((group) => {
+      const btns = Array.from(group.querySelectorAll('[data-tab-btn]'));
+      const panels = Array.from(group.querySelectorAll('[data-tab-panel]'));
+      if (!btns.length || !panels.length) return;
 
-    function resize() {
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
+      function activate(tabId, updateHash) {
+        let matched = false;
+        btns.forEach((btn) => {
+          const isTarget = btn.dataset.tabBtn === tabId;
+          btn.classList.toggle('is-active', isTarget);
+          btn.setAttribute('aria-selected', String(isTarget));
+          if (isTarget) matched = true;
+        });
 
-    resize();
-    window.addEventListener('resize', resize);
+        panels.forEach((panel) => {
+          const isTarget = panel.dataset.tabPanel === tabId;
+          panel.hidden = !isTarget;
+        });
 
-    for (let i = 0; i < 64; i++) {
-      particles.push({
-        x: Math.random() * (w || 1200),
-        y: Math.random() * (h || 800),
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: -0.18 - Math.random() * 0.55,
-        r: 1 + Math.random() * 2.2,
-        isRed: Math.random() < 0.65,
-        alpha: 0.25 + Math.random() * 0.55
-      });
-    }
-
-    window.addEventListener('mousemove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-      mouse.active = true;
-    });
-
-    let t = 0;
-    function frame() {
-      t += 0.012;
-      ctx.clearRect(0, 0, w, h);
-
-      // Tres ondas finas rítmicas (evocando el redoble de tambores)
-      for (let k = 0; k < 3; k++) {
-        ctx.beginPath();
-        const baseY = h * (0.28 + k * 0.24);
-        for (let x = 0; x <= w; x += 18) {
-          const wave = Math.sin(x * 0.0055 + t * (1.2 + k * 0.35) + k * 1.4) * (16 + k * 8);
-          const pull = mouse.active ? Math.exp(-Math.hypot(x - mouse.x, baseY - mouse.y) / 220) * -28 : 0;
-          const y = baseY + wave + pull;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+        if (matched && updateHash) {
+          try {
+            history.replaceState(null, '', `#${tabId}`);
+          } catch (_) {}
         }
-        ctx.strokeStyle = k === 1 ? 'rgba(217, 4, 41, 0.22)' : 'rgba(255, 255, 255, 0.06)';
-        ctx.lineWidth = k === 1 ? 1.6 : 1;
-        ctx.stroke();
+
+        // Disparar resize por si hay canvas (ej. analizador de espectro) dentro de la pestaña
+        window.dispatchEvent(new Event('resize'));
       }
 
-      // Chispas sutiles de pólvora en rojo y blanco
-      for (const p of particles) {
-        if (mouse.active) {
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 130 && dist > 1) {
-            p.vx += (dx / dist) * 0.08;
-            p.vy += (dy / dist) * 0.08;
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activate(btn.dataset.tabBtn, true);
+        });
+      });
+
+      function syncFromHash() {
+        const hash = window.location.hash.replace(/^#/, '');
+        if (!hash) return false;
+
+        // 1) Coincidencia directa con data-tab-panel
+        const direct = panels.find((p) => p.dataset.tabPanel === hash || p.id === hash);
+        if (direct) {
+          activate(direct.dataset.tabPanel, false);
+          return true;
+        }
+
+        // 2) Coincidencia con un elemento interior (#historia-companias, etc.)
+        const innerTarget = document.getElementById(hash);
+        if (innerTarget) {
+          const parentPanel = innerTarget.closest('[data-tab-panel]');
+          if (parentPanel) {
+            activate(parentPanel.dataset.tabPanel, false);
+            requestAnimationFrame(() => {
+              innerTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            return true;
           }
         }
-        p.vx *= 0.985;
-        p.vy = Math.max(-1.4, p.vy * 0.99 - 0.003);
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.y < -10) {
-          p.y = h + 10;
-          p.x = Math.random() * w;
-        }
-        if (p.x < -10) p.x = w + 10;
-        if (p.x > w + 10) p.x = -10;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.isRed
-          ? `rgba(217, 4, 41, ${p.alpha})`
-          : `rgba(255, 255, 255, ${p.alpha * 0.45})`;
-        ctx.fill();
+        return false;
       }
 
-      requestAnimationFrame(frame);
+      if (!syncFromHash()) {
+        const initialBtn = btns.find((b) => b.classList.contains('is-active')) || btns[0];
+        if (initialBtn) activate(initialBtn.dataset.tabBtn, false);
+      }
+
+      window.addEventListener('hashchange', syncFromHash);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Scroll-Spy en el índice lateral de los 5 Tomos de Historia
+     ------------------------------------------------------------------------ */
+  function initTocScrollSpy() {
+    const tocLinks = Array.from(document.querySelectorAll('.toc-links a[href^="#"]'));
+    if (!tocLinks.length) return;
+
+    const pairs = tocLinks
+      .map((link) => {
+        const id = link.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        return target ? { link, target } : null;
+      })
+      .filter(Boolean);
+
+    if (!pairs.length) return;
+
+    function updateActive() {
+      const scrollY = window.scrollY + 160;
+      let current = pairs[0];
+      for (const pair of pairs) {
+        if (pair.target.offsetTop <= scrollY) {
+          current = pair;
+        }
+      }
+      pairs.forEach((p) => p.link.classList.toggle('is-current', p === current));
     }
 
-    requestAnimationFrame(frame);
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          updateActive();
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+    updateActive();
   }
 
   /* ------------------------------------------------------------------------
-     3. Tilt 3D + Spotlight interactivo
+     4. Selector fotográfico editorial en la Portada (index.html)
      ------------------------------------------------------------------------ */
-  function initCardFx() {
-    document.querySelectorAll('.tilt-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width - 0.5;
-        const py = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(900px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
+  function initHomePhotoSwitcher() {
+    const imgEl = document.getElementById('hero-photo-img');
+    const capEl = document.getElementById('hero-photo-cap');
+    const counterEl = document.getElementById('hero-photo-counter');
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+    if (!imgEl || !capEl) return;
 
-    document.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.spotlight-card');
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    });
-  }
+    const scenes = [
+      {
+        src: 'assets/images/plaza-sanjuan-descarga.jpg',
+        alt: 'Descargas de fusilería en la Plaza de San Juan Harria durante el Alarde de Irun',
+        label: 'Plaza de San Juan Harria · Las descargas de la mañana'
+      },
+      {
+        src: 'assets/images/arrancada-irun.jpg',
+        alt: 'La Arrancada en la Cuesta de San Marcial a las 07:40 de la mañana',
+        label: 'Cuesta de San Marcial · 07:40 h · La Arrancada'
+      },
+      {
+        src: 'assets/images/cantinera-desfile.jpg',
+        alt: 'Cantinera del Alarde Tradicional de San Marcial de Irun saludando con el abanico',
+        label: 'Las 19 Cantineras · Corazón del Alarde Tradicional'
+      },
+      {
+        src: 'assets/images/ermita-san-marcial.jpg',
+        alt: 'Ermita de San Marcial en la Peña de Aldabe sobre el valle del Bidasoa',
+        label: 'Monte San Marcial · 12:00 h · Renovación del Voto de 1522'
+      }
+    ];
 
-  /* ------------------------------------------------------------------------
-     4. Galería Horizontal Arrastrable (Portada)
-     ------------------------------------------------------------------------ */
-  function initHorizontalRail() {
-    const rail = document.getElementById('chapters-rail');
-    const prevBtn = document.getElementById('rail-prev');
-    const nextBtn = document.getElementById('rail-next');
-    if (!rail) return;
+    let idx = 0;
 
-    let isDown = false;
-    let startX = 0;
-    let scrollLeft = 0;
-
-    rail.addEventListener('mousedown', (e) => {
-      isDown = true;
-      rail.classList.add('is-dragging');
-      startX = e.pageX - rail.offsetLeft;
-      scrollLeft = rail.scrollLeft;
-    });
-
-    window.addEventListener('mouseup', () => {
-      isDown = false;
-      rail.classList.remove('is-dragging');
-    });
-
-    rail.addEventListener('mousemove', (e) => {
-      if (!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - rail.offsetLeft;
-      rail.scrollLeft = scrollLeft - (x - startX) * 1.35;
-    });
+    function render() {
+      const s = scenes[idx];
+      imgEl.src = s.src;
+      imgEl.alt = s.alt;
+      capEl.textContent = s.label;
+      if (counterEl) counterEl.textContent = `0${idx + 1} / 0${scenes.length}`;
+    }
 
     prevBtn?.addEventListener('click', () => {
-      rail.scrollBy({ left: -390, behavior: 'smooth' });
+      idx = (idx - 1 + scenes.length) % scenes.length;
+      render();
     });
 
     nextBtn?.addEventListener('click', () => {
-      rail.scrollBy({ left: 390, behavior: 'smooth' });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     5. Menú Fullscreen con vista previa fotográfica interactiva
-     ------------------------------------------------------------------------ */
-  function initFullscreenMenu() {
-    const openBtn = document.getElementById('fs-open-btn');
-    const closeBtn = document.getElementById('fs-close-btn');
-    const menu = document.getElementById('fs-menu');
-    const previewImg = document.getElementById('fs-preview-img');
-    const previewCap = document.getElementById('fs-preview-caption');
-    if (!menu) return;
-
-    function toggle(open) {
-      menu.classList.toggle('is-open', open);
-      menu.setAttribute('aria-hidden', String(!open));
-      if (openBtn) openBtn.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
-    }
-
-    openBtn?.addEventListener('click', () => toggle(true));
-    closeBtn?.addEventListener('click', () => toggle(false));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menu.classList.contains('is-open')) toggle(false);
+      idx = (idx + 1) % scenes.length;
+      render();
     });
 
-    menu.querySelectorAll('[data-preview-img]').forEach((link) => {
-      link.addEventListener('mouseenter', () => {
-        if (previewImg && link.dataset.previewImg) previewImg.src = link.dataset.previewImg;
-        if (previewCap && link.dataset.previewCap) previewCap.textContent = link.dataset.previewCap;
-      });
-    });
+    render();
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initCustomCursor();
-    initHeroCanvas();
-    initCardFx();
-    initHorizontalRail();
-    initFullscreenMenu();
+    initMobileNav();
+    initPageTabs();
+    initTocScrollSpy();
+    initHomePhotoSwitcher();
   });
 })();

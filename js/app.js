@@ -123,7 +123,7 @@
       const m = Math.floor((diff / 60000) % 60);
       const s = Math.floor((diff / 1000) % 60);
 
-      if (chip) chip.innerHTML = `SAN MARCIAL ${y} · <b>${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m</b>`;
+      if (chip) chip.innerHTML = `30 JUN · <b>${d}d ${String(h).padStart(2, '0')}h</b>`;
       if (heroYear) heroYear.textContent = `Hasta la Alborada · 30 de junio de ${y} (04:00 h)`;
       if (cdDays) cdDays.textContent = String(d);
       if (cdHours) cdHours.textContent = String(h).padStart(2, '0');
