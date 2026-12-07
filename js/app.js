@@ -606,7 +606,34 @@
       renderFullGenerals('');
     }
 
-    // Subpágina historia-foral.html: Compañías desaparecidas 1889-1957
+    // Subpágina historia-instituciones.html: Archivo completo de Comandantes 1881-2026 con buscador
+    const fullCommandersGrid = document.getElementById('commanders-full-grid');
+    const commandersInput = document.getElementById('commanders-search-input');
+    if (fullCommandersGrid && Array.isArray(DATA.COMANDANTES_HISTORICOS)) {
+      const renderFullCommanders = (rawQuery) => {
+        const q = normalizeText(rawQuery);
+        const list = DATA.COMANDANTES_HISTORICOS.filter((c) =>
+          !q || normalizeText(`${c.years} ${c.name} ${c.note}`).includes(q)
+        );
+        fullCommandersGrid.innerHTML = list.length
+          ? list
+              .map(
+                (c) => `
+                <article class="general-archive-card ${c.highlight ? 'general-archive-card--highlight' : ''}">
+                  <span>${escapeHtml(c.years)}</span>
+                  <strong>${escapeHtml(c.name)}</strong>
+                  <p>${escapeHtml(c.note)}</p>
+                </article>
+              `
+              )
+              .join('')
+          : '<p style="grid-column:1/-1; color:var(--muted-dark);">No se encontraron Comandantes con ese filtro.</p>';
+      };
+      commandersInput?.addEventListener('input', () => renderFullCommanders(commandersInput.value));
+      renderFullCommanders('');
+    }
+
+    // Subpáginas historia-foral.html y historia-unidades.html: Compañías desaparecidas 1889-1957
     const vanishedGrid = document.getElementById('vanished-grid');
     if (vanishedGrid && Array.isArray(DATA.COMPANIAS_DESAPARECIDAS)) {
       vanishedGrid.innerHTML = DATA.COMPANIAS_DESAPARECIDAS.map(

@@ -820,6 +820,38 @@ window.ALARDE_DATA = {
   ],
 
   /**
+   * Cronología histórica completa de Comandantes de Infantería del Alarde de San Marcial de Irun (1881–2026)
+   */
+  COMANDANTES_HISTORICOS: [
+    { years: '1881 y 1900–1906', name: 'Juan Urtizberea Lecuona', note: '8 Alardes · Comandante en el histórico 1881 (desfilando a pie y con alpargatas hasta 1903); después fue General (1907–1909).', highlight: true },
+    { years: '1887', name: 'Leoncio Esteban', note: 'Comandante en el año del primer acta municipal de la Revista de Armas (17 de junio de 1887).' },
+    { years: '1893 y 1895', name: 'Manuel Pedrós San Juan', note: 'Comandante antes de ejercer 6 Alardes como General (1896–1902).' },
+    { years: '1896', name: 'Joaquín Susperregui', note: 'Comandante de Infantería en el Alarde de 1896.' },
+    { years: '1907–1909', name: 'Teófilo Lamsfús Insausti', note: '3 Alardes como Comandante antes de asumir el mando como General en 1910.' },
+    { years: '1910–1946 (13 Alardes)', name: 'Luis Rodríguez Rodríguez', note: '13 Alardes en varias etapas (1910–14, 1923–24, 1933–34, 1936 y 1943–46); también fue General en 1913 (con 27 años) y 1947.', highlight: true },
+    { years: '1919', name: 'Zacarías Goyenechea', note: 'Comandante en el gran renacimiento de 1919 tras el paréntesis de la Primera Guerra Mundial.' },
+    { years: '1920', name: 'Máximo Michelena «Max-Mix»', note: 'Comandante de Infantería en el Alarde de 1920.' },
+    { years: '1921 y 1923', name: 'Francisco Mirón', note: 'Comandante en los años posteriores al incendio del almacén municipal de 1921.' },
+    { years: '1925–1935 (6 Alardes)', name: 'Mauricio Sanz Garayalde', note: '6 Alardes (1925–28, 1932 y 1935), etapa de consolidación de las compañías de entreguerras.' },
+    { years: '1929–1942 (6 Alardes)', name: 'Antonio Arregui', note: '6 Alardes (1929–31 y 1940–42), enlazando la preguerra con el retorno íntegro de 1940.' },
+    { years: '1939', name: 'Hipólito Echepare Marticorena', note: 'Comandante del singular «Alarde de la Paz» del 30 de junio de 1939.' },
+    { years: '1947–1952', name: 'Carlos Molinero Gamarra', note: '6 Alardes como Comandante tras haber sido General en 1925.' },
+    { years: '1953–1969 (17 Alardes)', name: 'Miguel Cortijo García', note: 'Récord histórico absoluto con 17 Alardes consecutivos al frente de la Infantería irunesa.', highlight: true },
+    { years: '1970–1971', name: 'Ignacio García Rementería', note: 'Comandante en los dos Alardes previos al 450.º Aniversario.' },
+    { years: '1972–1981 (10 Alardes)', name: 'José Antonio Apalategui «Beltza»', note: '10 Alardes como Comandante (incluyendo el 450.º aniversario de 1972 y el conflictivo 1976) antes de ser General 12 años (1982–1993).', highlight: true },
+    { years: '1982–1984', name: 'Andrés Chapartegui Irastorza', note: '3 Alardes, incluyendo el debut de Belaskoenea en 1982.' },
+    { years: '1985–1993 (9 Alardes)', name: 'Ramón Requejo', note: '9 Alardes consecutivos en la década de mayor crecimiento de las 15 compañías.' },
+    { years: '1994', name: 'Ricardo Costa Varona', note: 'Comandante en el Alarde de 1994.' },
+    { years: '1995–1997', name: 'Beñardo Urtizberea Zabala', note: 'Comandante en el decisivo 30 de junio de 1997 en Dunboa antes de convertirse en General (1998–2001).', highlight: true },
+    { years: '1997 (Revista)', name: 'Carlos Molinero Múgica', note: 'Desempeñó el cargo de Comandante en la Revista de Armas de San Pedro de 1997.' },
+    { years: '1998–2007 y 2011 (11 Alardes)', name: 'Javier Iriarte Ugarte «Bexerro»', note: '11 Alardes liderando la Infantería en la primera década de autogestión ciudadana.', highlight: true },
+    { years: '2008–2010 y 2012–2015', name: 'Javier Mitxelena Arruabarrena', note: '7 Alardes al frente del batallón de Infantería.' },
+    { years: '2015–2020', name: 'Asier Etxepare Iza', note: 'Comandante durante la etapa de la Ordenanza de 2016 antes de asumir el bastón de General (2024–2025).' },
+    { years: '2021–2025', name: 'Rubén Fraile Imaz', note: 'Comandante del histórico V Centenario (1522–2022) y de los Alardes hasta 2025.' },
+    { years: '2026–Actualidad', name: 'Javier Urroz Santesteban', note: 'Comandante de Infantería del Alarde Tradicional de San Marcial en el nuevo cuatrienio.', highlight: true }
+  ],
+
+  /**
    * Directores históricos de la Banda de Música del Alarde de San Marcial de Irun (1823–2026)
    */
   DIRECTORES_BANDA: [
