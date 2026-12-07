@@ -632,20 +632,6 @@
       commandersInput?.addEventListener('input', () => renderFullCommanders(commandersInput.value));
       renderFullCommanders('');
     }
-
-    // Subpáginas historia-foral.html y historia-unidades.html: Compañías desaparecidas 1889-1957
-    const vanishedGrid = document.getElementById('vanished-grid');
-    if (vanishedGrid && Array.isArray(DATA.COMPANIAS_DESAPARECIDAS)) {
-      vanishedGrid.innerHTML = DATA.COMPANIAS_DESAPARECIDAS.map(
-        (c) => `
-          <article class="vanished-card">
-            <time>${escapeHtml(c.years)}</time>
-            <strong>${escapeHtml(c.name)}</strong>
-            <p>${escapeHtml(c.desc)}</p>
-          </article>
-        `
-      ).join('');
-    }
   }
 
   /* ------------------------------------------------------------------------
@@ -757,6 +743,36 @@
         if (modeBadge) modeBadge.textContent = mode === 'manana' ? 'PAÑUELO EN EL BOLSILLO · MAÑANA' : 'PAÑUELO AL CUELLO · TARDE';
       });
     });
+
+    // Filtro interactivo de biografías históricas de las 15 Compañías en Composición
+    const eraFilterBtns = Array.from(document.querySelectorAll('[data-company-era-filter]'));
+    const eraCards = Array.from(document.querySelectorAll('[data-company-era]'));
+    if (eraFilterBtns.length && eraCards.length) {
+      eraFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.companyEraFilter;
+          eraFilterBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          eraCards.forEach((card) => {
+            card.hidden = target !== 'all' && card.dataset.companyEra !== target;
+          });
+        });
+      });
+    }
+
+    // Compañías desaparecidas 1889-1957 en Composición
+    const vanishedGrid = document.getElementById('vanished-grid');
+    if (vanishedGrid && Array.isArray(DATA.COMPANIAS_DESAPARECIDAS)) {
+      vanishedGrid.innerHTML = DATA.COMPANIAS_DESAPARECIDAS.map(
+        (c) => `
+          <article class="vanished-card">
+            <time>${escapeHtml(c.years)}</time>
+            <strong>${escapeHtml(c.name)}</strong>
+            <p>${escapeHtml(c.desc)}</p>
+          </article>
+        `
+      ).join('');
+    }
 
     render();
   }
