@@ -3769,3 +3769,422 @@ h1 em, h2 em, h3 em {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   CAPA DE VISTOSIDAD EDITORIAL Y ACABADO DE MUSEO
+   Riqueza visual, profundidad sutil, fotografía protagonista y detalle ceremonial
+   ========================================================================== */
+
+/* 1. Filete tricolor ceremonial en el borde superior de la cabecera + barra de lectura */
+.site-header {
+  border-top: 3px solid var(--red);
+  box-shadow: 0 1px 0 rgba(20, 20, 19, 0.04), 0 8px 28px rgba(20, 20, 19, 0.04);
+}
+
+.read-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--red), #e63956);
+  transition: width 90ms linear;
+  pointer-events: none;
+}
+
+/* 2. Calidez atmosférica sutil en el fondo marfil */
+body {
+  background-image:
+    radial-gradient(ellipse 90% 50% at 85% -10%, rgba(196, 12, 42, 0.045), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 10% 15%, rgba(20, 20, 19, 0.025), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* 3. Cabeceras de páginas interiores con lámina fotográfica editorial */
+.page-hero {
+  position: relative;
+  padding: 3.25rem 0 2.75rem;
+  background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.page-hero-plate {
+  position: relative;
+  margin: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 44px rgba(20, 20, 19, 0.11);
+  aspect-ratio: 16 / 10;
+  background: var(--surface-alt);
+}
+
+.page-hero-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+
+.page-hero-plate:hover img {
+  transform: scale(1.03);
+}
+
+.page-hero-plate figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  background: linear-gradient(to top, rgba(20, 20, 19, 0.78), transparent);
+}
+
+@media (max-width: 860px) {
+  .page-hero-split {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .page-hero-plate {
+    max-width: 460px;
+  }
+}
+
+/* 4. Portada monumental con presencia fotográfica y contador escultórico */
+.home-hero {
+  background:
+    radial-gradient(ellipse 70% 80% at 95% 20%, rgba(196, 12, 42, 0.065), transparent 65%),
+    linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+  padding: 3.5rem 0 4rem;
+}
+
+.home-hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 3.25rem;
+}
+
+.home-hero-title {
+  font-size: clamp(2.85rem, 5.4vw, 4.6rem);
+  line-height: 0.99;
+}
+
+.home-countdown {
+  padding: 1.25rem 0;
+}
+
+.chrono-digits {
+  gap: 0.75rem;
+}
+
+.chrono-unit {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 0.65rem 0.95rem;
+  min-width: 78px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  box-shadow: 0 4px 12px rgba(20, 20, 19, 0.04);
+}
+
+.chrono-unit--accent {
+  background: var(--red-tint);
+  border-color: var(--red-border);
+}
+
+.chrono-unit strong {
+  font-size: 1.7rem;
+}
+
+.home-photo-frame {
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 26px 64px rgba(20, 20, 19, 0.15);
+  border: 1px solid rgba(20, 20, 19, 0.08);
+}
+
+.home-photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 36%;
+  background: linear-gradient(to top, rgba(20, 20, 19, 0.65), transparent);
+  pointer-events: none;
+}
+
+.home-photo-overlay-cap {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.1rem;
+  z-index: 2;
+  color: #ffffff;
+  font-family: var(--f-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.hero-scene-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hero-scene-pill {
+  padding: 0.36rem 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  transition: all 160ms ease;
+}
+
+.hero-scene-pill:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.hero-scene-pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+/* 5. Interludio ceremonial en Obsidiana (Portada · Blanco · Rojo · Negro) */
+.editorial-band--ceremonial {
+  background:
+    radial-gradient(ellipse 65% 80% at 85% 15%, rgba(196, 12, 42, 0.18), transparent 65%),
+    #141413;
+  color: #ffffff;
+  border-bottom: none;
+}
+
+.editorial-band--ceremonial h2,
+.editorial-band--ceremonial h3 {
+  color: #ffffff;
+}
+
+.editorial-band--ceremonial h2 em {
+  color: #ff4d66;
+}
+
+.editorial-band--ceremonial .eyebrow {
+  color: #ff5c72;
+}
+
+.editorial-band--ceremonial .lore-head > p,
+.editorial-band--ceremonial .pillar-item p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.editorial-band--ceremonial .pillar-num {
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.editorial-band--ceremonial .pillar-item {
+  border-top-color: rgba(255, 255, 255, 0.28);
+}
+
+.editorial-band--ceremonial .pillar-item--red {
+  border-top-color: #e61c3c;
+}
+
+.editorial-band--ceremonial .pillar-item--white {
+  border-top-color: #ffffff;
+}
+
+/* 6. Directorio ilustrado de 6 apartados en Portada */
+.directory-card {
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(20, 20, 19, 0.04);
+}
+
+.directory-card:hover {
+  border-color: var(--red);
+  box-shadow: 0 18px 40px rgba(20, 20, 19, 0.1);
+  transform: translateY(-4px);
+}
+
+.directory-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.directory-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 480ms var(--ease);
+}
+
+.directory-card:hover .directory-card-media img {
+  transform: scale(1.05);
+}
+
+.directory-card-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.24rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  border-radius: var(--r-sm);
+  backdrop-filter: blur(6px);
+}
+
+.directory-card-body {
+  padding: 1.35rem 1.45rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex: 1;
+}
+
+/* 7. Tarjetas coleccionables para los 5 Tomos de Historia */
+.volume-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--border-strong);
+  box-shadow: 0 4px 16px rgba(20, 20, 19, 0.035);
+}
+
+.volume-card::before {
+  content: attr(data-roman);
+  position: absolute;
+  top: -0.25rem;
+  right: 1.15rem;
+  font-family: var(--f-serif);
+  font-size: 4.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(196, 12, 42, 0.065);
+  pointer-events: none;
+  transition: color 240ms ease, transform 240ms var(--ease);
+}
+
+.volume-card:hover {
+  border-color: var(--border-strong);
+  border-top-color: var(--red);
+  box-shadow: 0 18px 42px rgba(20, 20, 19, 0.09);
+  transform: translateY(-3px);
+}
+
+.volume-card:hover::before {
+  color: rgba(196, 12, 42, 0.14);
+  transform: scale(1.05);
+}
+
+/* 8. Letra capitular editorial en el primer capítulo de cada tomo de Historia */
+#cap-1 > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--f-serif);
+  font-size: 3.35rem;
+  line-height: 0.82;
+  font-weight: 600;
+  color: var(--red);
+  padding: 0.15rem 0.55rem 0 0;
+}
+
+/* Citas históricas con comilla tipográfica decorativa */
+.pull-quote {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.25rem 2.25rem;
+  background: linear-gradient(90deg, var(--red-tint) 0%, transparent 100%);
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+
+.pull-quote::before {
+  content: '“';
+  position: absolute;
+  left: 0.65rem;
+  top: 0.2rem;
+  font-family: var(--f-serif);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: rgba(196, 12, 42, 0.28);
+}
+
+/* 9. Profundidad sutil y elegante en tarjetas interactivas */
+.lore-card,
+.inspector-card,
+.visualizer-deck,
+.map-board,
+.moment-viewport,
+.cmd-search-panel,
+.manifesto-box,
+.author-card {
+  box-shadow: 0 4px 18px rgba(20, 20, 19, 0.04);
+}
+
+.lore-card:hover,
+.anecdote-card:hover,
+.vanished-card:hover,
+.general-archive-card:hover,
+.director-chip:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 26px rgba(20, 20, 19, 0.065);
+  transition: border-color 180ms ease, box-shadow 220ms ease, transform 220ms var(--ease);
+}
+
+.cantinera-hero-frame {
+  box-shadow: 0 20px 50px rgba(20, 20, 19, 0.14);
+  outline: 1px solid rgba(196, 12, 42, 0.18);
+  outline-offset: 6px;
+}
+
+/* Botones con ligero brillo táctil */
+.btn--red {
+  box-shadow: 0 6px 18px rgba(196, 12, 42, 0.22);
+}
+
+.btn--red:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(196, 12, 42, 0.3);
+}
+
+.btn--black:hover,
+.btn--ghost:hover,
+.btn--outline-light:hover {
+  transform: translateY(-1px);
+}
+
+/* 10. Animación suave y discreta de entrada al hacer scroll */
+.reveal-in {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease), transform 420ms var(--ease);
+}
+
+.reveal-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

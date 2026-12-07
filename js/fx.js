@@ -1,13 +1,13 @@
 /* ==========================================================================
    ALARDE TRADICIONAL DE SAN MARCIAL DE IRUN
-   Interacciones Editoriales: Navegación móvil, Pestañas con deep-link y Scroll-Spy
+   Interacciones Editoriales: Menú móvil, Pestañas, Scroll-Spy, Progreso y Portada
    ========================================================================== */
 
 (function () {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. Menú móvil limpio (solo visible en pantallas <= 1080px)
+     1. Menú móvil limpio (<= 1080px)
      ------------------------------------------------------------------------ */
   function initMobileNav() {
     const toggleBtn = document.getElementById('nav-toggle');
@@ -36,7 +36,41 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Pestañas editoriales con soporte de deep-link por hash (#id)
+     2. Barra fina de progreso de lectura en la cabecera
+     ------------------------------------------------------------------------ */
+  function initReadProgress() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'read-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    header.appendChild(bar);
+
+    let ticking = false;
+    function update() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const pct = max > 40 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(2)}%`;
+      ticking = false;
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Pestañas editoriales con deep-link por hash (#id)
      ------------------------------------------------------------------------ */
   function initPageTabs() {
     const groups = Array.from(document.querySelectorAll('[data-tab-group]'));
@@ -67,7 +101,6 @@
           } catch (_) {}
         }
 
-        // Disparar resize por si hay canvas (ej. analizador de espectro) dentro de la pestaña
         window.dispatchEvent(new Event('resize'));
       }
 
@@ -81,14 +114,12 @@
         const hash = window.location.hash.replace(/^#/, '');
         if (!hash) return false;
 
-        // 1) Coincidencia directa con data-tab-panel
         const direct = panels.find((p) => p.dataset.tabPanel === hash || p.id === hash);
         if (direct) {
           activate(direct.dataset.tabPanel, false);
           return true;
         }
 
-        // 2) Coincidencia con un elemento interior (#historia-companias, etc.)
         const innerTarget = document.getElementById(hash);
         if (innerTarget) {
           const parentPanel = innerTarget.closest('[data-tab-panel]');
@@ -113,7 +144,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Scroll-Spy en el índice lateral de los 5 Tomos de Historia
+     4. Scroll-Spy en el índice lateral de los 5 Tomos de Historia
      ------------------------------------------------------------------------ */
   function initTocScrollSpy() {
     const tocLinks = Array.from(document.querySelectorAll('.toc-links a[href^="#"]'));
@@ -157,7 +188,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Selector fotográfico editorial en la Portada (index.html)
+     5. Selector fotográfico editorial en la Portada (index.html)
      ------------------------------------------------------------------------ */
   function initHomePhotoSwitcher() {
     const imgEl = document.getElementById('hero-photo-img');
@@ -165,6 +196,7 @@
     const counterEl = document.getElementById('hero-photo-counter');
     const prevBtn = document.getElementById('hero-prev');
     const nextBtn = document.getElementById('hero-next');
+    const pillBtns = Array.from(document.querySelectorAll('[data-hero-scene]'));
     if (!imgEl || !capEl) return;
 
     const scenes = [
@@ -194,10 +226,18 @@
 
     function render() {
       const s = scenes[idx];
-      imgEl.src = s.src;
-      imgEl.alt = s.alt;
+      imgEl.style.opacity = '0.35';
+      setTimeout(() => {
+        imgEl.src = s.src;
+        imgEl.alt = s.alt;
+        imgEl.style.opacity = '1';
+      }, 110);
       capEl.textContent = s.label;
       if (counterEl) counterEl.textContent = `0${idx + 1} / 0${scenes.length}`;
+      pillBtns.forEach((b, i) => {
+        b.classList.toggle('is-active', i === idx);
+        b.setAttribute('aria-pressed', String(i === idx));
+      });
     }
 
     prevBtn?.addEventListener('click', () => {
@@ -210,13 +250,51 @@
       render();
     });
 
+    pillBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        idx = Number(btn.dataset.heroScene) || 0;
+        render();
+      });
+    });
+
     render();
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Aparición suave al hacer scroll (discreta y accesible)
+     ------------------------------------------------------------------------ */
+  function initScrollReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const targets = Array.from(document.querySelectorAll('.directory-card, .volume-card, .pillar-item'));
+    if (!targets.length) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    targets.forEach((el, i) => {
+      el.classList.add('reveal-in');
+      el.style.transitionDelay = `${(i % 3) * 55}ms`;
+      io.observe(el);
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     initMobileNav();
+    initReadProgress();
     initPageTabs();
     initTocScrollSpy();
     initHomePhotoSwitcher();
+    initScrollReveal();
   });
 })();

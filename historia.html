@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,50,0;1,9..144,400..600,50,0&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 <body data-page="historia">
   <header class="site-header">
@@ -58,6 +58,8 @@
     <section class="page-hero">
       <div class="page-hero-bg-num" aria-hidden="true">01</div>
       <div class="shell">
+        <div class="page-hero-split">
+          <div>
         <span class="eyebrow">Gran Enciclopedia Histórica · Alarde Tradicional de San Marcial de Irun</span>
         <h1>Cinco siglos de <em>Historia</em></h1>
         <p>
@@ -65,6 +67,12 @@
           Alarde Tradicional de Irun: las batallas de 1522 y 1813, las milicias forales, los siglos XIX y XX, los hitos
           de 1976 y 1996–2026, los 29 Generales y 26 Comandantes y el anecdotario más completo de nuestra fiesta.
         </p>
+                </div>
+          <figure class="page-hero-plate">
+            <img src="assets/images/ermita-san-marcial.jpg" alt="Ermita de San Marcial en la Peña de Aldabe" />
+            <figcaption>Peña de Aldabe · Voto de 1522</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -116,7 +124,7 @@
 
         <div class="volume-grid" aria-label="Los cinco tomos de la Enciclopedia">
           <!-- TOMO I -->
-          <a href="historia-1522.html" class="volume-card volume-card--crimson">
+          <a data-roman="I" href="historia-1522.html" class="volume-card volume-card--crimson">
             <div>
               <span class="volume-num">Tomo I · 1522, 1813, San Marcial y la Ermita</span>
               <h3>La Batalla de 1522, la <em>Segunda Batalla de 1813</em> y la Ermita del Voto</h3>
@@ -138,7 +146,7 @@
           </a>
 
           <!-- TOMO II -->
-          <a href="historia-foral.html" class="volume-card">
+          <a data-roman="II" href="historia-foral.html" class="volume-card">
             <div>
               <span class="volume-num">Tomo II · Siglos XVI al XX (1523–1975)</span>
               <h3>De la <em>«República Militar»</em> Foral al Alarde Moderno</h3>
@@ -160,7 +168,7 @@
           </a>
 
           <!-- TOMO III -->
-          <a href="historia-contemporanea.html" class="volume-card volume-card--third volume-card--dark">
+          <a data-roman="III" href="historia-contemporanea.html" class="volume-card volume-card--third volume-card--dark">
             <div>
               <span class="volume-num">Tomo III · 1976 – 2026</span>
               <h3><em>1976</em>, Dunboa <em>1997</em>, Autogestión y V Centenario</h3>
@@ -179,7 +187,7 @@
           </a>
 
           <!-- TOMO IV -->
-          <a href="historia-instituciones.html" class="volume-card volume-card--third">
+          <a data-roman="IV" href="historia-instituciones.html" class="volume-card volume-card--third">
             <div>
               <span class="volume-num">Tomo IV · Gobierno y Mando</span>
               <h3>Juntas, Símbolos, <em>29 Generales</em> y <em>26 Comandantes</em></h3>
@@ -198,7 +206,7 @@
           </a>
 
           <!-- TOMO V -->
-          <a href="historia-anecdotario.html" class="volume-card volume-card--third">
+          <a data-roman="V" href="historia-anecdotario.html" class="volume-card volume-card--third">
             <div>
               <span class="volume-num">Tomo V · Memoria Viva</span>
               <h3>Anecdotario, <em>Ciclo Anual</em>, Suspensiones y Glosario</h3>
@@ -424,8 +432,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=10"></script>
-  <script src="js/fx.js?v=10"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="js/data.js?v=11"></script>
+  <script src="js/fx.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>

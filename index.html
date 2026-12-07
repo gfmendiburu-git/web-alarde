@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,50,0;1,9..144,400..600,50,0&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 <body data-page="home">
   <!-- Cabecera editorial única -->
@@ -87,10 +87,14 @@
         <div class="home-hero-visual">
           <figure class="home-photo-frame" style="margin:0;">
             <img id="hero-photo-img" src="assets/images/plaza-sanjuan-descarga.jpg" alt="Descargas en la Plaza de San Juan Harria durante el Alarde de Irun" />
+            <figcaption class="home-photo-overlay-cap" id="hero-photo-cap">Plaza de San Juan Harria · Las descargas de la mañana</figcaption>
           </figure>
           <div class="home-photo-bar">
-            <div>
-              <strong id="hero-photo-cap">Plaza de San Juan Harria · Las descargas de la mañana</strong>
+            <div class="hero-scene-pills" role="group" aria-label="Escenas destacadas del Alarde">
+              <button type="button" class="hero-scene-pill is-active" data-hero-scene="0" aria-pressed="true">San Juan</button>
+              <button type="button" class="hero-scene-pill" data-hero-scene="1" aria-pressed="false">La Arrancada</button>
+              <button type="button" class="hero-scene-pill" data-hero-scene="2" aria-pressed="false">Cantineras</button>
+              <button type="button" class="hero-scene-pill" data-hero-scene="3" aria-pressed="false">Monte San Marcial</button>
             </div>
             <div class="home-photo-controls">
               <span id="hero-photo-counter" class="tabular" style="font-size:0.78rem; margin-right:0.25rem;">01 / 04</span>
@@ -102,8 +106,8 @@
       </div>
     </section>
 
-    <!-- 2. Tres colores · Cinco siglos -->
-    <section class="editorial-band editorial-band--surface">
+    <!-- 2. Interludio ceremonial en Blanco · Rojo · Negro -->
+    <section class="editorial-band editorial-band--ceremonial">
       <div class="shell">
         <div class="lore-head">
           <div>
@@ -117,7 +121,7 @@
         </div>
 
         <div class="pillars-row">
-          <article class="pillar-item pillar-item--muted">
+          <article class="pillar-item pillar-item--white">
             <span class="pillar-num">01 · Blanco</span>
             <h3>Paisanos libres bajo fuero</h3>
             <p>
@@ -147,7 +151,7 @@
       </div>
     </section>
 
-    <!-- 3. Mapa claro de toda la web -->
+    <!-- 3. Mapa ilustrado de toda la web -->
     <section class="editorial-band">
       <div class="shell">
         <div class="lore-head">
@@ -157,81 +161,111 @@
           </div>
           <p>
             Accede directamente al apartado que buscas: cada sección está organizada en tomos o pestañas temáticas para
-            leer sin perderse.
+            explorar sin perderse.
           </p>
         </div>
 
         <div class="directory-grid">
           <a href="historia.html" class="directory-card">
-            <div>
-              <span class="eyebrow">Enciclopedia · 5 Tomos</span>
-              <h3>Historia (1522 – Hoy)</h3>
-              <p>
-                Batalla de 1522, Segunda Batalla de 1813, Milicias Forales, 1976, Dunboa 1997, Juntas, 29 Generales, 26
-                Comandantes, anecdotario y glosario A–Z con fuentes verificadas.
-              </p>
+            <div class="directory-card-media">
+              <img src="assets/images/ermita-san-marcial.jpg" alt="Ermita de San Marcial en la Peña de Aldabe" />
+              <span class="directory-card-badge">Enciclopedia · 5 Tomos</span>
             </div>
-            <span class="directory-card-link">Entrar a Historia →</span>
+            <div class="directory-card-body">
+              <div>
+                <h3>Historia (1522 – Hoy)</h3>
+                <p>
+                  Batallas de 1522 y 1813, Milicias Forales, 1976, Dunboa 1997, Juntas, 29 Generales, 26 Comandantes,
+                  anecdotario y glosario A–Z con fuentes verificadas.
+                </p>
+              </div>
+              <span class="directory-card-link">Entrar a Historia →</span>
+            </div>
           </a>
 
           <a href="composicion.html" class="directory-card">
-            <div>
-              <span class="eyebrow">5 Pestañas · 22 Unidades</span>
-              <h3>Composición y Compañías</h3>
-              <p>
-                Explorador oficial de las 22 posiciones, simulador de pañuelo, Estado Mayor, las 5 unidades
-                restringidas, biografía de las 15 compañías y compañías desaparecidas (1889–1957).
-              </p>
+            <div class="directory-card-media">
+              <img src="assets/images/plaza-sanjuan-descarga.jpg" alt="Formación y descargas en la Plaza de San Juan" />
+              <span class="directory-card-badge">5 Pestañas · 22 Unidades</span>
             </div>
-            <span class="directory-card-link">Entrar a Composición →</span>
+            <div class="directory-card-body">
+              <div>
+                <h3>Composición y Compañías</h3>
+                <p>
+                  Explorador de las 22 posiciones, simulador de pañuelo, Estado Mayor, las 5 unidades restringidas,
+                  historia de las 15 compañías y compañías desaparecidas (1889–1957).
+                </p>
+              </div>
+              <span class="directory-card-link">Entrar a Composición →</span>
+            </div>
           </a>
 
           <a href="musica.html" class="directory-card">
-            <div>
-              <span class="eyebrow">4 Pestañas · 12 Grabaciones</span>
-              <h3>La Música del Alarde</h3>
-              <p>
-                Escucha las 12 marchas reales del 30 de junio, consulta el guion musical calle a calle, la historia de
-                cada partitura y la cronología de directores desde 1823.
-              </p>
+            <div class="directory-card-media">
+              <img src="assets/images/musica-instrumentos.jpg" alt="Instrumentos del Alarde de San Marcial de Irun" />
+              <span class="directory-card-badge">4 Pestañas · 12 Grabaciones</span>
             </div>
-            <span class="directory-card-link">Entrar a Música →</span>
+            <div class="directory-card-body">
+              <div>
+                <h3>La Música del Alarde</h3>
+                <p>
+                  Escucha las 12 marchas reales del 30 de junio, consulta el guion musical calle a calle, la historia de
+                  cada partitura y la cronología de directores desde 1823.
+                </p>
+              </div>
+              <span class="directory-card-link">Entrar a Música →</span>
+            </div>
           </a>
 
           <a href="recorrido.html" class="directory-card">
-            <div>
-              <span class="eyebrow">Cartografía Interactiva</span>
-              <h3>El Recorrido</h3>
-              <p>
-                Sigue paso a paso el trazado de la Mañana (06:50–11:00), la subida al Monte San Marcial (11:35–17:00), la
-                Tarde (18:30–21:30) y la Revista de Armas del 29 de junio.
-              </p>
+            <div class="directory-card-media">
+              <img src="assets/images/arrancada-irun.jpg" alt="La Arrancada en la Cuesta de San Marcial" />
+              <span class="directory-card-badge">Cartografía Interactiva</span>
             </div>
-            <span class="directory-card-link">Entrar a Recorrido →</span>
+            <div class="directory-card-body">
+              <div>
+                <h3>El Recorrido</h3>
+                <p>
+                  Sigue paso a paso el trazado de la Mañana (06:50–11:00), el Monte San Marcial (11:35–17:00), la Tarde
+                  (18:30–21:30) y la Revista de Armas del 29 de junio.
+                </p>
+              </div>
+              <span class="directory-card-link">Entrar a Recorrido →</span>
+            </div>
           </a>
 
           <a href="fotografias.html" class="directory-card">
-            <div>
-              <span class="eyebrow">Galería Editorial</span>
-              <h3>Fotografías</h3>
-              <p>
-                Álbum visual del 30 de junio filtrado por momentos —Arrancada, San Juan, Cantineras, Monte y Fagina— con
-                visor a pantalla completa y opción para sumar tus fotos.
-              </p>
+            <div class="directory-card-media">
+              <img src="assets/images/fagina-atardecer.jpg" alt="Atardecer de la Fagina en San Juan" />
+              <span class="directory-card-badge">Galería Editorial</span>
             </div>
-            <span class="directory-card-link">Entrar a Fotografías →</span>
+            <div class="directory-card-body">
+              <div>
+                <h3>Fotografías</h3>
+                <p>
+                  Álbum visual del 30 de junio filtrado por momentos —Arrancada, San Juan, Cantineras, Monte y Fagina—
+                  con visor a pantalla completa y opción para sumar tus fotos.
+                </p>
+              </div>
+              <span class="directory-card-link">Entrar a Fotografías →</span>
+            </div>
           </a>
 
           <a href="cantineras.html" class="directory-card">
-            <div>
-              <span class="eyebrow">221 Registros · 1901–2026</span>
-              <h3>Salón de las Cantineras</h3>
-              <p>
-                Archivo histórico buscable por nombre, año o compañía con álbum individual, tradición de los 13 huevos,
-                el traje de 1919 y ampliación colaborativa.
-              </p>
+            <div class="directory-card-media">
+              <img src="assets/images/cantinera-desfile.jpg" alt="Cantinera del Alarde de San Marcial de Irun" />
+              <span class="directory-card-badge">221 Registros · 1901–2026</span>
             </div>
-            <span class="directory-card-link">Entrar a Cantineras →</span>
+            <div class="directory-card-body">
+              <div>
+                <h3>Salón de las Cantineras</h3>
+                <p>
+                  Archivo histórico buscable por nombre, año o compañía con álbum individual, tradición de los 13 huevos,
+                  el traje de 1919 y ampliación colaborativa.
+                </p>
+              </div>
+              <span class="directory-card-link">Entrar a Cantineras →</span>
+            </div>
           </a>
         </div>
       </div>
@@ -330,8 +364,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=10"></script>
-  <script src="js/fx.js?v=10"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="js/data.js?v=11"></script>
+  <script src="js/fx.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>
