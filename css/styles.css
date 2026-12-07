@@ -6218,4 +6218,325 @@ body:not(.surface-light) .data-table td strong {
   }
 }
 
+/* ==========================================================================
+   ENCICLOPEDIA DEL ALARDE — TOMOS, ÍNDICE DE LECTURA Y GLOSARIO
+   ========================================================================== */
+
+.encyclopedia-banner {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.2rem 2.4rem;
+  border-radius: var(--r-lg);
+  background: radial-gradient(circle at 86% 18%, rgba(217, 4, 41, 0.24), transparent 55%), var(--black);
+  color: var(--white);
+  box-shadow: var(--shadow-dark);
+  margin-bottom: 2.25rem;
+}
+
+.encyclopedia-banner h2 {
+  font-family: var(--f-display);
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  line-height: 1.05;
+  margin: 0.3rem 0 0.75rem;
+}
+
+.encyclopedia-banner h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: #ff5c72;
+}
+
+.encyclopedia-banner p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.encyclopedia-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.encyclopedia-stat {
+  padding: 1rem 1.1rem;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hair-dark);
+}
+
+.encyclopedia-stat strong {
+  display: block;
+  font-family: var(--f-display);
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--white);
+}
+
+.encyclopedia-stat span {
+  display: block;
+  margin-top: 0.28rem;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+/* Estantería ordenada de los 5 Tomos */
+.volume-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.volume-card {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding: 2rem 2.1rem;
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+  color: var(--black);
+  transition: transform 320ms var(--ease), box-shadow 320ms ease, border-color 220ms ease;
+}
+
+.volume-card--third {
+  grid-column: span 2;
+}
+
+.volume-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(217, 4, 41, 0.45);
+  box-shadow: 0 28px 64px rgba(9, 9, 11, 0.12);
+}
+
+.volume-card--dark {
+  background: radial-gradient(circle at 85% 20%, rgba(217, 4, 41, 0.24), transparent 58%), var(--black);
+  color: var(--white);
+  border-color: var(--hair-dark-2);
+  box-shadow: var(--shadow-dark);
+}
+
+.volume-card--crimson {
+  background: linear-gradient(145deg, #d90429 0%, #99001b 100%);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 56px rgba(217, 4, 41, 0.28);
+}
+
+.volume-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.volume-card--dark .volume-num {
+  color: #ff6b7f;
+}
+
+.volume-card--crimson .volume-num {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.volume-card h3 {
+  font-family: var(--f-display);
+  font-size: clamp(1.38rem, 2.1vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0.45rem 0 0.6rem;
+}
+
+.volume-card h3 em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.volume-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.64;
+  color: var(--muted-dark);
+}
+
+.volume-card--dark p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.volume-card--crimson p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.volume-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-top: 0.9rem;
+}
+
+.volume-topics span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  color: var(--black);
+}
+
+.volume-card--dark .volume-topics span {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.volume-card--crimson .volume-topics span {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+}
+
+.volume-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--red);
+  padding-top: 0.4rem;
+}
+
+.volume-card--dark .volume-cta {
+  color: #ff6b7f;
+}
+
+.volume-card--crimson .volume-cta {
+  color: var(--white);
+}
+
+/* Índice de capítulos pegajoso dentro de cada Tomo */
+.toc-box {
+  padding: 1.5rem 1.65rem;
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+}
+
+.toc-box h3 {
+  font-family: var(--f-display);
+  font-size: 1.12rem;
+  margin: 0.2rem 0 0.85rem;
+  color: var(--black);
+}
+
+.toc-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.toc-links a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted-dark);
+  transition: background-color 180ms ease, color 180ms ease, padding-left 200ms var(--ease);
+}
+
+.toc-links a::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+  transform: translateY(-2px);
+}
+
+.toc-links a:hover {
+  background: var(--paper);
+  color: var(--black);
+  padding-left: 0.9rem;
+}
+
+/* Glosario y Anecdotario */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+.glossary-card {
+  padding: 1.4rem 1.55rem;
+  border-radius: var(--r-md);
+  background: var(--white);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+}
+
+.glossary-card dt {
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 0.35rem;
+}
+
+.glossary-card dt span {
+  font-family: var(--f-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-right: 0.45rem;
+}
+
+.glossary-card dd {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--muted-dark);
+}
+
+@media (max-width: 1080px) {
+  .encyclopedia-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .volume-card,
+  .volume-card--third {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 720px) {
+  .volume-card,
+  .volume-card--third {
+    grid-column: span 6;
+  }
+
+  .glossary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
