@@ -6538,5 +6538,88 @@ body:not(.surface-light) .data-table td strong {
   }
 }
 
+/* Referencias documentales y fuentes de archivo en cada hito y capítulo */
+.source-ref {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  margin-top: 0.95rem;
+  padding-top: 0.72rem;
+  border-top: 1px dashed rgba(9, 9, 11, 0.14);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--muted-dark);
+}
+
+.source-ref strong {
+  font-family: var(--f-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.source-ref > span {
+  flex: 1 1 220px;
+}
+
+.source-ref a {
+  color: var(--black);
+  text-decoration: underline;
+  text-decoration-color: rgba(217, 4, 41, 0.45);
+  text-underline-offset: 2px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.source-ref a:hover {
+  color: var(--red);
+  text-decoration-color: var(--red);
+}
+
+body:not(.surface-light) .source-ref,
+.lore-card--dark .source-ref {
+  border-top-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.64);
+}
+
+body:not(.surface-light) .source-ref strong,
+.lore-card--dark .source-ref strong {
+  color: #ff6b7f;
+}
+
+body:not(.surface-light) .source-ref a,
+.lore-card--dark .source-ref a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration-color: rgba(255, 107, 127, 0.52);
+}
+
+body:not(.surface-light) .source-ref a:hover,
+.lore-card--dark .source-ref a:hover {
+  color: #ff6b7f;
+}
+
+.lore-card--crimson .source-ref {
+  border-top-color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.lore-card--crimson .source-ref strong {
+  color: var(--white);
+}
+
+.lore-card--crimson .source-ref a {
+  color: var(--white);
+  text-decoration-color: rgba(255, 255, 255, 0.6);
+}
+
+.lore-card--crimson .source-ref a:hover {
+  color: var(--white);
+  text-decoration-color: var(--white);
+}
+
+
 
 
