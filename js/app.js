@@ -499,71 +499,73 @@
   function initHistoria() {
     const dial = document.getElementById('era-dial');
     const showcase = document.getElementById('era-showcase');
-    if (!dial || !showcase) return;
+    if (dial && showcase && Array.isArray(DATA.HISTORY_ERAS)) {
+      let idx = 0;
 
-    let idx = 0;
+      function render() {
+        dial.innerHTML = DATA.HISTORY_ERAS.map(
+          (era, i) => `
+            <button type="button" class="dial-btn ${i === idx ? 'is-active' : ''}" data-era-idx="${i}">
+              <strong>${escapeHtml(era.year)}</strong>
+              <span>${escapeHtml(era.span)}</span>
+            </button>
+          `
+        ).join('');
 
-    function render() {
-      dial.innerHTML = DATA.HISTORY_ERAS.map(
-        (era, i) => `
-          <button type="button" class="dial-btn ${i === idx ? 'is-active' : ''}" data-era-idx="${i}">
-            <strong>${escapeHtml(era.year)}</strong>
-            <span>${escapeHtml(era.span)}</span>
-          </button>
-        `
-      ).join('');
+        const e = DATA.HISTORY_ERAS[idx];
+        showcase.innerHTML = `
+          <div class="era-reading">
+            <div class="era-reading-top">
+              <span>${escapeHtml(e.span)}</span>
+              <span>${escapeHtml(e.location)}</span>
+            </div>
+            <h2>${escapeHtml(e.title)}</h2>
+            <p class="era-quote-lead">${escapeHtml(e.summary)}</p>
+            <p class="era-copy">${escapeHtml(e.detail)}</p>
+          </div>
+          <aside class="era-aside">
+            <div>
+              <span style="font-family:var(--f-mono); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(255,255,255,0.55);">
+                Hito histórico ${idx + 1} / ${DATA.HISTORY_ERAS.length}
+              </span>
+              <div class="era-giant-year">${escapeHtml(e.year)}</div>
+            </div>
+            <div class="era-facts-stack">
+              ${e.facts
+                .map(
+                  (f) => `
+                  <div class="era-fact-row">
+                    <span>${escapeHtml(f.label)}</span>
+                    <strong>${escapeHtml(f.value)}</strong>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+              <button type="button" class="btn btn--outline-dark btn--sm" data-era-step="-1">← Anterior</button>
+              <button type="button" class="btn btn--red btn--sm" data-era-step="1">Siguiente →</button>
+            </div>
+          </aside>
+        `;
+      }
 
-      const e = DATA.HISTORY_ERAS[idx];
-      showcase.innerHTML = `
-        <div class="era-reading">
-          <div class="era-reading-top">
-            <span>${escapeHtml(e.span)}</span>
-            <span>${escapeHtml(e.location)}</span>
-          </div>
-          <h2>${escapeHtml(e.title)}</h2>
-          <p class="era-quote-lead">${escapeHtml(e.summary)}</p>
-          <p class="era-copy">${escapeHtml(e.detail)}</p>
-        </div>
-        <aside class="era-aside">
-          <div>
-            <span style="font-family:var(--f-mono); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(255,255,255,0.55);">
-              Hito histórico ${idx + 1} / ${DATA.HISTORY_ERAS.length}
-            </span>
-            <div class="era-giant-year">${escapeHtml(e.year)}</div>
-          </div>
-          <div class="era-facts-stack">
-            ${e.facts
-              .map(
-                (f) => `
-                <div class="era-fact-row">
-                  <span>${escapeHtml(f.label)}</span>
-                  <strong>${escapeHtml(f.value)}</strong>
-                </div>
-              `
-              )
-              .join('')}
-          </div>
-          <div style="display:flex; gap:0.5rem;">
-            <button type="button" class="btn btn--outline-dark btn--sm" data-era-step="-1">← Anterior</button>
-            <button type="button" class="btn btn--red btn--sm" data-era-step="1">Siguiente →</button>
-          </div>
-        </aside>
-      `;
+      dial.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-era-idx]');
+        if (!btn) return;
+        idx = Number(btn.dataset.eraIdx);
+        render();
+      });
+
+      showcase.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-era-step]');
+        if (!btn) return;
+        idx = (idx + Number(btn.dataset.eraStep) + DATA.HISTORY_ERAS.length) % DATA.HISTORY_ERAS.length;
+        render();
+      });
+
+      render();
     }
-
-    dial.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-era-idx]');
-      if (!btn) return;
-      idx = Number(btn.dataset.eraIdx);
-      render();
-    });
-
-    showcase.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-era-step]');
-      if (!btn) return;
-      idx = (idx + Number(btn.dataset.eraStep) + DATA.HISTORY_ERAS.length) % DATA.HISTORY_ERAS.length;
-      render();
-    });
 
     const generalsGrid = document.getElementById('generals-grid');
     if (generalsGrid && Array.isArray(DATA.GENERALES_TRADICIONAL)) {
@@ -577,7 +579,46 @@
       ).join('');
     }
 
-    render();
+    // Subpágina historia-instituciones.html: Archivo completo de Generales 1880-2026 con buscador
+    const fullGeneralsGrid = document.getElementById('generals-full-grid');
+    const generalsInput = document.getElementById('generals-search-input');
+    if (fullGeneralsGrid && Array.isArray(DATA.GENERALES_HISTORICOS)) {
+      const renderFullGenerals = (rawQuery) => {
+        const q = normalizeText(rawQuery);
+        const list = DATA.GENERALES_HISTORICOS.filter((g) =>
+          !q || normalizeText(`${g.years} ${g.name} ${g.note}`).includes(q)
+        );
+        fullGeneralsGrid.innerHTML = list.length
+          ? list
+              .map(
+                (g) => `
+                <article class="general-archive-card ${g.highlight ? 'general-archive-card--highlight' : ''}">
+                  <span>${escapeHtml(g.years)}</span>
+                  <strong>${escapeHtml(g.name)}</strong>
+                  <p>${escapeHtml(g.note)}</p>
+                </article>
+              `
+              )
+              .join('')
+          : '<p style="grid-column:1/-1; color:var(--muted-dark);">No se encontraron Generales con ese filtro.</p>';
+      };
+      generalsInput?.addEventListener('input', () => renderFullGenerals(generalsInput.value));
+      renderFullGenerals('');
+    }
+
+    // Subpágina historia-foral.html: Compañías desaparecidas 1889-1957
+    const vanishedGrid = document.getElementById('vanished-grid');
+    if (vanishedGrid && Array.isArray(DATA.COMPANIAS_DESAPARECIDAS)) {
+      vanishedGrid.innerHTML = DATA.COMPANIAS_DESAPARECIDAS.map(
+        (c) => `
+          <article class="vanished-card">
+            <time>${escapeHtml(c.years)}</time>
+            <strong>${escapeHtml(c.name)}</strong>
+            <p>${escapeHtml(c.desc)}</p>
+          </article>
+        `
+      ).join('');
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1184,6 +1225,19 @@
     toggleBtn?.addEventListener('click', togglePauseResume);
     stopBtn?.addEventListener('click', stopPlayback);
     renderRows();
+
+    const directorsGrid = document.getElementById('directors-grid');
+    if (directorsGrid && Array.isArray(DATA.DIRECTORES_BANDA)) {
+      directorsGrid.innerHTML = DATA.DIRECTORES_BANDA.map(
+        (d) => `
+          <article class="director-chip">
+            <span>${escapeHtml(d.years)}</span>
+            <strong>${escapeHtml(d.name)}</strong>
+            <small>${escapeHtml(d.note)}</small>
+          </article>
+        `
+      ).join('');
+    }
   }
 
   /* ------------------------------------------------------------------------

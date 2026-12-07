@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Música del Alarde de San Marcial — Estudio Sonoro</title>
-  <meta name="description" content="Estudio sonoro interactivo del Alarde de San Marcial de Irun con analizador espectral Web Audio en tiempo real y las 12 marchas reales del 30 de junio." />
+  <title>La Música del Alarde Tradicional de San Marcial — Estudio Sonoro</title>
+  <meta name="description" content="Estudio sonoro interactivo del Alarde Tradicional de San Marcial de Irun con analizador espectral Web Audio en tiempo real, las 12 marchas reales en MP3, guion musical tramo a tramo, organología y directores de la Banda (1823–2026)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,1;1,9..144,300..600,100,1&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body data-page="musica">
   <header class="studio-bar">
@@ -36,8 +36,8 @@
         <li><a href="historia.html" data-preview-img="assets/images/ermita-san-marcial.jpg" data-preview-cap="Historia"><span class="nav-dot" aria-hidden="true"></span>Historia</a></li>
         <li><a href="composicion.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Composición"><span class="nav-dot" aria-hidden="true"></span>Composición</a></li>
         <li><a href="musica.html" class="is-active" data-preview-img="assets/images/musica-instrumentos.jpg" data-preview-cap="La Música"><span class="nav-dot" aria-hidden="true"></span>La Música</a></li>
-        <li><a href="recorrido.html" data-preview-img="assets/images/ermita-san-marcial.jpg" data-preview-cap="El Recorrido"><span class="nav-dot" aria-hidden="true"></span>El Recorrido</a></li>
-        <li><a href="fotografias.html" data-preview-img="assets/images/fagina-atardecer.jpg" data-preview-cap="Fotografías · Galería del 30 de Junio"><span class="nav-dot" aria-hidden="true"></span>Fotografías</a></li>
+        <li><a href="recorrido.html" data-preview-img="assets/images/arrancada-irun.jpg" data-preview-cap="El Recorrido"><span class="nav-dot" aria-hidden="true"></span>El Recorrido</a></li>
+        <li><a href="fotografias.html" data-preview-img="assets/images/fagina-atardecer.jpg" data-preview-cap="Fotografías"><span class="nav-dot" aria-hidden="true"></span>Fotografías</a></li>
         <li><a href="cantineras.html" data-preview-img="assets/images/cantinera-homenaje.jpg" data-preview-cap="Las Cantineras"><span class="nav-dot" aria-hidden="true"></span>Las Cantineras</a></li>
         <li><a href="sobre-mi.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Sobre mí"><span class="nav-dot" aria-hidden="true"></span>Sobre mí</a></li>
       </ul>
@@ -54,16 +54,18 @@
       <canvas class="webgl-fluid-canvas" aria-hidden="true" style="opacity:0.62;"></canvas>
       <div class="page-hero-bg-num" aria-hidden="true" style="z-index:1;">03</div>
       <div class="shell" style="position:relative; z-index:2;">
-        <span class="eyebrow">Estudio Sonoro · El Alma del 30 de Junio</span>
+        <span class="eyebrow">Estudio Sonoro · El Alma del Alarde Tradicional de Irun</span>
         <h1>La <em>Música</em> del Alarde</h1>
         <p>
-          Escucha cada marcha del 30 de junio con el analizador espectral en tiempo real y descubre en qué rincón
-          y a qué hora suena cada toque en las calles de Irun.
+          Escucha las 12 grabaciones reales del 30 de junio con el analizador espectral en tiempo real y profundiza en
+          el guion musical calle a calle, la organología del txilibito y la Banda, la historia de cada partitura y la
+          cronología de sus directores desde 1823.
         </p>
       </div>
     </section>
 
     <section class="page-body">
+      <!-- 1. Estudio interactivo con 12 MP3 y AnalyserNode radial -->
       <div class="shell audio-studio-grid">
         <aside class="visualizer-deck" aria-live="polite">
           <div class="spectrum-wrap">
@@ -98,65 +100,260 @@
           </div>
 
           <div class="track-rows" id="track-rows"></div>
-
-          <div style="margin-top:2rem;">
-            <a href="recorrido.html" class="btn btn--white btn--sm magnetic">Siguiente: Recorrido Interactivo →</a>
-          </div>
         </div>
       </div>
 
-      <!-- Guía sonora e instrumentación oficial del Alarde Tradicional -->
+      <!-- 2. Guion musical oficial tramo a tramo del 30 de junio -->
       <div class="shell">
         <div class="lore-section">
           <div class="lore-head">
             <div>
-              <span class="eyebrow">Instrumentación y Protocolo Musical</span>
-              <h2>Cómo dialoga la música el <em>30 de junio</em></h2>
+              <span class="eyebrow">Coreografía Sonora · Cada Esquina Tiene Su Toque</span>
+              <h2>Guion musical del <em>30 de junio</em>, tramo a tramo</h2>
             </div>
             <p>
-              Cada toque tiene su hora, su esquina y sus intérpretes exactos. La recopilación y fijación moderna de gran
-              parte de estas partituras oficiales del Alarde Tradicional se debe a la labor de Ángel Briz Lazcoz.
+              Nada suena al azar el día de San Marcial: la Banda de Música del Alarde, la Tamborrada y las quince bandas
+              de compañía alternan repertorios exactos según la calle, el gesto protocolario y la jornada.
+            </p>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Jornada y Tramo / Momento</th>
+                  <th>Banda de Música del Alarde</th>
+                  <th>Tamborrada</th>
+                  <th>Las 15 Compañías</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>04:00 h · Barrios de Irun</strong></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td><strong>La Alborada</strong> (trompetas y tambor por los barrios)</td>
+                </tr>
+                <tr>
+                  <td><strong>06:00 h · Plaza de San Juan Harria</strong></td>
+                  <td><strong>Diana de Villarrobledo</strong></td>
+                  <td><strong>Diana de la Tamborrada</strong> (a continuación)</td>
+                  <td>Recogida de Cantineras en cada barrio con la <strong>Marcha de San Marcial</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>07:40 h · Urdanibia → Plaza San Juan</strong></td>
+                  <td><em>Desfila en silencio</em> (1.º silencio oficial)</td>
+                  <td><strong>La Arrancada</strong></td>
+                  <td><strong>La Arrancada</strong> (txilibitos, redobles y parches)</td>
+                </tr>
+                <tr>
+                  <td><strong>Mañana · Recogida de Bandera (San Juan)</strong></td>
+                  <td><strong>Himno de San Marcial</strong></td>
+                  <td><strong>Tteiro</strong> (escoltando a Bidasoa y Hacheros)</td>
+                  <td>En formación rindiendo honores</td>
+                </tr>
+                <tr>
+                  <td><strong>Mañana · San Juan → Iglesia del Juncal</strong></td>
+                  <td><strong>Joló</strong></td>
+                  <td><strong>Joló</strong></td>
+                  <td><strong>Marcha de San Marcial</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Mañana · Subida del Juncal → Fermín Calbetón</strong></td>
+                  <td><em>Desfila en silencio</em> (2.º silencio oficial)</td>
+                  <td><strong>Subida a la Iglesia</strong></td>
+                  <td><strong>Subida a la Iglesia</strong> (cambio a aviso del Capitán)</td>
+                </tr>
+                <tr>
+                  <td><strong>Mañana · Fermín Calbetón → Urdanibia</strong></td>
+                  <td><strong>Joló</strong></td>
+                  <td><strong>Joló</strong></td>
+                  <td><strong>Marcha de San Marcial</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>18:30 h · Santa Elena → Travesía Larretxipi</strong></td>
+                  <td><em>Desfila en silencio</em></td>
+                  <td><strong>La Arrancada</strong></td>
+                  <td><strong>La Arrancada</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Tarde · Larretxipi → Iglesia del Juncal</strong></td>
+                  <td><strong>Rataplán</strong></td>
+                  <td><strong>Rataplán</strong></td>
+                  <td><strong>Marcha de San Marcial</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Tarde · Juncal → Fermín Calbetón</strong></td>
+                  <td><em>Desfila en silencio</em></td>
+                  <td><strong>Subida a la Iglesia</strong></td>
+                  <td><strong>Subida a la Iglesia</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Tarde · Colón → Avda. Gipuzkoa → San Juan</strong></td>
+                  <td><strong>Rataplán</strong></td>
+                  <td><strong>Rataplán</strong></td>
+                  <td><strong>Marcha de San Marcial</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Descargas (San Juan y Juncal)</strong></td>
+                  <td><strong>Descarga</strong> (tras cada salva hasta corte del Cornetín)</td>
+                  <td><strong>Descarga</strong></td>
+                  <td>Salvas de fusilería + salvas de Artillería</td>
+                </tr>
+                <tr>
+                  <td><strong>Final · Devolución Bandera y Rompan Filas</strong></td>
+                  <td><strong>Himno</strong> (Bandera) y <strong>Fagina</strong></td>
+                  <td><strong>Tteiro</strong> (Bandera) y <strong>Fagina</strong></td>
+                  <td>Desfile ante el General y regreso a cada barrio con la <strong>Marcha de San Marcial</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Organología y Plantilla Instrumental Completa -->
+        <div class="lore-section">
+          <div class="lore-head">
+            <div>
+              <span class="eyebrow">Organología del Alarde Tradicional</span>
+              <h2>Los <em>instrumentos</em> que construyen el sonido de Irun</h2>
+            </div>
+            <p>
+              La música del Alarde descansa sobre el equilibrio entre la sonoridad afilada y popular de las dieciséis
+              bandas de txilibitos y tambores (Tamborrada + 15 compañías) y la potencia sinfónica de calle de la Banda
+              de Música del Alarde.
             </p>
           </div>
 
           <div class="lore-grid">
             <article class="lore-card lore-card--third">
-              <span class="lore-tag">Más de 180 intérpretes · Desde 1998</span>
-              <h3>La Banda de Música del Alarde</h3>
+              <span class="lore-tag">Melodía de calle</span>
+              <h3>El Txilibito (mal llamado pífano)</h3>
               <p>
-                Reúne una plantilla sinfónica de calle completa: flautas, oboes, requinto, clarinetes, saxofones,
-                fagot, trompas, trompetas, fliscornos, trombones, bombardinos, tubas, timbales, caja y parches.
+                Es la voz aguda que corta el aire en la Cuesta de San Marcial y en cada compañía. Aunque históricamente
+                en las ordenanzas se lo denomina «pífano», organológicamente se trata de un <strong>txilibito</strong>
+                (flautín de embocadura directa con seis agujeros). Su repertorio oficial cuenta con partituras específicas
+                para <em>Arrancada</em>, <em>Marcha de San Marcial</em> y <em>Subida a la Iglesia</em>.
               </p>
-              <ul class="lore-list">
-                <li><strong>Solo calla dos veces:</strong> durante la <em>Arrancada</em> y la <em>Subida a la Iglesia</em>, donde desfila en silencio cediendo todo el pulso a la Tamborrada.</li>
-                <li>Interpreta la <em>Diana de Villarrobledo</em>, el <em>Himno de San Marcial</em>, el <em>Joló</em> (mañana) y <em>Rataplán</em>, <em>Descarga</em> y <em>Fagina</em> (tarde).</li>
-              </ul>
             </article>
 
             <article class="lore-card lore-card--third">
-              <span class="lore-tag">~115 músicos · Independiente desde 1919</span>
-              <h3>Tamborrada y Bandas de Compañía</h3>
+              <span class="lore-tag">Pulso rítmico</span>
+              <h3>Redobles, Parches y Cornetín</h3>
               <p>
-                Además de la gran Tamborrada (Tambor Mayor, tres ayudantes, txilibitos, redobles y parches), cada una
-                de las 15 compañías de infantería desfila con su propia banda.
+                Cada banda de compañía y la Tamborrada se articulan en tres secciones bajo las órdenes del Capitán o del
+                Tambor Mayor: <strong>txilibitos</strong>, <strong>redobles</strong> (cajas tensas que dibujan el toque
+                nervioso de la Arrancada) y <strong>parches</strong> (tambores graves que marcan el paso). Por encima de
+                todos resuena el <strong>Cornetín de Órdenes</strong>, encargado de dar salida, llamar a capitanes y
+                cortar la música tras cada descarga.
               </p>
-              <ul class="lore-list">
-                <li><strong>Himno vs. Marcha de San Marcial:</strong> la melodía es la misma, pero la Banda toca el <em>Himno</em> y las compañías tocan a pie de calle la <em>Marcha</em> con txilibitos, redobles y parches.</li>
-                <li>El capitán da el aviso preciso a los cabos de txilibitos, redobles y parches para cambiar de <em>Arrancada</em> o <em>Subida a la Iglesia</em> a la <em>Marcha de San Marcial</em>.</li>
-              </ul>
             </article>
 
             <article class="lore-card lore-card--third lore-card--crimson">
-              <span class="lore-tag">Historia de las partituras</span>
-              <h3>Orígenes del repertorio irunés</h3>
-              <ul class="lore-list">
-                <li><strong>Hasta 1881:</strong> según el historiador Antonio Aranburu, la única marcha interpretada era la de San Marcial.</li>
-                <li><strong>Diana de Villarrobledo:</strong> atribuida hacia 1844 a Cristóbal Oudrid por compases idénticos a <em>El sitio de Zaragoza</em>.</li>
-                <li><strong>Joló (desde 1900):</strong> atribuida a Miguel o César Figuerido.</li>
-                <li><strong>Rataplán y Fagina:</strong> vinculadas a Apolinar Rodríguez, histórico armonizador de la Banda.</li>
-                <li><strong>La Alborada (1942–43):</strong> nacida de madrugada con la trompeta de Julio Esteban Tife y el redoble de Dionisio Zabala.</li>
-              </ul>
+              <span class="lore-tag">Himno vs. Marcha de San Marcial</span>
+              <h3>Una misma melodía, dos almas</h3>
+              <p>
+                Conviene distinguir ambos nombres: el <strong>Himno de San Marcial</strong> es la versión armonizada y
+                majestuosa interpretada por la <strong>Banda de Música del Alarde</strong> (especialmente en los honores
+                a la Bandera de Irun), mientras que la <strong>Marcha de San Marcial</strong> es exactamente la misma
+                melodía tocada a pie de calle por los txilibitos, redobles y parches de las <strong>15 compañías</strong>.
+              </p>
             </article>
+
+            <article class="lore-card lore-card--full">
+              <span class="lore-tag">Más de 180 músicos · Partituras oficiales editadas por Ángel Briz Lazcoz</span>
+              <h3>Plantilla instrumental completa de la Banda de Música del Alarde</h3>
+              <p>
+                Independizada en <strong>1998</strong> para sostener el Alarde Tradicional —heredando casi dos siglos de
+                tradición bandística irunesa desde 1823—, la Banda despliega una plantilla sinfónica completa cuyas
+                partituras han sido fijadas y puestas a disposición de toda la ciudadanía gracias al trabajo de
+                <strong>Ángel Briz Lazcoz</strong>:
+              </p>
+              <div class="instrument-chips" aria-label="Voces e instrumentos de la Banda del Alarde">
+                <span class="instrument-chip">Flauta 1.ª y 2.ª</span>
+                <span class="instrument-chip">Oboe 1.º y 2.º</span>
+                <span class="instrument-chip">Requinto</span>
+                <span class="instrument-chip">Clarinete 1.º, 2.º y 3.º</span>
+                <span class="instrument-chip">Clarinete Bajo</span>
+                <span class="instrument-chip">Saxo Alto 1.º y 2.º</span>
+                <span class="instrument-chip">Saxo Tenor 1.º y 2.º</span>
+                <span class="instrument-chip">Saxo Barítono</span>
+                <span class="instrument-chip">Fagot</span>
+                <span class="instrument-chip">Trompas 1.ª, 2.ª, 3.ª y 4.ª</span>
+                <span class="instrument-chip">Trompetas 1.ª, 2.ª y 3.ª</span>
+                <span class="instrument-chip">Fliscornos 1.º y 2.º</span>
+                <span class="instrument-chip">Trombones 1.º, 2.º, 3.º y 4.º</span>
+                <span class="instrument-chip">Bombardinos 1.º y 2.º</span>
+                <span class="instrument-chip">Tubas en Si♭ y en Do</span>
+                <span class="instrument-chip">Timbales</span>
+                <span class="instrument-chip">Caja</span>
+                <span class="instrument-chip">Parches y Percusión</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 4. Historia documentada de las partituras y compositores -->
+        <div class="lore-section">
+          <div class="lore-head">
+            <div>
+              <span class="eyebrow">Musicología Irunesa · Siglos XIX y XX</span>
+              <h2>Historia y autoría de las <em>partituras del Alarde</em></h2>
+            </div>
+            <p>
+              Según el historiador irunés <strong>Antonio Aranburu Peluaga</strong> (1931–2004), hasta 1881 la única
+              marcha que sonaba en el Alarde era la de San Marcial. A lo largo de más de un siglo fueron sumándose las
+              demás piezas hasta formar el repertorio inmortal actual:
+            </p>
+          </div>
+
+          <div class="timeline-vertical">
+            <div class="tv-item">
+              <time>c. 1844 · Diana de Villarrobledo</time>
+              <h3>La huella de Cristóbal Oudrid</h3>
+              <p>Aunque persisten debates musicológicos, se atribuye hacia 1844 al compositor <strong>Cristóbal Oudrid</strong>, ya que contiene compases idénticos a su célebre fantasía militar <em>El sitio de Zaragoza</em>. En el mismo año de 1844 se documenta la primera integración estable de una «música de aficionados» en el Alarde de Irun.</p>
+            </div>
+            <div class="tv-item">
+              <time>1876–1883 · Armonización general, Fagina y Rataplán</time>
+              <h3>Apolinar Gal Gainza, el gran armonizador irunés</h3>
+              <p>Nacido en 1843, músico mayor del Batallón de Miqueletes, director de la <em>Sociedad Filarmónica de Música Marcial</em> y de la Banda Municipal de Irun (1876–1883), <strong>Apolinar Gal Gainza</strong> fundó una Academia General de Música en Irun, armonizó para Banda todas las músicas del Alarde, compuso la inolvidable <strong>Fagina</strong> (inspirada en el toque militar de retirada a cuarteles; una calle de Irun lleva hoy el nombre de Fajina desde 1971) y se le atribuye igualmente el <strong>Rataplán</strong>.</p>
+            </div>
+            <div class="tv-item">
+              <time>Desde 1900 · Joló</time>
+              <h3>La saga musical de los Figuerido</h3>
+              <p>Interpretada en el Alarde desde el cambio de siglo en <strong>1900</strong>, la autoría de <strong>Joló</strong> se atribuye a la familia de músicos iruneses <strong>Figuerido</strong>: tradicionalmente a <strong>César Figuerido</strong> (director 1909–1913), aunque muchos investigadores apuntan a su padre, <strong>Manuel Figuerido</strong> (director 1884–1887).</p>
+            </div>
+            <div class="tv-item">
+              <time>Madrugada de 1942–1943 · La Alborada</time>
+              <h3>Un nacimiento espontáneo a las cuatro de la mañana</h3>
+              <p>La <strong>Alborada</strong> nació de manera improvisada cuando los toques de trompeta de <strong>Julio Esteban Tife</strong> se unieron al redoble de <strong>Dionisio Zabala</strong> en la madrugada del 30 de junio. Gustó tanto en los barrios que quedó consagrada para siempre como el primer sonido del día grande.</p>
+            </div>
+            <div class="tv-item">
+              <time>Siglo XXI · Partituras abiertas a la ciudadanía</time>
+              <h3>El legado editorial de Ángel Briz Lazcoz</h3>
+              <p>Gran parte de las partituras digitales modernas para todos los instrumentos de la Banda y los txilibitos que hoy conserva y difunde el Alarde Tradicional han sido editadas y transcritas por <strong>Ángel Briz Lazcoz</strong>, garantizando que las nuevas generaciones de músicos aprendan cada toque con fidelidad absoluta.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Directores históricos de la Banda (1823–2026) -->
+        <div class="lore-section">
+          <div class="lore-head">
+            <div>
+              <span class="eyebrow">Dos Siglos de Batuta · 1823 – 2026</span>
+              <h2>Directores históricos de la <em>Banda de Música</em></h2>
+            </div>
+            <p>
+              De la primera banda documentada en 1823 y las históricas agrupaciones municipales («Paz y Labor», «Ciudad
+              de Irun») hasta la creación en 1998 de la independiente <strong>Banda de Música del Alarde</strong>.
+            </p>
+          </div>
+
+          <div class="directors-grid" id="directors-grid"></div>
+
+          <div style="margin-top:2.5rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem;">
+            <a href="composicion.html" class="btn btn--outline-dark btn--sm">← Volver a Composición</a>
+            <a href="recorrido.html" class="btn btn--white btn--sm magnetic">Siguiente: Recorrido Interactivo →</a>
           </div>
         </div>
       </div>
@@ -174,9 +371,9 @@
     <a href="sobre-mi.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Sobre mí</a>
   </nav>
 
-  <script src="js/data.js?v=4"></script>
+  <script src="js/data.js?v=6"></script>
   <script src="js/webgl-bg.js"></script>
   <script src="js/fx.js"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

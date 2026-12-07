@@ -5555,3 +5555,667 @@ body:not(.surface-light) .lore-card p {
   }
 }
 
+/* ==========================================================================
+   DOSSIERS EXTENSOS Y SUBPÁGINAS DE HISTORIA / COMPOSICIÓN / MÚSICA
+   Estética orgánica en Blanco Porcelana, Rojo San Marcial y Negro Obsidiana
+   ========================================================================== */
+
+/* Barra de navegación entre capítulos / subpáginas de Historia */
+.historia-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2.25rem;
+  padding: 0.5rem;
+  border-radius: 26px;
+  background: var(--white);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+}
+
+.historia-subnav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.15rem;
+  border-radius: var(--r-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted-dark);
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms var(--ease);
+}
+
+.historia-subnav a .sub-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(9, 9, 11, 0.25);
+  flex-shrink: 0;
+}
+
+.historia-subnav a:hover {
+  background: var(--paper);
+  color: var(--black);
+}
+
+.historia-subnav a.is-current {
+  background: var(--red);
+  color: var(--white);
+  box-shadow: 0 8px 22px var(--red-glow);
+}
+
+.historia-subnav a.is-current .sub-dot {
+  background: var(--white);
+}
+
+/* Tarjetas de acceso a las 4 subpáginas monográficas en historia.html */
+.dossier-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem;
+  margin-top: 1.5rem;
+}
+
+.dossier-hub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: 2rem 2.1rem;
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+  color: var(--black);
+  transition: transform 340ms var(--ease), box-shadow 340ms ease, border-color 240ms ease;
+}
+
+.dossier-hub-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(217, 4, 41, 0.4);
+  box-shadow: 0 28px 64px rgba(9, 9, 11, 0.12);
+}
+
+.dossier-hub-card--dark {
+  background: radial-gradient(circle at 86% 18%, rgba(217, 4, 41, 0.25), transparent 56%), var(--black);
+  color: var(--white);
+  border-color: var(--hair-dark-2);
+  box-shadow: var(--shadow-dark);
+}
+
+.dossier-hub-card--dark:hover {
+  border-color: rgba(255, 92, 114, 0.65);
+}
+
+.dossier-hub-card--crimson {
+  background: linear-gradient(145deg, #d90429 0%, #99001b 100%);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 56px rgba(217, 4, 41, 0.28);
+}
+
+.dossier-hub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dossier-hub-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.dossier-hub-card--dark .dossier-hub-tag {
+  color: #ff6b7f;
+}
+
+.dossier-hub-card--crimson .dossier-hub-tag {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dossier-hub-card h3 {
+  font-family: var(--f-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0.35rem 0 0.55rem;
+}
+
+.dossier-hub-card h3 em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.dossier-hub-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--muted-dark);
+}
+
+.dossier-hub-card--dark p {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.dossier-hub-card--crimson p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.dossier-hub-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--red);
+  margin-top: 0.35rem;
+}
+
+.dossier-hub-card--dark .dossier-hub-cta {
+  color: #ff6b7f;
+}
+
+.dossier-hub-card--crimson .dossier-hub-cta {
+  color: var(--white);
+}
+
+/* Maquetación editorial extensa para artículos de subpáginas */
+.longform-split {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: clamp(2rem, 4.5vw, 3.8rem);
+  align-items: start;
+}
+
+.prose-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 2.25rem;
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 1.5rem;
+}
+
+body:not(.surface-light) .prose-chapter {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: var(--hair-dark);
+  color: var(--white);
+  box-shadow: none;
+}
+
+.prose-chapter h2 {
+  font-family: var(--f-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.prose-chapter h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--red);
+}
+
+body:not(.surface-light) .prose-chapter h2 em {
+  color: #ff5c72;
+}
+
+.prose-chapter p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #2c2c34;
+}
+
+body:not(.surface-light) .prose-chapter p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.callout-quote {
+  margin: 0.35rem 0;
+  padding: 1.35rem 1.55rem;
+  border-left: 4px solid var(--red);
+  border-radius: 0 20px 20px 0;
+  background: var(--paper);
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.52;
+  color: var(--black);
+}
+
+body:not(.surface-light) .callout-quote {
+  background: rgba(217, 4, 41, 0.14);
+  color: var(--white);
+}
+
+.callout-quote cite {
+  display: block;
+  margin-top: 0.55rem;
+  font-family: var(--f-sans);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+body:not(.surface-light) .callout-quote cite {
+  color: #ff7a8b;
+}
+
+.sticky-fact-rail {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.fact-box {
+  padding: 1.75rem;
+  border-radius: var(--r-lg);
+  background: var(--black);
+  color: var(--white);
+  box-shadow: var(--shadow-dark);
+}
+
+.fact-box--light {
+  background: var(--white);
+  color: var(--black);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+}
+
+.fact-box h3 {
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+.fact-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.fact-kv-row {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.fact-box--light .fact-kv-row {
+  border-bottom-color: var(--hair-light-2);
+}
+
+.fact-kv-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fact-kv-row span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff6b7f;
+}
+
+.fact-box--light .fact-kv-row span {
+  color: var(--red);
+}
+
+.fact-kv-row strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+/* Cronología vertical detallada */
+.timeline-vertical {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-left: 1.85rem;
+  border-left: 2px solid rgba(217, 4, 41, 0.28);
+}
+
+body:not(.surface-light) .timeline-vertical {
+  border-left-color: rgba(255, 92, 114, 0.35);
+}
+
+.tv-item {
+  position: relative;
+  padding: 1.4rem 1.6rem;
+  border-radius: var(--r-md);
+  background: var(--white);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+}
+
+body:not(.surface-light) .tv-item {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: var(--hair-dark);
+  color: var(--white);
+  box-shadow: none;
+}
+
+.tv-item::before {
+  content: '';
+  position: absolute;
+  left: -2.38rem;
+  top: 1.55rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+
+body:not(.surface-light) .tv-item::before {
+  box-shadow: 0 0 0 5px var(--black);
+}
+
+.tv-item time {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.3rem;
+}
+
+body:not(.surface-light) .tv-item time {
+  color: #ff6b7f;
+}
+
+.tv-item h3 {
+  font-family: var(--f-display);
+  font-size: 1.24rem;
+  margin: 0 0 0.45rem;
+  line-height: 1.18;
+}
+
+.tv-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--muted-dark);
+}
+
+body:not(.surface-light) .tv-item p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Tablas editoriales limpias (guion musical, 15 compañías, suspensiones) */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--hair-light-2);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+
+body:not(.surface-light) .data-table-wrap {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: var(--hair-dark);
+  box-shadow: none;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.95rem 1.2rem;
+  text-align: left;
+  border-bottom: 1px solid var(--hair-light-2);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+body:not(.surface-light) .data-table th,
+body:not(.surface-light) .data-table td {
+  border-bottom-color: var(--hair-dark);
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.data-table th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  background: var(--paper);
+}
+
+body:not(.surface-light) .data-table th {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ff6b7f;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table td strong {
+  font-family: var(--f-display);
+  font-size: 0.98rem;
+  color: var(--black);
+}
+
+body:not(.surface-light) .data-table td strong {
+  color: var(--white);
+}
+
+/* Nube de instrumentos de la Banda y directores históricos */
+.instrument-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.instrument-chip {
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--r-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.directors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.director-chip {
+  padding: 1rem 1.15rem;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hair-dark);
+}
+
+.director-chip span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #ff6b7f;
+}
+
+.director-chip strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--f-display);
+  font-size: 0.98rem;
+  color: var(--white);
+}
+
+.director-chip small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* Buscador / filtro de Generales históricos 1880-2026 */
+.generals-full-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.general-archive-card {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--r-md);
+  background: var(--white);
+  border: 1px solid var(--hair-light-2);
+  box-shadow: var(--shadow-soft);
+}
+
+.general-archive-card--highlight {
+  background: radial-gradient(circle at 85% 20%, rgba(217, 4, 41, 0.18), transparent 60%), var(--black);
+  color: var(--white);
+  border-color: var(--hair-dark-2);
+}
+
+.general-archive-card span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.general-archive-card--highlight span {
+  color: #ff6b7f;
+}
+
+.general-archive-card strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--f-display);
+  font-size: 1.06rem;
+}
+
+.general-archive-card p {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--muted-dark);
+}
+
+.general-archive-card--highlight p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Tarjetas de compañías desaparecidas */
+.vanished-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.vanished-card {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--r-md);
+  background: var(--paper);
+  border: 1px solid var(--hair-light-2);
+}
+
+.vanished-card time {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.vanished-card strong {
+  display: block;
+  margin-top: 0.22rem;
+  font-family: var(--f-display);
+  font-size: 1rem;
+  color: var(--black);
+}
+
+.vanished-card p {
+  margin: 0.3rem 0 0;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--muted-dark);
+}
+
+/* Navegación anterior/siguiente al pie de cada subpágina de Historia */
+.chapter-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hair-light-2);
+}
+
+@media (max-width: 1080px) {
+  .longform-split {
+    grid-template-columns: 1fr;
+  }
+
+  .sticky-fact-rail {
+    position: static;
+  }
+
+  .directors-grid,
+  .generals-full-grid,
+  .vanished-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .dossier-hub-grid,
+  .directors-grid,
+  .generals-full-grid,
+  .vanished-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prose-chapter {
+    padding: 1.5rem;
+  }
+}
+
+

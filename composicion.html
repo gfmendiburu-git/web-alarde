@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Composición del Alarde de San Marcial de Irun</title>
-  <meta name="description" content="Explora el orden oficial de las 22 unidades y compañías del Alarde de San Marcial de Irun y el simulador interactivo de indumentaria Mañana y Tarde." />
+  <title>Composición del Alarde Tradicional de San Marcial de Irun</title>
+  <meta name="description" content="Guía completa de la composición del Alarde Tradicional de San Marcial de Irun: orden oficial de las 22 unidades, simulador de pañuelo, escalafón de mando, unidades restringidas, 15 compañías de infantería y fusil Remington." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,1;1,9..144,300..600,100,1&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body data-page="composicion" class="surface-light">
   <header class="studio-bar">
@@ -36,8 +36,8 @@
         <li><a href="historia.html" data-preview-img="assets/images/ermita-san-marcial.jpg" data-preview-cap="Historia"><span class="nav-dot" aria-hidden="true"></span>Historia</a></li>
         <li><a href="composicion.html" class="is-active" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Composición"><span class="nav-dot" aria-hidden="true"></span>Composición</a></li>
         <li><a href="musica.html" data-preview-img="assets/images/musica-instrumentos.jpg" data-preview-cap="La Música"><span class="nav-dot" aria-hidden="true"></span>La Música</a></li>
-        <li><a href="recorrido.html" data-preview-img="assets/images/ermita-san-marcial.jpg" data-preview-cap="El Recorrido"><span class="nav-dot" aria-hidden="true"></span>El Recorrido</a></li>
-        <li><a href="fotografias.html" data-preview-img="assets/images/fagina-atardecer.jpg" data-preview-cap="Fotografías · Galería del 30 de Junio"><span class="nav-dot" aria-hidden="true"></span>Fotografías</a></li>
+        <li><a href="recorrido.html" data-preview-img="assets/images/arrancada-irun.jpg" data-preview-cap="El Recorrido"><span class="nav-dot" aria-hidden="true"></span>El Recorrido</a></li>
+        <li><a href="fotografias.html" data-preview-img="assets/images/fagina-atardecer.jpg" data-preview-cap="Fotografías"><span class="nav-dot" aria-hidden="true"></span>Fotografías</a></li>
         <li><a href="cantineras.html" data-preview-img="assets/images/cantinera-homenaje.jpg" data-preview-cap="Las Cantineras"><span class="nav-dot" aria-hidden="true"></span>Las Cantineras</a></li>
         <li><a href="sobre-mi.html" data-preview-img="assets/images/hero-alarde.jpg" data-preview-cap="Sobre mí"><span class="nav-dot" aria-hidden="true"></span>Sobre mí</a></li>
       </ul>
@@ -53,25 +53,27 @@
     <section class="page-hero">
       <div class="page-hero-bg-num" aria-hidden="true">02</div>
       <div class="shell">
-        <span class="eyebrow">Capítulo 02 · Orden de Formación</span>
+        <span class="eyebrow">Capítulo 02 · Orden Oficial del Alarde Tradicional de Irun</span>
         <h1>Composición del <em>Alarde</em></h1>
         <p>
-          Desde la Escuadra de Hacheros hasta la Batería de Artillería. Selecciona cualquiera de las 22 posiciones
-          en la columna para ver su ficha e ir directamente al historial de sus Cantineras.
+          Desde la Escuadra de Hacheros que abre paso hasta los dos cañones de la Batería de Artillería que cierran el
+          desfile: explora las 22 posiciones oficiales, el escalafón de mando, las unidades de participación restringida,
+          las 15 compañías de infantería y la normativa del paisano armado.
         </p>
       </div>
     </section>
 
     <section class="page-body">
       <div class="shell">
+        <!-- 1. Explorador interactivo de las 22 unidades -->
         <div class="comp-controls">
           <div class="pill-switch" role="tablist" aria-label="Filtrar unidades">
             <button type="button" class="is-active" data-unit-filter="all">Formación completa (22)</button>
             <button type="button" data-unit-filter="especial">Mandos y Especiales (7)</button>
             <button type="button" data-unit-filter="infanteria">Infantería (15)</button>
           </div>
-          <span style="font-family:var(--f-mono); font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted-dark);">
-            Selecciona una unidad para inspeccionar
+          <span style="font-size:0.78rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-dark);">
+            Pulsa cualquier unidad para inspeccionar su ficha completa
           </span>
         </div>
 
@@ -80,32 +82,24 @@
           <aside class="inspector-card" id="inspector-card" aria-live="polite"></aside>
         </div>
 
-        <!-- Simulador SVG interactivo de Indumentaria Mañana vs Tarde -->
+        <!-- 2. Simulador SVG interactivo de Indumentaria Mañana vs Tarde -->
         <div class="uniform-lab">
           <div class="uniform-svg-stage" id="uniform-svg-stage" data-mode="manana">
-            <span id="uniform-mode-badge" style="font-family:var(--f-mono); font-size:0.68rem; letter-spacing:0.14em; color:#ff6174;">
+            <span id="uniform-mode-badge" style="font-size:0.72rem; font-weight:700; letter-spacing:0.14em; color:#ff6174;">
               PAÑUELO EN EL BOLSILLO · MAÑANA
             </span>
             <svg viewBox="0 0 240 280" role="img" aria-label="Esquema interactivo de la indumentaria tradicional en blanco, rojo y negro">
-              <!-- Boina roja (Txapela) -->
               <path d="M 65 50 Q 120 12 180 44 Q 186 58 164 62 L 76 62 Q 56 60 65 50 Z" fill="#d90429" />
               <line x1="120" y1="24" x2="120" y2="16" stroke="#d90429" stroke-width="4" stroke-linecap="round" />
-              <!-- Cuello y camisa blanca -->
               <polygon points="98,86 142,86 120,152" fill="#ffffff" />
-              <!-- Corbata roja -->
               <polygon points="114,90 126,90 124,142 120,152 116,142" fill="#d90429" />
-              <!-- Chaqueta negra de infantería -->
               <path d="M 48 112 Q 72 86 98 86 L 120 156 L 142 86 Q 168 86 192 112 L 204 218 L 166 218 L 160 154 L 162 222 L 78 222 L 80 154 L 74 218 L 36 218 Z" fill="#18181c" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
-              <!-- Faja roja -->
               <rect x="78" y="216" width="84" height="22" fill="#d90429" />
-              <!-- Pantalón blanco -->
               <path d="M 78 238 L 162 238 L 165 276 L 124 276 L 120 250 L 116 276 L 75 276 Z" fill="#ffffff" />
-              <!-- Pañuelo rojo en el bolsillo (MAÑANA) -->
               <g class="scarf-pocket">
                 <polygon points="138,136 154,136 146,120" fill="#d90429" />
                 <line x1="134" y1="137" x2="158" y2="137" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
               </g>
-              <!-- Pañuelo rojo al cuello (TARDE) -->
               <g class="scarf-neck">
                 <path d="M 88 86 Q 120 106 152 86 L 146 112 L 120 128 L 94 112 Z" fill="#d90429" stroke="#ffffff" stroke-width="1" stroke-opacity="0.3" />
               </g>
@@ -116,8 +110,9 @@
             <span class="eyebrow">Simulador de Indumentaria · Blanco · Rojo · Negro</span>
             <h2>El ritual del pañuelo rojo</h2>
             <p style="margin:0; color:var(--muted-dark); font-size:0.95rem;">
-              Alterna entre Mañana y Tarde para ver en el diagrama cómo cambia el detalle más emblemático del uniforme
-              de infantería a lo largo del 30 de junio.
+              La Ordenanza fija al detalle la indumentaria de la Infantería: boina roja, camisa blanca, chaqueta negra,
+              pantalón blanco, calcetín blanco, alpargatas blancas con cinta negra, faja y corbata rojas. Alterna entre
+              Mañana y Tarde para observar el cambio emblemático del pañuelo:
             </p>
             <div class="pill-switch" role="group" aria-label="Modo de uniforme">
               <button type="button" class="is-active" data-uniform-mode="manana">Mañana (Bolsillo)</button>
@@ -126,88 +121,285 @@
             <div class="uniform-callout-box" id="uniform-callout-box">
               <strong>Por la mañana (06:50 – 11:00):</strong> El pañuelo rojo descansa doblado en el bolsillo superior izquierdo de la chaqueta negra, mientras la corbata roja marca la solemnidad de la Arrancada y la Revista.
             </div>
-            <div>
-              <a href="musica.html" class="btn btn--black btn--sm magnetic">Siguiente: Estudio Musical →</a>
-            </div>
           </div>
         </div>
 
-        <!-- Los 4 Ayudantes del General y Jerarquía de Compañía -->
+        <!-- 3. Escalafón de Mando y Estado Mayor a Caballo -->
         <div class="lore-section">
           <div class="lore-head">
             <div>
-              <span class="eyebrow">Estado Mayor a Caballo · Reconstruidos en 1944</span>
-              <h2>Los cuatro <em>Ayudantes</em> del General</h2>
+              <span class="eyebrow">Estado Mayor a Caballo · Jerarquía y Protocolo</span>
+              <h2>El <em>Escalafón de Mando</em> y los cuatro Ayudantes</h2>
             </div>
             <p>
-              Junto al General, el Comandante y el Cornetín de Órdenes, los cuatro Ayudantes representan a las cuatro
-              armas históricas. Todos llevan boina roja, guantes blancos, botas negras con espuelas, cordón dorado y
-              sable, diferenciándose por sus vistosos uniformes de época.
+              El mando del Alarde Tradicional sigue un escalafón estricto: el <strong>General</strong> es la autoridad
+              suprema; en caso de necesidad lo sustituye el <strong>Comandante de Infantería</strong> y, en tercer
+              lugar del escalafón, el <strong>Ayudante de Infantería</strong>.
             </p>
+          </div>
+
+          <div class="lore-grid" style="margin-bottom:1.5rem;">
+            <article class="lore-card lore-card--third lore-card--dark">
+              <span class="lore-tag">1.º en el escalafón · Mando Supremo</span>
+              <h3>El General</h3>
+              <p>
+                Elegido por la Junta de Mandos cada cuatro años, viste rigurosa etiqueta al estilo de los antiguos
+                alcaldes guipuzcoanos: frac y pantalón negros, fajín encarnado con borlas doradas, guantes blancos,
+                botas negras con espolines, bicornio negro y bastón de mando. En su montura lleva hoy dos pistoleras
+                delanteras y un rulo trasero (antiguamente mantas enrolladas).
+              </p>
+            </article>
+
+            <article class="lore-card lore-card--third">
+              <span class="lore-tag">2.º en el escalafón · Jefe de Infantería</span>
+              <h3>El Comandante</h3>
+              <p>
+                Nombrado por el General previa consulta al pleno de Capitanes de Infantería (debe ser miembro activo de
+                la Infantería). Organiza la concentración de fuerzas en Urdanibia y Santa Elena y abre paso a las 15
+                compañías. Viste boina roja, chaqueta negra, pantalón de montar blanco, botas con espuelas, guantes
+                blancos, faja, corbata roja y sable recto de Infantería.
+              </p>
+            </article>
+
+            <article class="lore-card lore-card--third">
+              <span class="lore-tag">Voz del mando · En Ordenanza desde 1964</span>
+              <h3>El Cornetín de Órdenes</h3>
+              <p>
+                Nombrado directamente por el General, le acompaña en todo momento para emitir las llamadas que mueven a
+                ocho mil personas: la <em>Llamada a Capitanes</em>, la orden de <em>Arrancada</em> desde Urdanibia o el
+                toque de alto tras cada descarga. Viste como soldado de infantería con escopeta colgada al hombro y
+                cornetín.
+              </p>
+            </article>
           </div>
 
           <div class="aides-grid">
             <article class="aide-chip">
-              <span>Estado Mayor</span>
+              <span>Estado Mayor · Reconstruido en 1944</span>
               <h4>Ayudante de Estado Mayor</h4>
-              <p>Guerrera y pantalón azul con vivos verdes, fajín verde con borlas doradas y sable recto.</p>
+              <p>Guerrera y pantalón azul con vivos verdes, fajín verde con borlas doradas, cordón dorado y sable recto.</p>
             </article>
             <article class="aide-chip">
-              <span>Infantería</span>
+              <span>Infantería · 3.º en el escalafón</span>
               <h4>Ayudante de Infantería</h4>
               <p>Guerrera y pantalón rojos con vivos amarillos, bandolera y cordón dorados, portamensajes negro y sable recto.</p>
             </article>
             <article class="aide-chip">
-              <span>Caballería</span>
+              <span>Caballería · Sable curvo</span>
               <h4>Ayudante de Caballería</h4>
               <p>Guerrera blanca con vivos azules, pantalón azul con doble franja blanca, cinturón dorado y sable curvo.</p>
             </article>
             <article class="aide-chip">
-              <span>Artillería</span>
+              <span>Artillería · Vivos rojos</span>
               <h4>Ayudante de Artillería</h4>
-              <p>Guerrera azul con vivos rojos, pantalón blanco con dos franjas rojas, cinturón rojo y sable recto.</p>
+              <p>Guerrera azul con vivos rojos, pantalón blanco con dos franjas rojas, cinturón y cordón dorados y sable recto.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 4. Dossier de las Unidades de Participación Restringida -->
+        <div class="lore-section">
+          <div class="lore-head">
+            <div>
+              <span class="eyebrow">Cuerpos Especiales del Alarde Tradicional</span>
+              <h2>Las cinco <em>Unidades de Participación Restringida</em></h2>
+            </div>
+            <p>
+              Precediendo o cerrando a las quince compañías de infantería, cinco cuerpos especializados se rigen por sus
+              propios Reglamentos de Régimen Interno y conservan siglos de iconografía propia.
+            </p>
+          </div>
+
+          <div class="lore-grid">
+            <article class="lore-card lore-card--full lore-card--dark">
+              <span class="lore-tag">01 · Abre el Alarde · Documentados desde 1804</span>
+              <h3>Escuadra de Hacheros (Gastadores)</h3>
+              <p>
+                Herederos de los antiguos zapadores encargados de abrir brechas y despejar el camino de la columna, son
+                la <strong>única unidad del Alarde que no cuenta con Cantinera</strong>. Para ingresar como aspirante
+                se exige una <strong>talla mínima de 1,87 metros</strong> y haber cumplido <strong>21 años</strong>.
+                Visten sin corbata, con polainas negras sobre el pantalón blanco, mandil de piel de cuero crudo, galones
+                de soldado preferente con aspa de pico y pala, y herramientas de zapador (picos, palas y hachas).
+                El <strong>Cabo</strong> se distingue por portar un <strong>serrucho único</strong> y lucir por la
+                tarde <strong>pañuelo rojo al cuello</strong>, mientras toda la Escuadra lleva <strong>pañuelo blanco</strong>.
+              </p>
+              <ul class="lore-list">
+                <li><strong>Evolución histórica de efectivos:</strong> 21 hacheros en la película <em>Irun 1912</em> → 17 en 1939 → 25 en la Ordenanza de 1944 → 1 Cabo + 32 en 1964 → 40 desde 1974 (al pasar el Alarde a 5 filas) → 45 en 1991 → 50 en 1994 → hoy desfilan <strong>1 Cabo y 55 hacheros en 11 filas de 5</strong>.</li>
+                <li><strong>Estructura interna completa:</strong> 1 Cabo, 50 Titulares, 30 Suplentes y 58 Aspirantes (el 30 de junio marchan 70 % titulares y rotaciones de suplentes y aspirantes), gobernados por su Asamblea General y Comisión de Hacheros.</li>
+              </ul>
+            </article>
+
+            <article class="lore-card">
+              <span class="lore-tag">02 · Independiente desde 1919 · ~115 integrantes</span>
+              <h3>La Tamborrada (Banda de Pífanos y Tambores)</h3>
+              <p>
+                Hasta 1919 formaba una sola unidad con la Banda de Música llamada <em>«la de la música»</em>. Hoy reúne
+                a cerca de <strong>115 músicos</strong> (txilibitos, redobles y parches) comandados por el
+                <strong>Tambor Mayor</strong> y tres ayudantes, acompañados por su Cantinera. Marca el pulso de la
+                Diana de la Tamborrada, la Arrancada, el Tteiro, el Joló, la Subida de la Iglesia, el Rataplán, la
+                Descarga y la Fagina.
+              </p>
+            </article>
+
+            <article class="lore-card">
+              <span class="lore-tag">03 · +180 músicos · Autónoma desde 1998</span>
+              <h3>La Banda de Música del Alarde</h3>
+              <p>
+                Heredera de las bandas irunesas documentadas desde 1823 (y presentes en el Alarde desde 1844), nació en
+                <strong>1998</strong> como agrupación propia e independiente del Alarde Tradicional. Con más de
+                <strong>180 intérpretes</strong> de viento-madera, viento-metal y percusión y su Cantinera, desfila
+                siempre tocando salvo en dos instantes solemnes: <strong>la Arrancada</strong> y <strong>la Subida a
+                la Iglesia</strong>.
+              </p>
+            </article>
+
+            <article class="lore-card">
+              <span class="lore-tag">05 · 21 jinetes · Primera Cantinera a caballo en 1901</span>
+              <h3>Escolta de Caballería del General</h3>
+              <p>
+                Ocupa una posición privilegiada justo tras el Estado Mayor. Está integrada por <strong>21 jinetes
+                exactos</strong>: 1 Capitán, 1 Teniente, 1 Sargento, 2 Alféreces, 1 Cabo, la Cantinera y 15 soldados.
+                Visten guerrera blanca con bocamangas, cuello y cinco alamares azules, pantalón azul con doble franja
+                blanca, guantes y cinturón blancos, botas de montar negras, boina roja y sable curvo. Su cantinera —cuya
+                pionera fue <strong>Paulina Saura en 1901</strong>— luce corpiño azul pastel, banda roja, botas negras y
+                saluda con fusta a la amazona.
+              </p>
+            </article>
+
+            <article class="lore-card lore-card--crimson">
+              <span class="lore-tag">22 · Cierre del Alarde · 31 integrantes y 2 cañones</span>
+              <h3>Batería de Artillería</h3>
+              <p>
+                Cierra majestuosamente la columna con <strong>28–31 artilleros y mandos</strong> y sus <strong>dos
+                cañones históricos traídos de Lesaka en 1954</strong> (que sustituyeron a los anteriores que no
+                disparaban). Visten guerrera azul con botones dorados y dos bombitas en el cuello, pantalón blanco con
+                franja azul, polaina negra, cinturón blanco y machete. Su cantinera —que hasta 1958 iba sentada en el
+                primer armón— cabalga <strong>a la amazona desde 1959</strong> con corpiño azul marino, botas negras y
+                fusta. Acompaña las descargas desde San Juan, la trasera del Juncal y el Monte San Marcial.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 5. Anatomía de una Compañía de Infantería y Tabla de las 15 Compañías -->
+        <div class="lore-section">
+          <div class="lore-head">
+            <div>
+              <span class="eyebrow">El Corazón Popular · 15 Compañías de Barrio y Sociedad</span>
+              <h2>Anatomía de la <em>Infantería</em> y orden oficial</h2>
+            </div>
+            <p>
+              Cada compañía de infantería está formada por Capitán, Teniente, Alférez (uno o dos), dos Sargentos, tres
+              Cabos, Cantinera, Banda propia (txilibitos, redobles y parches) y filas de cinco escopeteros.
+            </p>
+          </div>
+
+          <div class="lore-grid" style="margin-bottom:1.5rem;">
+            <article class="lore-card lore-card--third">
+              <span class="lore-tag">Vanguardia de Compañía</span>
+              <h3>Capitán, Banda y Banderín</h3>
+              <p>
+                El <strong>Capitán</strong> marcha en cabeza —con guantes blancos y sable, igual que Teniente y
+                Alférez— dando las órdenes precisas a las tres secciones musicales (txilibitos, redobles y parches) para
+                cambiar de marcha en cada esquina. Inmediatamente detrás desfila el <strong>Cabo Abanderado</strong>
+                portando el banderín identificativo de la compañía.
+              </p>
+            </article>
+            <article class="lore-card lore-card--third">
+              <span class="lore-tag">Lugar de honor</span>
+              <h3>La Cantinera y su Escolta</h3>
+              <p>
+                Tras la música y abriendo paso a los escopeteros desfila la <strong>Cantinera</strong>, escoltada por un
+                <strong>Sargento</strong> y un <strong>Cabo</strong> elegidos personalmente por ella. Tras ella, el
+                <strong>Teniente</strong> forma entre las diez primeras filas de escopeteros, el <strong>Alférez</strong>
+                en el centro y un Sargento y un Cabo cierran vigilando las últimas filas.
+              </p>
+            </article>
+            <article class="lore-card lore-card--third lore-card--dark">
+              <span class="lore-tag">Privilegios únicos</span>
+              <h3>El Abanderado y El Pendón</h3>
+              <p>
+                Como única excepción recogida en la Ordenanza, la <strong>Compañía Bidasoa</strong> cuenta con un
+                segundo Teniente —el <strong>Abanderado</strong>— que custodia la <strong>Bandera de Irun</strong>.
+                Además, en la parada del Juncal se recoge <strong>El Pendón</strong> eclesiástico, portado cada año por
+                un representante rotatorio de una compañía cerrando el desfile.
+              </p>
             </article>
           </div>
 
-          <div class="lore-grid" style="margin-top:1.5rem;">
-            <article class="lore-card lore-card--third">
-              <span class="lore-tag">Formación interna</span>
-              <h3>Así forma una Compañía de Infantería</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Orden</th>
+                  <th>Compañía</th>
+                  <th>Revista (29 de junio)</th>
+                  <th>Identidad y dato histórico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>07</strong></td><td><strong>Behobia</strong></td><td>16:25 h · C/ M.ª Junkal Labandibar</td><td>Abre la Infantería; barrio fronterizo del paso del Bidasoa y Gazteluzar (1522).</td></tr>
+                <tr><td><strong>08</strong></td><td><strong>Ventas</strong></td><td>19:55 h · C/ Ezurriki</td><td>Histórico barrio rural y ferroviario del oeste de Irun (Landetxa-Ventas).</td></tr>
+                <tr><td><strong>09</strong></td><td><strong>Meaka</strong></td><td>17:45 h · Ibarrola</td><td>Valle rural al pie de la Peña de Aldabe y paso natural del Alardealdia.</td></tr>
+                <tr><td><strong>10</strong></td><td><strong>Bidasoa</strong></td><td>16:50 h · Alunda</td><td>Custodia la <strong>Bandera de Irun</strong> (Teniente Abanderado) y dirige las salvas en el Monte.</td></tr>
+                <tr><td><strong>11</strong></td><td><strong>San Miguel</strong></td><td>20:30 h · Plaza Alberto Anguera</td><td>Gran compañía urbana del ensanche de San Miguel.</td></tr>
+                <tr><td><strong>12</strong></td><td><strong>Olaberria</strong></td><td>18:35 h · Estebenea</td><td>Valle histórico de Olaberria, uno de los siete barrios ancestrales de Irun.</td></tr>
+                <tr><td><strong>13</strong></td><td><strong>Ama Shantalen</strong></td><td>16:05 h · Plaza Urdanibia</td><td>2.ª compañía del pueblo, fundada en <strong>1919</strong> por D. Ángel Martín junto a la Ermita de Santa Elena.</td></tr>
+                <tr><td><strong>14</strong></td><td><strong>Anaka</strong></td><td>20:15 h · C/ Aiako Harriak</td><td>Barrio histórico de Anaka, con profunda tradición comunitaria y vecinal.</td></tr>
+                <tr><td><strong>15</strong></td><td><strong>Buenos Amigos</strong></td><td>17:35 h · Puente de Artía</td><td>3.ª compañía del pueblo, heredera de la histórica camaradería de cuadrillas irunesas.</td></tr>
+                <tr><td><strong>16</strong></td><td><strong>Uranzu</strong></td><td>16:00 h · C/ Uranzu</td><td>Inaugura cada 29 de junio a las 16:00 h la tarde de la Revista de Armas.</td></tr>
+                <tr><td><strong>17</strong></td><td><strong>Santiago</strong></td><td>18:50 h · C/ Prudencia Arbide</td><td>Ribera del Bidasoa y puente de Santiago, uno de los barrios más vibrantes del desfile.</td></tr>
+                <tr><td><strong>18</strong></td><td><strong>Lapice</strong></td><td>19:25 h · Parque Alai Txoko</td><td>Su posición actual testimonia el rigor de las Ordenanzas tras no poder formar en 1939.</td></tr>
+                <tr><td><strong>19</strong></td><td><strong>Real Unión</strong></td><td>20:45 h · Plaza del Ensanche</td><td>Nacida del centenario club txuribeltz; cierra la Revista de Armas del 29 de junio.</td></tr>
+                <tr><td><strong>20</strong></td><td><strong>Azken Portu</strong></td><td>17:20 h · C/ Darío de Regoyos</td><td>Pujante compañía de Artía con gran cantera de txilibitos y tambores.</td></tr>
+                <tr><td><strong>21</strong></td><td><strong>Belaskoenea</strong></td><td>19:40 h · Colegio Belaskoenea</td><td>Cierra la formación de Infantería justo delante de la Batería de Artillería.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. Manual del Paisano Armado: Remington y Seguridad -->
+        <div class="lore-section">
+          <div class="lore-head">
+            <div>
+              <span class="eyebrow">Alarde de Armas · Normativa y Seguridad</span>
+              <h2>El fusil <em>Remington</em> y el protocolo de descargas</h2>
+            </div>
+          </div>
+
+          <div class="lore-grid">
+            <article class="lore-card lore-card--dark">
+              <span class="lore-tag">Arma oficial homologada</span>
+              <h3>El fusil Remington del Alarde</h3>
               <p>
-                Cada una de las 15 compañías desfila con una disposición precisa regulada por las Ordenanzas del Alarde
-                Tradicional:
+                El Alarde es un Alarde de Armas y el paisano armado es su protagonista esencial. Para sustituir de forma
+                segura, homogénea y económica a las tradicionales escopetas de caza, se homologó el <strong>fusil
+                Remington</strong> específico para el desfile:
               </p>
               <ul class="lore-list">
-                <li><strong>Capitán</strong> al frente, dando órdenes a las tres secciones de música (txilibitos, redobles y parches).</li>
-                <li><strong>Cabo abanderado</strong> con el banderín de la compañía tras la música.</li>
-                <li><strong>Cantinera</strong> en lugar de honor, escoltada por un Sargento y un Cabo elegidos por ella.</li>
-                <li><strong>Teniente</strong> entre las 10 primeras filas de escopeteros, <strong>Alférez</strong> en mitad de la compañía y un Sargento y un Cabo vigilando la retaguardia.</li>
+                <li><strong>Sin licencia de armas:</strong> no requiere licencia de armas, únicamente inscripción personal y trazabilidad tramitada a través del capitán de cada compañía.</li>
+                <li><strong>Armas de caza inutilizadas:</strong> tras los cambios legales adaptados en abril de 2024, quienes desfilen con escopetas de caza inutilizadas deben contar con certificado expedido por la Intervención de Armas de la Guardia Civil en el cuartel de Belaskoenea.</li>
               </ul>
             </article>
 
-            <article class="lore-card lore-card--third lore-card--dark">
-              <span class="lore-tag">Paisano armado</span>
-              <h3>Escopeta Remington y Descargas</h3>
+            <article class="lore-card">
+              <span class="lore-tag">Compromiso con la seguridad</span>
+              <h3>Reglas estrictas en las descargas</h3>
               <p>
-                Las descargas de fusilería en la Plaza de San Juan, en la Iglesia del Juncal y en el Monte San Marcial
-                son la firma sonora del Alarde de Armas.
+                La Junta de Mandos ha desarrollado planes específicos de seguridad —incluyendo una guía detallada de 15
+                páginas difundida a todas las compañías— para proteger tanto a participantes como a espectadores:
               </p>
               <ul class="lore-list">
-                <li>El fusil <strong>Remington</strong>, fabricado específicamente para el desfile, ha ido sustituyendo progresivamente a las tradicionales escopetas de caza en las compañías de Irun.</li>
-                <li>No exige licencia de armas, únicamente inscripción personal a través del capitán de la compañía.</li>
-                <li>El uso del arma es exclusivamente simbólico y bajo orden expresa del General en las plazas habilitadas.</li>
+                <li><strong>Zonas y horarios acotados:</strong> únicamente se efectúan descargas bajo orden expresa del General en Plaza de San Juan Harria, Plazoleta del Juncal y Monte San Marcial.</li>
+                <li><strong>Prohibición absoluta de tiros sueltos</strong> fuera de las salvas coordinadas.</li>
+                <li><strong>Distancias de seguridad</strong> respecto a los caballos de Estado Mayor, Caballería y Artillería, más normativa específica para las salvas de los dos cañones.</li>
               </ul>
             </article>
+          </div>
 
-            <article class="lore-card lore-card--third">
-              <span class="lore-tag">Figuras únicas</span>
-              <h3>Hacheros, Abanderado y Cañones</h3>
-              <ul class="lore-list">
-                <li><strong>Escuadra de Hacheros:</strong> 51–55 gastadores con talla mínima de 1,87 m y mayores de 21 años; pañuelo blanco al cuello (encarnado el Cabo, que lleva serrucho).</li>
-                <li><strong>El Abanderado:</strong> tiene grado de Teniente en la Compañía Bidasoa y custodia la Bandera de la Ciudad de Irun.</li>
-                <li><strong>Batería de Artillería:</strong> 28–31 artilleros y 2 cañones históricos traídos de Lesaka en 1954 que cierran el Alarde y acompañan las descargas desde la trasera del Juncal.</li>
-              </ul>
-            </article>
+          <div style="margin-top:2.25rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem;">
+            <a href="historia.html" class="btn btn--outline-light btn--sm">← Volver a Historia</a>
+            <a href="musica.html" class="btn btn--black btn--sm magnetic">Siguiente: Estudio Musical (12 MP3) →</a>
           </div>
         </div>
       </div>
@@ -225,8 +417,8 @@
     <a href="sobre-mi.html" class="dock-link"><span class="nav-dot" aria-hidden="true"></span> Sobre mí</a>
   </nav>
 
-  <script src="js/data.js?v=4"></script>
+  <script src="js/data.js?v=6"></script>
   <script src="js/fx.js"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

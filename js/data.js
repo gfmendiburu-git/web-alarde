@@ -712,7 +712,7 @@ window.ALARDE_DATA = {
       time: 'Todo el día',
       place: 'Plaza de San Juan · Recogida y devolución de Bandera',
       performers: 'Banda de Música del Alarde',
-      origin: 'Base melódica histórica del Alarde · Armonizaciones de banda (Apolinar Rodríguez / Ángel Briz)',
+      origin: 'Base melódica histórica del Alarde · Armonizaciones de banda (Apolinar Gal Gainza / Ángel Briz Lazcoz)',
       audio: 'assets/audio/himno-san-marcial.mp3',
       description: 'El corazón sonoro de la fiesta interpretado con toda la fuerza instrumental de la Banda de Música del Alarde al incorporarse y devolverse la Bandera de Irun, y en el regreso final a casa de su cantinera.'
     },
@@ -756,7 +756,7 @@ window.ALARDE_DATA = {
       time: 'Tarde',
       place: 'Larretxipi → Juncal → Paseo de Colón → Avda. Gipuzkoa → San Juan',
       performers: 'Banda de Música y Tamborrada',
-      origin: 'Vinculada a Apolinar Rodríguez, histórico armonizador de las músicas de la Banda',
+      origin: 'Atribuida a Apolinar Gal Gainza (n. 1843), director de la Banda (1876–1883) y armonizador histórico',
       audio: 'assets/audio/rataplan.mp3',
       description: 'La gran marcha vespertina del Alarde. Con el pañuelo rojo ya anudado al cuello, el Rataplán envuelve la Parte Vieja, el Paseo de Colón, la Avenida de Gipuzkoa, Artaleku y la Calle Mayor en un clamor festivo.'
     },
@@ -778,10 +778,87 @@ window.ALARDE_DATA = {
       time: 'Final de la tarde',
       place: 'Plaza de San Juan Harria → Barrios de origen',
       performers: 'Banda de Música y Tamborrada',
-      origin: 'Atribuida a Apolinar Rodríguez · Inspirada en el toque militar de retirada a cuarteles',
+      origin: 'Compuesta por el músico irunés Apolinar Gal Gainza · Inspirada en el toque militar de retirada',
       audio: 'assets/audio/fagina.mp3',
       description: 'El cierre más emotivo del 30 de junio. Tras las tres últimas descargas, la devolución de la Bandera por Bidasoa y la orden de «Rompan Filas», cada compañía desfila ante el General escuchando la Fagina antes de regresar a su barrio.'
     }
+  ],
+
+  /**
+   * Cronología histórica completa de Generales del Alarde de San Marcial de Irun (1880–2026)
+   */
+  GENERALES_HISTORICOS: [
+    { years: '1880', name: 'Lino Rodríguez de Urreiztieta', note: 'Barón de Oña · Primer General documentado de la etapa moderna (Capitán a Guerra).' },
+    { years: '1881', name: 'Román Sainz de Vicuña', note: 'Año de la primera autorización oficial con el nombre de «Alarde de San Marcial» (8 compañías).' },
+    { years: '1882–1887 y 1890–1894', name: 'Pedro Baraibar Sein', note: '11 Alardes al frente del batallón irunés durante la consolidación de fines del XIX.' },
+    { years: '1886', name: 'Calixto Galarza', note: 'Desfiló como General en el Alarde de 1886.' },
+    { years: '1888', name: 'Santiago Gal', note: 'General en el año posterior al primer registro municipal de la Revista de Armas (1887).' },
+    { years: '1889', name: 'Juan Arana y Altuna', note: 'Alcalde de Irun (1888–1889 y 1894–1898) y General en 1889.' },
+    { years: '1895', name: 'Tadeo Camino Urbiquiain', note: 'Designado General en 1895; hubo de ser sustituido tras sufrir una caída del caballo.' },
+    { years: '1896–1897 y 1899–1902', name: 'Manuel Pedrós San Juan', note: '6 Alardes, salvando el paréntesis de 1898 por la suspensión de la Guerra de Cuba.' },
+    { years: '1903', name: 'Saturnino Lalanne Pérez', note: 'General en el Alarde de 1903.' },
+    { years: '1904–1906', name: 'José Indart Mutuverria', note: '3 Alardes consecutivos a comienzos del siglo XX.' },
+    { years: '1907–1909', name: 'Juan Urtizberea Lecuona', note: '3 Alardes en la década de expansión urbana y nuevas compañías.' },
+    { years: '1910', name: 'Teófilo Lamsfús Insausti', note: 'General el año en que se levantó la torre campanario de la Ermita de San Marcial.' },
+    { years: '1911–1952 (28 Alardes)', name: 'Eusebio Pedrós San Juan', note: 'Figura legendaria: 28 Alardes en diversas etapas (1911–12, 1914, 1919, 1921–24, 1926–31, 1935, 1939–46 y 1948–52). Hoy una calle de Irun lleva su nombre.', highlight: true },
+    { years: '1913 y 1947', name: 'Luis Rodríguez Rodríguez', note: 'Accedió al mando en 1913 con tan solo 27 años y volvió a ejercer como General en 1947.' },
+    { years: '1920', name: 'Antonio Bengoetxea Iparraguirre', note: 'General del Alarde en 1920, tras el gran renacimiento de 1919.' },
+    { years: '1925', name: 'Carlos Molinero Gamarra', note: 'Primer General tras la reforma municipal de 1924 que separó el cargo del de Alcalde.' },
+    { years: '1932–1934', name: 'Jorge Segura Sagardia', note: '3 Alardes durante la Segunda República.' },
+    { years: '1936', name: 'Nicolás Guerendiain', note: 'General del último Alarde antes de la Guerra Civil (1937–1938 sin desfile armado).' },
+    { years: '1953–1961', name: 'Ricardo Rodríguez Martínez «Ricardito»', note: '9 Alardes · Antes fue Tambor Mayor (1945–1952 y 1969). Durante su mandato llegaron los cañones de Lesaka (1954) y la Cantinera de Artillería montó a caballo (1959).' },
+    { years: '1962–1968', name: 'José Ramón Costa Amantegui', note: '7 Alardes · Bajo su mandato se aprobó la importante Ordenanza de 1964.' },
+    { years: '1969–1981', name: 'Francisco Rodríguez Saura «Patxo»', note: '13 Alardes · Hijo de Paulina Saura (primera cantinera de Caballería en 1901). Medió decisivamente en el conflictivo Alarde de 1976 y presidió el 450.º aniversario (1972).', highlight: true },
+    { years: '1982–1993', name: 'José Antonio Apalategui «Beltza»', note: '12 Alardes · Miembro histórico de la Junta del Alarde.' },
+    { years: '1994–1997', name: 'Francisco Javier Vergara Iribarren', note: '4 Alardes · Mando supremo al estallar el conflicto en 1996 y en el histórico recorrido alternativo desde Dunboa el 30 de junio de 1997.', highlight: true },
+    { years: '1998–2001', name: 'Beñardo Urtizberea Zabala', note: 'Comandante (1995–1997) y primer General de la nueva etapa de autogestión ciudadana (1998–2001).', highlight: true },
+    { years: '2002–2011', name: 'Satur Ibargoyen Bea-Murgia', note: '10 Alardes · Década de consolidación institucional de la Junta de Mandos y la Junta del Alarde.' },
+    { years: '2012–2015', name: 'Iñaki Arruabarrena Michelena', note: '4 Alardes · Impulsor de la modernización documental y organizativa.' },
+    { years: '2016–2023', name: 'Paco Carrillo Etxeberria', note: '8 años de mandato · Aprobación de las Ordenanzas de 2016, pandemia 2020–2021 y V Centenario (1522–2022).', highlight: true },
+    { years: '2024–2025', name: 'Asier Etxepare Iza', note: 'Recibió el bastón de mando en la Ermita de San Marcial y pilotó la adaptación de seguridad y armas de 2024.' },
+    { years: '2026–Actualidad', name: 'Javier García Nieto', note: 'Elegido por la Junta de Mandos en marzo de 2026 para liderar el Alarde Tradicional de San Marcial.', highlight: true }
+  ],
+
+  /**
+   * Directores históricos de la Banda de Música del Alarde de San Marcial de Irun (1823–2026)
+   */
+  DIRECTORES_BANDA: [
+    { years: '1823–1837', name: 'Agustín Cayetano de Echaide', note: 'Primer director documentado en Irun' },
+    { years: '1838–1859', name: 'J. J. Olazabal, R. Lardizabal y P. Gal', note: 'Primeras integraciones en el Alarde (1844)' },
+    { years: '1860–1864', name: 'Rufino Echaide', note: 'Precedió al paréntesis 1865–1875' },
+    { years: '1876–1883', name: 'Apolinar Gal Gainza', note: 'Armonizador de las marchas y autor de Fagina' },
+    { years: '1884–1887', name: 'Manuel Figuerido', note: 'Saga musical ligada al origen de Joló' },
+    { years: '1890–1900', name: 'Anastasio Pérez Urdalleta', note: 'Con breve relevo de Luis de Tomás (1893)' },
+    { years: '1901–1906', name: 'Regino Ariz', note: 'Junto a José Larruquet (1888–89 y 1907–08)' },
+    { years: '1909–1913', name: 'César Figuerido', note: 'Hijo de Manuel Figuerido' },
+    { years: '1915–1918', name: 'José Franco Ribate', note: 'Años de la Primera Guerra Mundial' },
+    { years: '1919–1961', name: 'Teodoro Murua Uranga', note: '42 años de batuta · Leyenda musical de Irun' },
+    { years: '1962–1971', name: 'José M.ª González Bastida', note: 'Tras el año de Luis Emparan (1961)' },
+    { years: '1972–1975', name: 'Primitivo Azpiazu Barandiaran', note: 'Creación de Banda Ciudad de Irun (1973)' },
+    { years: '1976–1990', name: 'Antonio Canoura Echebeste', note: '15 años al frente de la Banda' },
+    { years: '1991–1996', name: 'J. A. Irastorza y R. Zugarramurdi', note: 'Irastorza (1991) y Zugarramurdi (1992–96)' },
+    { years: '1997–2010', name: 'Juan José Iturrioz Niño', note: 'Fundación de la Banda de Música del Alarde (1998)' },
+    { years: '2011–2013', name: 'Iñaki Gurruchaga Azpiazu', note: 'Consolidación de la plantilla de +180 músicos' },
+    { years: '2014–2022', name: 'Miguel Sansiñena', note: 'Al frente hasta el V Centenario (2022)' },
+    { years: '2023–Actualidad', name: 'Juan Luna Sojo', note: 'En la Banda desde los 15 años · Reelegido en 2026' }
+  ],
+
+  /**
+   * Compañías desaparecidas del Alarde de San Marcial de Irun (1889–1957)
+   */
+  COMPANIAS_DESAPARECIDAS: [
+    { years: '1889–1891 y 1895', name: 'Compañía Veteranos', desc: 'Agrupó a antiguos participantes del desfile irunés a finales del siglo XIX.' },
+    { years: '1901–1903', name: 'Compañía Cruz Roja', desc: 'Desfiló en los primeros años del siglo XX junto a las compañías de barrio.' },
+    { years: '1908–1936', name: 'Compañía Irungo Atsegiña', desc: 'Una de las más longevas entre las desaparecidas, impulsada por la histórica sociedad irunesa.' },
+    { years: '1909–1914', name: 'Compañía Sporting Club', desc: 'Vinculada al primer impulso deportivo de Irun; Luisa Moso fue su cantinera en 1914.' },
+    { years: '1909', name: 'Compañía Racing Club', desc: 'Hermana deportiva en el origen del fútbol irunés; Paula Tokiazabal fue su cantinera.' },
+    { years: '1909–1910', name: 'Compañía Endarlaza', desc: 'Representó a la zona fronteriza de Endarlaza junto al río Bidasoa.' },
+    { years: '1921–1935', name: 'Compañía Calle Mayor', desc: 'Corazón del casco histórico; Juana Olanda (1930) y María Luisa Zaporta (1935) fueron cantineras.' },
+    { years: '1921–1935', name: 'Círculo Tradicionalista y Jaimista', desc: 'Compañía de marcada vida social en el Irun de los años veinte y treinta.' },
+    { years: '1923–1957', name: 'Ferroviarios, Renfe y Depósito de Máquinas', desc: 'Reflejo del peso decisivo del ferrocarril en Irun, junto a Estación (1921) y Fábrica de Vagones (1923–24 y 1949).' },
+    { years: '1923–1935', name: 'Compañía Paseo de Colón', desc: 'Representó a la gran arteria urbana del ensanche irunés durante más de una década.' },
+    { years: '1931–1946', name: 'Compañía Casino', desc: 'Ligada al histórico Casino de Irun, con cantineras documentadas como M.ª Luisa Arzac (1931) y M.ª Carmen Eceizabarrena (1946).' },
+    { years: '1930–1935', name: 'Plaza Urdanibia, Artaleku, Batzoki, Eguzkiza y Peña Irrintzi', desc: 'Compañías vecinales y societarias que enriquecieron el tejido del Alarde antes de la Guerra Civil.' }
   ],
 
   /**
