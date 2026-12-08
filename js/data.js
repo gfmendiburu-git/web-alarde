@@ -15,7 +15,10 @@ window.ALARDE_DATA = {
   SUBMISSION_CONFIG: {
     recipientEmail: 'TU-CORREO@ejemplo.com',
     customEndpoint: '',
-    maxFileSizeMB: 5
+    // Opcional: si creas un buzón externo (Dropbox File Request / Google Form) para lotes grandes, pega aquí la URL
+    bulkUploadUrl: '',
+    maxFilesPerEmail: 5,
+    maxTotalMB: 5
   },
 
   /**

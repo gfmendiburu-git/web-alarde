@@ -3759,3 +3759,85 @@ h1 em, h2 em, h3 em {
   border-radius: var(--r-md);
   color: var(--ink-2);
 }
+
+/* Selector de modo (1-5 fotos vs. Lote grande por enlace) + miniaturas múltiples */
+.submit-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.submit-mode-switch button {
+  padding: 0.58rem 0.75rem;
+  border-radius: calc(var(--r-md) - 2px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all 160ms ease;
+  text-align: center;
+}
+
+.submit-mode-switch button:hover {
+  color: var(--ink);
+}
+
+.submit-mode-switch button.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.upload-preview-box {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+
+.upload-preview-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.upload-preview-thumbs img {
+  width: 60px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+}
+
+.upload-preview-zip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+}
+
+.bulk-tip {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 0.2rem;
+}
+
+.bulk-tip a {
+  color: var(--red);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .submit-mode-switch {
+    grid-template-columns: 1fr;
+  }
+}

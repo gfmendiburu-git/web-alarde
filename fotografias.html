@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,60,0;1,9..144,400..600,60,0&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/styles.css?v=14" />
 </head>
 <body data-page="fotografias">
   <header class="site-header">
@@ -191,22 +191,39 @@
           <input type="hidden" name="_captcha" value="false" />
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
 
-          <div class="field-col">
-            <label for="up-file"><span>Archivo de imagen (JPG, PNG o WebP · máx. 5 MB)</span></label>
-            <input type="file" id="up-file" name="attachment" accept="image/jpeg,image/png,image/webp" class="ctrl-input" style="padding-top:0.65rem;" required />
+          <div class="submit-mode-switch" role="tablist" aria-label="Modo de envío de fotografías" data-mode-switch="up">
+            <button type="button" role="tab" class="is-active" data-submit-mode="files" aria-selected="true">1 a 5 fotos (adjuntar)</button>
+            <button type="button" role="tab" data-submit-mode="link" aria-selected="false">Muchas fotos (enlace a carpeta)</button>
           </div>
 
-          <div class="upload-preview-box" id="up-preview-box" hidden>
-            <img id="up-preview-img" src="" alt="Vista previa de la fotografía seleccionada" />
-            <div class="upload-preview-meta">
-              <strong id="up-preview-name"></strong>
-              <span id="up-preview-size"></span>
+          <div id="up-mode-files" class="form-col" style="gap:0.75rem;">
+            <div class="field-col">
+              <label for="up-file"><span>Selecciona hasta 5 imágenes (JPG, PNG, WebP o ZIP · máx. 5 MB en total)</span></label>
+              <input type="file" id="up-file" name="attachment" accept="image/jpeg,image/png,image/webp,.zip" multiple class="ctrl-input" style="padding-top:0.65rem;" required />
+            </div>
+
+            <div class="upload-preview-box" id="up-preview-box" hidden>
+              <div class="upload-preview-thumbs" id="up-preview-thumbs"></div>
+              <div class="upload-preview-meta">
+                <strong id="up-preview-name"></strong>
+                <span id="up-preview-size"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="up-mode-link" class="form-col" style="gap:0.5rem;" hidden>
+            <div class="field-col">
+              <label for="up-link"><span>Enlace a tu carpeta o álbum (Google Fotos, Drive, WeTransfer, iCloud, Dropbox)</span></label>
+              <input type="url" id="up-link" name="enlace_album" class="ctrl-input" placeholder="https://photos.google.com/... o https://we.tl/..." />
+            </div>
+            <div class="bulk-tip" id="up-bulk-tip">
+              Ideal para enviar 10, 30 o más fotografías a máxima calidad sin comprimir: comparte la carpeta con enlace de lectura y pégala aquí.
             </div>
           </div>
 
           <div class="field-col">
-            <label for="up-title"><span>Título de la fotografía</span></label>
-            <input type="text" id="up-title" name="titulo" class="ctrl-input" placeholder="Ej.: Arrancada desde el balcón de San Marcial" required />
+            <label for="up-title"><span>Título de la fotografía o del lote</span></label>
+            <input type="text" id="up-title" name="titulo" class="ctrl-input" placeholder="Ej.: Arrancada en la Cuesta · Lote Alarde 2025" required />
           </div>
 
           <div class="form-split">
@@ -315,8 +332,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=13"></script>
-  <script src="js/fx.js?v=13"></script>
-  <script src="js/app.js?v=13"></script>
+  <script src="js/data.js?v=14"></script>
+  <script src="js/fx.js?v=14"></script>
+  <script src="js/app.js?v=14"></script>
 </body>
 </html>

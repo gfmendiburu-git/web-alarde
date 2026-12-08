@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,60,0;1,9..144,400..600,60,0&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/styles.css?v=14" />
 </head>
 <body data-page="cantineras">
   <header class="site-header">
@@ -280,16 +280,33 @@
             </div>
           </div>
 
-          <div class="field-col">
-            <label for="add-file"><span>Fotografía opcional (JPG, PNG o WebP · máx. 5 MB)</span></label>
-            <input type="file" id="add-file" name="attachment" accept="image/jpeg,image/png,image/webp" class="ctrl-input" style="padding-top:0.65rem;" />
+          <div class="submit-mode-switch" role="tablist" aria-label="Cómo aportar fotografías" data-mode-switch="add">
+            <button type="button" role="tab" class="is-active" data-submit-mode="files" aria-selected="true">Adjuntar 1–5 fotos (opcional)</button>
+            <button type="button" role="tab" data-submit-mode="link" aria-selected="false">Enlace a álbum completo</button>
           </div>
 
-          <div class="upload-preview-box" id="add-preview-box" hidden>
-            <img id="add-preview-img" src="" alt="Vista previa de la fotografía adjunta" />
-            <div class="upload-preview-meta">
-              <strong id="add-preview-name"></strong>
-              <span id="add-preview-size"></span>
+          <div id="add-mode-files" class="form-col" style="gap:0.75rem;">
+            <div class="field-col">
+              <label for="add-file"><span>Fotografías opcionales (hasta 5 imágenes o ZIP · máx. 5 MB en total)</span></label>
+              <input type="file" id="add-file" name="attachment" accept="image/jpeg,image/png,image/webp,.zip" multiple class="ctrl-input" style="padding-top:0.65rem;" />
+            </div>
+
+            <div class="upload-preview-box" id="add-preview-box" hidden>
+              <div class="upload-preview-thumbs" id="add-preview-thumbs"></div>
+              <div class="upload-preview-meta">
+                <strong id="add-preview-name"></strong>
+                <span id="add-preview-size"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="add-mode-link" class="form-col" style="gap:0.5rem;" hidden>
+            <div class="field-col">
+              <label for="add-link"><span>Enlace a carpeta de fotos (Google Fotos, Drive, WeTransfer, Dropbox)</span></label>
+              <input type="url" id="add-link" name="enlace_album" class="ctrl-input" placeholder="https://photos.google.com/... o https://we.tl/..." />
+            </div>
+            <div class="bulk-tip" id="add-bulk-tip">
+              Si tienes muchas fotos de esta Cantinera, pega aquí un enlace compartido para que podamos revisarlas a máxima calidad.
             </div>
           </div>
 
@@ -377,9 +394,9 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=13"></script>
+  <script src="js/data.js?v=14"></script>
   <script src="js/webgl-bg.js"></script>
-  <script src="js/fx.js?v=13"></script>
-  <script src="js/app.js?v=13"></script>
+  <script src="js/fx.js?v=14"></script>
+  <script src="js/app.js?v=14"></script>
 </body>
 </html>

@@ -1455,71 +1455,168 @@
   /* ------------------------------------------------------------------------
      UTILIDADES DE ENVÍO PARA REVISIÓN EDITORIAL (FOTOGRAFÍAS Y CANTINERAS)
      ------------------------------------------------------------------------ */
-  function bindFilePreview(inputEl, boxEl, imgEl, nameEl, sizeEl, statusEl) {
+  function bindFilePreview(inputEl, boxEl, thumbsEl, nameEl, sizeEl, statusEl) {
     if (!inputEl || !boxEl) return () => {};
     const cfg = DATA.SUBMISSION_CONFIG || {};
-    const maxMB = cfg.maxFileSizeMB || 5;
-    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    const maxFiles = cfg.maxFilesPerEmail || 5;
+    const maxMB = cfg.maxTotalMB || cfg.maxFileSizeMB || 5;
+    const allowedMime = ['image/jpeg', 'image/png', 'image/webp', 'application/zip', 'application/x-zip-compressed'];
 
     function clearPreview() {
       boxEl.hidden = true;
-      if (imgEl) imgEl.src = '';
+      if (thumbsEl) thumbsEl.innerHTML = '';
       if (nameEl) nameEl.textContent = '';
       if (sizeEl) sizeEl.textContent = '';
     }
 
     inputEl.addEventListener('change', () => {
-      const file = inputEl.files?.[0];
-      if (!file) {
+      const files = Array.from(inputEl.files || []);
+      if (!files.length) {
         clearPreview();
         return;
       }
-      if (!allowed.includes(file.type)) {
+
+      if (files.length > maxFiles) {
         inputEl.value = '';
         clearPreview();
         if (statusEl) {
           statusEl.className = 'form-status is-err';
-          statusEl.textContent = 'Formato no admitido. Sube una imagen JPG, PNG o WebP.';
+          statusEl.textContent = `Puedes adjuntar hasta ${maxFiles} archivos aquí. Para enviar más fotos a la vez, cambia a la pestaña «Muchas fotos (enlace a carpeta)».`;
         }
         return;
       }
-      const mb = file.size / (1024 * 1024);
-      if (mb > maxMB) {
+
+      let totalBytes = 0;
+      for (const f of files) {
+        const isZip = f.name.toLowerCase().endsWith('.zip');
+        if (!allowedMime.includes(f.type) && !isZip) {
+          inputEl.value = '';
+          clearPreview();
+          if (statusEl) {
+            statusEl.className = 'form-status is-err';
+            statusEl.textContent = `Formato no admitido (${f.name}). Usa JPG, PNG, WebP o ZIP.`;
+          }
+          return;
+        }
+        totalBytes += f.size;
+      }
+
+      const totalMB = totalBytes / (1024 * 1024);
+      if (totalMB > maxMB) {
         inputEl.value = '';
         clearPreview();
         if (statusEl) {
           statusEl.className = 'form-status is-err';
-          statusEl.textContent = `La imagen supera el máximo de ${maxMB} MB (${mb.toFixed(1)} MB). Reduce su tamaño e inténtalo de nuevo.`;
+          statusEl.textContent = `Los archivos suman ${totalMB.toFixed(1)} MB (máximo ${maxMB} MB por correo). Para lotes más pesados, cambia a «Muchas fotos (enlace a carpeta)».`;
         }
         return;
       }
+
       if (statusEl) {
         statusEl.className = 'form-status';
         statusEl.textContent = '';
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (imgEl) imgEl.src = reader.result;
-        if (nameEl) nameEl.textContent = file.name;
-        if (sizeEl) sizeEl.textContent = `${mb.toFixed(2)} MB · Lista para enviar a revisión`;
-        boxEl.hidden = false;
-      };
-      reader.readAsDataURL(file);
+
+      if (thumbsEl) thumbsEl.innerHTML = '';
+      files.forEach((f) => {
+        if (f.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (!thumbsEl) return;
+            const img = document.createElement('img');
+            img.src = reader.result;
+            img.alt = f.name;
+            thumbsEl.appendChild(img);
+          };
+          reader.readAsDataURL(f);
+        } else if (thumbsEl) {
+          const badge = document.createElement('span');
+          badge.className = 'upload-preview-zip';
+          badge.textContent = `ZIP · ${f.name}`;
+          thumbsEl.appendChild(badge);
+        }
+      });
+
+      if (nameEl) {
+        nameEl.textContent =
+          files.length === 1 ? files[0].name : `${files.length} archivos seleccionados`;
+      }
+      if (sizeEl) {
+        sizeEl.textContent = `${totalMB.toFixed(2)} MB en total · Listo para enviar a revisión`;
+      }
+      boxEl.hidden = false;
     });
 
     return clearPreview;
+  }
+
+  function bindSubmitModeSwitch({ prefix, requiredInActive, onReset }) {
+    const switchEl = document.querySelector(`[data-mode-switch="${prefix}"]`);
+    const filesPane = document.getElementById(`${prefix}-mode-files`);
+    const linkPane = document.getElementById(`${prefix}-mode-link`);
+    const fileInput = document.getElementById(`${prefix}-file`);
+    const linkInput = document.getElementById(`${prefix}-link`);
+    const tipEl = document.getElementById(`${prefix}-bulk-tip`);
+    if (!switchEl || !filesPane || !linkPane) return { getMode: () => 'files', setMode: () => {} };
+
+    // Si se configuró un buzón externo en js/data.js, añadir acceso directo en el consejo
+    const bulkUrl = (DATA.SUBMISSION_CONFIG?.bulkUploadUrl || '').trim();
+    if (bulkUrl && tipEl) {
+      const extra = document.createElement('div');
+      extra.style.marginTop = '0.45rem';
+      extra.innerHTML = `También puedes subir el lote directamente en nuestro <a href="${escapeHtml(bulkUrl)}" target="_blank" rel="noopener noreferrer">buzón para lotes grandes →</a>.`;
+      tipEl.appendChild(extra);
+    }
+
+    const btns = Array.from(switchEl.querySelectorAll('[data-submit-mode]'));
+    let currentMode = 'files';
+
+    function setMode(mode) {
+      currentMode = mode === 'link' ? 'link' : 'files';
+      btns.forEach((b) => {
+        const active = b.dataset.submitMode === currentMode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      filesPane.hidden = currentMode !== 'files';
+      linkPane.hidden = currentMode !== 'link';
+
+      if (currentMode === 'files') {
+        if (linkInput) {
+          linkInput.value = '';
+          linkInput.required = false;
+        }
+        if (fileInput) fileInput.required = Boolean(requiredInActive);
+      } else {
+        if (fileInput) {
+          fileInput.value = '';
+          fileInput.required = false;
+        }
+        if (typeof onReset === 'function') onReset();
+        if (linkInput) linkInput.required = Boolean(requiredInActive);
+      }
+    }
+
+    btns.forEach((b) => {
+      b.addEventListener('click', () => setMode(b.dataset.submitMode));
+    });
+
+    setMode('files');
+    return { getMode: () => currentMode, setMode };
   }
 
   async function submitFormForReview({ form, fileInput, statusEl, submitBtn, defaultLabel, successMessage, onSuccess }) {
     const cfg = DATA.SUBMISSION_CONFIG || {};
     const email = (cfg.recipientEmail || '').trim();
     const customEndpoint = (cfg.customEndpoint || '').trim();
-    const maxMB = cfg.maxFileSizeMB || 5;
-    const file = fileInput?.files?.[0] || null;
+    const maxMB = cfg.maxTotalMB || cfg.maxFileSizeMB || 5;
+    const files = Array.from(fileInput?.files || []);
+    const hasFiles = files.length > 0;
+    const totalBytes = files.reduce((acc, f) => acc + f.size, 0);
 
-    if (file && file.size > maxMB * 1024 * 1024) {
+    if (hasFiles && totalBytes > maxMB * 1024 * 1024) {
       statusEl.className = 'form-status is-err';
-      statusEl.textContent = `El archivo supera el límite de ${maxMB} MB.`;
+      statusEl.textContent = `Los archivos superan el límite de ${maxMB} MB. Usa la opción de enlace a carpeta para lotes grandes.`;
       return;
     }
 
@@ -1547,7 +1644,7 @@
           headers: { Accept: 'application/json' }
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      } else if (file) {
+      } else if (hasFiles) {
         // FormSubmit requiere envío multipart nativo (vía iframe oculto para evitar CORS y mantener la página abierta)
         let iframe = document.getElementById('alarde-review-iframe');
         if (!iframe) {
@@ -1574,7 +1671,7 @@
           setTimeout(finish, 3500);
         });
       } else {
-        // Sin adjunto: envío AJAX limpio con respuesta JSON real
+        // Sin adjunto (ej. enlace a álbum o propuesta de datos): envío AJAX limpio con respuesta JSON real
         const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
           method: 'POST',
           body: new FormData(form),
@@ -1628,11 +1725,16 @@
     const clearAddPreview = bindFilePreview(
       addFileInput,
       document.getElementById('add-preview-box'),
-      document.getElementById('add-preview-img'),
+      document.getElementById('add-preview-thumbs'),
       document.getElementById('add-preview-name'),
       document.getElementById('add-preview-size'),
       addStatus
     );
+    const addModeCtrl = bindSubmitModeSwitch({
+      prefix: 'add',
+      requiredInActive: false,
+      onReset: clearAddPreview
+    });
 
     let viewMode = 'cards';
     const records = DATA.CANTINERAS.map((item, idx) => ({ ...item, id: `base-${idx}` }));
@@ -2019,6 +2121,7 @@
     openAddBtn?.addEventListener('click', () => {
       addForm?.reset();
       clearAddPreview();
+      addModeCtrl.setMode('files');
       addStatus.className = 'form-status';
       addStatus.textContent = '';
       addModal.classList.add('is-open');
@@ -2049,12 +2152,15 @@
 
       submitFormForReview({
         form: addForm,
-        fileInput: addFileInput,
+        fileInput: addModeCtrl.getMode() === 'files' ? addFileInput : null,
         statusEl: addStatus,
         submitBtn: addSubmitBtn,
         defaultLabel: 'Enviar propuesta para revisión',
         successMessage: `¡Recibida! La propuesta de ${name} (${year}) se ha enviado al administrador y se publicará tras revisión.`,
-        onSuccess: clearAddPreview
+        onSuccess: () => {
+          clearAddPreview();
+          addModeCtrl.setMode('files');
+        }
       });
     });
 
@@ -2084,17 +2190,23 @@
     const uploadForm = document.getElementById('upload-photo-form');
     const uploadStatus = document.getElementById('upload-photo-status');
     const upFileInput = document.getElementById('up-file');
+    const upLinkInput = document.getElementById('up-link');
     const upSubmitBtn = document.getElementById('up-submit-btn');
     if (!mosaicEl) return;
 
     const clearUpPreview = bindFilePreview(
       upFileInput,
       document.getElementById('up-preview-box'),
-      document.getElementById('up-preview-img'),
+      document.getElementById('up-preview-thumbs'),
       document.getElementById('up-preview-name'),
       document.getElementById('up-preview-size'),
       uploadStatus
     );
+    const upModeCtrl = bindSubmitModeSwitch({
+      prefix: 'up',
+      requiredInActive: true,
+      onReset: clearUpPreview
+    });
 
     let activeCat = 'all';
     let currentVisible = [];
@@ -2181,6 +2293,7 @@
     openUploadBtn?.addEventListener('click', () => {
       uploadForm?.reset();
       clearUpPreview();
+      upModeCtrl.setMode('files');
       uploadStatus.className = 'form-status';
       uploadStatus.textContent = '';
       uploadModal?.classList.add('is-open');
@@ -2196,30 +2309,48 @@
 
     uploadForm?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const file = upFileInput?.files?.[0];
+      const mode = upModeCtrl.getMode();
+      const filesCount = upFileInput?.files?.length || 0;
+      const albumLink = upLinkInput?.value.trim() || '';
       const title = document.getElementById('up-title')?.value.trim();
       const author = document.getElementById('up-author')?.value.trim();
       const consent = document.getElementById('up-consent')?.checked;
 
-      if (!file || !title || !author) {
+      if (mode === 'files' && !filesCount) {
         uploadStatus.className = 'form-status is-err';
-        uploadStatus.textContent = 'Adjunta una imagen, escribe un título e indica tu nombre.';
+        uploadStatus.textContent = 'Selecciona entre 1 y 5 imágenes (o cambia a «Muchas fotos» para pegar un enlace).';
+        return;
+      }
+      if (mode === 'link' && !albumLink) {
+        uploadStatus.className = 'form-status is-err';
+        uploadStatus.textContent = 'Pega el enlace compartido de tu carpeta o álbum (Google Fotos, Drive, WeTransfer, Dropbox…).';
+        return;
+      }
+      if (!title || !author) {
+        uploadStatus.className = 'form-status is-err';
+        uploadStatus.textContent = 'Escribe un título para la foto o lote e indica tu nombre.';
         return;
       }
       if (!consent) {
         uploadStatus.className = 'form-status is-err';
-        uploadStatus.textContent = 'Debes confirmar la autorización antes de enviar la fotografía.';
+        uploadStatus.textContent = 'Debes confirmar la autorización antes de enviar las fotografías.';
         return;
       }
 
       submitFormForReview({
         form: uploadForm,
-        fileInput: upFileInput,
+        fileInput: mode === 'files' ? upFileInput : null,
         statusEl: uploadStatus,
         submitBtn: upSubmitBtn,
         defaultLabel: 'Enviar para revisión',
-        successMessage: `¡Recibida! Tu fotografía «${title}» ha pasado a revisión editorial y no se publicará hasta ser aprobada.`,
-        onSuccess: clearUpPreview
+        successMessage:
+          mode === 'link'
+            ? `¡Recibido! Tu enlace del lote «${title}» ha pasado a revisión editorial.`
+            : `¡Recibida! Tu propuesta «${title}» (${filesCount} ${filesCount === 1 ? 'archivo' : 'archivos'}) ha pasado a revisión editorial y no se publicará hasta ser aprobada.`,
+        onSuccess: () => {
+          clearUpPreview();
+          upModeCtrl.setMode('files');
+        }
       });
     });
 
