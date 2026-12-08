@@ -6,6 +6,19 @@
 
 window.ALARDE_DATA = {
   /**
+   * Configuración de envíos para revisión editorial (Fotografías y Cantineras).
+   * Ninguna fotografía ni registro se publica automáticamente: todo llega a este
+   * correo para tu revisión previa (vía FormSubmit, gratuito y con adjuntos).
+   * La primera vez que alguien envíe una propuesta, FormSubmit te enviará un
+   * correo de activación de un solo clic.
+   */
+  SUBMISSION_CONFIG: {
+    recipientEmail: 'TU-CORREO@ejemplo.com',
+    customEndpoint: '',
+    maxFileSizeMB: 5
+  },
+
+  /**
    * Escenas interactivas de la portada: El 30 de junio, hora a hora
    */
   HOME_MOMENTS: [

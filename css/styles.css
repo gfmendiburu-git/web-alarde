@@ -3655,3 +3655,107 @@ h1 em, h2 em, h3 em {
 .page-hero--musica { background-image: url('../assets/images/musica-instrumentos.jpg'); }
 .page-hero--arrancada { background-image: url('../assets/images/arrancada-irun.jpg'); }
 .page-hero--fagina { background-image: url('../assets/images/fagina-atardecer.jpg'); }
+
+/* ==========================================================================
+   FORMULARIOS DE ENVÍO PARA REVISIÓN EDITORIAL (FOTOGRAFÍAS Y CANTINERAS)
+   ========================================================================== */
+
+.review-notice {
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 1.15rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.review-notice strong {
+  color: var(--ink);
+}
+
+.upload-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.upload-preview-box[hidden] {
+  display: none !important;
+}
+
+.upload-preview-box img {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.upload-preview-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.upload-preview-meta strong {
+  display: block;
+  color: var(--ink);
+}
+
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.8rem 0.95rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.consent-check input {
+  margin-top: 0.2rem;
+  accent-color: var(--red);
+  flex-shrink: 0;
+}
+
+.form-status {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  min-height: 0;
+}
+
+.form-status.is-ok {
+  padding: 0.85rem 1rem;
+  background: #edf7f1;
+  border: 1px solid #b6dfc5;
+  border-radius: var(--r-md);
+  color: #165c34;
+}
+
+.form-status.is-err {
+  padding: 0.85rem 1rem;
+  background: var(--red-tint);
+  border: 1px solid var(--red-border);
+  border-radius: var(--r-md);
+  color: var(--red);
+}
+
+.form-status.is-info {
+  padding: 0.85rem 1rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+}

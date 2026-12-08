@@ -1453,6 +1453,152 @@
   }
 
   /* ------------------------------------------------------------------------
+     UTILIDADES DE ENVÍO PARA REVISIÓN EDITORIAL (FOTOGRAFÍAS Y CANTINERAS)
+     ------------------------------------------------------------------------ */
+  function bindFilePreview(inputEl, boxEl, imgEl, nameEl, sizeEl, statusEl) {
+    if (!inputEl || !boxEl) return () => {};
+    const cfg = DATA.SUBMISSION_CONFIG || {};
+    const maxMB = cfg.maxFileSizeMB || 5;
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+
+    function clearPreview() {
+      boxEl.hidden = true;
+      if (imgEl) imgEl.src = '';
+      if (nameEl) nameEl.textContent = '';
+      if (sizeEl) sizeEl.textContent = '';
+    }
+
+    inputEl.addEventListener('change', () => {
+      const file = inputEl.files?.[0];
+      if (!file) {
+        clearPreview();
+        return;
+      }
+      if (!allowed.includes(file.type)) {
+        inputEl.value = '';
+        clearPreview();
+        if (statusEl) {
+          statusEl.className = 'form-status is-err';
+          statusEl.textContent = 'Formato no admitido. Sube una imagen JPG, PNG o WebP.';
+        }
+        return;
+      }
+      const mb = file.size / (1024 * 1024);
+      if (mb > maxMB) {
+        inputEl.value = '';
+        clearPreview();
+        if (statusEl) {
+          statusEl.className = 'form-status is-err';
+          statusEl.textContent = `La imagen supera el máximo de ${maxMB} MB (${mb.toFixed(1)} MB). Reduce su tamaño e inténtalo de nuevo.`;
+        }
+        return;
+      }
+      if (statusEl) {
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (imgEl) imgEl.src = reader.result;
+        if (nameEl) nameEl.textContent = file.name;
+        if (sizeEl) sizeEl.textContent = `${mb.toFixed(2)} MB · Lista para enviar a revisión`;
+        boxEl.hidden = false;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    return clearPreview;
+  }
+
+  async function submitFormForReview({ form, fileInput, statusEl, submitBtn, defaultLabel, successMessage, onSuccess }) {
+    const cfg = DATA.SUBMISSION_CONFIG || {};
+    const email = (cfg.recipientEmail || '').trim();
+    const customEndpoint = (cfg.customEndpoint || '').trim();
+    const maxMB = cfg.maxFileSizeMB || 5;
+    const file = fileInput?.files?.[0] || null;
+
+    if (file && file.size > maxMB * 1024 * 1024) {
+      statusEl.className = 'form-status is-err';
+      statusEl.textContent = `El archivo supera el límite de ${maxMB} MB.`;
+      return;
+    }
+
+    // Si aún no se ha configurado el correo real en js/data.js
+    const isPlaceholder = !customEndpoint && (!email || email.includes('TU-CORREO@ejemplo.com'));
+    if (isPlaceholder) {
+      statusEl.className = 'form-status is-info';
+      statusEl.innerHTML =
+        '<strong>Envío pendiente de activar:</strong> este formulario está listo para funcionar con revisión previa. Solo falta indicar tu correo real en <code>js/data.js</code> (<code>SUBMISSION_CONFIG.recipientEmail</code>).';
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando para revisión…';
+    }
+    statusEl.className = 'form-status is-info';
+    statusEl.textContent = 'Enviando tu propuesta al administrador…';
+
+    try {
+      if (customEndpoint) {
+        const res = await fetch(customEndpoint, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      } else if (file) {
+        // FormSubmit requiere envío multipart nativo (vía iframe oculto para evitar CORS y mantener la página abierta)
+        let iframe = document.getElementById('alarde-review-iframe');
+        if (!iframe) {
+          iframe = document.createElement('iframe');
+          iframe.id = 'alarde-review-iframe';
+          iframe.name = 'alarde-review-iframe';
+          iframe.style.display = 'none';
+          document.body.appendChild(iframe);
+        }
+        form.action = `https://formsubmit.co/${encodeURIComponent(email)}`;
+        form.method = 'POST';
+        form.enctype = 'multipart/form-data';
+        form.target = 'alarde-review-iframe';
+
+        await new Promise((resolve) => {
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            resolve();
+          };
+          iframe.addEventListener('load', finish, { once: true });
+          HTMLFormElement.prototype.submit.call(form);
+          setTimeout(finish, 3500);
+        });
+      } else {
+        // Sin adjunto: envío AJAX limpio con respuesta JSON real
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      }
+
+      form.reset();
+      if (typeof onSuccess === 'function') onSuccess();
+      statusEl.className = 'form-status is-ok';
+      statusEl.textContent = successMessage;
+    } catch (_) {
+      statusEl.className = 'form-status is-err';
+      statusEl.textContent = 'No se pudo completar el envío en este momento. Comprueba tu conexión e inténtalo de nuevo.';
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultLabel;
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      05 · CANTINERAS (cantineras.html) — Buscador Ctrl+K + Galería/Tabla
      ------------------------------------------------------------------------ */
   function initCantineras() {
@@ -1472,30 +1618,24 @@
     const detailCard = document.getElementById('detail-modal-card');
     const addModal = document.getElementById('add-modal');
     const openAddBtn = document.getElementById('open-add-modal');
-    const exportBtn = document.getElementById('export-json-btn');
     const addForm = document.getElementById('add-cantinera-form');
     const addCompSelect = document.getElementById('add-company');
     const addStatus = document.getElementById('add-form-status');
+    const addFileInput = document.getElementById('add-file');
+    const addSubmitBtn = document.getElementById('add-submit-btn');
     if (!resultsEl) return;
 
+    const clearAddPreview = bindFilePreview(
+      addFileInput,
+      document.getElementById('add-preview-box'),
+      document.getElementById('add-preview-img'),
+      document.getElementById('add-preview-name'),
+      document.getElementById('add-preview-size'),
+      addStatus
+    );
+
     let viewMode = 'cards';
-    let records = loadRecords();
-
-    function loadRecords() {
-      const base = DATA.CANTINERAS.map((item, idx) => ({ ...item, id: `base-${idx}` }));
-      try {
-        const custom = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        if (Array.isArray(custom)) return [...custom, ...base];
-      } catch (_) {}
-      return base;
-    }
-
-    function saveCustom(rec) {
-      try {
-        const custom = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.isArray(custom) ? [rec, ...custom] : [rec]));
-      } catch (_) {}
-    }
+    const records = DATA.CANTINERAS.map((item, idx) => ({ ...item, id: `base-${idx}` }));
 
     function syncUrl() {
       const params = new URLSearchParams();
@@ -1728,15 +1868,10 @@
             </div>
 
             <div class="album-upload-bar">
-              <span>${
-                album.hasCustom
-                  ? 'Álbum personalizado con fotografías añadidas para esta cantinera.'
-                  : '¿Tienes fotografías reales de esta cantinera? Súbelas para añadirlas a su álbum y portada.'
-              }</span>
-              <label class="album-upload-label">
-                + Añadir foto
-                <input type="file" accept="image/*" id="cantinera-photo-upload" hidden />
-              </label>
+              <span>¿Tienes fotografías históricas de ${escapeHtml(r.name)} (${r.year})? Envíalas para revisión y publicación en su álbum.</span>
+              <button type="button" class="album-upload-label" id="propose-cantinera-photo">
+                Proponer foto →
+              </button>
             </div>
           </div>
 
@@ -1764,21 +1899,23 @@
         </div>
       `;
 
-      // Subir foto propia al álbum de esta cantinera
-      const uploadInput = document.getElementById('cantinera-photo-upload');
-      uploadInput?.addEventListener('change', (ev) => {
-        const file = ev.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          saveCustomPhotoForCantinera(album.key, {
-            src: reader.result,
-            label: `${r.name} · Foto añadida (${r.year})`
-          });
-          render();
-          openDetail(id, 0);
-        };
-        reader.readAsDataURL(file);
+      // Proponer fotografía para esta cantinera (abre el modal de envío moderado pre-rellenado)
+      const proposeBtn = document.getElementById('propose-cantinera-photo');
+      proposeBtn?.addEventListener('click', () => {
+        closeModals();
+        if (!addModal) return;
+        const nameEl = document.getElementById('add-name');
+        const yearEl = document.getElementById('add-year');
+        if (nameEl) nameEl.value = r.name;
+        if (yearEl) yearEl.value = String(r.year);
+        if (addCompSelect) addCompSelect.value = r.company;
+        clearAddPreview();
+        if (addStatus) {
+          addStatus.className = 'form-status';
+          addStatus.textContent = '';
+        }
+        addModal.classList.add('is-open');
+        addModal.setAttribute('aria-hidden', 'false');
       });
 
       detailModal.classList.add('is-open');
@@ -1880,6 +2017,8 @@
     });
 
     openAddBtn?.addEventListener('click', () => {
+      addForm?.reset();
+      clearAddPreview();
       addStatus.className = 'form-status';
       addStatus.textContent = '';
       addModal.classList.add('is-open');
@@ -1892,44 +2031,31 @@
 
     addForm?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('add-name').value.trim();
-      const year = Number(document.getElementById('add-year').value);
-      const company = addCompSelect.value;
-      const note = document.getElementById('add-note').value.trim();
+      const name = document.getElementById('add-name')?.value.trim();
+      const year = Number(document.getElementById('add-year')?.value);
+      const sender = document.getElementById('add-sender')?.value.trim();
+      const consent = document.getElementById('add-consent')?.checked;
 
       if (!name || !year || year < 1880 || year > 2100) {
         addStatus.className = 'form-status is-err';
-        addStatus.textContent = 'Introduce un nombre completo y un año válido (1880–2100).';
+        addStatus.textContent = 'Introduce el nombre de la Cantinera y un año válido (1880–2100).';
+        return;
+      }
+      if (!sender || !consent) {
+        addStatus.className = 'form-status is-err';
+        addStatus.textContent = 'Indica tu nombre y marca la casilla de autorización antes de enviar.';
         return;
       }
 
-      const rec = { id: `custom-${Date.now()}`, year, company, name, note: note || undefined };
-      saveCustom(rec);
-      records = [rec, ...records];
-      populateFilters();
-      yearSelect.value = String(year);
-      compSelect.value = 'all';
-      searchInput.value = '';
-      render();
-      addForm.reset();
-
-      addStatus.className = 'form-status is-ok';
-      addStatus.textContent = `Registro añadido: ${name} (${company} · ${year}).`;
-    });
-
-    exportBtn?.addEventListener('click', () => {
-      const clean = records.map(({ year, company, name, note }) =>
-        note ? { year, company, name, note } : { year, company, name }
-      );
-      const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'cantineras-alarde-irun.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      submitFormForReview({
+        form: addForm,
+        fileInput: addFileInput,
+        statusEl: addStatus,
+        submitBtn: addSubmitBtn,
+        defaultLabel: 'Enviar propuesta para revisión',
+        successMessage: `¡Recibida! La propuesta de ${name} (${year}) se ha enviado al administrador y se publicará tras revisión.`,
+        onSuccess: clearAddPreview
+      });
     });
 
     populateFilters();
@@ -1938,7 +2064,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     FOTOGRAFÍAS (fotografias.html) — Mosaico Editorial + Lightbox + Subida
+     FOTOGRAFÍAS (fotografias.html) — Galería Curada + Lightbox + Envío a Revisión
      ------------------------------------------------------------------------ */
   function initFotografias() {
     const mosaicEl = document.getElementById('photo-mosaic');
@@ -1957,29 +2083,25 @@
     const uploadModal = document.getElementById('upload-photo-modal');
     const uploadForm = document.getElementById('upload-photo-form');
     const uploadStatus = document.getElementById('upload-photo-status');
+    const upFileInput = document.getElementById('up-file');
+    const upSubmitBtn = document.getElementById('up-submit-btn');
     if (!mosaicEl) return;
+
+    const clearUpPreview = bindFilePreview(
+      upFileInput,
+      document.getElementById('up-preview-box'),
+      document.getElementById('up-preview-img'),
+      document.getElementById('up-preview-name'),
+      document.getElementById('up-preview-size'),
+      uploadStatus
+    );
 
     let activeCat = 'all';
     let currentVisible = [];
     let lbIndex = 0;
 
-    function loadPhotos() {
-      const base = DATA.GALLERY_PHOTOS || [];
-      try {
-        const custom = JSON.parse(localStorage.getItem(GALLERY_KEY) || '[]');
-        if (Array.isArray(custom)) return [...custom, ...base];
-      } catch (_) {}
-      return base;
-    }
-
-    function savePhoto(photo) {
-      try {
-        const custom = JSON.parse(localStorage.getItem(GALLERY_KEY) || '[]');
-        localStorage.setItem(GALLERY_KEY, JSON.stringify(Array.isArray(custom) ? [photo, ...custom] : [photo]));
-      } catch (_) {}
-    }
-
-    let photos = loadPhotos();
+    // Galería 100% curada por el administrador desde DATA.GALLERY_PHOTOS
+    const photos = DATA.GALLERY_PHOTOS || [];
 
     function renderMosaic() {
       currentVisible = photos.filter((p) => activeCat === 'all' || p.category === activeCat);
@@ -1987,7 +2109,7 @@
         .map((p, idx) => {
           const spanClass = p.span === 'wide' ? 'photo-tile--wide' : p.span === 'tall' ? 'photo-tile--tall' : '';
           return `
-            <figure class="photo-tile ${spanClass}" style="margin:0;" data-lb-idx="${idx}" data-cursor="AMPLIAR" tabindex="0" role="button" aria-label="Ampliar fotografía: ${escapeHtml(
+            <figure class="photo-tile ${spanClass}" style="margin:0;" data-lb-idx="${idx}" tabindex="0" role="button" aria-label="Ampliar fotografía: ${escapeHtml(
             p.title
           )}">
               <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}" loading="lazy" />
@@ -2055,8 +2177,10 @@
       }
     });
 
-    // Subir nueva fotografía al álbum general
+    // Abrir modal de envío de fotografía para revisión editorial
     openUploadBtn?.addEventListener('click', () => {
+      uploadForm?.reset();
+      clearUpPreview();
       uploadStatus.className = 'form-status';
       uploadStatus.textContent = '';
       uploadModal?.classList.add('is-open');
@@ -2070,50 +2194,33 @@
       }
     });
 
-    const catLabels = {
-      desfile: 'Desfile y Calles',
-      cantineras: 'Cantineras',
-      monte: 'Monte San Marcial',
-      musica: 'Música y Detalles'
-    };
-
     uploadForm?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const file = document.getElementById('up-file')?.files?.[0];
-      const title = document.getElementById('up-title').value.trim();
-      const place = document.getElementById('up-place').value.trim() || 'Irun';
-      const category = document.getElementById('up-cat').value;
-      const caption = document.getElementById('up-caption').value.trim() || 'Fotografía compartida del Alarde de San Marcial.';
+      const file = upFileInput?.files?.[0];
+      const title = document.getElementById('up-title')?.value.trim();
+      const author = document.getElementById('up-author')?.value.trim();
+      const consent = document.getElementById('up-consent')?.checked;
 
-      if (!file || !title) {
+      if (!file || !title || !author) {
         uploadStatus.className = 'form-status is-err';
-        uploadStatus.textContent = 'Selecciona una imagen y escribe un título.';
+        uploadStatus.textContent = 'Adjunta una imagen, escribe un título e indica tu nombre.';
+        return;
+      }
+      if (!consent) {
+        uploadStatus.className = 'form-status is-err';
+        uploadStatus.textContent = 'Debes confirmar la autorización antes de enviar la fotografía.';
         return;
       }
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        const newPhoto = {
-          id: `up-${Date.now()}`,
-          src: reader.result,
-          title,
-          category,
-          categoryLabel: catLabels[category] || 'Alarde',
-          place,
-          time: '30 de Junio',
-          span: 'standard',
-          caption
-        };
-        savePhoto(newPhoto);
-        photos = [newPhoto, ...photos];
-        activeCat = 'all';
-        filterBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.galleryCat === 'all'));
-        renderMosaic();
-        uploadForm.reset();
-        uploadStatus.className = 'form-status is-ok';
-        uploadStatus.textContent = `Fotografía añadida al álbum: «${title}».`;
-      };
-      reader.readAsDataURL(file);
+      submitFormForReview({
+        form: uploadForm,
+        fileInput: upFileInput,
+        statusEl: uploadStatus,
+        submitBtn: upSubmitBtn,
+        defaultLabel: 'Enviar para revisión',
+        successMessage: `¡Recibida! Tu fotografía «${title}» ha pasado a revisión editorial y no se publicará hasta ser aprobada.`,
+        onSuccess: clearUpPreview
+      });
     });
 
     renderMosaic();

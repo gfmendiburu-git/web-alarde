@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,60,0;1,9..144,400..600,60,0&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=12" />
+  <link rel="stylesheet" href="css/styles.css?v=13" />
 </head>
 <body data-page="fotografias">
   <header class="site-header">
@@ -89,7 +89,7 @@
           </div>
 
           <button type="button" class="btn btn--red btn--sm" id="open-upload-photo">
-            + Subir fotografía al álbum
+            Enviar fotografía para revisión
           </button>
         </div>
 
@@ -107,8 +107,8 @@
               <h2>Los encuadres eternos del <em>30 de junio</em></h2>
             </div>
             <p>
-              Cada tramo del Alarde Tradicional tiene su luz, su color y su gesto inconfundible. Sube tus propias fotos
-              para ir construyendo tu archivo visual de las fiestas de Irun.
+              Cada tramo del Alarde Tradicional tiene su luz, su color y su gesto inconfundible. Si tienes fotografías
+              propias del 30 de junio, puedes enviarlas para revisión y ayudar a ampliar la galería de Irun.
             </p>
           </div>
 
@@ -169,48 +169,92 @@
     </div>
   </div>
 
-  <!-- Modal Subir Fotografía -->
+  <!-- Modal Proponer Fotografía para Revisión -->
   <div class="modal-layer" id="upload-photo-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="up-modal-title">
     <div class="modal-card">
       <div class="modal-top">
         <div>
-          <span class="eyebrow" style="margin-bottom:0.25rem;">Álbum Participativo</span>
-          <h3 id="up-modal-title">Subir fotografía</h3>
+          <span class="eyebrow" style="margin-bottom:0.25rem;">Envío para Revisión Editorial</span>
+          <h3 id="up-modal-title">Proponer fotografía para la galería</h3>
         </div>
         <button type="button" class="modal-close-btn" data-close-modal aria-label="Cerrar">✕</button>
       </div>
       <div class="modal-inner">
-        <form id="upload-photo-form" class="form-col">
+        <div class="review-notice">
+          <strong>Publicación moderada:</strong> las fotografías no se muestran automáticamente en la web. Tu propuesta se
+          envía directamente al administrador para revisar calidad, encuadre y autoría antes de publicarla.
+        </div>
+
+        <form id="upload-photo-form" class="form-col" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="[Alarde de Irun] Nueva propuesta de fotografía para revisión" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
           <div class="field-col">
-            <label for="up-file"><span>Archivo de imagen</span></label>
-            <input type="file" id="up-file" accept="image/*" class="ctrl-input" style="padding-top:0.65rem;" required />
+            <label for="up-file"><span>Archivo de imagen (JPG, PNG o WebP · máx. 5 MB)</span></label>
+            <input type="file" id="up-file" name="attachment" accept="image/jpeg,image/png,image/webp" class="ctrl-input" style="padding-top:0.65rem;" required />
           </div>
+
+          <div class="upload-preview-box" id="up-preview-box" hidden>
+            <img id="up-preview-img" src="" alt="Vista previa de la fotografía seleccionada" />
+            <div class="upload-preview-meta">
+              <strong id="up-preview-name"></strong>
+              <span id="up-preview-size"></span>
+            </div>
+          </div>
+
           <div class="field-col">
             <label for="up-title"><span>Título de la fotografía</span></label>
-            <input type="text" id="up-title" class="ctrl-input" placeholder="Ej.: Arrancada desde el balcón de San Marcial" required />
+            <input type="text" id="up-title" name="titulo" class="ctrl-input" placeholder="Ej.: Arrancada desde el balcón de San Marcial" required />
           </div>
+
           <div class="form-split">
             <div class="field-col">
               <label for="up-place"><span>Lugar</span></label>
-              <input type="text" id="up-place" class="ctrl-input" placeholder="Ej.: Plaza San Juan" />
+              <input type="text" id="up-place" name="lugar" class="ctrl-input" placeholder="Ej.: Plaza San Juan" />
             </div>
             <div class="field-col">
-              <label for="up-cat"><span>Categoría</span></label>
-              <select id="up-cat" class="ctrl-select">
-                <option value="desfile">Desfile y Calles</option>
-                <option value="cantineras">Cantineras</option>
-                <option value="monte">Monte San Marcial</option>
-                <option value="musica">Música y Detalles</option>
-              </select>
+              <label for="up-year"><span>Año aproximado</span></label>
+              <input type="number" id="up-year" name="anio" class="ctrl-input" min="1880" max="2100" placeholder="Ej.: 2025" />
             </div>
           </div>
-          <div class="field-col">
-            <label for="up-caption"><span>Descripción breve</span></label>
-            <input type="text" id="up-caption" class="ctrl-input" placeholder="Ej.: Momento inolvidable de la mañana del 30 de junio..." />
+
+          <div class="form-split">
+            <div class="field-col">
+              <label for="up-cat"><span>Categoría</span></label>
+              <select id="up-cat" name="categoria" class="ctrl-select">
+                <option value="Desfile y Calles">Desfile y Calles</option>
+                <option value="Cantineras">Cantineras</option>
+                <option value="Monte San Marcial">Monte San Marcial</option>
+                <option value="Música y Detalles">Música y Detalles</option>
+              </select>
+            </div>
+            <div class="field-col">
+              <label for="up-author"><span>Tu nombre (crédito de autoría)</span></label>
+              <input type="text" id="up-author" name="autor" class="ctrl-input" placeholder="Ej.: Nombre y apellidos" required />
+            </div>
           </div>
+
+          <div class="form-split">
+            <div class="field-col">
+              <label for="up-email"><span>Tu correo (opcional, para avisarte)</span></label>
+              <input type="email" id="up-email" name="email" class="ctrl-input" placeholder="tu@correo.com" />
+            </div>
+            <div class="field-col">
+              <label for="up-caption"><span>Descripción breve</span></label>
+              <input type="text" id="up-caption" name="descripcion" class="ctrl-input" placeholder="Ej.: Momento de la mañana del 30 de junio..." />
+            </div>
+          </div>
+
+          <label class="consent-check">
+            <input type="checkbox" id="up-consent" name="autorizacion" value="Confirmada" required />
+            <span>Confirmo que soy autor/a (o cuento con permiso) de esta fotografía y autorizo su publicación no comercial en esta web tras su revisión.</span>
+          </label>
+
           <div class="form-status" id="upload-photo-status" role="status"></div>
           <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-            <button type="submit" class="btn btn--red">Publicar en la galería</button>
+            <button type="submit" class="btn btn--red" id="up-submit-btn">Enviar para revisión</button>
             <button type="button" class="btn btn--outline-light" data-close-modal>Cancelar</button>
           </div>
         </form>
@@ -271,8 +315,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=12"></script>
-  <script src="js/fx.js?v=12"></script>
-  <script src="js/app.js?v=12"></script>
+  <script src="js/data.js?v=13"></script>
+  <script src="js/fx.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
 </body>
 </html>
