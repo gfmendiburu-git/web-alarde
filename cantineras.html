@@ -90,147 +90,163 @@
       </div>
     </section>
 
-    <!-- Buscador y Archivo -->
+    <!-- Buscador, Archivo y La Figura de la Cantinera (2 pestañas limpias) -->
     <section class="page-body">
-      <div class="shell">
-        <div class="cmd-search-panel" aria-label="Buscador de Cantineras">
-          <div class="cmd-grid">
-            <div class="field-col">
-              <label for="cantinera-search">
-                <span>Nombre, apellidos o año</span>
-                <span class="kbd-hint">Ctrl + K</span>
-              </label>
-              <input
-                type="search"
-                id="cantinera-search"
-                class="ctrl-input"
-                placeholder="Ej.: Elena, Eguiazabal, Paulina Saura, 2018..."
-                autocomplete="off"
-              />
+      <div class="shell" data-tab-group="cantineras">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:2rem;">
+          <nav class="page-tabs" role="tablist" aria-label="Apartados de Cantineras" style="margin:0;">
+            <button type="button" role="tab" class="is-active" data-tab-btn="archivo">Archivo Histórico (221)</button>
+            <button type="button" role="tab" data-tab-btn="figura">La figura de la Cantinera</button>
+          </nav>
+
+          <button type="button" class="btn btn--red btn--sm" id="open-add-modal">
+            Proponer Cantinera o fotografía
+          </button>
+        </div>
+
+        <!-- PESTAÑA 1: Buscador y Archivo de 221 Cantineras -->
+        <div class="tab-panel" data-tab-panel="archivo" role="tabpanel">
+          <div class="cmd-search-panel" aria-label="Buscador de Cantineras">
+            <div class="cmd-grid">
+              <div class="field-col">
+                <label for="cantinera-search">
+                  <span>Nombre, apellidos o año</span>
+                  <span class="kbd-hint">Ctrl + K</span>
+                </label>
+                <input
+                  type="search"
+                  id="cantinera-search"
+                  class="ctrl-input"
+                  placeholder="Ej.: Elena, Eguiazabal, Paulina Saura, 2018..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="field-col">
+                <label for="cantinera-year"><span>Año del Alarde</span></label>
+                <select id="cantinera-year" class="ctrl-select">
+                  <option value="all">Todos los años</option>
+                </select>
+              </div>
+
+              <div class="field-col">
+                <label for="cantinera-company"><span>Compañía / Unidad</span></label>
+                <select id="cantinera-company" class="ctrl-select">
+                  <option value="all">Todas las compañías (19)</option>
+                </select>
+              </div>
+
+              <div>
+                <button type="button" class="btn btn--outline-light" id="cantinera-reset" style="height:46px; width:100%;">
+                  Limpiar
+                </button>
+              </div>
             </div>
 
-            <div class="field-col">
-              <label for="cantinera-year"><span>Año del Alarde</span></label>
-              <select id="cantinera-year" class="ctrl-select">
-                <option value="all">Todos los años</option>
+            <div class="quick-strip" id="quick-strip" aria-label="Accesos rápidos por año"></div>
+          </div>
+
+          <div class="archive-meta-bar">
+            <div id="archive-summary" aria-live="polite">Cargando archivo...</div>
+            <div class="archive-right-tools">
+              <label for="cantinera-sort" class="sr-only">Ordenar</label>
+              <select id="cantinera-sort" class="sm-select">
+                <option value="year-desc">Año: más reciente</option>
+                <option value="year-asc">Año: más antiguo</option>
+                <option value="name-asc">Nombre: A → Z</option>
+                <option value="order-asc">Orden oficial de compañía</option>
               </select>
-            </div>
 
-            <div class="field-col">
-              <label for="cantinera-company"><span>Compañía / Unidad</span></label>
-              <select id="cantinera-company" class="ctrl-select">
-                <option value="all">Todas las compañías (19)</option>
-              </select>
-            </div>
-
-            <div>
-              <button type="button" class="btn btn--outline-light" id="cantinera-reset" style="height:48px; width:100%;">
-                Limpiar
-              </button>
+              <div class="mode-switch" role="group" aria-label="Modo de visualización">
+                <button type="button" class="is-active" data-view-mode="cards">Galería</button>
+                <button type="button" data-view-mode="table">Tabla</button>
+              </div>
             </div>
           </div>
 
-          <div class="quick-strip" id="quick-strip" aria-label="Accesos rápidos por año"></div>
+          <div class="suspended-alert" id="suspended-alert" hidden></div>
+
+          <div id="cantineras-results"></div>
         </div>
 
-        <div class="archive-meta-bar">
-          <div id="archive-summary" aria-live="polite">Cargando archivo...</div>
-          <div class="archive-right-tools">
-            <label for="cantinera-sort" class="sr-only">Ordenar</label>
-            <select id="cantinera-sort" class="sm-select">
-              <option value="year-desc">Año: más reciente</option>
-              <option value="year-asc">Año: más antiguo</option>
-              <option value="name-asc">Nombre: A → Z</option>
-              <option value="order-asc">Orden oficial de compañía</option>
-            </select>
+        <!-- PESTAÑA 2: Tradición, Requisitos, Traje y Ritos -->
+        <div class="tab-panel" data-tab-panel="figura" role="tabpanel" hidden>
+          <div class="lore-section" id="figura-cantinera">
+            <div class="lore-head">
+              <div>
+                <span class="eyebrow">Tradición y Protocolo · Alarde Tradicional de Irun</span>
+                <h2>La figura de la <em>Cantinera</em></h2>
+              </div>
+              <p>
+                Elegida por los componentes de cada una de las 19 compañías y unidades (todas salvo la Escuadra de
+                Hacheros), la Cantinera ocupa un lugar de honor tras la música y antes de las filas de escopeteros.
+              </p>
+            </div>
 
-            <div class="mode-switch" role="group" aria-label="Modo de visualización">
-              <button type="button" class="is-active" data-view-mode="cards">Galería</button>
-              <button type="button" data-view-mode="table">Tabla</button>
+            <div class="lore-grid">
+              <article class="lore-card">
+                <span class="lore-tag">Ordenanzas del Alarde Tradicional</span>
+                <h3>Requisitos y elección</h3>
+                <ul class="lore-list">
+                  <li>Ser <strong>natural de Irun</strong> o llevar al menos los <strong>últimos 15 años</strong> residiendo en la ciudad.</li>
+                  <li>Tener como mínimo <strong>20 años cumplidos</strong> y estar <strong>soltera</strong>.</li>
+                  <li>Solo se puede desfilar como Cantinera <strong>una única vez</strong> en la vida; es elegida en mayo por su propia compañía o unidad.</li>
+                  <li>Ella misma elige a su <strong>Sargento y Cabo cantinera</strong>, que la escoltan y cuidan durante todo el 30 de junio.</li>
+                  <li>Las ex-cantineras eligen además a su <strong>representante</strong> con voz y voto en la Junta del Alarde.</li>
+                </ul>
+              </article>
+
+              <article class="lore-card">
+                <span class="lore-tag">Estética consolidada en 1919</span>
+                <h3>El traje pieza a pieza</h3>
+                <p>
+                  Inspirado en las cantineras de los ejércitos franceses del siglo XIX y unificado cuando en 1919 el
+                  Ayuntamiento costeó 17 trajes y botas:
+                </p>
+                <ul class="lore-list">
+                  <li><strong>Boina roja (txapela)</strong> sobre el moño tradicional y <strong>corpiño de terciopelo negro</strong> con botones y festones dorados.</li>
+                  <li><strong>Falda plisada</strong> con ancha franja negra y <strong>bombachos</strong> de franela blanca, <strong>delantal de terciopelo negro bordado</strong>, guantes blancos y <strong>botas altas de lona blanca</strong>.</li>
+                  <li><strong>Banda blanca bordada</strong> con el emblema de su compañía y su nombre sujetando el <strong>barrilito de madera</strong>, y <strong>abanico semiabierto</strong> para saludar.</li>
+                </ul>
+              </article>
+
+              <article class="lore-card lore-card--dark">
+                <span class="lore-tag">A caballo a la amazona · Saludo con fusta</span>
+                <h3>Caballería y Artillería</h3>
+                <p>
+                  Dos unidades cuentan con coloridos propios y desfilan montadas a caballo a la amazona, sustituyendo el
+                  abanico por la <strong>fusta</strong> y las botas blancas por <strong>botas negras</strong>:
+                </p>
+                <ul class="lore-list">
+                  <li><strong>Escolta de Caballería:</strong> corpiño <strong>azul pastel</strong> y <strong>banda roja</strong>. Paulina Saura fue su primera cantinera documentada en <strong>1901</strong>.</li>
+                  <li><strong>Batería de Artillería:</strong> corpiño <strong>azul marino</strong>. Hasta 1958 iba sentada en el primer armón del cañón y desde <strong>1959</strong> recorre todo el Alarde a caballo.</li>
+                </ul>
+              </article>
+
+              <article class="lore-card lore-card--crimson">
+                <span class="lore-tag">Ritos entrañables de junio</span>
+                <h3>Los 13 huevos y las citas previas</h3>
+                <p>
+                  Antes del gran día del 30 de junio, las 19 cantineras comparten tradiciones que llenan de ilusión todo
+                  el mes:
+                </p>
+                <ul class="lore-list">
+                  <li><strong>Ofrenda de los 13 huevos:</strong> cada cantinera lleva una docena más uno al <strong>Convento de las Siervas de Jesús de la Caridad</strong> para pedir que luzca el sol en San Marcial.</li>
+                  <li><strong>Sesión oficial de fotos</strong> en las inmediaciones de la Plazoleta del Juncal y los ensayos de barrio rodeadas de familia y amigos.</li>
+                  <li><strong>Presentación oficial (28 de junio)</strong> y recogida en su domicilio al alba del 30 de junio al son de la Marcha de San Marcial.</li>
+                </ul>
+              </article>
             </div>
           </div>
-        </div>
 
-        <div class="suspended-alert" id="suspended-alert" hidden></div>
-
-        <div id="cantineras-results"></div>
-
-        <!-- La figura de la Cantinera en el Alarde Tradicional -->
-        <div class="lore-section">
-          <div class="lore-head">
-            <div>
-              <span class="eyebrow">Tradición y Protocolo · Alarde Tradicional de Irun</span>
-              <h2>La figura de la <em>Cantinera</em></h2>
-            </div>
+          <div class="archive-collab-bar">
             <p>
-              Elegida por los componentes de cada una de las 19 compañías y unidades (todas salvo la Escuadra de
-              Hacheros), la Cantinera ocupa un lugar de honor tras la música y antes de las filas de escopeteros.
+              <strong>¿Falta una Cantinera o tienes fotografías históricas?</strong> Envíanos el nombre, año, compañía o
+              una fotografía familiar: todo pasa por revisión antes de incorporarse al archivo oficial de la web.
             </p>
-          </div>
-
-          <div class="lore-grid">
-            <article class="lore-card">
-              <span class="lore-tag">Ordenanzas del Alarde Tradicional</span>
-              <h3>Requisitos y elección</h3>
-              <ul class="lore-list">
-                <li>Ser <strong>natural de Irun</strong> o llevar al menos los <strong>últimos 15 años</strong> residiendo en la ciudad.</li>
-                <li>Tener como mínimo <strong>20 años cumplidos</strong> y estar <strong>soltera</strong>.</li>
-                <li>Solo se puede desfilar como Cantinera <strong>una única vez</strong> en la vida; es elegida en mayo por su propia compañía o unidad.</li>
-                <li>Ella misma elige a su <strong>Sargento y Cabo cantinera</strong>, que la escoltan y cuidan durante todo el 30 de junio.</li>
-                <li>Las ex-cantineras eligen además a su <strong>representante</strong> con voz y voto en la Junta del Alarde.</li>
-              </ul>
-            </article>
-
-            <article class="lore-card">
-              <span class="lore-tag">Estética consolidada en 1919</span>
-              <h3>El traje pieza a pieza</h3>
-              <p>
-                Inspirado en las cantineras de los ejércitos franceses del siglo XIX y unificado cuando en 1919 el
-                Ayuntamiento costeó 17 trajes y botas:
-              </p>
-              <ul class="lore-list">
-                <li><strong>Boina roja (txapela)</strong> sobre el moño tradicional y <strong>corpiño de terciopelo negro</strong> con botones y festones dorados.</li>
-                <li><strong>Falda plisada</strong> con ancha franja negra y <strong>bombachos</strong> de franela blanca, <strong>delantal de terciopelo negro bordado</strong>, guantes blancos y <strong>botas altas de lona blanca</strong>.</li>
-                <li><strong>Banda blanca bordada</strong> con el emblema de su compañía y su nombre sujetando el <strong>barrilito de madera</strong>, y <strong>abanico semiabierto</strong> para saludar.</li>
-              </ul>
-            </article>
-
-            <article class="lore-card lore-card--dark">
-              <span class="lore-tag">A caballo a la amazona · Saludo con fusta</span>
-              <h3>Caballería y Artillería</h3>
-              <p>
-                Dos unidades cuentan con coloridos propios y desfilan montadas a caballo a la amazona, sustituyendo el
-                abanico por la <strong>fusta</strong> y las botas blancas por <strong>botas negras</strong>:
-              </p>
-              <ul class="lore-list">
-                <li><strong>Escolta de Caballería:</strong> corpiño <strong>azul pastel</strong> y <strong>banda roja</strong>. Paulina Saura fue su primera cantinera documentada en <strong>1901</strong>.</li>
-                <li><strong>Batería de Artillería:</strong> corpiño <strong>azul marino</strong>. Hasta 1958 iba sentada en el primer armón del cañón y desde <strong>1959</strong> recorre todo el Alarde a caballo.</li>
-              </ul>
-            </article>
-
-            <article class="lore-card lore-card--crimson">
-              <span class="lore-tag">Ritos entrañables de junio</span>
-              <h3>Los 13 huevos y las citas previas</h3>
-              <p>
-                Antes del gran día del 30 de junio, las 19 cantineras comparten tradiciones que llenan de ilusión todo
-                el mes:
-              </p>
-              <ul class="lore-list">
-                <li><strong>Ofrenda de los 13 huevos:</strong> cada cantinera lleva una docena más uno al <strong>Convento de las Siervas de Jesús de la Caridad</strong> para pedir que luzca el sol en San Marcial.</li>
-                <li><strong>Sesión oficial de fotos</strong> en las inmediaciones de la Plazoleta del Juncal y los ensayos de barrio rodeadas de familia y amigos.</li>
-                <li><strong>Presentación oficial (28 de junio)</strong> y recogida en su domicilio al alba del 30 de junio al son de la Marcha de San Marcial.</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-
-        <div class="archive-collab-bar">
-          <p>
-            <strong>¿Falta una Cantinera o tienes fotografías históricas?</strong> Envíanos el nombre, año, compañía o
-            una fotografía familiar: todo pasa por revisión antes de incorporarse al archivo oficial de la web.
-          </p>
-          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-            <button type="button" class="btn btn--red btn--sm" id="open-add-modal">Proponer Cantinera o fotografía</button>
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+              <button type="button" class="btn btn--outline-light btn--sm" data-tab-btn="archivo">← Volver al Archivo (221)</button>
+            </div>
           </div>
         </div>
       </div>
