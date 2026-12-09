@@ -3872,26 +3872,6 @@ h1 em, h2 em, h3 em {
   border-color: var(--red);
 }
 
-.footer-contact-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 1.15rem;
-  padding: 0.58rem 1.05rem;
-  border-radius: var(--r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: all 180ms ease;
-}
-
-.footer-contact-cta:hover {
-  background: var(--red);
-  border-color: var(--red);
-  transform: translateY(-1px);
-}
 
 @media (max-width: 860px) {
   .contact-stage {
