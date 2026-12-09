@@ -1595,6 +1595,27 @@
         if (typeof onReset === 'function') onReset();
         if (linkInput) linkInput.required = Boolean(requiredInActive);
       }
+
+      // Adaptar textos del formulario según el modo elegido (fotografias.html)
+      if (prefix === 'up') {
+        const titleLabel = document.querySelector('label[for="up-title"] span');
+        const titleInput = document.getElementById('up-title');
+        const submitBtn = document.getElementById('up-submit-btn');
+        if (titleLabel) {
+          titleLabel.textContent =
+            currentMode === 'link' ? 'Título del álbum o lote de fotos' : 'Título de la fotografía (o grupo de fotos)';
+        }
+        if (titleInput) {
+          titleInput.placeholder =
+            currentMode === 'link'
+              ? 'Ej.: Álbum completo Alarde 2025 (35 fotos)'
+              : 'Ej.: Arrancada desde el balcón de San Marcial';
+        }
+        if (submitBtn && !submitBtn.disabled) {
+          submitBtn.textContent =
+            currentMode === 'link' ? 'Enviar enlace del álbum para revisión' : 'Enviar fotos para revisión';
+        }
+      }
     }
 
     btns.forEach((b) => {

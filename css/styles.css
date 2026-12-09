@@ -98,6 +98,10 @@ main {
   flex: 1;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 img {
   display: block;
   max-width: 100%;
