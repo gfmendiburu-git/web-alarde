@@ -87,10 +87,23 @@
     };
   }
 
+  let pageAbort = null;
+  let pageCleanups = [];
+  let clockInterval = null;
+
+  function registerPageCleanup(fn) {
+    if (typeof fn === 'function') pageCleanups.push(fn);
+  }
+
   /* ------------------------------------------------------------------------
      GLOBAL: Cuenta atrás en vivo en la barra superior y portada (con segundos)
      ------------------------------------------------------------------------ */
   function initClock() {
+    if (clockInterval) {
+      clearInterval(clockInterval);
+      clockInterval = null;
+    }
+
     const chip = document.getElementById('live-clock-chip');
     const heroYear = document.getElementById('cinema-countdown-year');
     const cdDays = document.getElementById('cd-days');
@@ -132,7 +145,7 @@
     }
 
     tick();
-    setInterval(tick, cdSecs ? 1000 : 30000);
+    clockInterval = setInterval(tick, cdSecs ? 1000 : 30000);
   }
 
   /* ------------------------------------------------------------------------
@@ -167,6 +180,8 @@
       homePlayingUrl = null;
       syncHomeAudioUI();
     }
+
+    registerPageCleanup(stopHomeAudio);
 
     function syncHomeAudioUI() {
       const btns = [document.getElementById('moment-play-btn'), document.getElementById('scrolly-play-btn')].filter(Boolean);
@@ -502,6 +517,7 @@
           { rootMargin: '-38% 0px -42% 0px', threshold: 0.05 }
         );
         stepNodes.forEach((node) => scrollyIO.observe(node));
+        registerPageCleanup(() => scrollyIO.disconnect());
       }
 
       setActiveScrolly(0, true);
@@ -1062,10 +1078,13 @@
       ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', resizeCanvas, pageAbort ? { signal: pageAbort.signal } : undefined);
 
     let idlePhase = 0;
+    let musicaAlive = true;
+    let spectrumRaf = null;
     function drawSpectrum() {
+      if (!musicaAlive) return;
       idlePhase += 0.028;
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
@@ -1163,9 +1182,18 @@
       ctx2d.lineWidth = 1.5;
       ctx2d.stroke();
 
-      requestAnimationFrame(drawSpectrum);
+      spectrumRaf = requestAnimationFrame(drawSpectrum);
     }
-    requestAnimationFrame(drawSpectrum);
+    spectrumRaf = requestAnimationFrame(drawSpectrum);
+
+    registerPageCleanup(() => {
+      musicaAlive = false;
+      if (spectrumRaf) {
+        cancelAnimationFrame(spectrumRaf);
+        spectrumRaf = null;
+      }
+      stopPlayback();
+    });
 
     function stopPlayback() {
       loadToken += 1;
@@ -1548,6 +1576,8 @@
       autoBtn.textContent = '■ Pausar recorrido';
       autoTimer = setInterval(() => selectStop(stopIdx + 1), 2400);
     });
+
+    registerPageCleanup(stopAuto);
 
     svgNodes.addEventListener('click', (e) => {
       const g = e.target.closest('.map-node-g');
@@ -2183,25 +2213,22 @@
       });
     }
 
-    // Atajos de teclado: Ctrl+K / '/' para buscar, flechas en álbum, Esc para cerrar
-    document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        searchInput.focus();
-        searchInput.select();
-      } else if (e.key === '/' && !e.target.matches('input, textarea, select')) {
-        e.preventDefault();
-        searchInput.focus();
-      } else if (e.key === 'Escape') {
-        closeModals();
-      } else if (currentDetailId && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-        const r = records.find((x) => x.id === currentDetailId);
-        if (!r) return;
-        const len = getCantineraAlbum(r).photos.length;
-        const step = e.key === 'ArrowRight' ? 1 : -1;
-        openDetail(currentDetailId, (currentAlbumIdx + step + len) % len);
-      }
-    });
+    // Atajos de teclado: flechas en álbum, Esc para cerrar
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape') {
+          closeModals();
+        } else if (currentDetailId && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+          const r = records.find((x) => x.id === currentDetailId);
+          if (!r) return;
+          const len = getCantineraAlbum(r).photos.length;
+          const step = e.key === 'ArrowRight' ? 1 : -1;
+          openDetail(currentDetailId, (currentAlbumIdx + step + len) % len);
+        }
+      },
+      pageAbort ? { signal: pageAbort.signal } : undefined
+    );
 
     searchInput.addEventListener('input', render);
     yearSelect.addEventListener('change', render);
@@ -2428,16 +2455,20 @@
       if (e.target === lightbox) closeLightbox();
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (lightbox?.classList.contains('is-open')) {
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
-        if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
-      } else if (e.key === 'Escape') {
-        uploadModal?.classList.remove('is-open');
-        uploadModal?.setAttribute('aria-hidden', 'true');
-      }
-    });
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (lightbox?.classList.contains('is-open')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+          if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+        } else if (e.key === 'Escape') {
+          uploadModal?.classList.remove('is-open');
+          uploadModal?.setAttribute('aria-hidden', 'true');
+        }
+      },
+      pageAbort ? { signal: pageAbort.signal } : undefined
+    );
 
     // Abrir modal de envío de fotografía para revisión editorial
     openUploadBtn?.addEventListener('click', () => {
@@ -2605,7 +2636,20 @@
     applyFilter();
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function bootCurrentPage() {
+    if (pageAbort) {
+      try {
+        pageAbort.abort();
+      } catch (_) {}
+    }
+    pageCleanups.forEach((fn) => {
+      try {
+        fn();
+      } catch (_) {}
+    });
+    pageCleanups = [];
+    pageAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
+
     initClock();
     const page = document.body.dataset.page;
     if (page === 'home') initHome();
@@ -2617,6 +2661,10 @@
     if (page === 'cantineras') initCantineras();
     if (page === 'sobre-mi') initSobreMi();
     if (page === 'fuentes') initFuentes();
-  });
+  }
+
+  window.ALARDE_BOOT_PAGE = bootCurrentPage;
+
+  document.addEventListener('DOMContentLoaded', bootCurrentPage);
 })();
 

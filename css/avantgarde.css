@@ -991,8 +991,14 @@ html[data-theme="dark"] .site-header.is-scrolled .site-nav a.is-active {
 }
 
 .museum-curtain.is-lifting {
-  transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
   transform: translateY(-102%);
+}
+
+.museum-curtain.is-resetting {
+  transition: none !important;
+  transform: translateY(102%) !important;
+  pointer-events: none !important;
 }
 
 /* Evita parpadeo inicial cuando se entra desde otra página */

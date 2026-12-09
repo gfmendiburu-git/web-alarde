@@ -6,6 +6,16 @@
 (function () {
   'use strict';
 
+  let fxPageAbort = null;
+  let fxPageCleanups = [];
+  let closeMobileNavFn = null;
+  let closeGlobalSearchFn = null;
+  let navigatePjaxFn = null;
+
+  function registerFxCleanup(fn) {
+    if (typeof fn === 'function') fxPageCleanups.push(fn);
+  }
+
   /* ------------------------------------------------------------------------
      1. Cabecera adaptativa (transparente sobre foto -> porcelana al hacer scroll)
      ------------------------------------------------------------------------ */
@@ -44,7 +54,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Menú móvil limpio (<= 1100px)
+     2. Menú móvil limpio (<= 1160px)
      ------------------------------------------------------------------------ */
   function initMobileNav() {
     const toggleBtn = document.getElementById('nav-toggle');
@@ -56,6 +66,8 @@
       toggleBtn.setAttribute('aria-expanded', String(open));
       toggleBtn.textContent = open ? 'Cerrar ✕' : 'Menú ☰';
     }
+
+    closeMobileNavFn = () => setOpen(false);
 
     toggleBtn.addEventListener('click', () => {
       setOpen(!drawer.classList.contains('is-open'));
@@ -142,7 +154,7 @@
         if (initialBtn) activate(initialBtn.dataset.tabBtn, false);
       }
 
-      window.addEventListener('hashchange', syncFromHash);
+      window.addEventListener('hashchange', syncFromHash, fxPageAbort ? { signal: fxPageAbort.signal } : undefined);
     });
   }
 
@@ -185,7 +197,7 @@
           ticking = false;
         });
       },
-      { passive: true }
+      fxPageAbort ? { passive: true, signal: fxPageAbort.signal } : { passive: true }
     );
     updateActive();
   }
@@ -293,6 +305,7 @@
 
     render(true);
     startAuto();
+    registerFxCleanup(stopAuto);
   }
 
   /* ------------------------------------------------------------------------
@@ -330,6 +343,8 @@
       el.style.transitionDelay = `${(i % 4) * 55}ms`;
       io.observe(el);
     });
+
+    registerFxCleanup(() => io.disconnect());
   }
 
   /* ------------------------------------------------------------------------
@@ -588,6 +603,8 @@
       document.body.style.overflow = '';
     }
 
+    closeGlobalSearchFn = closeModal;
+
     trigger.addEventListener('click', openModal);
     closeBtn.addEventListener('click', closeModal);
     backdrop.addEventListener('click', (e) => {
@@ -611,7 +628,13 @@
         }
       } else if (e.key === 'Enter' && rendered[selectedIdx]) {
         e.preventDefault();
-        window.location.href = rendered[selectedIdx].url;
+        const targetUrl = rendered[selectedIdx].url;
+        closeModal();
+        if (typeof navigatePjaxFn === 'function') {
+          navigatePjaxFn(targetUrl, true);
+        } else {
+          window.location.href = targetUrl;
+        }
       }
     });
 
@@ -639,7 +662,49 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Transiciones de página universales («Cortina Museo Vivo»)
+     9. Re-inicialización de módulos FX por página y sincronización de menú
+     ------------------------------------------------------------------------ */
+  function reinitFxForPage() {
+    if (fxPageAbort) {
+      try {
+        fxPageAbort.abort();
+      } catch (_) {}
+    }
+    fxPageCleanups.forEach((fn) => {
+      try {
+        fn();
+      } catch (_) {}
+    });
+    fxPageCleanups = [];
+    fxPageAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
+
+    initPageTabs();
+    initTocScrollSpy();
+    initCinemaHero();
+    initScrollReveal();
+  }
+
+  function syncActiveNav(pathname) {
+    const file = (pathname.split('/').pop() || 'index.html').toLowerCase();
+    const activeTarget = file.startsWith('historia-') ? 'historia.html' : file;
+
+    document.querySelectorAll('.site-nav a, .mobile-drawer-links a').forEach((link) => {
+      const href = (link.getAttribute('href') || '').split('#')[0].split('?')[0].toLowerCase();
+      const isMatch = href === activeTarget || (activeTarget === '' && href === 'index.html');
+      link.classList.toggle('is-active', isMatch);
+      if (isMatch) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    document.querySelectorAll('.site-footer a[href]').forEach((link) => {
+      const href = (link.getAttribute('href') || '').split('#')[0].split('?')[0].toLowerCase();
+      if (href === file) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Transiciones de página fluidas sin recarga («Cortina Museo Vivo» + PJAX)
      ------------------------------------------------------------------------ */
   function initPageTransitions() {
     const html = document.documentElement;
@@ -663,12 +728,6 @@
       'sobre-mi.html': 'Sobre mí y Contacto'
     };
 
-    if (reduced) {
-      html.classList.remove('is-entering');
-      try { sessionStorage.removeItem(NAV_KEY); } catch (_) {}
-      return;
-    }
-
     const curtain = document.createElement('div');
     curtain.className = 'museum-curtain';
     curtain.setAttribute('aria-hidden', 'true');
@@ -679,14 +738,21 @@
 
     const titleEl = curtain.querySelector('#museum-curtain-title');
 
-    // Al entrar desde otra página, levanta la cortina con fluidez
+    function resetCurtainOffscreen() {
+      curtain.classList.add('is-resetting');
+      curtain.classList.remove('is-lifting', 'is-leaving', 'is-cover-instant');
+      void curtain.offsetHeight;
+      curtain.classList.remove('is-resetting');
+    }
+
+    // Limpieza inicial si venimos de una recarga completa con marcador previo
     let incomingLabel = '';
     try {
       incomingLabel = sessionStorage.getItem(NAV_KEY) || '';
       sessionStorage.removeItem(NAV_KEY);
     } catch (_) {}
 
-    if (incomingLabel || html.classList.contains('is-entering')) {
+    if (!reduced && (incomingLabel || html.classList.contains('is-entering'))) {
       if (titleEl && incomingLabel) titleEl.textContent = incomingLabel;
       curtain.classList.add('is-cover-instant');
       html.classList.remove('is-entering');
@@ -696,20 +762,176 @@
         requestAnimationFrame(() => {
           curtain.classList.remove('is-cover-instant');
           curtain.classList.add('is-lifting');
-          setTimeout(() => {
-            curtain.classList.remove('is-lifting');
-          }, 480);
+          setTimeout(resetCurtainOffscreen, 480);
         });
       });
     } else {
       html.classList.remove('is-entering');
     }
 
-    // Seguridad ante botón Atrás/Adelante (bfcache)
     window.addEventListener('pageshow', (ev) => {
       if (!ev.persisted) return;
       html.classList.remove('is-entering');
-      curtain.classList.remove('is-leaving', 'is-cover-instant', 'is-lifting');
+      resetCurtainOffscreen();
+    });
+
+    let isNavigating = false;
+    const normPath = (p) => (p && p.endsWith('/') ? `${p}index.html` : p || '/index.html');
+    let lastPathSearch = normPath(window.location.pathname) + window.location.search;
+
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    async function navigatePjax(rawUrl, pushHistory = true) {
+      let dest;
+      try {
+        dest = new URL(rawUrl, window.location.href);
+      } catch (_) {
+        return;
+      }
+
+      if (dest.origin !== window.location.origin) {
+        window.location.href = dest.href;
+        return;
+      }
+
+      const fileName = (dest.pathname.split('/').pop() || 'index.html').toLowerCase();
+      if (!fileName.endsWith('.html')) {
+        window.location.href = dest.href;
+        return;
+      }
+
+      // Si es exactamente la misma página y búsqueda, solo gestiona el ancla
+      if (normPath(dest.pathname) === normPath(window.location.pathname) && dest.search === window.location.search) {
+        if (closeGlobalSearchFn) closeGlobalSearchFn();
+        if (closeMobileNavFn) closeMobileNavFn();
+        if (dest.hash) {
+          const targetEl = document.getElementById(dest.hash.slice(1));
+          if (targetEl) targetEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        }
+        return;
+      }
+
+      if (isNavigating) return;
+      isNavigating = true;
+
+      if (closeGlobalSearchFn) closeGlobalSearchFn();
+      if (closeMobileNavFn) closeMobileNavFn();
+      document.body.style.overflow = '';
+
+      const label = labelsByFile[fileName] || 'Alarde de San Marcial';
+      if (titleEl) titleEl.textContent = label;
+
+      // 1. Sube la cortina mientras descarga la nueva sección en paralelo
+      if (!reduced) {
+        curtain.classList.remove('is-lifting', 'is-cover-instant', 'is-resetting');
+        void curtain.offsetHeight;
+        curtain.classList.add('is-leaving');
+      }
+
+      try {
+        const fetchPromise = fetch(dest.href, { credentials: 'same-origin' }).then((resp) => {
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          return resp.text();
+        });
+
+        const [htmlText] = await Promise.all([fetchPromise, reduced ? Promise.resolve() : wait(330)]);
+
+        const parsed = new DOMParser().parseFromString(htmlText, 'text/html');
+        const curHeader = document.querySelector('.site-header');
+        const curFooter = document.querySelector('.site-footer');
+        const newHeader = parsed.querySelector('.site-header');
+        const newFooter = parsed.querySelector('.site-footer');
+
+        if (!curHeader || !curFooter || !newHeader || !newFooter) {
+          throw new Error('Estructura de página inesperada');
+        }
+
+        // Recoge <main> y cualquier modal/lightbox específico entre cabecera y pie
+        const incomingNodes = [];
+        let cursor = newHeader.nextSibling;
+        while (cursor && cursor !== newFooter) {
+          incomingNodes.push(cursor);
+          cursor = cursor.nextSibling;
+        }
+
+        // Retira el contenido anterior entre cabecera y pie
+        let existing = curHeader.nextSibling;
+        while (existing && existing !== curFooter) {
+          const next = existing.nextSibling;
+          existing.parentNode.removeChild(existing);
+          existing = next;
+        }
+
+        // Inserta el contenido nuevo importado al documento activo
+        const frag = document.createDocumentFragment();
+        incomingNodes.forEach((node) => {
+          frag.appendChild(document.importNode(node, true));
+        });
+        curFooter.parentNode.insertBefore(frag, curFooter);
+
+        // Actualiza metadatos, estado del body, historial y enlace activo
+        document.title = parsed.title || document.title;
+        if (parsed.body && parsed.body.dataset.page) {
+          document.body.dataset.page = parsed.body.dataset.page;
+        }
+
+        if (pushHistory) {
+          try {
+            history.pushState({ pjax: true }, '', dest.href);
+          } catch (_) {}
+        }
+        lastPathSearch = normPath(dest.pathname) + dest.search;
+        syncActiveNav(dest.pathname);
+
+        // Posiciona arriba (o en el ancla si existe) y reinicia módulos interactivos
+        window.scrollTo(0, 0);
+        reinitFxForPage();
+        if (typeof window.ALARDE_BOOT_PAGE === 'function') {
+          window.ALARDE_BOOT_PAGE();
+        }
+
+        if (dest.hash) {
+          const targetEl = document.getElementById(dest.hash.slice(1));
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+          }
+        }
+        window.dispatchEvent(new Event('scroll'));
+
+        // 2. Levanta la cortina revelando la nueva sala con fluidez total
+        if (!reduced) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              curtain.classList.remove('is-leaving');
+              curtain.classList.add('is-lifting');
+              setTimeout(() => {
+                resetCurtainOffscreen();
+                isNavigating = false;
+              }, 470);
+            });
+          });
+        } else {
+          isNavigating = false;
+        }
+      } catch (_) {
+        // Respaldo transparente si fetch no está disponible (p. ej. apertura file://)
+        try {
+          sessionStorage.setItem(NAV_KEY, label);
+        } catch (__) {}
+        isNavigating = false;
+        window.location.href = dest.href;
+      }
+    }
+
+    navigatePjaxFn = navigatePjax;
+
+    // Soporte completo para botones Atrás / Adelante del navegador
+    window.addEventListener('popstate', () => {
+      const curPathSearch = normPath(window.location.pathname) + window.location.search;
+      if (curPathSearch === lastPathSearch) return;
+      navigatePjax(window.location.href, false);
     });
 
     // Intercepta clics en enlaces internos entre páginas .html
@@ -730,25 +952,17 @@
       }
       if (dest.origin !== window.location.origin) return;
 
-      const samePage = dest.pathname === window.location.pathname && dest.search === window.location.search;
-      if (samePage) return;
-
-      const fileName = dest.pathname.split('/').pop() || 'index.html';
+      const fileName = (dest.pathname.split('/').pop() || 'index.html').toLowerCase();
       if (!fileName.endsWith('.html')) return;
 
+      const samePage = normPath(dest.pathname) === normPath(window.location.pathname) && dest.search === window.location.search;
+      if (samePage) {
+        if (closeGlobalSearchFn) closeGlobalSearchFn();
+        return;
+      }
+
       e.preventDefault();
-      const label = labelsByFile[fileName] || 'Alarde de San Marcial';
-      if (titleEl) titleEl.textContent = label;
-      try {
-        sessionStorage.setItem(NAV_KEY, label);
-      } catch (_) {}
-
-      curtain.classList.remove('is-lifting', 'is-cover-instant');
-      curtain.classList.add('is-leaving');
-
-      setTimeout(() => {
-        window.location.href = dest.href;
-      }, 280);
+      navigatePjax(dest.href, true);
     });
   }
 
@@ -758,10 +972,7 @@
     initThemeAndHeaderTools();
     initGlobalSearch();
     initMobileNav();
-    initPageTabs();
-    initTocScrollSpy();
-    initCinemaHero();
-    initScrollReveal();
+    reinitFxForPage();
 
     document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
       btn.addEventListener('click', () => {
