@@ -2410,6 +2410,72 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     FUENTES Y BIBLIOGRAFÍA (fuentes.html) — Buscador y filtro por bloque
+     ------------------------------------------------------------------------ */
+  function initFuentes() {
+    const searchInput = document.getElementById('fuentes-search');
+    const filterBtns = Array.from(document.querySelectorAll('[data-source-filter]'));
+    const chapters = Array.from(document.querySelectorAll('.prose-chapter[data-source-cat]'));
+    const countEl = document.getElementById('fuentes-count');
+    const emptyEl = document.getElementById('fuentes-empty');
+    if (!chapters.length) return;
+
+    let activeCat = 'all';
+
+    function normalize(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function applyFilter() {
+      const q = normalize(searchInput ? searchInput.value.trim() : '');
+      let visibleItems = 0;
+
+      chapters.forEach((chapter) => {
+        const cat = chapter.dataset.sourceCat;
+        const catMatches = activeCat === 'all' || cat === activeCat;
+        const items = Array.from(chapter.querySelectorAll('.source-item'));
+        let chapterVisible = 0;
+
+        items.forEach((item) => {
+          const textMatches = !q || normalize(item.textContent).includes(q);
+          const show = catMatches && textMatches;
+          item.hidden = !show;
+          if (show) {
+            chapterVisible += 1;
+            visibleItems += 1;
+          }
+        });
+
+        chapter.hidden = chapterVisible === 0;
+      });
+
+      if (countEl) {
+        countEl.textContent = `${visibleItems} ${visibleItems === 1 ? 'referencia mostrada' : 'referencias mostradas'}`;
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visibleItems > 0;
+      }
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.sourceFilter || 'all';
+        filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
+
+    applyFilter();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initClock();
     const page = document.body.dataset.page;
@@ -2421,5 +2487,7 @@
     if (page === 'fotografias') initFotografias();
     if (page === 'cantineras') initCantineras();
     if (page === 'sobre-mi') initSobreMi();
+    if (page === 'fuentes') initFuentes();
   });
 })();
+

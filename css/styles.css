@@ -3869,3 +3869,123 @@ h1 em, h2 em, h3 em {
     grid-template-columns: 1fr;
   }
 }
+
+/* Página dedicada de Fuentes y Bibliografía (fuentes.html) */
+.sources-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+
+.sources-search-wrap {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.sources-search-wrap input {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.sources-search-wrap input:focus {
+  outline: none;
+  border-color: var(--red);
+  background: var(--surface);
+}
+
+.sources-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.source-list {
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.source-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.85rem 1.05rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--r-md);
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.source-item:hover {
+  border-left-color: var(--red);
+  background: var(--surface-alt);
+}
+
+.source-item[hidden] {
+  display: none;
+}
+
+.source-item-main {
+  flex: 1 1 320px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.source-item-main a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(192, 13, 43, 0.32);
+}
+
+.source-item-main a:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+
+.source-item-main small {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.source-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+  background: rgba(192, 13, 43, 0.08);
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--r-pill);
+}
+
+.sources-empty {
+  padding: 2rem;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
