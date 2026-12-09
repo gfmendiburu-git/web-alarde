@@ -7,9 +7,11 @@
   <meta name="description" content="Archivo documental e interactivo sobre el Alarde Tradicional de San Marcial de Irun: historia completa desde 1522, 22 unidades, 12 marchas reales, recorrido, fotografías y archivo de 221 Cantineras." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,60,0;1,9..144,400..600,60,0&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,60,0;1,9..144,400..600,60,0&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <script>try{if(localStorage.getItem('alarde_theme_v1')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <link rel="stylesheet" href="css/styles.css?v=21" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=21" />
 </head>
 <body data-page="home">
   <!-- Cabecera adaptativa fija (cristal sobre foto → porcelana al hacer scroll) -->
@@ -160,8 +162,8 @@
               <span class="bento-tile-tag">Historia · 5 Apartados · 1522 – Hoy</span>
               <h3>Cinco siglos de Historia verificada</h3>
               <p>
-                Las batallas de 1522 y 1813, las milicias forales, 1976, Dunboa 1997, Juntas, 29 Generales, 26
-                Comandantes, 16 anécdotas de archivo y glosario A–Z.
+                Las batallas de 1522 y 1813, las milicias forales, 1937, 1976, Dunboa 1997, Juntas, 29 Generales, 26
+                Comandantes, 31 anécdotas de archivo y glosario A–Z.
               </p>
               <span class="bento-tile-cta">Entrar a Historia →</span>
             </div>
@@ -223,23 +225,51 @@
       </div>
     </section>
 
-    <!-- ACTO 4 · CRÓNICA INTERACTIVA DEL 30 DE JUNIO -->
-    <section class="editorial-band editorial-band--surface">
+    <!-- ACTO 4 · SCROLLYTELLING INTERACTIVO DEL 30 DE JUNIO (04:00 → 21:00) -->
+    <section class="scrolly-section" id="scrolly-30j" aria-label="Recorrido interactivo del 30 de junio hora a hora">
       <div class="shell">
         <div class="lore-head">
           <div>
-            <span class="eyebrow">Crónica del Día Grande · 04:00 – 21:30</span>
-            <h2>El 30 de junio, <em>escena a escena</em></h2>
+            <span class="eyebrow">Crónica Viva del 30 de Junio · 04:00 – 21:00</span>
+            <h2>El Día Grande avanza <em>contigo al hacer scroll</em></h2>
           </div>
           <p>
-            Pulsa cualquier hora de la jornada para sumergirte en las calles de Irun, sus toques exactos y sus momentos
-            más emocionantes desde la Alborada hasta la Fagina.
+            Desplázate por los seis actos del 30 de junio —o pulsa cualquier hora en el panel— para recorrer Irun desde
+            los primeros toques de la Alborada hasta la Fagina nocturna en San Juan.
           </p>
         </div>
 
-        <div class="day-schedule">
-          <div class="hour-tabs" id="hour-tabs" role="tablist" aria-label="Momentos del 30 de junio"></div>
-          <div class="moment-viewport" id="moment-viewport" aria-live="polite"></div>
+        <div class="scrolly-layout">
+          <div class="scrolly-steps" id="scrolly-steps"></div>
+
+          <div class="scrolly-sticky-wrap">
+            <div class="scrolly-cinema-frame" aria-live="polite">
+              <div class="scrolly-cinema-header">
+                <span>EXPOSICIÓN 30 DE JUNIO · IRUN</span>
+                <strong id="scrolly-counter">01 / 06</strong>
+              </div>
+              <div class="scrolly-visual-stage">
+                <img id="scrolly-img" src="assets/images/musica-instrumentos.jpg" alt="Escena del 30 de junio en Irun" />
+                <div class="scrolly-visual-scrim" aria-hidden="true"></div>
+                <div class="scrolly-time-overlay">
+                  <div class="scrolly-time-giant tabular" id="scrolly-time">04:00</div>
+                  <div class="scrolly-time-sub">
+                    <span id="scrolly-place">Barrios de Irun</span>
+                    <strong id="scrolly-title">La Alborada rompe el silencio</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="scrolly-cinema-footer">
+                <div class="scrolly-rail" id="scrolly-rail" role="tablist" aria-label="Saltar a una hora del 30 de junio"></div>
+                <div class="scrolly-audio-row">
+                  <span class="scrolly-audio-meta" id="scrolly-music-name">Música: La Alborada</span>
+                  <button type="button" class="scrolly-audio-btn" id="scrolly-play-btn">
+                    <span aria-hidden="true">▶</span> Escuchar marcha
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -330,8 +360,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=20"></script>
-  <script src="js/fx.js?v=20"></script>
-  <script src="js/app.js?v=20"></script>
+  <script src="js/data.js?v=21"></script>
+  <script src="js/fx.js?v=21"></script>
+  <script src="js/app.js?v=21"></script>
 </body>
 </html>

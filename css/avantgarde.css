@@ -1,0 +1,1116 @@
+/* ==========================================================================
+   ALARDE TRADICIONAL DE SAN MARCIAL DE IRUN
+   CAPA AVANT-GARDE — «MUSEO VIVO» (BLANCO · ROJO · NEGRO)
+   Geometría arquitectónica nítida, tipografía monumental, scrollytelling 30J,
+   buscador global ⌘K, View Transitions y Modo Noche de San Marcial.
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: museumFadeOut 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: museumFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes museumFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes museumFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   1. TOKENS ARQUITECTÓNICOS — MODO EDITORIAL CLARO & MODO NOCHE DE SAN MARCIAL
+   -------------------------------------------------------------------------- */
+:root {
+  --bg: #f6f3ec;
+  --surface: #ffffff;
+  --surface-alt: #ede7dc;
+  --surface-dark: #0a0a09;
+  --surface-dark-2: #141312;
+
+  --ink: #0e0d0c;
+  --ink-2: #312e2a;
+  --muted: #5d574f;
+  --muted-soft: #857e74;
+
+  --red: #c80d2b;
+  --red-bright: #e61c3d;
+  --red-hover: #9f0720;
+  --red-tint: rgba(200, 13, 43, 0.08);
+  --red-border: rgba(200, 13, 43, 0.32);
+  --gold: #a87c3e;
+  --gold-soft: #d9b87a;
+
+  --border: #dcd5c8;
+  --border-strong: #171514;
+  --border-subtle: rgba(14, 13, 12, 0.14);
+
+  /* Geometría afilada de exposición (0–2 px en lugar de tarjetas redondeadas genéricas) */
+  --r-sm: 0px;
+  --r-md: 2px;
+  --r-lg: 2px;
+  --r-xl: 2px;
+
+  --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-xs: none;
+  --shadow-sm: 0 12px 30px rgba(10, 10, 9, 0.06);
+  --shadow-md: 0 22px 48px rgba(10, 10, 9, 0.1);
+  --shadow-lg: 0 34px 84px rgba(10, 10, 9, 0.22);
+
+  --max-w: 1320px;
+  --black: #0e0d0c;
+  --white: #ffffff;
+  --paper: #f6f3ec;
+  --line-light: #dcd5c8;
+  --muted-dark: #5d574f;
+}
+
+/* MODO NOCHE DE SAN MARCIAL — Obsidiana, Alabastro y Carmesí */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0a09;
+  --surface: #121110;
+  --surface-alt: #1a1817;
+  --surface-dark: #050504;
+  --surface-dark-2: #121110;
+
+  --ink: #f3efe6;
+  --ink-2: #d4cec3;
+  --muted: #a1998d;
+  --muted-soft: #7b746a;
+
+  --red: #e81d3d;
+  --red-bright: #ff2e50;
+  --red-hover: #c80d2b;
+  --red-tint: rgba(232, 29, 61, 0.16);
+  --red-border: rgba(232, 29, 61, 0.42);
+  --gold: #cfa560;
+  --gold-soft: #e6c68a;
+
+  --border: rgba(243, 239, 230, 0.14);
+  --border-strong: rgba(243, 239, 230, 0.34);
+  --border-subtle: rgba(243, 239, 230, 0.12);
+
+  --black: #f3efe6;
+  --paper: #0a0a09;
+  --line-light: rgba(243, 239, 230, 0.14);
+  --muted-dark: #a1998d;
+}
+
+/* Grano táctil editorial de papel / exposición muy sutil */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html[data-theme="dark"] body::before {
+  opacity: 0.045;
+}
+
+body {
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+/* Tipografía de archivo y detalles editoriales */
+h1, h2, h3 {
+  letter-spacing: -0.028em;
+}
+
+.eyebrow,
+.lore-tag,
+.volume-num,
+.source-badge,
+.pillar-num,
+.bento-tile-tag,
+.nav-countdown,
+.chrono-label,
+.scrolly-step-meta {
+  font-family: var(--f-mono);
+  letter-spacing: 0.11em;
+}
+
+.tabular,
+.chrono-digits strong,
+.encyclopedia-stat strong,
+.metric-cell strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   2. CABECERA ARQUITECTÓNICA + BOTONES DE BUSCADOR GLOBAL Y AMBIENTE
+   -------------------------------------------------------------------------- */
+.site-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-header.is-scrolled {
+  background: rgba(246, 243, 236, 0.92);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .site-header.is-scrolled {
+  background: rgba(10, 10, 9, 0.92);
+  border-bottom-color: rgba(243, 239, 230, 0.14);
+}
+
+html[data-theme="dark"] .site-header.is-scrolled .logo-light { opacity: 1; }
+html[data-theme="dark"] .site-header.is-scrolled .logo-dark { opacity: 0; }
+
+html[data-theme="dark"] .site-header.is-scrolled .site-nav a {
+  color: rgba(243, 239, 230, 0.8);
+}
+
+html[data-theme="dark"] .site-header.is-scrolled .site-nav a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .site-header.is-scrolled .site-nav a.is-active {
+  color: #ffffff;
+  background: var(--red);
+}
+
+.site-nav a {
+  border-radius: 2px;
+  font-size: 0.82rem;
+  padding: 0.42rem 0.58rem;
+}
+
+.header-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.header-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  height: 34px;
+  padding: 0 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 2px;
+  background: rgba(10, 10, 9, 0.28);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 180ms ease;
+  white-space: nowrap;
+}
+
+.header-tool-btn:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.header-tool-btn--icon {
+  width: 34px;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.header-tool-kbd {
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  padding: 0.08rem 0.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  opacity: 0.82;
+}
+
+.site-header.is-scrolled .header-tool-btn {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.site-header.is-scrolled .header-tool-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-tint);
+}
+
+.site-header.is-scrolled .header-tool-kbd {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.nav-countdown {
+  border-radius: 2px;
+  font-size: 0.68rem;
+  padding: 0.34rem 0.62rem;
+}
+
+@media (max-width: 1240px) {
+  .nav-countdown {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-tool-label,
+  .header-tool-kbd {
+    display: none;
+  }
+  .header-tool-btn--search {
+    width: 34px;
+    padding: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. REFINAMIENTO MUSEO VIVO EN COMPONENTES EXISTENTES
+   -------------------------------------------------------------------------- */
+.btn {
+  border-radius: 2px;
+  letter-spacing: 0.02em;
+}
+
+.cinema-hero {
+  min-height: 94svh;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cinema-hero-title {
+  font-size: clamp(2.9rem, 6.4vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.036em;
+}
+
+.cinema-hero-title em {
+  color: #ffffff;
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--red-bright);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+.hero-chrono-block,
+.hero-scene-bar {
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 10, 9, 0.68);
+  backdrop-filter: blur(14px);
+}
+
+.hero-scene-pill {
+  border-radius: 2px;
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Franja de métricas monumental estilo catálogo de exposición */
+.metrics-ribbon {
+  background: var(--surface-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.metrics-ribbon-grid {
+  gap: 0;
+}
+
+.metric-cell {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 2.15rem 1.35rem;
+}
+
+.metric-cell:last-child {
+  border-right: none;
+}
+
+.metric-cell strong {
+  font-size: clamp(2.35rem, 3.6vw, 3.35rem);
+  letter-spacing: -0.03em;
+}
+
+/* Galería expositiva en Portada (sin esquinas redondeadas blandas) */
+.bento-showcase {
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.bento-tile {
+  border-radius: 0;
+  border: none;
+}
+
+.bento-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  transition: border-color 240ms ease;
+  pointer-events: none;
+}
+
+.bento-tile:hover::after {
+  border-color: rgba(200, 13, 43, 0.7);
+}
+
+/* Tríptico Ceremonial Blanco · Rojo · Negro — Monolitos puros */
+.pillars-row {
+  gap: 0;
+  border: 1px solid var(--border-strong);
+}
+
+.pillar-item {
+  border-radius: 0;
+  border: none;
+  border-right: 1px solid rgba(128, 128, 128, 0.25);
+  padding: 2.6rem 2.2rem;
+}
+
+.pillar-item:last-child {
+  border-right: none;
+}
+
+.pillar-item--white {
+  background: #ffffff;
+  color: #0e0d0c;
+}
+
+.pillar-item--white h3 { color: #0e0d0c; }
+.pillar-item--white p { color: #3c3833; }
+.pillar-item--white .pillar-num { color: var(--red); }
+
+.pillar-item--red {
+  background: var(--red);
+  color: #ffffff;
+}
+
+.pillar-item--red h3,
+.pillar-item--red p,
+.pillar-item--red .pillar-num {
+  color: #ffffff;
+}
+
+.pillar-item--gold {
+  background: #0e0d0c;
+  color: #f3efe6;
+}
+
+.pillar-item--gold h3 { color: #f3efe6; }
+.pillar-item--gold p { color: rgba(243, 239, 230, 0.8); }
+.pillar-item--gold .pillar-num { color: var(--gold-soft); }
+
+/* Reinterpretación nítida de tarjetas, tablas, pestañas y fuentes */
+.volume-card,
+.lore-card,
+.toc-box,
+.fact-box,
+.callout-box,
+.manifesto-box,
+.author-card,
+.sources-toolbar,
+.source-item,
+.glossary-card,
+.cantinera-card,
+.photo-card,
+.data-table-wrap,
+.era-showcase,
+.uniform-lab,
+.page-hero-plate {
+  border-radius: 2px;
+}
+
+.volume-card {
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--ink);
+  box-shadow: none;
+}
+
+.volume-card:hover {
+  border-top-color: var(--red);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.volume-topics span,
+.pill-switch button,
+.page-tabs button,
+.historia-subnav a {
+  border-radius: 2px;
+}
+
+.historia-subnav {
+  border-radius: 2px;
+  border: 1px solid var(--border);
+}
+
+.source-ref {
+  border-radius: 0;
+  border-left: 2px solid var(--red);
+  background: var(--surface-alt);
+}
+
+/* --------------------------------------------------------------------------
+   4. SCROLLYTELLING DEL 30 DE JUNIO (PORTADA — #scrolly-30j)
+   -------------------------------------------------------------------------- */
+.scrolly-section {
+  position: relative;
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.scrolly-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.scrolly-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.scrolly-step {
+  position: relative;
+  padding: 2.2rem 2rem 2.2rem 2.3rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  background: var(--surface);
+  opacity: 0.46;
+  transform: translateX(0);
+  transition: opacity 320ms var(--ease), border-color 320ms var(--ease), transform 320ms var(--ease), background-color 320ms ease;
+  cursor: pointer;
+}
+
+.scrolly-step:hover {
+  opacity: 0.82;
+}
+
+.scrolly-step.is-active {
+  opacity: 1;
+  border-color: var(--border-strong);
+  border-left-color: var(--red);
+  box-shadow: var(--shadow-sm);
+}
+
+.scrolly-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.7rem;
+}
+
+.scrolly-step-index {
+  color: var(--muted);
+}
+
+.scrolly-step h3 {
+  font-family: var(--f-serif);
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+
+.scrolly-step p {
+  margin: 0 0 1.1rem;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+
+.scrolly-step-place {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.scrolly-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+}
+
+.scrolly-sticky-wrap {
+  position: sticky;
+  top: calc(var(--header-h) + 28px);
+}
+
+.scrolly-cinema-frame {
+  position: relative;
+  background: #090908;
+  color: #f3efe6;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.scrolly-cinema-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 230, 0.78);
+}
+
+.scrolly-cinema-header strong {
+  color: #ffffff;
+}
+
+.scrolly-visual-stage {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: #090908;
+}
+
+.scrolly-visual-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+  transition: opacity 380ms var(--ease), transform 700ms var(--ease);
+}
+
+.scrolly-visual-stage img.is-swapping {
+  opacity: 0.18;
+  transform: scale(1.08);
+}
+
+.scrolly-visual-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(9, 9, 8, 0.94) 0%,
+    rgba(9, 9, 8, 0.42) 45%,
+    rgba(9, 9, 8, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+.scrolly-time-overlay {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.35rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 2;
+}
+
+.scrolly-time-giant {
+  font-family: var(--f-serif);
+  font-size: clamp(2.8rem, 4.8vw, 4.4rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.scrolly-time-sub {
+  text-align: right;
+  max-width: 280px;
+}
+
+.scrolly-time-sub span {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+  margin-bottom: 0.25rem;
+}
+
+.scrolly-time-sub strong {
+  font-family: var(--f-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.scrolly-cinema-footer {
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.scrolly-rail {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.scrolly-rail-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.45rem 0.4rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(243, 239, 230, 0.68);
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.scrolly-rail-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.scrolly-rail-btn.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.scrolly-rail-btn span {
+  font-family: var(--f-sans);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.scrolly-audio-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.scrolly-audio-meta {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  color: rgba(243, 239, 230, 0.76);
+}
+
+.scrolly-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.scrolly-audio-btn:hover,
+.scrolly-audio-btn.is-playing {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+@media (max-width: 980px) {
+  .scrolly-layout {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .scrolly-sticky-wrap {
+    position: relative;
+    top: 0;
+    order: -1;
+  }
+  .scrolly-step {
+    opacity: 1;
+    padding: 1.5rem 1.35rem;
+  }
+  .scrolly-rail {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. BUSCADOR GLOBAL INSTANTÁNEO (⌘K / CTRL+K)
+   -------------------------------------------------------------------------- */
+.gsearch-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  background: rgba(8, 8, 7, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(2.5rem, 8vh, 6rem) 1rem 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.gsearch-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gsearch-dialog {
+  width: 100%;
+  max-width: 680px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  transform: translateY(-10px);
+  transition: transform 220ms var(--ease);
+}
+
+.gsearch-backdrop.is-open .gsearch-dialog {
+  transform: translateY(0);
+}
+
+.gsearch-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.gsearch-icon {
+  font-size: 1.05rem;
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.gsearch-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 500;
+  outline: none;
+}
+
+.gsearch-input::placeholder {
+  color: var(--muted-soft);
+}
+
+.gsearch-close {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.gsearch-close:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.gsearch-results {
+  max-height: min(62vh, 500px);
+  overflow-y: auto;
+  padding: 0.65rem;
+}
+
+.gsearch-group-label {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.65rem 0.65rem 0.35rem;
+}
+
+.gsearch-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.gsearch-item:hover,
+.gsearch-item.is-selected {
+  background: var(--red-tint);
+  border-color: var(--red-border);
+}
+
+.gsearch-item-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.gsearch-item-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+
+.gsearch-item-tag {
+  flex-shrink: 0;
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.45rem;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.gsearch-item.is-selected .gsearch-item-tag,
+.gsearch-item:hover .gsearch-item-tag {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.gsearch-empty {
+  padding: 2.2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.gsearch-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   6. REVELADOS CINEMATOGRÁFICOS (CLIP-PATH CURTAINS & KINETIC RISE)
+   -------------------------------------------------------------------------- */
+.curtain-reveal {
+  clip-path: inset(0 0 18% 0);
+  opacity: 0.01;
+  transform: translateY(18px);
+  transition: clip-path 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease, transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.curtain-reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain-reveal,
+  .reveal-in {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. ADAPTACIÓN INTEGRAL AL MODO NOCHE DE SAN MARCIAL (html[data-theme="dark"])
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .editorial-band--surface,
+html[data-theme="dark"] .page-body {
+  background: var(--bg);
+}
+
+html[data-theme="dark"] .lore-card,
+html[data-theme="dark"] .volume-card,
+html[data-theme="dark"] .toc-box,
+html[data-theme="dark"] .fact-box,
+html[data-theme="dark"] .manifesto-box,
+html[data-theme="dark"] .author-card,
+html[data-theme="dark"] .glossary-card,
+html[data-theme="dark"] .source-item,
+html[data-theme="dark"] .sources-toolbar,
+html[data-theme="dark"] .era-showcase,
+html[data-theme="dark"] .cantinera-card,
+html[data-theme="dark"] .photo-card,
+html[data-theme="dark"] .data-table-wrap,
+html[data-theme="dark"] .historia-subnav,
+html[data-theme="dark"] .comp-controls,
+html[data-theme="dark"] .cantinera-modal-card,
+html[data-theme="dark"] .modal-card {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .callout-box,
+html[data-theme="dark"] .callout-quote,
+html[data-theme="dark"] .source-ref {
+  background: var(--surface-alt);
+  border-color: var(--border);
+  color: var(--ink-2);
+}
+
+html[data-theme="dark"] .data-table th {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-bottom-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .data-table td {
+  border-bottom-color: var(--border);
+  color: var(--ink-2);
+}
+
+html[data-theme="dark"] .data-table tr:hover td {
+  background: rgba(243, 239, 230, 0.03);
+}
+
+html[data-theme="dark"] .ctrl-input,
+html[data-theme="dark"] .ctrl-select,
+html[data-theme="dark"] .ctrl-textarea,
+html[data-theme="dark"] .sources-search-wrap input,
+html[data-theme="dark"] input[type="search"],
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] input[type="url"],
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .btn--outline-light,
+html[data-theme="dark"] .btn--black {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .btn--outline-light:hover,
+html[data-theme="dark"] .btn--black:hover {
+  border-color: var(--red);
+  color: #ffffff;
+  background: var(--red);
+}
+
+html[data-theme="dark"] .pill-switch button,
+html[data-theme="dark"] .page-tabs button,
+html[data-theme="dark"] .dial-btn {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--ink-2);
+}
+
+html[data-theme="dark"] .pill-switch button.is-active,
+html[data-theme="dark"] .page-tabs button.is-active,
+html[data-theme="dark"] .dial-btn.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .dial-btn.is-active strong,
+html[data-theme="dark"] .dial-btn.is-active span {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .mobile-drawer {
+  background: var(--surface);
+  border-bottom-color: var(--border);
+}
+
+html[data-theme="dark"] .mobile-drawer-links a {
+  color: var(--ink-2);
+}
+
+html[data-theme="dark"] .timeline-vertical {
+  border-left-color: var(--border);
+}
+
+html[data-theme="dark"] .tv-item::before {
+  background: var(--red);
+  border-color: var(--bg);
+}
+
+html[data-theme="dark"] .encyclopedia-stat {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .encyclopedia-stat strong {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .volume-topics span {
+  background: var(--surface-alt);
+  border-color: var(--border);
+  color: var(--ink-2);
+}
+
+html[data-theme="dark"] .toc-links a:hover,
+html[data-theme="dark"] .toc-links a.is-current {
+  background: var(--red-tint);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .site-footer {
+  background: #050504;
+  border-top: 1px solid rgba(243, 239, 230, 0.14);
+}

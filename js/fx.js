@@ -296,14 +296,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Aparición suave al hacer scroll
+     6. Revelados cinematográficos (cortinas clip-path y aparición al scroll)
      ------------------------------------------------------------------------ */
   function initScrollReveal() {
     if (!('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const targets = Array.from(document.querySelectorAll('.bento-tile, .volume-card, .pillar-item, .metric-cell'));
-    if (!targets.length) return;
+    const curtainTargets = Array.from(document.querySelectorAll('.bento-tile, .page-hero-plate'));
+    const riseTargets = Array.from(document.querySelectorAll('.volume-card, .pillar-item, .metric-cell'));
+    const allTargets = [...curtainTargets, ...riseTargets];
+    if (!allTargets.length) return;
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -317,15 +319,329 @@
       { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
 
-    targets.forEach((el, i) => {
+    curtainTargets.forEach((el, i) => {
+      el.classList.add('curtain-reveal');
+      el.style.transitionDelay = `${(i % 3) * 65}ms`;
+      io.observe(el);
+    });
+
+    riseTargets.forEach((el, i) => {
       el.classList.add('reveal-in');
       el.style.transitionDelay = `${(i % 4) * 55}ms`;
       io.observe(el);
     });
   }
 
+  /* ------------------------------------------------------------------------
+     7. Selector de ambiente (Modo Editorial Claro / Modo Noche de San Marcial)
+     ------------------------------------------------------------------------ */
+  function initThemeAndHeaderTools() {
+    const meta = document.querySelector('.site-header-meta');
+    if (!meta) return;
+
+    const THEME_KEY = 'alarde_theme_v1';
+    const toolsWrap = document.createElement('div');
+    toolsWrap.className = 'header-tools';
+
+    // Botón Buscador Global
+    const searchBtn = document.createElement('button');
+    searchBtn.type = 'button';
+    searchBtn.id = 'global-search-trigger';
+    searchBtn.className = 'header-tool-btn header-tool-btn--search';
+    searchBtn.setAttribute('aria-label', 'Abrir buscador global de la web (Ctrl+K)');
+    searchBtn.innerHTML =
+      '<span aria-hidden="true">⌕</span><span class="header-tool-label">Buscar</span><span class="header-tool-kbd" aria-hidden="true">⌘K</span>';
+
+    // Botón Selector de Ambiente
+    const themeBtn = document.createElement('button');
+    themeBtn.type = 'button';
+    themeBtn.id = 'theme-toggle-btn';
+    themeBtn.className = 'header-tool-btn header-tool-btn--icon';
+
+    function syncThemeUI() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      themeBtn.innerHTML = isDark ? '<span aria-hidden="true">☀</span>' : '<span aria-hidden="true">☾</span>';
+      themeBtn.title = isDark ? 'Cambiar a Modo Editorial Claro' : 'Cambiar a Modo Noche de San Marcial';
+      themeBtn.setAttribute('aria-label', themeBtn.title);
+      themeBtn.setAttribute('aria-pressed', String(isDark));
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const nextDark = document.documentElement.dataset.theme !== 'dark';
+      if (nextDark) {
+        document.documentElement.dataset.theme = 'dark';
+      } else {
+        delete document.documentElement.dataset.theme;
+      }
+      try {
+        localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+      } catch (_) {}
+      syncThemeUI();
+    });
+
+    syncThemeUI();
+    toolsWrap.appendChild(searchBtn);
+    toolsWrap.appendChild(themeBtn);
+
+    const toggleBtn = document.getElementById('nav-toggle');
+    if (toggleBtn) {
+      meta.insertBefore(toolsWrap, toggleBtn);
+    } else {
+      meta.appendChild(toolsWrap);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Buscador Global Instantáneo (⌘K / Ctrl+K) en toda la web
+     ------------------------------------------------------------------------ */
+  function initGlobalSearch() {
+    const trigger = document.getElementById('global-search-trigger');
+    if (!trigger) return;
+
+    function norm(s) {
+      return String(s || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Construye el índice completo combinando páginas/hitos clave y window.ALARDE_DATA
+    function buildIndex() {
+      const items = [
+        { title: 'I Batalla de San Marcial (30 de junio de 1522)', sub: 'Peña de Aldabe, Voto, 400 antorchas, Garibay y Anglería', tag: 'Historia', url: 'historia-1522.html#cap-1' },
+        { title: 'Independencia de Irun (1766) e Irun en 1785', sub: 'Real Cédula de Carlos III y retrato vecinal del siglo XVIII', tag: 'Historia', url: 'historia-1522.html#cap-3' },
+        { title: 'II Batalla de San Marcial (31 de agosto de 1813)', sub: 'Ejército español en la Guerra de la Independencia y Centenario de 1913', tag: 'Historia', url: 'historia-1522.html#cap-4' },
+        { title: 'Ermita de San Marcial y las Antorcheras', sub: 'Cinco siglos en la Peña de Aldabe y rememoración del 29 de junio', tag: 'Historia', url: 'historia-1522.html#cap-5' },
+        { title: 'Milicias Forales, 1804, 1849 y 1881', sub: 'De la muestra de armas foral al nombre oficial «Alarde de San Marcial»', tag: 'Historia', url: 'historia-foral.html#cap-3' },
+        { title: 'Revista EL ALARDE (1919) y IV Centenario (1922)', sub: 'Renacimiento tras la Gran Guerra, 17 trajes y separación Alcalde/General (1924)', tag: 'Historia', url: 'historia-foral.html#cap-5' },
+        { title: 'Festival Homenaje a Irun en el Frontón Moderno de San Sebastián (1937)', sub: 'Cuatro hacheros y cinco o seis cantineras recaudando fondos tras el incendio de 1936', tag: 'Historia', url: 'historia-foral.html#cap-6' },
+        { title: 'Exilio en Burdeos (1940), Ordenanza de 1944 y El Bidasoa (1946)', sub: 'Posguerra, prohibición del acordeón y paso a cinco filas en 1974', tag: 'Historia', url: 'historia-foral.html#cap-6' },
+        { title: 'El Alarde de 1976: tensión y protesta silenciosa', sub: 'Detención en Santa Elena, boinas quitadas y ruptura histórica con el Ayuntamiento franquista', tag: 'Historia', url: 'historia-contemporanea.html#cap-1' },
+        { title: 'Conflicto de 1996 y recorrido alternativo por Dunboa (1997)', sub: 'Hito histórico de 1996–1997, Plaza del Ensanche y nacimiento de la autogestión (1998)', tag: 'Historia', url: 'historia-contemporanea.html#cap-3' },
+        { title: 'V Centenario (2022) y actualidad (2025–2026)', sub: '6.825 soldados, 19 cantineras, 125.º aniversario de San Miguel y balance reciente', tag: 'Historia', url: 'historia-contemporanea.html#cap-5' },
+        { title: 'Junta de Mandos, Junta del Alarde, Bandera y El Pendón (1999)', sub: 'Autoorganización, Ordenanzas (2016) y las 4 asociaciones de mujeres (Pagoki, Emakume Irundarrak, GordeZAN, Mugarriluze)', tag: 'Instituciones', url: 'historia-instituciones.html' },
+        { title: '31 Anécdotas documentadas, Suspensiones y Glosario A–Z', sub: 'Makatza 1939, Frontón Moderno 1937, Marichu Pocino 1904, 13 huevos y diccionario sanmarcialero', tag: 'Anecdotario', url: 'historia-anecdotario.html' },
+        { title: 'Repertorio completo de Fuentes y Bibliografía', sub: 'Archivo Municipal de Irun, programas PDF desde 1906, Irunero, Diario Vasco, Noticias de Gipuzkoa y libros', tag: 'Fuentes', url: 'fuentes.html' },
+        { title: 'Recorrido del 30 de junio y Revista de Armas (29 de junio)', sub: 'Arrancada en Urdanibia, Plaza San Juan, Juncal, Monte San Marcial, Ensanche y Fagina', tag: 'Recorrido', url: 'recorrido.html' },
+        { title: 'Galería de Fotografías y envío de imágenes', sub: 'Álbum visual a pantalla completa y propuesta moderada de fotografías', tag: 'Fotografías', url: 'fotografias.html' },
+        { title: 'Sobre mí y Contacto directo', sub: 'Manifiesto del autor y formulario para correcciones, anécdotas o nuevas fuentes', tag: 'Contacto', url: 'sobre-mi.html#contacto' }
+      ];
+
+      const D = window.ALARDE_DATA;
+      if (!D) return items;
+
+      (D.UNITS || []).forEach((u) => {
+        items.push({
+          title: `${String(u.order).padStart(2, '0')} · ${u.name}`,
+          sub: `${u.category || 'Unidad oficial'} · ${u.founded || 'Alarde de Irun'}`,
+          tag: 'Unidad',
+          url: 'composicion.html'
+        });
+      });
+
+      (D.MARCHES || []).forEach((m) => {
+        items.push({
+          title: m.title,
+          sub: `${m.time || '30 de junio'} · ${m.place || ''} · ${m.performers || ''}`,
+          tag: 'Música',
+          url: 'musica.html'
+        });
+      });
+
+      (D.GENERALES_HISTORICOS || []).forEach((g) => {
+        items.push({
+          title: `General ${g.name}`,
+          sub: `${g.years || ''} · ${g.notes || 'Mando supremo del Alarde de Irun'}`,
+          tag: 'General',
+          url: 'historia-instituciones.html#cap-4'
+        });
+      });
+
+      (D.COMANDANTES_HISTORICOS || []).forEach((c) => {
+        items.push({
+          title: `Comandante ${c.name}`,
+          sub: `${c.years || ''} · ${c.notes || 'Comandante de Infantería'}`,
+          tag: 'Comandante',
+          url: 'historia-instituciones.html#cap-5'
+        });
+      });
+
+      (D.COMPANIAS_DESAPARECIDAS || []).forEach((cd) => {
+        items.push({
+          title: `${cd.name} (${cd.years || 'histórica'})`,
+          sub: cd.note || 'Compañía histórica desaparecida del Alarde de Irun',
+          tag: 'Histórica',
+          url: 'composicion.html#companias-desaparecidas'
+        });
+      });
+
+      (D.CANTINERAS || []).forEach((ct) => {
+        items.push({
+          title: `${ct.name} (${ct.year})`,
+          sub: `Cantinera · ${ct.company}`,
+          tag: 'Cantinera',
+          url: `cantineras.html?q=${encodeURIComponent(ct.name)}`
+        });
+      });
+
+      return items.map((it) => ({ ...it, _hay: norm(`${it.title} ${it.sub} ${it.tag}`) }));
+    }
+
+    let index = null;
+    let selectedIdx = 0;
+    let rendered = [];
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'gsearch-backdrop';
+    backdrop.id = 'global-search-modal';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-label', 'Buscador global del Alarde de San Marcial de Irun');
+    backdrop.innerHTML = `
+      <div class="gsearch-dialog">
+        <div class="gsearch-input-row">
+          <span class="gsearch-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="gsearch-input" class="gsearch-input" placeholder="Busca cantineras, generales, 1937, 1976, compañías, marchas, fuentes…" autocomplete="off" />
+          <button type="button" class="gsearch-close" id="gsearch-close">ESC</button>
+        </div>
+        <div class="gsearch-results" id="gsearch-results" role="listbox"></div>
+        <div class="gsearch-footer">
+          <span>↑ ↓ navegar · Enter abrir · Esc cerrar</span>
+          <span id="gsearch-stats">Archivo completo de Irun</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const inputEl = backdrop.querySelector('#gsearch-input');
+    const resultsEl = backdrop.querySelector('#gsearch-results');
+    const statsEl = backdrop.querySelector('#gsearch-stats');
+    const closeBtn = backdrop.querySelector('#gsearch-close');
+
+    function renderList(query) {
+      if (!index) index = buildIndex();
+      const q = norm(query);
+      let matches;
+      if (!q) {
+        matches = index.slice(0, 10);
+      } else {
+        const terms = q.split(/\s+/).filter(Boolean);
+        matches = index.filter((it) => terms.every((t) => it._hay.includes(t))).slice(0, 24);
+      }
+
+      rendered = matches;
+      selectedIdx = 0;
+
+      if (!matches.length) {
+        resultsEl.innerHTML =
+          '<div class="gsearch-empty">Sin coincidencias. Prueba con un año (1522, 1937, 1976, 1997), una compañía (San Miguel, Bidasoa), una marcha (Joló, Fagina) o un nombre.</div>';
+        statsEl.textContent = '0 resultados';
+        return;
+      }
+
+      const heading = q ? `Resultados para «${esc(query)}»` : 'Accesos destacados del archivo';
+      resultsEl.innerHTML =
+        `<div class="gsearch-group-label">${heading}</div>` +
+        matches
+          .map(
+            (it, i) => `
+          <a href="${esc(it.url)}" class="gsearch-item ${i === 0 ? 'is-selected' : ''}" data-gidx="${i}" role="option">
+            <span>
+              <span class="gsearch-item-title">${esc(it.title)}</span>
+              <span class="gsearch-item-sub">${esc(it.sub)}</span>
+            </span>
+            <span class="gsearch-item-tag">${esc(it.tag)}</span>
+          </a>
+        `
+          )
+          .join('');
+
+      statsEl.textContent = q ? `${matches.length} resultados` : `${index.length} registros indexados`;
+    }
+
+    function updateSelection() {
+      const els = resultsEl.querySelectorAll('.gsearch-item');
+      els.forEach((el, i) => {
+        el.classList.toggle('is-selected', i === selectedIdx);
+        if (i === selectedIdx) el.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    function openModal() {
+      backdrop.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      renderList(inputEl.value);
+      setTimeout(() => inputEl.focus(), 40);
+    }
+
+    function closeModal() {
+      backdrop.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    trigger.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    inputEl.addEventListener('input', () => renderList(inputEl.value));
+
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (rendered.length) {
+          selectedIdx = (selectedIdx + 1) % rendered.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (rendered.length) {
+          selectedIdx = (selectedIdx - 1 + rendered.length) % rendered.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && rendered[selectedIdx]) {
+        e.preventDefault();
+        window.location.href = rendered[selectedIdx].url;
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const isK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
+      if (isK) {
+        e.preventDefault();
+        if (backdrop.classList.contains('is-open')) closeModal();
+        else openModal();
+        return;
+      }
+      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+        closeModal();
+        return;
+      }
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('is-open') &&
+        !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openModal();
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initAdaptiveHeader();
+    initThemeAndHeaderTools();
+    initGlobalSearch();
     initMobileNav();
     initPageTabs();
     initTocScrollSpy();
@@ -339,3 +655,4 @@
     });
   });
 })();
+

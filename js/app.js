@@ -169,14 +169,14 @@
     }
 
     function syncHomeAudioUI() {
-      const momentBtn = document.getElementById('moment-play-btn');
-      if (momentBtn) {
-        const active = homePlayingUrl && momentBtn.dataset.audio === homePlayingUrl;
-        momentBtn.classList.toggle('is-playing', Boolean(active));
-        momentBtn.innerHTML = active
+      const btns = [document.getElementById('moment-play-btn'), document.getElementById('scrolly-play-btn')].filter(Boolean);
+      btns.forEach((btn) => {
+        const active = homePlayingUrl && btn.dataset.audio === homePlayingUrl;
+        btn.classList.toggle('is-playing', Boolean(active));
+        btn.innerHTML = active
           ? '<span aria-hidden="true">❚❚</span> Pausar marcha'
-          : '<span aria-hidden="true">▶</span> Escuchar esta marcha';
-      }
+          : '<span aria-hidden="true">▶</span> Escuchar marcha';
+      });
     }
 
     async function toggleHomeAudio(url) {
@@ -376,6 +376,135 @@
       });
 
       renderMoment();
+    }
+
+    /* 4b. Scrollytelling del 30 de junio (index.html #scrolly-30j) */
+    const scrollyStepsEl = document.getElementById('scrolly-steps');
+    const scrollyRailEl = document.getElementById('scrolly-rail');
+    const scrollyImgEl = document.getElementById('scrolly-img');
+    const scrollyTimeEl = document.getElementById('scrolly-time');
+    const scrollyPlaceEl = document.getElementById('scrolly-place');
+    const scrollyTitleEl = document.getElementById('scrolly-title');
+    const scrollyCounterEl = document.getElementById('scrolly-counter');
+    const scrollyMusicEl = document.getElementById('scrolly-music-name');
+    const scrollyPlayBtn = document.getElementById('scrolly-play-btn');
+
+    if (scrollyStepsEl && scrollyRailEl && Array.isArray(DATA.HOME_MOMENTS) && DATA.HOME_MOMENTS.length) {
+      const moments = DATA.HOME_MOMENTS;
+      let activeStep = 0;
+
+      scrollyStepsEl.innerHTML = moments
+        .map(
+          (m, i) => `
+          <article class="scrolly-step ${i === 0 ? 'is-active' : ''}" data-scrolly-idx="${i}">
+            <div class="scrolly-step-meta">
+              <span class="scrolly-step-index">ACTO 0${i + 1} / 0${moments.length}</span>
+              <span>·</span>
+              <span>${escapeHtml(m.time)}</span>
+            </div>
+            <h3>${escapeHtml(m.title)}</h3>
+            <p>${escapeHtml(m.description)}</p>
+            <div class="scrolly-step-place">
+              <span>Lugar: ${escapeHtml(m.place)}</span>
+              <span>Música: ${escapeHtml(m.music)}</span>
+            </div>
+            <div class="scrolly-step-actions">
+              <a href="${escapeHtml(m.link)}" class="btn btn--outline-light btn--sm">${escapeHtml(m.cta)}</a>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      scrollyRailEl.innerHTML = moments
+        .map(
+          (m, i) => `
+          <button type="button" class="scrolly-rail-btn ${i === 0 ? 'is-active' : ''}" data-scrolly-jump="${i}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}">
+            <strong>${escapeHtml(m.shortTime || m.time)}</strong>
+            <span>${escapeHtml(m.label)}</span>
+          </button>
+        `
+        )
+        .join('');
+
+      const stepNodes = Array.from(scrollyStepsEl.querySelectorAll('.scrolly-step'));
+      const railBtns = Array.from(scrollyRailEl.querySelectorAll('.scrolly-rail-btn'));
+
+      function setActiveScrolly(idx, immediate) {
+        if (idx < 0 || idx >= moments.length) return;
+        if (!immediate && idx === activeStep) return;
+        activeStep = idx;
+        const m = moments[idx];
+
+        stepNodes.forEach((n, i) => n.classList.toggle('is-active', i === idx));
+        railBtns.forEach((b, i) => {
+          b.classList.toggle('is-active', i === idx);
+          b.setAttribute('aria-selected', String(i === idx));
+        });
+
+        if (scrollyCounterEl) scrollyCounterEl.textContent = `0${idx + 1} / 0${moments.length}`;
+        if (scrollyTimeEl) scrollyTimeEl.textContent = m.shortTime || m.time;
+        if (scrollyPlaceEl) scrollyPlaceEl.textContent = m.place;
+        if (scrollyTitleEl) scrollyTitleEl.textContent = m.title;
+        if (scrollyMusicEl) scrollyMusicEl.textContent = `Música: ${m.music}`;
+        if (scrollyPlayBtn) {
+          scrollyPlayBtn.dataset.audio = m.audio || '';
+          scrollyPlayBtn.hidden = !m.audio;
+          syncHomeAudioUI();
+        }
+
+        if (scrollyImgEl) {
+          if (immediate || scrollyImgEl.getAttribute('src') === m.image) {
+            scrollyImgEl.src = m.image;
+            scrollyImgEl.alt = m.title;
+          } else {
+            scrollyImgEl.classList.add('is-swapping');
+            setTimeout(() => {
+              scrollyImgEl.src = m.image;
+              scrollyImgEl.alt = m.title;
+              scrollyImgEl.classList.remove('is-swapping');
+            }, 170);
+          }
+        }
+      }
+
+      scrollyStepsEl.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        const card = e.target.closest('[data-scrolly-idx]');
+        if (!card) return;
+        setActiveScrolly(Number(card.dataset.scrollyIdx), false);
+      });
+
+      scrollyRailEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-scrolly-jump]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.scrollyJump);
+        setActiveScrolly(idx, false);
+        stepNodes[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      scrollyPlayBtn?.addEventListener('click', () => {
+        if (scrollyPlayBtn.dataset.audio) {
+          toggleHomeAudio(scrollyPlayBtn.dataset.audio);
+        }
+      });
+
+      if ('IntersectionObserver' in window) {
+        const scrollyIO = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const idx = Number(entry.target.dataset.scrollyIdx);
+                if (!Number.isNaN(idx)) setActiveScrolly(idx, false);
+              }
+            });
+          },
+          { rootMargin: '-38% 0px -42% 0px', threshold: 0.05 }
+        );
+        stepNodes.forEach((node) => scrollyIO.observe(node));
+      }
+
+      setActiveScrolly(0, true);
     }
 
     /* 5. Acto 4 · Índice Editorial Vivo de los 7 Espacios */
