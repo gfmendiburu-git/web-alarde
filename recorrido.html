@@ -79,134 +79,299 @@
     </section>
 
     <section class="page-body">
-      <div class="shell">
-        <div class="route-topbar">
-          <div class="pill-switch" role="tablist" aria-label="Seleccionar tramo">
-            <button type="button" class="is-active" data-route-key="manana">Mañana (06:50 – 11:00)</button>
-            <button type="button" data-route-key="monte">Monte San Marcial (11:35 – 17:00)</button>
-            <button type="button" data-route-key="tarde">Tarde (18:30 – 21:30)</button>
-          </div>
+      <div class="shell" data-tab-group="recorrido">
+        <nav class="page-tabs" role="tablist" aria-label="Apartados de El Recorrido">
+          <button type="button" role="tab" class="is-active" data-tab-btn="mapa">Mapa y Cronograma (30 de Junio)</button>
+          <button type="button" role="tab" data-tab-btn="escenarios">Historia de las Calles y Escenarios</button>
+          <button type="button" role="tab" data-tab-btn="previos">Ensayos, Revista de Armas y Antorcheras</button>
+        </nav>
 
-          <div class="route-tour-btns">
-            <button type="button" class="btn btn--outline-light btn--sm" id="tour-prev">← Anterior</button>
-            <button type="button" class="btn btn--red btn--sm" id="tour-auto">▶ Reproducir recorrido</button>
-            <button type="button" class="btn btn--black btn--sm" id="tour-next">Siguiente →</button>
-          </div>
-        </div>
-
-        <div class="route-progress-track" aria-hidden="true">
-          <div class="route-progress-fill" id="route-progress-fill"></div>
-        </div>
-
-        <div class="route-workspace">
-          <div class="map-board">
-            <div class="map-board-head">
-              <h2 id="map-title">Alarde de la Mañana</h2>
-              <span id="map-badge">06:50 h — 11:00 h</span>
+        <!-- PESTAÑA 1: Mapa Interactivo Animado -->
+        <div class="tab-panel" data-tab-panel="mapa" role="tabpanel">
+          <div class="route-topbar">
+            <div class="pill-switch" role="tablist" aria-label="Seleccionar tramo">
+              <button type="button" class="is-active" data-route-key="manana">Mañana (06:50 – 11:00)</button>
+              <button type="button" data-route-key="monte">Monte San Marcial (11:35 – 17:00)</button>
+              <button type="button" data-route-key="tarde">Tarde (18:30 – 21:30)</button>
             </div>
 
-            <svg class="map-svg-dark" viewBox="0 0 600 400" role="img" aria-label="Mapa topográfico animado del recorrido del Alarde de San Marcial">
-              <rect width="600" height="400" fill="#0c0c10" />
-              <!-- Río Bidasoa orgánico -->
-              <path d="M -20 70 Q 155 32 320 68 T 620 42" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="18" stroke-linecap="round" />
-              <text x="478" y="34" font-family="DM Sans, sans-serif" font-size="9" fill="rgba(255,255,255,0.42)" letter-spacing="1.5">RÍO BIDASOA</text>
-
-              <!-- Curvas topográficas orgánicas del valle y Monte Aldabe -->
-              <g stroke="rgba(255,255,255,0.06)" stroke-width="1.2" fill="none">
-                <path d="M 380 410 Q 430 280 540 240 T 620 140" />
-                <path d="M 435 410 Q 475 305 565 275 T 625 190" />
-                <path d="M -10 290 Q 130 240 250 280 T 520 350" />
-                <path d="M -10 190 Q 140 135 280 170 T 560 110" />
-                <circle cx="485" cy="105" r="46" stroke-dasharray="4 6" />
-                <circle cx="485" cy="105" r="78" stroke-dasharray="2 8" />
-              </g>
-
-              <!-- Trazado base tenue -->
-              <path id="svg-base-path" d="" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Trazado activo rojo animado -->
-              <path id="svg-active-path" class="map-route-animated" d="" fill="none" stroke="#d90429" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-
-              <g id="svg-nodes"></g>
-
-              <g transform="translate(550, 358)">
-                <circle cx="0" cy="0" r="18" fill="#d90429" />
-                <text x="0" y="4" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" fill="#ffffff">N</text>
-              </g>
-            </svg>
-
-            <div class="map-streets-foot">
-              <strong>Itinerario calle a calle</strong>
-              <span id="map-streets-text"></span>
+            <div class="route-tour-btns">
+              <button type="button" class="btn btn--outline-light btn--sm" id="tour-prev">← Anterior</button>
+              <button type="button" class="btn btn--red btn--sm" id="tour-auto">▶ Reproducir recorrido</button>
+              <button type="button" class="btn btn--black btn--sm" id="tour-next">Siguiente →</button>
             </div>
           </div>
 
-          <div class="stops-feed" id="stops-feed"></div>
-        </div>
+          <div class="route-progress-track" aria-hidden="true">
+            <div class="route-progress-fill" id="route-progress-fill"></div>
+          </div>
 
-        <div style="margin-top:2.5rem; display:flex; justify-content:flex-end;">
-          <a href="fotografias.html" class="btn btn--red">Siguiente: Galería de Fotografías →</a>
-        </div>
+          <div class="route-workspace">
+            <div class="map-board">
+              <div class="map-board-head">
+                <h2 id="map-title">Alarde de la Mañana</h2>
+                <span id="map-badge">06:50 h — 11:00 h</span>
+              </div>
 
-        <!-- Calendario previo y Revista de Armas del 29 de junio -->
-        <div class="lore-section">
-          <div class="lore-head">
-            <div>
-              <span class="eyebrow">Antes del 30 de Junio · Alarde Tradicional de Irun</span>
-              <h2>Ensayos, <em>Revista de Armas</em> y Antorcheras</h2>
+              <svg class="map-svg-dark" viewBox="0 0 600 400" role="img" aria-label="Mapa topográfico animado del recorrido del Alarde de San Marcial">
+                <rect width="600" height="400" fill="#0c0c10" />
+                <!-- Río Bidasoa orgánico -->
+                <path d="M -20 70 Q 155 32 320 68 T 620 42" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="18" stroke-linecap="round" />
+                <text x="478" y="34" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="rgba(255,255,255,0.42)" letter-spacing="1.5">RÍO BIDASOA</text>
+
+                <!-- Curvas topográficas orgánicas del valle y Monte Aldabe -->
+                <g stroke="rgba(255,255,255,0.06)" stroke-width="1.2" fill="none">
+                  <path d="M 380 410 Q 430 280 540 240 T 620 140" />
+                  <path d="M 435 410 Q 475 305 565 275 T 625 190" />
+                  <path d="M -10 290 Q 130 240 250 280 T 520 350" />
+                  <path d="M -10 190 Q 140 135 280 170 T 560 110" />
+                  <circle cx="485" cy="105" r="46" stroke-dasharray="4 6" />
+                  <circle cx="485" cy="105" r="78" stroke-dasharray="2 8" />
+                </g>
+
+                <!-- Trazado base tenue -->
+                <path id="svg-base-path" d="" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Trazado activo rojo animado -->
+                <path id="svg-active-path" class="map-route-animated" d="" fill="none" stroke="#d90429" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                <g id="svg-nodes"></g>
+
+                <g transform="translate(550, 358)">
+                  <circle cx="0" cy="0" r="18" fill="#d90429" />
+                  <text x="0" y="4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#ffffff">N</text>
+                </g>
+              </svg>
+
+              <div class="map-streets-bar">
+                <strong>Itinerario calle a calle:</strong>
+                <span id="map-streets-text"></span>
+              </div>
             </div>
+
+            <div class="stops-feed" id="stops-feed"></div>
+          </div>
+
+          <div class="callout-box" style="margin-top:2rem;">
             <p>
-              El Alarde Tradicional se vive durante semanas en todos los barrios de Irun: desde el Alardealdia de mayo
-              y los ensayos nocturnos de junio hasta la víspera de San Pedro.
+              <strong>Coreografía completa de la jornada:</strong> por la mañana, las descargas de fusilería se ejecutan
+              en <strong>Plaza de San Juan Harria</strong> (recogida de la Bandera de Irun) y en la <strong>Plazoleta del
+              Juncal</strong> (acompañadas desde la trasera del templo por los cañones de la Batería de Artillería). Al
+              mediodía se cumple el Voto en el <strong>Monte San Marcial</strong>, y por la tarde el Alarde vuelve a
+              arrancar desde Urdanibia al son de <em>Arrancada</em> y <em>Rataplán</em>, recorre el Juncal, el Paseo de
+              Colón, la Avenida de Gipuzkoa, Artaleku y la Calle Mayor, hasta devolver la Bandera y romper filas con
+              <em>Fagina</em> en San Juan.
             </p>
           </div>
-
-          <div class="lore-grid">
-            <article class="lore-card lore-card--third">
-              <span class="lore-tag">Mediados de junio · 25 y 26 de junio</span>
-              <h3>Ensayos oficiales y Ensayo General</h3>
-              <ul class="lore-list">
-                <li><strong>Ensayos por barrios:</strong> desde mediados de junio cada compañía ensaya por sus calles (20:00 – 21:15 h) entre redobles y txilibitos.</li>
-                <li><strong>Ensayo General (25 de junio · 22:00 h):</strong> parte desde la Plaza Erromes reuniendo a las compañías por el centro de Irun.</li>
-                <li><strong>Banda y Tamborrada (26 de junio · 22:00 h):</strong> ensayo conjunto en la Plaza Urdanibia.</li>
-              </ul>
-            </article>
-
-            <article class="lore-card lore-card--third">
-              <span class="lore-tag">28 de junio · Noche mágica</span>
-              <h3>Presentación de las 19 Cantineras</h3>
-              <p>
-                Dos días antes del 30 de junio, la ciudad rinde homenaje y presenta oficialmente a las 19 cantineras
-                elegidas por las compañías y unidades del Alarde Tradicional, vestidas de gala ante miles de vecinos.
-              </p>
-              <ul class="lore-list">
-                <li>Semanas antes se realiza la sesión oficial de fotos en la Plazoleta del Juncal y la tradicional entrega de los 13 huevos en las Siervas de Jesús.</li>
-              </ul>
-            </article>
-
-            <article class="lore-card lore-card--third lore-card--dark">
-              <span class="lore-tag">29 de junio · 22:00 h · 1,7 km</span>
-              <h3>Las Antorcheras (Pagoki)</h3>
-              <p>
-                La noche de San Pedro, cientos de mujeres y niños en filas de tres, de oscuro y en silencio, iluminan el
-                Camino Real al compás de la txalaparta.
-              </p>
-              <ul class="lore-list">
-                <li><strong>Recorrido:</strong> C/ Artaleku → Mayor → San Juan → San Marcial → Sargía → Larretxipi → Urdanibia → Santa Elena → Ermita → molino de Arbes → puente de Artía.</li>
-              </ul>
-            </article>
-
-            <article class="lore-card lore-card--full">
-              <span class="lore-tag">29 de junio · Día de San Pedro · Origen foral documentado desde 1887</span>
-              <h3>Revista de Armas: horario y lugares oficiales (16:00 h – 20:45 h)</h3>
-              <p>
-                La tarde del 29 de junio, el General y su Estado Mayor recorren los barrios de Irun pasando revista a
-                las tropas y armas de las compañías antes del gran día. Uranzu abre la revista a las 16:00 h y Real
-                Unión la cierra en el Ensanche a las 20:45 h.
-              </p>
-              <div class="revista-grid" id="revista-grid"></div>
-            </article>
+          <div class="source-ref">
+            <strong>Fuentes</strong>
+            <span><a href="https://www.alardedeirun.com/ordenanzas-alarde/" target="_blank" rel="noopener noreferrer">Ordenanzas del Alarde de San Marcial (2016)</a> · <a href="https://www.hacherosirun.com/alarde-san-marcial/" target="_blank" rel="noopener noreferrer">Escuadra de Hacheros (Recorrido y ceremonial)</a></span>
           </div>
         </div>
+
+        <!-- PESTAÑA 2: Historia de las Calles y Escenarios Emblemáticos -->
+        <div class="tab-panel" data-tab-panel="escenarios" role="tabpanel" hidden>
+          <div class="lore-section">
+            <div class="lore-head">
+              <div>
+                <span class="eyebrow">Geografía Histórica de Irun · Piedra, Pólvora y Memoria</span>
+                <h2>Historia de cada <em>escenario</em> del recorrido</h2>
+              </div>
+              <p>
+                El Alarde no desfila por calles anónimas: cada plaza, cuesta y bulevar conserva siglos de historia
+                fronteriza, incendios reconstruidos y gestos ceremoniales que explican por qué el desfile pasa por donde
+                pasa.
+              </p>
+            </div>
+
+            <div class="lore-grid">
+              <article class="lore-card">
+                <span class="lore-tag">06:50 h y 18:30 h · Punto de concentración</span>
+                <h3>Plaza de Urdanibia («Mosku») y la Cuesta de San Marcial</h3>
+                <p>
+                  La <strong>Plaza de Urdanibia</strong> —antiguo corazón ferial y popularmente conocida como
+                  <em>Mosku</em>— es el lugar de concentración de las tropas tanto al alba como a la caída de la tarde.
+                  Desde su boca arranca la empinada <strong>Cuesta / Calle de San Marcial</strong>, documentada con ese
+                  nombre antes de <strong>1859</strong>.
+                </p>
+                <p>
+                  Históricamente, la calle San Marcial formó parte del viejo <strong>Camino Real</strong> que bajaba desde
+                  la calle Mayor hacia Behobia. Hasta <strong>1881</strong> careció de alcantarillado —las lluvias
+                  arrastraban el agua pendiente abajo hacia Urdanibia—, y hoy su inclinación exacta convierte la
+                  <strong>Arrancada de las 07:40 h</strong> en la postal más emocionante de Irun: el silencio expectante
+                  tras el cornetín y la subida a paso ligero entre balcones engalanados.
+                </p>
+                <div class="source-ref">
+                  <strong>Fuente</strong>
+                  <span>José Monje García, <em>Los nombres de las calles de Irun</em> (1996) · <a href="https://cofradia-anaka.com/Cofradia/Calles/SanMarcial/SanM.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka (Calle San Marcial)</a></span>
+                </div>
+              </article>
+
+              <article class="lore-card lore-card--dark">
+                <span class="lore-tag">1564 · 1763 · 08:15 h y 21:00 h</span>
+                <h3>Plaza de San Juan Harria: la Columna y la Casa Consistorial</h3>
+                <p>
+                  Escenario de la revista matinal, la recogida y devolución de la Bandera de Irun y el emotivo cierre de
+                  la <strong>Fagina</strong>. La preside la <strong>Columna de San Juan Harria</strong>, erigida en
+                  <strong>1563–1564</strong> con tres escudos tallados —el de los <strong>Austrias</strong>, el de
+                  <strong>Gipuzkoa</strong> y el de la <strong>Universidad de Irun</strong>— y coronada por San Juan
+                  Bautista junto al tradicional árbol de San Juan, expresión temprana de la aspiración irunesa a la plena
+                  jurisdicción lograda en <strong>1766</strong>.
+                </p>
+                <p>
+                  El escritor francés <strong>Víctor Hugo</strong> recogió la célebre tradición —plasmada en un conocido
+                  dibujo de Gaspar Montes Iturrioz— de que el propio <strong>Napoleón Bonaparte</strong> se apoyó sobre
+                  esta columna contemplando el paso de sus tropas hacia la península en 1808. Frente a ella, la fachada
+                  barroca de la <strong>Casa Consistorial</strong> (siglo XVIII) sirve de telón de fondo a las descargas.
+                </p>
+                <div class="source-ref">
+                  <strong>Fuente</strong>
+                  <span>Serapio Múgica y Antonio Aranburu · <a href="https://cofradia-anaka.com/Cofradia/Sabias/226COLUMNA.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka (Columna de San Juan Harria)</a></span>
+                </div>
+              </article>
+
+              <article class="lore-card">
+                <span class="lore-tag">1508 – 1606 · Patrona de Irun</span>
+                <h3>Iglesia de Santa María del Juncal y la trasera de los cañones</h3>
+                <p>
+                  Aunque el día grande lleve el nombre de San Marcial, la patrona oficial de Irun es <strong>Nuestra
+                  Señora del Juncal</strong>, cuya iglesia parroquial —iniciada en <strong>1508</strong> y concluida en
+                  <strong>1606</strong>— conserva la talla románica de la Virgen y un retablo mayor dorado en
+                  <strong>1758</strong> gracias a los 6.000 ducados de plata legados desde Santo Domingo por un hijo de
+                  Irun.
+                </p>
+                <p>
+                  En su plazoleta se recogen y honran las esencias del Voto, se efectúan las tres descargas de ordenanza
+                  mañana y tarde —mientras la <strong>Batería de Artillería</strong> dispara sus dos cañones desde la
+                  trasera del templo— y se incorpora <strong>El Pendón</strong> eclesiástico que cierra la comitiva.
+                </p>
+                <div class="source-ref">
+                  <strong>Fuente</strong>
+                  <span>Archivo Municipal de Irun · <a href="https://cofradia-anaka.com/Cofradia/Historia/Acontecimientos/AcontSAB.htm" target="_blank" rel="noopener noreferrer">Cronología de Irun (Cofradía Anaka)</a> · <a href="https://www.hacherosirun.com/alarde-san-marcial/" target="_blank" rel="noopener noreferrer">Escuadra de Hacheros</a></span>
+                </div>
+              </article>
+
+              <article class="lore-card">
+                <span class="lore-tag">1865 · Incendio de 1936 · Ensanche</span>
+                <h3>Paseo de Colón, Artaleku y el Convento de las Siervas de Jesús</h3>
+                <p>
+                  Construido en <strong>1865</strong> tras la llegada del ferrocarril al Bidasoa (1863), el <strong>Paseo
+                  de Colón</strong> transformó Irun en una ciudad moderna y ensanchada, convirtiéndose en la gran arteria
+                  vespertina del Alarde hasta la Avenida de Gipuzkoa. Su fisonomía cambió dramáticamente el <strong>4 de
+                  septiembre de 1936</strong>, cuando el mayor incendio urbano de la historia de Irun destruyó el Hotel
+                  Palace al comienzo del Paseo, el Palacio de Arbelaiz, 47 agencias de aduanas y el colegio de La Salle.
+                </p>
+                <p>
+                  Al regreso vespertino hacia el casco histórico por <strong>Artaleku</strong> y la <strong>Calle
+                  Mayor</strong> —al paso vibrante del <em>Rataplán</em>—, las compañías pasan justo ante el
+                  <strong>Convento de las Siervas de Jesús de la Caridad</strong> (edificado entre 1930 y 1932 por José
+                  Gurruchaga), donde cada junio las 19 Cantineras entregan sus 13 huevos pidiendo sol para el 30.
+                </p>
+                <div class="source-ref">
+                  <strong>Fuentes</strong>
+                  <span><a href="https://cofradia-anaka.com/Cofradia/Sabias/174INCENDIOS.htm" target="_blank" rel="noopener noreferrer">Incendios de Irun (1859, 1874, 1936)</a> · <a href="https://cofradia-anaka.com/Cofradia/Sabias/173SIERVAS.htm" target="_blank" rel="noopener noreferrer">Siervas de Jesús en Artaleku</a></span>
+                </div>
+              </article>
+
+              <article class="lore-card lore-card--full">
+                <span class="lore-tag">1522 · 1813 · 1816 · 1936 · 1997</span>
+                <h3>La cumbre de Aldabe y las grandes transformaciones del trazado</h3>
+                <p>
+                  Al mediodía, el Alarde asciende hacia el <strong>Monte San Marcial (Peña de Aldabe)</strong>, solar de
+                  las batallas del <strong>30 de junio de 1522</strong> y del <strong>31 de agosto de 1813</strong>. En
+                  su ermita —a la que el <strong>Papa Pío VII</strong> concedió el <strong>9 de febrero de 1816</strong>
+                  la gracia de <em>altar privilegiado perpetuo</em>— se celebra la Misa de Campaña, la renovación del
+                  Voto y la gran romería familiar mirando al Bidasoa.
+                </p>
+                <p>
+                  A lo largo de dos siglos el recorrido urbano se ha adaptado a la historia viva de la ciudad: desde el
+                  antiguo eje de la desaparecida <strong>calle General Freire</strong> (antes de la reforma posterior a
+                  1936), pasando por la histórica jornada de <strong>1997</strong> en la que el Alarde Tradicional
+                  desfiló por el recorrido alternativo de <strong>Dunboa</strong> a las 08:15 h con una bandera cosida a
+                  mano, hasta consolidar el itinerario monumental actual que une la Parte Vieja, el Ensanche y el Monte.
+                </p>
+                <div class="source-ref">
+                  <strong>Fuentes</strong>
+                  <span>Serapio Múgica · <a href="https://cofradia-anaka.com/Cofradia/Calles/SanMarcial/SanM.htm" target="_blank" rel="noopener noreferrer">Breve de Pío VII (1816)</a> · <a href="https://www.alardedeirun.com/historia-alarde-irun/" target="_blank" rel="noopener noreferrer">Web Oficial del Alarde de San Marcial</a></span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 3: Actos Previos (Ensayos, Revista de Armas y Antorcheras) -->
+        <div class="tab-panel" data-tab-panel="previos" role="tabpanel" hidden>
+          <div class="lore-section">
+            <div class="lore-head">
+              <div>
+                <span class="eyebrow">Antes del 30 de Junio · Alarde Tradicional de Irun</span>
+                <h2>Ensayos, <em>Revista de Armas</em> y Antorcheras</h2>
+              </div>
+              <p>
+                El Alarde Tradicional se vive durante semanas en todos los barrios de Irun: desde el Alardealdia de mayo
+                y los ensayos nocturnos de junio hasta la víspera de San Pedro.
+              </p>
+            </div>
+
+            <div class="lore-grid">
+              <article class="lore-card lore-card--third">
+                <span class="lore-tag">Mediados de junio · 25 y 26 de junio</span>
+                <h3>Ensayos oficiales y Ensayo General</h3>
+                <ul class="lore-list">
+                  <li><strong>Ensayos por barrios:</strong> desde mediados de junio cada compañía ensaya por sus calles (20:00 – 21:15 h) afinando el paso, las cinco filas de frente y las bandas de txilibitos y tambores.</li>
+                  <li><strong>Ensayo General (25 de junio · 22:00 h):</strong> parte desde la Plaza Erromes reuniendo a las compañías de Infantería por el centro de Irun.</li>
+                  <li><strong>Banda y Tamborrada (26 de junio · 22:00 h):</strong> ensayo conjunto en la Plaza Urdanibia, anticipo sonoro del 30 de junio.</li>
+                </ul>
+              </article>
+
+              <article class="lore-card lore-card--third">
+                <span class="lore-tag">28 de junio · Noche de gala</span>
+                <h3>Presentación de las 19 Cantineras</h3>
+                <p>
+                  Dos días antes del 30 de junio, Irun rinde homenaje y presenta oficialmente a las 19 cantineras elegidas
+                  en mayo por cada compañía y unidad del Alarde Tradicional, ante miles de familiares y vecinos.
+                </p>
+                <ul class="lore-list">
+                  <li>En las semanas previas celebran la <strong>sesión oficial de fotografías</strong> junto al Juncal y la <strong>ofrenda de los 13 huevos</strong> a las Siervas de Jesús de la Caridad en Artaleku.</li>
+                </ul>
+              </article>
+
+              <article class="lore-card lore-card--third lore-card--dark">
+                <span class="lore-tag">29 de junio · 22:00 h · 1,7 km</span>
+                <h3>Las Antorcheras (Pagoki, desde 1998)</h3>
+                <p>
+                  Rememora la estratagema nocturna del 30 de junio de 1522 cuando Mosén Pedro de Hirizar repartió más de
+                  400 hachas de palo entre mujeres y niños por el Camino Real para engañar a las tropas invasoras.
+                </p>
+                <ul class="lore-list">
+                  <li><strong>Recorrido (1,7 km en silencio y filas de tres):</strong> C/ Artaleku → Mayor → San Juan → San Marcial → Sargía → Larretxipi → Urdanibia → Santa Elena → Ermita → molino de Arbes → puente de Artía.</li>
+                </ul>
+              </article>
+
+              <article class="lore-card lore-card--full">
+                <span class="lore-tag">29 de junio · Día de San Pedro · Privilegio de 1522 y Acta de 1887</span>
+                <h3>Revista de Armas: origen foral y horario oficial (16:00 h – 20:45 h)</h3>
+                <p>
+                  La Revista de Armas es la heredera directa del alarde foral obligatorio: tras la victoria de 1522, Irun
+                  obtuvo el privilegio de trasladar su muestra anual de armas al <strong>29 de junio (San Pedro)</strong>,
+                  víspera del Voto. El <strong>acta municipal del 17 de junio de 1887</strong> documenta ya explícitamente
+                  su celebración a las cinco de la tarde del día de San Pedro. Hoy el General y su Estado Mayor recorren
+                  los barrios inspeccionando las compañías y la Artillería, desde <strong>Uranzu (16:00 h)</strong> hasta
+                  <strong>Real Unión (20:45 h)</strong> en el Ensanche.
+                </p>
+                <div class="revista-grid" id="revista-grid"></div>
+                <div class="source-ref">
+                  <strong>Fuentes</strong>
+                  <span>Archivo Municipal de Irun (Acta del 17 jun. 1887) · <a href="https://www.alardedeirun.com/historia-alarde-irun/" target="_blank" rel="noopener noreferrer">Web Oficial del Alarde de San Marcial</a> · <a href="https://www.cofradia-anaka.com/Cofradia/Sabias/150ALARDESn.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka</a></span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <nav class="chapter-pager" aria-label="Navegación entre secciones">
+          <a href="musica.html" class="btn btn--outline-light btn--sm">← Volver a La Música</a>
+          <a href="fotografias.html" class="btn btn--red btn--sm">Siguiente: Galería de Fotografías →</a>
+        </nav>
       </div>
     </section>
   </main>
