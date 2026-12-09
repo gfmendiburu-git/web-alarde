@@ -943,22 +943,92 @@ html[data-theme="dark"] .site-header.is-scrolled .site-nav a.is-active {
 }
 
 /* --------------------------------------------------------------------------
-   6. REVELADOS CINEMATOGRÁFICOS (CLIP-PATH CURTAINS & KINETIC RISE)
+   6. TRANSICIÓN DE PÁGINA «CORTINA MUSEO VIVO» + REVELADOS CINEMATOGRÁFICOS
    -------------------------------------------------------------------------- */
+.museum-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: #090908;
+  color: #f3efe6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-bottom: 3px solid var(--red);
+  pointer-events: none;
+  transform: translateY(100%);
+  transition: transform 320ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.museum-curtain-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+}
+
+.museum-curtain-title {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.museum-curtain.is-leaving {
+  pointer-events: auto;
+  transform: translateY(0%);
+}
+
+.museum-curtain.is-cover-instant {
+  transition: none !important;
+  transform: translateY(0%);
+}
+
+.museum-curtain.is-lifting {
+  transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(-102%);
+}
+
+/* Evita parpadeo inicial cuando se entra desde otra página */
+html.is-entering body {
+  opacity: 0;
+}
+
+html.is-entering-ready body {
+  opacity: 1;
+  transition: opacity 260ms ease;
+}
+
+/* Revelado cinematográfico por cortina en imágenes y láminas */
 .curtain-reveal {
-  clip-path: inset(0 0 18% 0);
-  opacity: 0.01;
-  transform: translateY(18px);
-  transition: clip-path 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease, transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  clip-path: inset(0 0 28% 0);
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition:
+    clip-path 780ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms ease,
+    transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .curtain-reveal.is-visible {
   clip-path: inset(0 0 0 0);
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .museum-curtain {
+    display: none !important;
+  }
+  html.is-entering body {
+    opacity: 1 !important;
+  }
   .curtain-reveal,
   .reveal-in {
     clip-path: none !important;

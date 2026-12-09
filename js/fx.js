@@ -638,7 +638,122 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     9. Transiciones de página universales («Cortina Museo Vivo»)
+     ------------------------------------------------------------------------ */
+  function initPageTransitions() {
+    const html = document.documentElement;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const NAV_KEY = 'alarde_nav_tr';
+
+    const labelsByFile = {
+      'index.html': 'Portada · 30 de Junio',
+      'historia.html': 'Cinco Siglos de Historia',
+      'historia-1522.html': '1522, 1813 y la Ermita',
+      'historia-foral.html': 'Milicias y Siglos XVI–XX',
+      'historia-contemporanea.html': '1976, 1996–1998 y Hoy',
+      'historia-instituciones.html': 'Juntas, Símbolos y Mandos',
+      'historia-anecdotario.html': 'Anecdotario y Glosario',
+      'composicion.html': 'Las 22 Unidades Oficiales',
+      'musica.html': 'La Música del 30 de Junio',
+      'recorrido.html': 'Cartografía del Recorrido',
+      'fotografias.html': 'Álbum de Fotografías',
+      'cantineras.html': 'Salón de las Cantineras',
+      'fuentes.html': 'Fuentes y Bibliografía',
+      'sobre-mi.html': 'Sobre mí y Contacto'
+    };
+
+    if (reduced) {
+      html.classList.remove('is-entering');
+      try { sessionStorage.removeItem(NAV_KEY); } catch (_) {}
+      return;
+    }
+
+    const curtain = document.createElement('div');
+    curtain.className = 'museum-curtain';
+    curtain.setAttribute('aria-hidden', 'true');
+    curtain.innerHTML =
+      '<span class="museum-curtain-eyebrow">ALARDE TRADICIONAL · IRUN</span>' +
+      '<strong class="museum-curtain-title" id="museum-curtain-title">San Marcial</strong>';
+    document.body.appendChild(curtain);
+
+    const titleEl = curtain.querySelector('#museum-curtain-title');
+
+    // Al entrar desde otra página, levanta la cortina con fluidez
+    let incomingLabel = '';
+    try {
+      incomingLabel = sessionStorage.getItem(NAV_KEY) || '';
+      sessionStorage.removeItem(NAV_KEY);
+    } catch (_) {}
+
+    if (incomingLabel || html.classList.contains('is-entering')) {
+      if (titleEl && incomingLabel) titleEl.textContent = incomingLabel;
+      curtain.classList.add('is-cover-instant');
+      html.classList.remove('is-entering');
+      html.classList.add('is-entering-ready');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          curtain.classList.remove('is-cover-instant');
+          curtain.classList.add('is-lifting');
+          setTimeout(() => {
+            curtain.classList.remove('is-lifting');
+          }, 480);
+        });
+      });
+    } else {
+      html.classList.remove('is-entering');
+    }
+
+    // Seguridad ante botón Atrás/Adelante (bfcache)
+    window.addEventListener('pageshow', (ev) => {
+      if (!ev.persisted) return;
+      html.classList.remove('is-entering');
+      curtain.classList.remove('is-leaving', 'is-cover-instant', 'is-lifting');
+    });
+
+    // Intercepta clics en enlaces internos entre páginas .html
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      if (a.target === '_blank' || a.hasAttribute('download')) return;
+
+      const rawHref = a.getAttribute('href') || '';
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) return;
+
+      let dest;
+      try {
+        dest = new URL(a.href, window.location.href);
+      } catch (_) {
+        return;
+      }
+      if (dest.origin !== window.location.origin) return;
+
+      const samePage = dest.pathname === window.location.pathname && dest.search === window.location.search;
+      if (samePage) return;
+
+      const fileName = dest.pathname.split('/').pop() || 'index.html';
+      if (!fileName.endsWith('.html')) return;
+
+      e.preventDefault();
+      const label = labelsByFile[fileName] || 'Alarde de San Marcial';
+      if (titleEl) titleEl.textContent = label;
+      try {
+        sessionStorage.setItem(NAV_KEY, label);
+      } catch (_) {}
+
+      curtain.classList.remove('is-lifting', 'is-cover-instant');
+      curtain.classList.add('is-leaving');
+
+      setTimeout(() => {
+        window.location.href = dest.href;
+      }, 280);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    initPageTransitions();
     initAdaptiveHeader();
     initThemeAndHeaderTools();
     initGlobalSearch();
