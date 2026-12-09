@@ -3556,65 +3556,74 @@ h1 em, h2 em, h3 em {
 .site-footer {
   margin-top: 3.5rem;
   background: var(--surface-dark);
-  color: rgba(255, 255, 255, 0.78);
-  padding: 1.85rem 0 1.45rem;
-  border-top: 3px solid var(--red);
+  color: rgba(255, 255, 255, 0.72);
+  padding: 1.15rem 0;
+  border-top: 2px solid var(--red);
 }
 
-.site-footer .site-brand-text strong { color: #ffffff; font-size: 0.98rem; }
-.site-footer .site-brand-text span { color: rgba(255, 255, 255, 0.56); font-size: 0.66rem; }
-
-.site-footer-top {
+.site-footer-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1.15rem 2rem;
-  padding-bottom: 1.2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  gap: 0.75rem 1.5rem;
+  font-size: 0.78rem;
 }
 
-.site-footer-nav {
+.site-footer-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.site-footer-meta img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.site-footer-meta strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.site-footer-utils {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.25rem;
+  gap: 0.5rem 1.15rem;
 }
 
-.site-footer-nav a {
-  font-size: 0.84rem;
+.site-footer-utils a,
+.site-footer-utils button {
+  font-size: 0.78rem;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.78);
   transition: color 160ms ease;
 }
 
-.site-footer-nav a:hover {
+.site-footer-utils a:hover,
+.site-footer-utils button:hover {
   color: #ffffff;
-}
-
-.site-footer-bottom {
-  padding-top: 1.05rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.54);
 }
 
 .footer-tricolor {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.74rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .footer-tricolor i {
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
 }
 
