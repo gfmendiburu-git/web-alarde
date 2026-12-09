@@ -155,25 +155,53 @@ html[data-theme="dark"] .eyebrow {
 }
 
 /* --------------------------------------------------------------------------
-   2. CABECERA FLOTANTE DE CRISTAL AHUMADO + BUSCADOR ⌘K Y AMBIENTE
+   2. ISLA FLOTANTE DE NAVEGACIÓN EN CRISTAL AHUMADO (TODAS LAS PÁGINAS)
    -------------------------------------------------------------------------- */
 .site-header {
-  background: linear-gradient(to bottom, rgba(6, 6, 8, 0.72), rgba(6, 6, 8, 0.16) 80%, transparent);
-  border-bottom: 1px solid rgba(246, 241, 231, 0.08);
-  transition: background 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+  background: rgba(8, 8, 12, 0.72);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border-bottom: 1px solid rgba(212, 168, 83, 0.22);
+  transition: background 280ms ease, border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+}
+
+@media (min-width: 1161px) {
+  .site-header {
+    top: 14px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(1360px, calc(100% - 2rem));
+    height: 62px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 168, 83, 0.28);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .site-header .site-header-inner {
+    padding: 0 1.25rem;
+    height: 100%;
+  }
+
+  .site-header .read-progress {
+    bottom: 0;
+    left: 0;
+    height: 2px;
+  }
 }
 
 .site-header.is-scrolled {
   background: rgba(246, 242, 234, 0.92);
   backdrop-filter: blur(22px) saturate(150%);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
-  border-bottom: 1px solid var(--border);
+  border-color: var(--border);
 }
 
 html[data-theme="dark"] .site-header.is-scrolled {
-  background: rgba(8, 8, 11, 0.82);
-  border-bottom: 1px solid rgba(212, 168, 83, 0.22);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+  background: rgba(8, 8, 12, 0.88);
+  border-color: rgba(212, 168, 83, 0.36);
+  box-shadow: 0 24px 66px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 html[data-theme="dark"] .site-header .logo-light,
@@ -201,29 +229,29 @@ html[data-theme="dark"] .site-header.is-scrolled .site-brand-text span {
 }
 
 .site-nav a {
-  border-radius: 3px;
-  font-size: 0.81rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
   font-weight: 500;
-  padding: 0.42rem 0.6rem;
+  padding: 0.42rem 0.66rem;
   transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 html[data-theme="dark"] .site-nav a,
 html[data-theme="dark"] .site-header.is-scrolled .site-nav a {
-  color: rgba(246, 241, 231, 0.76);
+  color: rgba(246, 241, 231, 0.78);
 }
 
 html[data-theme="dark"] .site-nav a:hover,
 html[data-theme="dark"] .site-header.is-scrolled .site-nav a:hover {
   color: #ffffff;
-  background: rgba(246, 241, 231, 0.08);
+  background: rgba(246, 241, 231, 0.1);
 }
 
 html[data-theme="dark"] .site-nav a.is-active,
 html[data-theme="dark"] .site-header.is-scrolled .site-nav a.is-active {
   color: #ffffff;
   background: var(--red);
-  box-shadow: 0 0 22px rgba(229, 25, 55, 0.48);
+  box-shadow: 0 0 24px rgba(229, 25, 55, 0.55);
 }
 
 .header-tools {
@@ -1829,4 +1857,1364 @@ html[data-theme="dark"] .toc-links a.is-current {
 html[data-theme="dark"] .site-footer {
   background: #040405;
   border-top: 1px solid rgba(212, 168, 83, 0.22);
+}
+
+/* ==========================================================================
+   10. ARQUITECTURA RADICAL DE PORTADA — 6 ESCENAS INMERSIVAS
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- ESCENA 1 · PORTAL 3D WEBGL + ASTROLABIO ORBITAL ---------------------- */
+.stage-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + 4.4rem) 0 4.2rem;
+  overflow: hidden;
+  background: #040406;
+  border-bottom: 1px solid rgba(212, 168, 83, 0.24);
+}
+
+.stage-webgl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.stage-photo-layer {
+  position: absolute;
+  inset: -4%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate3d(calc((var(--mx-n, 0) * -14px)), calc((var(--my-n, 0) * -10px)), 0);
+  transition: transform 280ms ease-out;
+}
+
+.stage-photo-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.44;
+  mix-blend-mode: lighten;
+  filter: contrast(1.18) saturate(0.95);
+  transition: opacity 480ms ease, transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 75% at 15% 55%, rgba(5, 5, 8, 0.88) 0%, rgba(5, 5, 8, 0.46) 55%, rgba(5, 5, 8, 0.25) 100%),
+    linear-gradient(to top, #050507 0%, rgba(5, 5, 7, 0.4) 30%, rgba(5, 5, 7, 0.65) 100%);
+}
+
+.stage-ghost-year {
+  position: absolute;
+  right: -2vw;
+  top: 50%;
+  transform: translateY(-54%);
+  z-index: 2;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(14rem, 28vw, 30rem);
+  line-height: 0.8;
+  font-weight: 500;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(241, 211, 146, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+.stage-hero-grid {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.78fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  width: 100%;
+}
+
+.stage-title {
+  margin: 0 0 1.4rem;
+  font-family: var(--f-serif);
+  font-weight: 500;
+  text-shadow: 0 22px 70px rgba(0, 0, 0, 0.75);
+}
+
+.stage-title .title-line--1 {
+  font-size: clamp(4rem, 9.6vw, 8.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+
+.stage-title .title-line--2 {
+  margin-top: 0.22rem;
+  font-size: clamp(1.9rem, 4.1vw, 3.65rem);
+  line-height: 1.05;
+}
+
+.stage-title .title-line--2 em {
+  color: var(--gold-soft);
+  font-style: italic;
+  border-bottom: 2px solid var(--red-bright);
+  padding-bottom: 0.06em;
+}
+
+.stage-lead {
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.28vw, 1.16rem);
+  line-height: 1.72;
+  color: rgba(246, 241, 231, 0.85);
+  margin: 0 0 2rem;
+}
+
+.stage-lead strong {
+  color: #ffffff;
+}
+
+.stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.3rem;
+}
+
+.stage-sound-cta.is-playing {
+  background: var(--red);
+  border-color: var(--red-bright);
+  color: #ffffff;
+  box-shadow: 0 0 32px rgba(229, 25, 55, 0.55);
+}
+
+.stage-micro-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(212, 168, 83, 0.22);
+  max-width: 620px;
+}
+
+.stage-micro-stats strong {
+  display: block;
+  font-family: var(--f-serif);
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  color: var(--gold-soft);
+  line-height: 1;
+}
+
+.stage-micro-stats span {
+  display: block;
+  margin-top: 0.32rem;
+  font-family: var(--f-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 231, 0.64);
+}
+
+/* Medallón Astrolabio 3D */
+.stage-astrolabe-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.orbital-medallion {
+  position: relative;
+  width: min(360px, 84vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(28, 22, 30, 0.78), rgba(8, 7, 11, 0.88) 72%);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid rgba(212, 168, 83, 0.34);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.72),
+    0 0 60px rgba(229, 25, 55, 0.22),
+    inset 0 0 40px rgba(212, 168, 83, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+.orbital-rings-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.orbital-track {
+  fill: none;
+  stroke: rgba(246, 241, 231, 0.09);
+  stroke-width: 1.5;
+}
+
+.orbital-track--inner {
+  stroke-dasharray: 3 6;
+  stroke: rgba(212, 168, 83, 0.22);
+}
+
+.orbital-arc {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbital-arc--gold {
+  stroke: var(--gold-soft);
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 8px rgba(241, 211, 146, 0.55));
+}
+
+.orbital-arc--red {
+  stroke: var(--red-bright);
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 10px rgba(255, 49, 80, 0.7));
+}
+
+.orbital-core {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.orbital-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  max-width: 210px;
+}
+
+.orbital-days-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.orbital-days-wrap strong {
+  font-family: var(--f-serif);
+  font-size: clamp(3.3rem, 5.2vw, 4.4rem);
+  font-weight: 500;
+  line-height: 0.9;
+  color: #ffffff;
+}
+
+.orbital-days-wrap span {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--red-bright);
+}
+
+.orbital-hms {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--f-mono);
+  font-size: 1rem;
+  color: rgba(246, 241, 231, 0.88);
+}
+
+.orbital-hms small {
+  font-size: 0.62rem;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+.orbital-hms i {
+  font-style: normal;
+  opacity: 0.4;
+}
+
+.orbital-hms .is-sec b {
+  color: var(--red-bright);
+}
+
+.orbital-scene-caption {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: rgba(246, 241, 231, 0.68);
+  max-width: 220px;
+}
+
+/* Miniaturas selector de escenas bajo el Astrolabio */
+.stage-reel-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+  width: min(390px, 100%);
+}
+
+.reel-thumb {
+  position: relative;
+  height: 58px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(246, 241, 231, 0.16);
+  background: #0b0a0e;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 200ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.reel-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.56;
+  transition: opacity 220ms ease, transform 400ms ease;
+}
+
+.reel-thumb span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.2rem 0.25rem;
+  background: linear-gradient(to top, rgba(4, 4, 6, 0.94), transparent);
+  font-family: var(--f-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.04em;
+  color: #f6f1e7;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reel-thumb:hover img,
+.reel-thumb.is-active img {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.reel-thumb.is-active {
+  border-color: var(--red-bright);
+  box-shadow: 0 0 22px rgba(229, 25, 55, 0.48);
+  transform: translateY(-2px);
+}
+
+.stage-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(241, 211, 146, 0.78);
+  text-decoration: none;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 168, 83, 0.24);
+  background: rgba(6, 6, 8, 0.55);
+  backdrop-filter: blur(10px);
+  transition: color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.stage-scroll-cue:hover {
+  color: #ffffff;
+  border-color: var(--gold-soft);
+  transform: translate(-50%, 3px);
+}
+
+.stage-scroll-cue i {
+  font-style: normal;
+  color: var(--red-bright);
+}
+
+/* --- ESCENA 2 · ACORDEÓN CINEMATOGRÁFICO DE 6 MONOLITOS ------------------- */
+.accordion-section {
+  padding: clamp(4.2rem, 7vw, 6.2rem) 0 0;
+  background: var(--bg);
+}
+
+.accordion-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.2rem;
+}
+
+.accordion-head h2 {
+  margin: 0.45rem 0 0;
+  font-family: var(--f-serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.accordion-head h2 em {
+  color: var(--gold-soft);
+  font-style: italic;
+}
+
+.accordion-head p {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.cinema-accordion {
+  display: flex;
+  width: 100%;
+  height: min(76vh, 680px);
+  min-height: 520px;
+  border-top: 1px solid rgba(212, 168, 83, 0.28);
+  border-bottom: 1px solid rgba(212, 168, 83, 0.28);
+  background: #040406;
+  overflow: hidden;
+}
+
+.acc-blade {
+  position: relative;
+  flex: 0.72;
+  min-width: 72px;
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid rgba(246, 241, 231, 0.14);
+  cursor: pointer;
+  transition: flex 660ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.acc-blade:last-child {
+  border-right: none;
+}
+
+.acc-blade.is-open {
+  flex: 3.8;
+}
+
+.acc-blade img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.42) saturate(0.82);
+  transform: scale(1.08);
+  transition: filter 520ms ease, transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.acc-blade:hover img {
+  filter: brightness(0.66) saturate(1.02);
+}
+
+.acc-blade.is-open img {
+  filter: brightness(0.82) contrast(1.06) saturate(1.08);
+  transform: scale(1.01);
+}
+
+.acc-blade-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(4, 4, 6, 0.96) 0%, rgba(4, 4, 6, 0.56) 44%, rgba(4, 4, 6, 0.22) 100%);
+  pointer-events: none;
+}
+
+.acc-blade-roman {
+  position: absolute;
+  top: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 2rem;
+  color: rgba(241, 211, 146, 0.58);
+  transition: left 420ms ease, transform 420ms ease, color 320ms ease, font-size 420ms ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.acc-blade.is-open .acc-blade-roman {
+  left: 2.4rem;
+  transform: translateX(0);
+  font-size: 3.4rem;
+  color: var(--gold-soft);
+}
+
+.acc-blade-spine {
+  position: absolute;
+  bottom: 2.2rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 231, 0.85);
+  white-space: nowrap;
+  z-index: 3;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+
+.acc-blade.is-open .acc-blade-spine {
+  opacity: 0;
+}
+
+.acc-blade-body {
+  position: absolute;
+  left: 2.4rem;
+  right: 2.4rem;
+  bottom: 2.4rem;
+  z-index: 4;
+  max-width: 540px;
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  transition: opacity 380ms ease 140ms, transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.acc-blade.is-open .acc-blade-body {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.acc-blade-tag {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 0.65rem;
+}
+
+.acc-blade-body h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--f-serif);
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  line-height: 1.04;
+  color: #ffffff;
+}
+
+.acc-blade-body p {
+  margin: 0 0 1.4rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: rgba(246, 241, 231, 0.86);
+}
+
+.acc-blade-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(229, 25, 55, 0.45);
+  transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.acc-blade-cta:hover {
+  background: var(--red-bright);
+  box-shadow: 0 16px 42px rgba(229, 25, 55, 0.65);
+}
+
+/* --- ESCENA 3 · RELOJ ORBITAL INTERACTIVO DEL 30 DE JUNIO ----------------- */
+.chrono-stage-section {
+  padding: clamp(4.8rem, 8vw, 7.5rem) 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 24% 52%, rgba(229, 25, 55, 0.12), transparent 65%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.chrono-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.chrono-stage-head h2 {
+  margin: 0.45rem 0 0;
+  font-family: var(--f-serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.chrono-stage-head h2 em {
+  color: var(--gold-soft);
+  font-style: italic;
+}
+
+.chrono-stage-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chrono-ctrl-btn {
+  height: 40px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 168, 83, 0.34);
+  background: rgba(14, 13, 18, 0.78);
+  color: #f6f1e7;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.chrono-ctrl-btn:hover,
+.chrono-ctrl-btn.is-active {
+  background: var(--red);
+  border-color: var(--red-bright);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(229, 25, 55, 0.42);
+}
+
+.chrono-wheel-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.12fr);
+  gap: clamp(2rem, 4.5vw, 4.2rem);
+  align-items: center;
+}
+
+.chrono-dial-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.chrono-dial {
+  position: relative;
+  width: min(440px, 90vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(20, 17, 25, 0.92), rgba(7, 7, 10, 0.96) 72%);
+  border: 1px solid rgba(212, 168, 83, 0.28);
+  box-shadow: 0 34px 96px rgba(0, 0, 0, 0.65), inset 0 0 50px rgba(229, 25, 55, 0.08);
+}
+
+.chrono-dial-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dial-outer-ring {
+  fill: none;
+  stroke: rgba(212, 168, 83, 0.2);
+  stroke-width: 1.5;
+}
+
+.dial-mid-ring {
+  fill: none;
+  stroke: rgba(246, 241, 231, 0.08);
+  stroke-width: 1;
+  stroke-dasharray: 4 7;
+}
+
+.dial-progress-arc {
+  fill: none;
+  stroke: var(--red-bright);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 210px 210px;
+  transition: stroke-dashoffset 580ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 10px rgba(255, 49, 80, 0.65));
+}
+
+.dial-hand-group {
+  transform-origin: 210px 210px;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dial-hand-line {
+  stroke: var(--gold-soft);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+  opacity: 0.72;
+}
+
+.dial-hand-tip {
+  fill: var(--red-bright);
+  filter: drop-shadow(0 0 10px rgba(255, 49, 80, 0.9));
+}
+
+.dial-center-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  padding: 2rem;
+}
+
+.dial-center-step {
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--red-bright);
+}
+
+.dial-center-time {
+  font-family: var(--f-serif);
+  font-size: clamp(3.1rem, 5.2vw, 4.4rem);
+  font-weight: 500;
+  line-height: 0.95;
+  color: var(--gold-soft);
+  margin: 0.25rem 0;
+}
+
+.dial-center-short {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #f6f1e7;
+}
+
+.dial-nodes {
+  position: absolute;
+  inset: 0;
+}
+
+.dial-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 78px;
+  padding: 0.44rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 168, 83, 0.32);
+  background: rgba(11, 10, 15, 0.92);
+  color: rgba(246, 241, 231, 0.84);
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+  transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.dial-node:hover {
+  border-color: var(--gold-soft);
+  color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.dial-node.is-active {
+  background: var(--red);
+  border-color: var(--red-bright);
+  color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.14);
+  box-shadow: 0 0 28px rgba(229, 25, 55, 0.65);
+}
+
+.chrono-cinema-card {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 168, 83, 0.3);
+  background: rgba(14, 13, 18, 0.88);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.62);
+}
+
+.chrono-cinema-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #060608;
+}
+
+.chrono-cinema-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 360ms ease, transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chrono-cinema-media img.is-swapping {
+  opacity: 0.2;
+  transform: scale(1.08);
+}
+
+.chrono-cinema-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 13, 18, 0.96) 0%, rgba(14, 13, 18, 0.24) 55%, transparent 100%);
+}
+
+.chrono-cinema-badge {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.2rem;
+  z-index: 2;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.chrono-cinema-body {
+  padding: 1.65rem 1.85rem 1.85rem;
+}
+
+.chrono-cinema-body h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--f-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  color: #ffffff;
+}
+
+.chrono-cinema-body p {
+  margin: 0 0 1.45rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(246, 241, 231, 0.84);
+}
+
+.chrono-cinema-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(246, 241, 231, 0.1);
+}
+
+.chrono-cinema-footer em {
+  font-style: normal;
+}
+
+.chrono-link {
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  text-decoration: none;
+}
+
+.chrono-link:hover {
+  color: #ffffff;
+}
+
+/* --- ESCENA 4 · PELÍCULA HORIZONTAL DE CINCO SIGLOS ----------------------- */
+.filmstrip-section {
+  padding: clamp(4.2rem, 7vw, 6.2rem) 0;
+  background: #050507;
+  border-bottom: 1px solid rgba(212, 168, 83, 0.22);
+}
+
+.filmstrip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.2rem;
+}
+
+.filmstrip-head h2 {
+  margin: 0.45rem 0 0;
+  font-family: var(--f-serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  font-weight: 500;
+  color: #f6f1e7;
+}
+
+.filmstrip-head h2 em {
+  color: var(--gold-soft);
+  font-style: italic;
+}
+
+.filmstrip-nav {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.filmstrip-nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 168, 83, 0.34);
+  background: rgba(16, 15, 20, 0.85);
+  color: #f6f1e7;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.filmstrip-nav button:hover {
+  background: var(--red);
+  border-color: var(--red-bright);
+  color: #ffffff;
+}
+
+.filmstrip-rail {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.6rem max(1.5rem, calc((100vw - var(--max-w)) / 2 + 1.5rem)) 1.6rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) #0c0b0f;
+}
+
+.film-frame {
+  position: relative;
+  flex: 0 0 min(340px, 82vw);
+  scroll-snap-align: start;
+  padding: 2rem 1.75rem 1.85rem;
+  border-radius: 6px;
+  border: 1px solid rgba(246, 241, 231, 0.12);
+  border-top: 2px solid var(--gold);
+  background: linear-gradient(160deg, rgba(20, 18, 26, 0.94), rgba(10, 9, 14, 0.96));
+  color: #f6f1e7;
+  text-decoration: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease, box-shadow 280ms ease;
+}
+
+.film-frame:hover {
+  transform: translateY(-6px);
+  border-top-color: var(--red-bright);
+  border-color: rgba(212, 168, 83, 0.45);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68), 0 0 32px rgba(229, 25, 55, 0.16);
+}
+
+.film-year {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 4.1rem;
+  line-height: 0.88;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(241, 211, 146, 0.55);
+  margin-bottom: 1.1rem;
+  transition: color 260ms ease;
+}
+
+.film-frame:hover .film-year {
+  color: var(--gold-soft);
+}
+
+.film-tag {
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+  margin-bottom: 0.45rem;
+}
+
+.film-frame h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--f-serif);
+  font-size: 1.42rem;
+  color: #ffffff;
+}
+
+.film-frame p {
+  margin: 0 0 1.4rem;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: rgba(246, 241, 231, 0.76);
+  flex: 1;
+}
+
+.film-cta {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+/* --- ESCENA 5 · TELONES EXPANSIBLES BLANCO · ROJO · NEGRO ----------------- */
+.tricolor-section {
+  padding: clamp(4.2rem, 7vw, 6.2rem) 0 0;
+  background: var(--bg);
+}
+
+.tricolor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.2rem;
+}
+
+.tricolor-head h2 {
+  margin: 0.45rem 0 0;
+  font-family: var(--f-serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.tricolor-head h2 em {
+  color: var(--gold-soft);
+  font-style: italic;
+}
+
+.tricolor-head p {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+.tricolor-stage {
+  display: flex;
+  width: 100%;
+  min-height: 410px;
+  border-top: 1px solid rgba(212, 168, 83, 0.28);
+  border-bottom: 1px solid rgba(212, 168, 83, 0.28);
+}
+
+.tricolor-curtain {
+  flex: 1;
+  padding: clamp(2.4rem, 4vw, 3.8rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: flex 580ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.tricolor-curtain:hover {
+  flex: 1.95;
+}
+
+.tc-index {
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+}
+
+.tricolor-curtain h3 {
+  margin: 2rem 0 0.85rem;
+  font-family: var(--f-serif);
+  font-size: clamp(1.75rem, 2.7vw, 2.55rem);
+  line-height: 1.08;
+}
+
+.tricolor-curtain p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.tricolor-curtain--white {
+  background: #f6f1e7;
+  color: #0e0d0c;
+}
+.tricolor-curtain--white .tc-index { color: #c80d2b; }
+.tricolor-curtain--white p { color: #36322d; }
+
+.tricolor-curtain--red {
+  background: linear-gradient(155deg, #e51937 0%, #990a20 100%);
+  color: #ffffff;
+}
+.tricolor-curtain--red .tc-index,
+.tricolor-curtain--red p { color: rgba(255, 255, 255, 0.9); }
+
+.tricolor-curtain--black {
+  background: linear-gradient(155deg, #121117 0%, #050507 100%);
+  color: #f6f1e7;
+}
+.tricolor-curtain--black .tc-index { color: var(--gold-soft); }
+.tricolor-curtain--black p { color: rgba(246, 241, 231, 0.8); }
+
+/* --- REPRODUCTOR FLOTANTE PERSISTENTE («BANDA SONORA DEL ALARDE») --------- */
+.soundtrack-dock {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 9800;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 168, 83, 0.42);
+  background: rgba(10, 9, 14, 0.86);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  color: #f6f1e7;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.66), 0 0 28px rgba(229, 25, 55, 0.22);
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+
+.soundtrack-dock:hover {
+  border-color: var(--gold-soft);
+}
+
+.sd-play-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--red);
+  color: #ffffff;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(229, 25, 55, 0.55);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.sd-play-btn:hover {
+  transform: scale(1.08);
+  background: var(--red-bright);
+}
+
+.sd-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 175px;
+  padding: 0 0.15rem;
+}
+
+.sd-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.sd-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sd-step-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 241, 231, 0.16);
+  background: transparent;
+  color: rgba(246, 241, 231, 0.82);
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 160ms ease;
+}
+
+.sd-step-btn:hover {
+  border-color: var(--gold-soft);
+  color: #ffffff;
+}
+
+.sd-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  padding: 0 0.2rem;
+}
+
+.sd-eq i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gold-soft);
+  transition: height 180ms ease;
+}
+
+.soundtrack-dock.is-playing .sd-eq i {
+  background: var(--red-bright);
+  animation: sdEqPulse 720ms ease-in-out infinite alternate;
+}
+
+.soundtrack-dock.is-playing .sd-eq i:nth-child(2) { animation-delay: 140ms; }
+.soundtrack-dock.is-playing .sd-eq i:nth-child(3) { animation-delay: 280ms; }
+.soundtrack-dock.is-playing .sd-eq i:nth-child(4) { animation-delay: 420ms; }
+
+@keyframes sdEqPulse {
+  from { height: 3px; }
+  to { height: 14px; }
+}
+
+/* --- HALO DE CURSOR MAGNÉTICO (SOLO ESCRITORIO CON RATÓN) ----------------- */
+.nocturne-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1px solid rgba(241, 211, 146, 0.55);
+  background: radial-gradient(circle, rgba(229, 25, 55, 0.14), transparent 68%);
+  pointer-events: none;
+  z-index: 19900;
+  opacity: 0;
+  transition: width 200ms ease, height 200ms ease, margin 200ms ease, border-color 200ms ease, opacity 240ms ease;
+  will-change: transform;
+}
+
+.nocturne-cursor-ring.is-visible {
+  opacity: 1;
+}
+
+.nocturne-cursor-ring.is-hover {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-color: var(--red-bright);
+  background: radial-gradient(circle, rgba(229, 25, 55, 0.22), transparent 72%);
+}
+
+/* --- RESPONSIVE PARA LAS NUEVAS ESCENAS ----------------------------------- */
+@media (max-width: 1020px) {
+  .stage-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.6rem;
+    text-align: left;
+  }
+  .stage-astrolabe-col {
+    align-items: flex-start;
+  }
+  .chrono-wheel-layout {
+    grid-template-columns: 1fr;
+  }
+  .cinema-accordion {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+  .acc-blade {
+    flex: none;
+    height: 112px;
+    border-right: none;
+    border-bottom: 1px solid rgba(246, 241, 231, 0.14);
+    transition: height 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .acc-blade.is-open {
+    flex: none;
+    height: 410px;
+  }
+  .acc-blade-roman {
+    left: 1.4rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .acc-blade.is-open .acc-blade-roman {
+    top: 1.4rem;
+    left: 1.5rem;
+    transform: none;
+    font-size: 2.4rem;
+  }
+  .acc-blade-spine {
+    writing-mode: horizontal-tb;
+    transform: translateY(-50%);
+    top: 50%;
+    bottom: auto;
+    left: 4.2rem;
+  }
+  .acc-blade-body {
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+  .tricolor-stage {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  .stage-micro-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .soundtrack-dock {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    max-width: calc(100vw - 1.5rem);
+  }
+  .sd-info {
+    max-width: 130px;
+  }
+  .stage-scroll-cue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nocturne-cursor-ring,
+  .stage-webgl {
+    display: none !important;
+  }
 }

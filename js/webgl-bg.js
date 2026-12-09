@@ -1,14 +1,30 @@
 /* ==========================================================================
-   ALARDE DE SAN MARCIAL — SHADER WEBGL FLUIDO (SEDA CARMESÍ Y OBSIDIANA)
-   Renderiza un campo orgánico interactivo en GLSL a 60fps que responde al cursor
+   ALARDE TRADICIONAL DE SAN MARCIAL DE IRUN
+   SHADER WEBGL FLUIDO — SEDA CARMESÍ, ORO FUNDIDO Y HUMO DE PÓLVORA
+   Motor GLSL 60fps interactivo con el cursor y limpieza automática PJAX
    ========================================================================== */
 
 (function () {
   'use strict';
 
+  const activeCleanups = [];
+
+  function teardownWebGL() {
+    while (activeCleanups.length) {
+      const fn = activeCleanups.pop();
+      try {
+        fn();
+      } catch (_) {}
+    }
+  }
+
   function mountFluidShader(canvas) {
+    if (!canvas || canvas.dataset.webglMounted === '1') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'high-performance' });
     if (!gl) return;
+    canvas.dataset.webglMounted = '1';
 
     const vertSrc = `
       attribute vec2 a_pos;
@@ -17,7 +33,6 @@
       }
     `;
 
-    // Fragment shader: flujo orgánico de seda carmesí, bruma blanca tenue y negro obsidiana
     const fragSrc = `
       precision mediump float;
       uniform vec2 u_res;
@@ -45,49 +60,47 @@
         mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
         for (int i = 0; i < 4; i++) {
           v += amp * noise(p);
-          p = rot * p * 2.02;
+          p = rot * p * 2.04;
           amp *= 0.5;
         }
         return v;
       }
 
       void main() {
-        vec2 uv = gl_FragCoord.xy / u_res.xy;
         vec2 p = (gl_FragCoord.xy - 0.5 * u_res.xy) / min(u_res.x, u_res.y);
 
         vec2 m = (u_mouse - 0.5) * vec2(u_res.x / min(u_res.x, u_res.y), u_res.y / min(u_res.x, u_res.y));
         float distMouse = length(p - m);
-        float mouseInfluence = exp(-distMouse * 2.4) * 0.42;
+        float mouseGlow = exp(-distMouse * 2.15) * 0.52;
 
-        float t = u_time * 0.18;
+        float t = u_time * 0.16;
         vec2 q = vec2(
-          fbm(p * 1.45 + vec2(t, t * 0.6)),
-          fbm(p * 1.45 + vec2(-t * 0.7, t * 0.9) + 3.2)
+          fbm(p * 1.4 + vec2(t, t * 0.55)),
+          fbm(p * 1.4 + vec2(-t * 0.65, t * 0.85) + 3.4)
         );
         vec2 r = vec2(
-          fbm(p * 1.9 + 2.2 * q + vec2(1.7, 9.2) + t * 0.5 + mouseInfluence),
-          fbm(p * 1.9 + 2.2 * q + vec2(8.3, 2.8) - t * 0.4)
+          fbm(p * 1.85 + 2.35 * q + vec2(1.7, 9.2) + t * 0.45 + mouseGlow * 0.65),
+          fbm(p * 1.85 + 2.35 * q + vec2(8.3, 2.8) - t * 0.38)
         );
 
-        float f = fbm(p * 1.6 + 2.4 * r);
+        float f = fbm(p * 1.55 + 2.5 * r);
 
-        // Paleta estricta: Negro Obsidiana, Carmesí San Marcial y velo Blanco sutil
-        vec3 blackCol = vec3(0.032, 0.032, 0.038);
-        vec3 deepRed  = vec3(0.42, 0.015, 0.055);
-        vec3 brightRed = vec3(0.85, 0.03, 0.14);
-        vec3 silkWhite = vec3(0.98, 0.96, 0.95);
+        // Paleta estricta: Obsidiana, Carmesí San Marcial, Oro Ceremonial y Alabastro
+        vec3 obsidian  = vec3(0.024, 0.022, 0.030);
+        vec3 deepRed   = vec3(0.38, 0.018, 0.062);
+        vec3 brightRed = vec3(0.88, 0.06, 0.18);
+        vec3 warmGold  = vec3(0.88, 0.68, 0.34);
 
-        float ribbon = smoothstep(0.38, 0.76, f);
-        float crest  = smoothstep(0.66, 0.92, f + mouseInfluence * 0.55);
-        float glint  = smoothstep(0.84, 0.98, f + mouseInfluence * 0.45) * 0.22;
+        float veil  = smoothstep(0.34, 0.72, f);
+        float flare = smoothstep(0.62, 0.90, f + mouseGlow * 0.58);
+        float goldEdge = smoothstep(0.76, 0.95, f + mouseGlow * 0.48) * (0.42 + 0.35 * sin(u_time * 0.7 + f * 6.0));
 
-        vec3 col = mix(blackCol, deepRed, ribbon);
-        col = mix(col, brightRed, crest * 0.82);
-        col = mix(col, silkWhite, glint);
+        vec3 col = mix(obsidian, deepRed, veil);
+        col = mix(col, brightRed, flare * 0.78);
+        col = mix(col, warmGold, clamp(goldEdge, 0.0, 0.55));
 
-        // Viñeta suave para máxima legibilidad tipográfica
-        float vig = 1.0 - smoothstep(0.45, 1.35, length(p));
-        col *= (0.55 + 0.45 * vig);
+        float vig = 1.0 - smoothstep(0.42, 1.38, length(p));
+        col *= (0.48 + 0.52 * vig);
 
         gl_FragColor = vec4(col, 1.0);
       }
@@ -124,10 +137,12 @@
     const uTime = gl.getUniformLocation(prog, 'u_time');
     const uMouse = gl.getUniformLocation(prog, 'u_mouse');
 
-    const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+    const mouse = { x: 0.55, y: 0.55, tx: 0.55, ty: 0.55 };
+    let alive = true;
+    let rafId = null;
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
       const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -137,31 +152,46 @@
       }
     }
 
-    resize();
-    window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', (e) => {
+    function onMove(e) {
       mouse.tx = e.clientX / Math.max(1, window.innerWidth);
       mouse.ty = 1.0 - e.clientY / Math.max(1, window.innerHeight);
-    });
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', onMove, { passive: true });
 
     const start = performance.now();
     function render(now) {
+      if (!alive || !canvas.isConnected) return;
       resize();
-      mouse.x += (mouse.tx - mouse.x) * 0.06;
-      mouse.y += (mouse.ty - mouse.y) * 0.06;
+      mouse.x += (mouse.tx - mouse.x) * 0.055;
+      mouse.y += (mouse.ty - mouse.y) * 0.055;
 
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, (now - start) * 0.001);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-      requestAnimationFrame(render);
+      rafId = requestAnimationFrame(render);
     }
 
-    requestAnimationFrame(render);
+    rafId = requestAnimationFrame(render);
+
+    activeCleanups.push(() => {
+      alive = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onMove);
+      delete canvas.dataset.webglMounted;
+    });
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function bootWebGL() {
+    teardownWebGL();
     document.querySelectorAll('.webgl-fluid-canvas').forEach(mountFluidShader);
-  });
+  }
+
+  window.ALARDE_MOUNT_WEBGL = bootWebGL;
+  document.addEventListener('DOMContentLoaded', bootWebGL);
 })();

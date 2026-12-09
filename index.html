@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alarde Tradicional de San Marcial de Irun — 30 de Junio</title>
-  <meta name="description" content="Archivo documental e interactivo sobre el Alarde Tradicional de San Marcial de Irun: historia completa desde 1522, 22 unidades, 12 marchas reales, recorrido, fotografías y archivo de 221 Cantineras." />
+  <meta name="description" content="Experiencia visual, sonora y documental dedicada íntegramente al Alarde Tradicional de San Marcial de Irun: historia desde 1522, 22 unidades, 12 marchas reales, recorrido, fotografías y 221 Cantineras." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,60,0;1,9..144,400..600,60,0&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
   <script>try{if(localStorage.getItem('alarde_theme_v2')!=='light')document.documentElement.dataset.theme='dark';if(sessionStorage.getItem('alarde_nav_tr'))document.documentElement.classList.add('is-entering');}catch(e){document.documentElement.dataset.theme='dark';}</script>
-  <link rel="stylesheet" href="css/styles.css?v=24" />
-  <link rel="stylesheet" href="css/avantgarde.css?v=24" />
+  <link rel="stylesheet" href="css/styles.css?v=25" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=25" />
 </head>
 <body data-page="home">
-  <!-- Cabecera flotante de cristal ahumado -->
+  <!-- Isla flotante de navegación en cristal ahumado -->
   <header class="site-header">
     <div class="shell site-header-inner">
       <a href="index.html" class="site-brand" aria-label="Inicio — Alarde Tradicional de San Marcial de Irun">
@@ -24,7 +24,7 @@
         </span>
         <span class="site-brand-text">
           <strong>Alarde de San Marcial</strong>
-          <span>Irun · Desde 1522</span>
+          <span>Irun · 1522</span>
         </span>
       </a>
 
@@ -62,65 +62,103 @@
   </header>
 
   <main>
-    <!-- ACTO 1 · TEATRO NOCTURNO A PANTALLA COMPLETA -->
-    <section class="cinema-hero nocturne-hero" aria-label="Portada del Alarde Tradicional de San Marcial de Irun">
-      <div class="cinema-hero-bg" aria-hidden="true">
+    <!-- ESCENA 1 · PORTAL CINEMATOGRÁFICO 3D CON SHADER WEBGL + ASTROLABIO ORBITAL -->
+    <section class="stage-hero nocturne-hero" aria-label="Portada del Alarde Tradicional de San Marcial de Irun">
+      <canvas class="webgl-fluid-canvas stage-webgl" aria-hidden="true"></canvas>
+      <div class="stage-photo-layer" aria-hidden="true">
         <img id="hero-photo-img" src="assets/images/plaza-sanjuan-descarga.jpg" alt="Descargas en la Plaza de San Juan Harria durante el Alarde de Irun" />
       </div>
-      <div class="cinema-hero-scrim" aria-hidden="true"></div>
+      <div class="stage-scrim" aria-hidden="true"></div>
       <div class="nocturne-spotlight" aria-hidden="true"></div>
       <canvas id="nocturne-embers-canvas" class="nocturne-embers-canvas" aria-hidden="true"></canvas>
+      <div class="stage-ghost-year" aria-hidden="true">1522</div>
 
-      <div class="shell cinema-hero-inner">
-        <div class="cinema-hero-copy">
+      <div class="shell stage-hero-grid">
+        <div class="stage-copy">
           <div class="nocturne-kicker">
             <span class="nocturne-kicker-rule" aria-hidden="true"></span>
-            <span class="eyebrow">Irun · Gipuzkoa · 30 de Junio · Desde 1522</span>
+            <span class="eyebrow">Irun · Gipuzkoa · 30 de Junio · Voto de 1522</span>
           </div>
-          <h1 class="cinema-hero-title nocturne-title">
+
+          <h1 class="stage-title">
             <span class="title-mask"><span class="title-line title-line--1">San Marcial</span></span>
-            <span class="title-mask"><span class="title-line title-line--2"><em>El Alarde Tradicional de Irun</em></span></span>
+            <span class="title-mask"><span class="title-line title-line--2"><em>El Alarde de Irun</em></span></span>
           </h1>
-          <p class="cinema-hero-lead">
-            Pólvora sobre San Juan Harria, redobles en la Cuesta y más de cinco siglos renovando el Voto de 1522 en la
-            Peña de Aldabe. Un archivo inmersivo, sonoro y documental consagrado al <strong>Alarde Tradicional de Irun</strong>.
+
+          <p class="stage-lead">
+            Seda carmesí, pólvora en San Juan Harria, redobles en la Cuesta y más de cinco siglos cumpliendo el Voto
+            en la Peña de Aldabe. Explora un archivo vivo, sonoro y documental dedicado exclusivamente al
+            <strong>Alarde Tradicional de Irun</strong>.
           </p>
-          <div class="home-cta-row">
-            <a href="historia.html" class="btn btn--red btn--nocturne-primary">Explorar la Historia →</a>
-            <a href="composicion.html" class="btn btn--glass">Las 22 Unidades</a>
-            <a href="musica.html" class="btn btn--glass">Escuchar las 12 Marchas</a>
+
+          <div class="stage-actions">
+            <a href="historia.html" class="btn btn--red btn--nocturne-primary" data-magnetic>Entrar en la Historia →</a>
+            <button type="button" class="btn btn--glass stage-sound-cta" id="hero-soundtrack-btn" data-magnetic>
+              <span aria-hidden="true">♫</span> Escuchar Banda Sonora
+            </button>
+            <a href="cantineras.html" class="btn btn--glass" data-magnetic>221 Cantineras</a>
+          </div>
+
+          <div class="stage-micro-stats" aria-label="Resumen de magnitudes">
+            <div><strong class="tabular">1522</strong><span>Origen del Voto</span></div>
+            <div><strong class="tabular">22</strong><span>Unidades Oficiales</span></div>
+            <div><strong class="tabular">19</strong><span>Cantineras</span></div>
+            <div><strong class="tabular">12</strong><span>Marchas Reales</span></div>
           </div>
         </div>
 
-        <div class="cinema-hero-dock nocturne-console">
-          <div class="hero-chrono-block" aria-label="Cuenta atrás hasta el próximo 30 de junio">
-            <div class="chrono-label" id="cinema-countdown-year">Hasta la Alborada · 30 de junio</div>
-            <div class="chrono-digits">
-              <div class="chrono-unit"><strong id="cd-days">---</strong><span>Días</span></div>
-              <div class="chrono-unit"><strong id="cd-hours">--</strong><span>Horas</span></div>
-              <div class="chrono-unit"><strong id="cd-mins">--</strong><span>Min</span></div>
-              <div class="chrono-unit chrono-unit--accent"><strong id="cd-secs">--</strong><span>Seg</span></div>
+        <!-- Medallón Astrolabio 3D de Cuenta Atrás + Selector de Escenas -->
+        <div class="stage-astrolabe-col">
+          <div class="orbital-medallion" data-tilt-card aria-label="Cuenta atrás orbital hasta el próximo 30 de junio">
+            <svg class="orbital-rings-svg" viewBox="0 0 320 320" aria-hidden="true">
+              <circle class="orbital-track" cx="160" cy="160" r="146" />
+              <circle class="orbital-track orbital-track--inner" cx="160" cy="160" r="126" />
+              <circle class="orbital-arc orbital-arc--gold" id="orbital-ring-days" cx="160" cy="160" r="146" />
+              <circle class="orbital-arc orbital-arc--red" id="orbital-ring-secs" cx="160" cy="160" r="126" />
+            </svg>
+            <div class="orbital-core">
+              <span class="orbital-eyebrow" id="cinema-countdown-year">Hasta la Alborada · 30 JUN</span>
+              <div class="orbital-days-wrap">
+                <strong id="cd-days" class="tabular">---</strong>
+                <span>DÍAS</span>
+              </div>
+              <div class="orbital-hms tabular">
+                <div><b id="cd-hours">--</b><small>H</small></div>
+                <i>:</i>
+                <div><b id="cd-mins">--</b><small>M</small></div>
+                <i>:</i>
+                <div class="is-sec"><b id="cd-secs">--</b><small>S</small></div>
+              </div>
+              <p class="orbital-scene-caption" id="hero-photo-cap">Plaza de San Juan Harria · Las descargas</p>
             </div>
           </div>
 
-          <div class="hero-scene-bar">
-            <div class="hero-scene-top">
-              <strong id="hero-photo-cap">Plaza de San Juan Harria · Las descargas de la mañana</strong>
-              <div class="home-photo-controls">
-                <span id="hero-photo-counter" class="tabular" style="font-size:0.75rem; opacity:0.82; margin-right:0.25rem;">01 / 04</span>
-                <button type="button" id="hero-prev" aria-label="Escena anterior">←</button>
-                <button type="button" id="hero-next" aria-label="Escena siguiente">→</button>
-              </div>
-            </div>
-            <div class="hero-scene-pills" role="group" aria-label="Cambiar fotografía de portada">
-              <button type="button" class="hero-scene-pill is-active" data-hero-scene="0" aria-pressed="true">01 · San Juan</button>
-              <button type="button" class="hero-scene-pill" data-hero-scene="1" aria-pressed="false">02 · La Arrancada</button>
-              <button type="button" class="hero-scene-pill" data-hero-scene="2" aria-pressed="false">03 · Cantineras</button>
-              <button type="button" class="hero-scene-pill" data-hero-scene="3" aria-pressed="false">04 · San Marcial</button>
-            </div>
+          <div class="stage-reel-thumbs" role="group" aria-label="Cambiar escena fotográfica de portada">
+            <button type="button" class="reel-thumb is-active" data-hero-scene="0" aria-pressed="true">
+              <img src="assets/images/plaza-sanjuan-descarga.jpg" alt="" aria-hidden="true" />
+              <span>01 · San Juan</span>
+            </button>
+            <button type="button" class="reel-thumb" data-hero-scene="1" aria-pressed="false">
+              <img src="assets/images/arrancada-irun.jpg" alt="" aria-hidden="true" />
+              <span>02 · Arrancada</span>
+            </button>
+            <button type="button" class="reel-thumb" data-hero-scene="2" aria-pressed="false">
+              <img src="assets/images/cantinera-desfile.jpg" alt="" aria-hidden="true" />
+              <span>03 · Cantineras</span>
+            </button>
+            <button type="button" class="reel-thumb" data-hero-scene="3" aria-pressed="false">
+              <img src="assets/images/ermita-san-marcial.jpg" alt="" aria-hidden="true" />
+              <span>04 · Ermita</span>
+            </button>
           </div>
+          <span id="hero-photo-counter" class="sr-only">01 / 04</span>
         </div>
       </div>
+
+      <a href="#actos-acordeon" class="stage-scroll-cue" aria-label="Bajar a los seis actos del Alarde">
+        <span>Descubrir</span>
+        <i>↓</i>
+      </a>
     </section>
 
     <!-- CINTA CEREMONIAL EN MOVIMIENTO -->
@@ -143,218 +181,314 @@
       </div>
     </div>
 
-    <!-- ACTO 2 · FRANJA MONUMENTAL DE CIFRAS -->
-    <section class="metrics-ribbon" aria-label="Cifras esenciales del Alarde de Irun">
-      <div class="shell metrics-ribbon-grid">
-        <div class="metric-cell">
-          <strong>1522<span>·</span></strong>
-          <small>Más de cinco siglos renovando el Voto de Irun</small>
+    <!-- ESCENA 2 · ACORDEÓN CINEMATOGRÁFICO A PANTALLA COMPLETA (6 MONOLITOS EXPANSIBLES) -->
+    <section class="accordion-section" id="actos-acordeon" aria-label="Los seis grandes espacios del Alarde de Irun">
+      <div class="shell accordion-head">
+        <div>
+          <span class="eyebrow">Seis Salas Interactivas · Pasa o Pulsa para Desplegar</span>
+          <h2>Un universo entero en <em>seis actos</em></h2>
         </div>
-        <div class="metric-cell">
-          <strong>22</strong>
-          <small>Unidades oficiales de Hacheros a Artillería</small>
-        </div>
-        <div class="metric-cell">
-          <strong>19</strong>
-          <small>Cantineras elegidas por sus compañías cada año</small>
-        </div>
-        <div class="metric-cell">
-          <strong>12</strong>
-          <small>Marchas y toques reales para escuchar en la web</small>
-        </div>
-        <div class="metric-cell">
-          <strong>8.000<span>+</span></strong>
-          <small>Iruneses vestidos de blanco, rojo y negro</small>
-        </div>
+        <p>
+          Pasa el cursor —o toca cada lámina— para abrir cada sección a pantalla completa y entrar directamente en su archivo.
+        </p>
+      </div>
+
+      <div class="cinema-accordion" id="cinema-accordion">
+        <article class="acc-blade is-open" data-acc-blade>
+          <img src="assets/images/ermita-san-marcial.jpg" alt="Ermita de San Marcial en la Peña de Aldabe" />
+          <div class="acc-blade-scrim" aria-hidden="true"></div>
+          <span class="acc-blade-roman" aria-hidden="true">I</span>
+          <span class="acc-blade-spine" aria-hidden="true">Historia · 1522–Hoy</span>
+          <div class="acc-blade-body">
+            <span class="acc-blade-tag">Sala I · 5 Capítulos · 103 Fuentes</span>
+            <h3>Cinco Siglos de Historia</h3>
+            <p>
+              Las batallas de 1522 y 1813, milicias forales, 1937 en el Frontón Moderno, 1976, Dunboa 1997, 29 Generales,
+              26 Comandantes y 31 anécdotas de archivo.
+            </p>
+            <a href="historia.html" class="acc-blade-cta" data-magnetic>Entrar en Historia →</a>
+          </div>
+        </article>
+
+        <article class="acc-blade" data-acc-blade>
+          <img src="assets/images/plaza-sanjuan-descarga.jpg" alt="Descargas en la Plaza de San Juan Harria" />
+          <div class="acc-blade-scrim" aria-hidden="true"></div>
+          <span class="acc-blade-roman" aria-hidden="true">II</span>
+          <span class="acc-blade-spine" aria-hidden="true">22 Unidades</span>
+          <div class="acc-blade-body">
+            <span class="acc-blade-tag">Sala II · De Hacheros a Artillería</span>
+            <h3>Composición e Indumentaria</h3>
+            <p>
+              Explorador de las 22 posiciones oficiales, ritual del pañuelo, 5 unidades restringidas, historia de las 15
+              compañías y unidades desaparecidas (1889–1957).
+            </p>
+            <a href="composicion.html" class="acc-blade-cta" data-magnetic>Explorar 22 Unidades →</a>
+          </div>
+        </article>
+
+        <article class="acc-blade" data-acc-blade>
+          <img src="assets/images/musica-instrumentos.jpg" alt="Instrumentos del Alarde de San Marcial" />
+          <div class="acc-blade-scrim" aria-hidden="true"></div>
+          <span class="acc-blade-roman" aria-hidden="true">III</span>
+          <span class="acc-blade-spine" aria-hidden="true">12 Marchas</span>
+          <div class="acc-blade-body">
+            <span class="acc-blade-tag">Sala III · Audio Real · Visualizador</span>
+            <h3>La Música del 30 de Junio</h3>
+            <p>
+              Escucha las 12 marchas y toques reales con visualizador de frecuencias, guion calle a calle, partituras y
+              directores de la Banda desde 1823.
+            </p>
+            <a href="musica.html" class="acc-blade-cta" data-magnetic>Escuchar Marchas →</a>
+          </div>
+        </article>
+
+        <article class="acc-blade" data-acc-blade>
+          <img src="assets/images/arrancada-irun.jpg" alt="La Arrancada en la Cuesta de San Marcial" />
+          <div class="acc-blade-scrim" aria-hidden="true"></div>
+          <span class="acc-blade-roman" aria-hidden="true">IV</span>
+          <span class="acc-blade-spine" aria-hidden="true">Recorrido</span>
+          <div class="acc-blade-body">
+            <span class="acc-blade-tag">Sala IV · Cartografía Viva</span>
+            <h3>Calles, Plazas y Monte</h3>
+            <p>
+              Sigue el trazado interactivo desde la Plaza Urdanibia hasta la Ermita de San Marcial, la tarde por el Paseo
+              de Colón y la Revista de Armas del 29 de junio.
+            </p>
+            <a href="recorrido.html" class="acc-blade-cta" data-magnetic>Abrir Mapa Interactivo →</a>
+          </div>
+        </article>
+
+        <article class="acc-blade" data-acc-blade>
+          <img src="assets/images/fagina-atardecer.jpg" alt="Fagina al atardecer en la Plaza de San Juan" />
+          <div class="acc-blade-scrim" aria-hidden="true"></div>
+          <span class="acc-blade-roman" aria-hidden="true">V</span>
+          <span class="acc-blade-spine" aria-hidden="true">Fotografías</span>
+          <div class="acc-blade-body">
+            <span class="acc-blade-tag">Sala V · Visor Cinematográfico</span>
+            <h3>Álbum Fotográfico</h3>
+            <p>
+              Galería a pantalla completa de pólvora, descargas, cantineras y atardeceres de Fagina, con buzón editorial
+              para compartir tus propias fotografías.
+            </p>
+            <a href="fotografias.html" class="acc-blade-cta" data-magnetic>Abrir Galería →</a>
+          </div>
+        </article>
+
+        <article class="acc-blade" data-acc-blade>
+          <img src="assets/images/cantinera-caballo.jpg" alt="Cantinera a caballo del Alarde Tradicional de Irun" />
+          <div class="acc-blade-scrim" aria-hidden="true"></div>
+          <span class="acc-blade-roman" aria-hidden="true">VI</span>
+          <span class="acc-blade-spine" aria-hidden="true">Cantineras</span>
+          <div class="acc-blade-body">
+            <span class="acc-blade-tag">Sala VI · 221 Registros · 1901–2026</span>
+            <h3>Salón de las Cantineras</h3>
+            <p>
+              Buscador instantáneo por nombre, año o compañía, ficha y álbum individual de cada Cantinera, e historia del
+              traje creado en 1919.
+            </p>
+            <a href="cantineras.html" class="acc-blade-cta" data-magnetic>Explorar Archivo →</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ACTO 3 · ESCAPARATE FOTOGRÁFICO 3D (LOS 6 GRANDES APARTADOS) -->
-    <section class="editorial-band">
+    <!-- ESCENA 3 · EL RELOJ ORBITAL DEL 30 DE JUNIO (CRONÓMETRO INTERACTIVO 04:00 → 21:00) -->
+    <section class="chrono-stage-section" id="chrono-wheel-30j" aria-label="Reloj interactivo del 30 de junio en Irun">
       <div class="shell">
-        <div class="lore-head">
+        <div class="chrono-stage-head">
           <div>
-            <span class="eyebrow">Explora el Universo del Alarde</span>
-            <h2>Seis recorridos para vivir <em>San Marcial</em> a fondo</h2>
+            <span class="eyebrow">Reloj Ceremonial del 30 de Junio · 04:00 – 21:00</span>
+            <h2>Gira las horas del <em>Día Grande</em></h2>
           </div>
-          <p>
-            Cada apartado está estructurado de forma clara en bloques y pestañas temáticas para consultar historia,
-            unidades, música, calles, fotografías y cantineras sin perderse.
-          </p>
+          <div class="chrono-stage-controls">
+            <button type="button" class="chrono-ctrl-btn" id="wheel-prev" aria-label="Hora anterior">←</button>
+            <button type="button" class="chrono-ctrl-btn chrono-ctrl-btn--auto" id="wheel-auto">▶ Recorrido automático</button>
+            <button type="button" class="chrono-ctrl-btn" id="wheel-next" aria-label="Hora siguiente">→</button>
+          </div>
         </div>
 
-        <div class="bento-showcase">
-          <a href="historia.html" class="bento-tile bento-tile--historia" data-tilt-card>
-            <img src="assets/images/ermita-san-marcial.jpg" alt="Ermita de San Marcial en la Peña de Aldabe" />
-            <span class="bento-tile-num" aria-hidden="true">01</span>
-            <div class="bento-tile-content">
-              <span class="bento-tile-tag">Historia · 5 Apartados · 1522 – Hoy</span>
-              <h3>Cinco siglos de Historia verificada</h3>
-              <p>
-                Las batallas de 1522 y 1813, las milicias forales, 1937, 1976, Dunboa 1997, Juntas, 29 Generales, 26
-                Comandantes, 31 anécdotas de archivo y glosario A–Z.
+        <div class="chrono-wheel-layout">
+          <!-- Dial Circular Interactivo -->
+          <div class="chrono-dial-wrap">
+            <div class="chrono-dial" id="chrono-dial">
+              <svg class="chrono-dial-svg" viewBox="0 0 420 420" aria-hidden="true">
+                <circle class="dial-outer-ring" cx="210" cy="210" r="184" />
+                <circle class="dial-mid-ring" cx="210" cy="210" r="144" />
+                <circle class="dial-progress-arc" id="dial-progress-arc" cx="210" cy="210" r="184" />
+                <g id="dial-hand-group" class="dial-hand-group">
+                  <line x1="210" y1="210" x2="210" y2="38" class="dial-hand-line" />
+                  <circle cx="210" cy="38" r="6" class="dial-hand-tip" />
+                </g>
+              </svg>
+
+              <div class="dial-center-readout" aria-live="polite">
+                <span class="dial-center-step" id="wheel-step-num">ACTO 01 / 06</span>
+                <strong class="dial-center-time tabular" id="wheel-time">04:00</strong>
+                <span class="dial-center-short" id="wheel-short">La Alborada</span>
+              </div>
+
+              <!-- 6 Estaciones Orbitales generadas por JS -->
+              <div class="dial-nodes" id="dial-nodes" role="tablist" aria-label="Momentos del 30 de junio"></div>
+            </div>
+          </div>
+
+          <!-- Pantalla Panorámica de Cine Sincronizada -->
+          <div class="chrono-cinema-card" aria-live="polite">
+            <div class="chrono-cinema-media">
+              <img id="wheel-img" src="assets/images/musica-instrumentos.jpg" alt="Escena del 30 de junio en Irun" />
+              <div class="chrono-cinema-scrim" aria-hidden="true"></div>
+              <div class="chrono-cinema-badge">
+                <span id="wheel-place">Barrios de Irun</span>
+              </div>
+            </div>
+            <div class="chrono-cinema-body">
+              <h3 id="wheel-title">La Alborada rompe el silencio</h3>
+              <p id="wheel-desc">
+                Con Irun todavía en penumbra, la Banda de Música recorre las calles tocando la Alborada mientras las
+                familias preparan el blanco, el rojo y el negro.
               </p>
-              <span class="bento-tile-cta">Entrar a Historia →</span>
+              <div class="chrono-cinema-footer">
+                <button type="button" class="btn btn--red btn--sm" id="wheel-play-btn" data-magnetic>
+                  <span aria-hidden="true">▶</span> Escuchar <em id="wheel-music-label">La Alborada</em>
+                </button>
+                <a href="recorrido.html" class="chrono-link">Ver trazado en el mapa →</a>
+              </div>
             </div>
-          </a>
-
-          <a href="composicion.html" class="bento-tile bento-tile--composicion" data-tilt-card>
-            <img src="assets/images/plaza-sanjuan-descarga.jpg" alt="Descargas en la Plaza de San Juan Harria" />
-            <span class="bento-tile-num" aria-hidden="true">02</span>
-            <div class="bento-tile-content">
-              <span class="bento-tile-tag">5 Pestañas · 22 Unidades Oficiales</span>
-              <h3>Composición, Compañías e Indumentaria</h3>
-              <p>
-                Explorador interactivo de las 22 posiciones, simulador de pañuelo, 5 unidades restringidas, historia de
-                las 15 compañías y compañías desaparecidas (1889–1957).
-              </p>
-              <span class="bento-tile-cta">Entrar a Composición →</span>
-            </div>
-          </a>
-
-          <a href="musica.html" class="bento-tile bento-tile--musica" data-tilt-card>
-            <img src="assets/images/musica-instrumentos.jpg" alt="Instrumentos del Alarde de San Marcial" />
-            <span class="bento-tile-num" aria-hidden="true">03</span>
-            <div class="bento-tile-content">
-              <span class="bento-tile-tag">4 Pestañas · 12 Grabaciones</span>
-              <h3>La Música del 30 de Junio</h3>
-              <p>Escucha las 12 marchas reales, guion calle a calle, partituras y directores desde 1823.</p>
-              <span class="bento-tile-cta">Escuchar marchas →</span>
-            </div>
-          </a>
-
-          <a href="recorrido.html" class="bento-tile bento-tile--recorrido" data-tilt-card>
-            <img src="assets/images/arrancada-irun.jpg" alt="La Arrancada en la Cuesta de San Marcial" />
-            <span class="bento-tile-num" aria-hidden="true">04</span>
-            <div class="bento-tile-content">
-              <span class="bento-tile-tag">Cartografía Viva</span>
-              <h3>El Recorrido</h3>
-              <p>Mañana, Monte San Marcial, Tarde y Revista de Armas.</p>
-              <span class="bento-tile-cta">Seguir trazado →</span>
-            </div>
-          </a>
-
-          <a href="fotografias.html" class="bento-tile bento-tile--fotografias" data-tilt-card>
-            <img src="assets/images/fagina-atardecer.jpg" alt="Fagina al atardecer en la Plaza de San Juan" />
-            <span class="bento-tile-num" aria-hidden="true">05</span>
-            <div class="bento-tile-content">
-              <span class="bento-tile-tag">Álbum Visual</span>
-              <h3>Fotografías del Alarde</h3>
-              <p>Instantes de pólvora, emoción y color con visor a pantalla completa y álbum participativo.</p>
-              <span class="bento-tile-cta">Abrir galería →</span>
-            </div>
-          </a>
-
-          <a href="cantineras.html" class="bento-tile bento-tile--cantineras" data-tilt-card>
-            <img src="assets/images/cantinera-caballo.jpg" alt="Cantinera a caballo del Alarde Tradicional de Irun" />
-            <span class="bento-tile-num" aria-hidden="true">06</span>
-            <div class="bento-tile-content">
-              <span class="bento-tile-tag">221 Registros · 1901–2026</span>
-              <h3>Salón de las Cantineras</h3>
-              <p>Buscador instantáneo por nombre, año o compañía, álbum individual y tradición del traje de 1919.</p>
-              <span class="bento-tile-cta">Explorar archivo →</span>
-            </div>
-          </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ACTO 4 · SCROLLYTELLING INTERACTIVO DEL 30 DE JUNIO (04:00 → 21:00) -->
-    <section class="scrolly-section" id="scrolly-30j" aria-label="Recorrido interactivo del 30 de junio hora a hora">
-      <div class="shell">
-        <div class="lore-head">
-          <div>
-            <span class="eyebrow">Crónica Viva del 30 de Junio · 04:00 – 21:00</span>
-            <h2>El Día Grande avanza <em>contigo al hacer scroll</em></h2>
-          </div>
+    <!-- ESCENA 4 · PELÍCULA HORIZONTAL DE CINCO SIGLOS (1522 → 2026) -->
+    <section class="filmstrip-section" aria-label="Hitos históricos de Irun de 1522 a 2026">
+      <div class="shell filmstrip-head">
+        <div>
+          <span class="eyebrow">Cinta Histórica de Irun · 1522 – 2026</span>
+          <h2>Cinco siglos en <em>nueve fotogramas</em></h2>
+        </div>
+        <div class="filmstrip-nav">
+          <button type="button" id="film-prev" aria-label="Desplazar izquierda">←</button>
+          <button type="button" id="film-next" aria-label="Desplazar derecha">→</button>
+        </div>
+      </div>
+
+      <div class="filmstrip-rail" id="filmstrip-rail">
+        <a href="historia-1522.html#cap-1" class="film-frame">
+          <span class="film-year tabular">1522</span>
+          <span class="film-tag">Peña de Aldabe</span>
+          <h3>La Batalla y el Voto</h3>
+          <p>El 30 de junio, los vecinos de Irun vencen en San Marcial y juran renovar perpetuamente su gratitud.</p>
+          <span class="film-cta">Leer crónica →</span>
+        </a>
+
+        <a href="historia-1522.html#cap-3" class="film-frame">
+          <span class="film-year tabular">1766</span>
+          <span class="film-tag">Real Cédula</span>
+          <h3>Independencia de Irun</h3>
+          <p>Carlos III concede a Irun jurisdicción civil y criminal propia, consolidando el gobierno municipal del Alarde.</p>
+          <span class="film-cta">Leer crónica →</span>
+        </a>
+
+        <a href="historia-1522.html#cap-4" class="film-frame">
+          <span class="film-year tabular">1813</span>
+          <span class="film-tag">31 de Agosto</span>
+          <h3>II Batalla de San Marcial</h3>
+          <p>Nueva victoria decisiva en los altos de San Marcial durante la Guerra de la Independencia.</p>
+          <span class="film-cta">Leer crónica →</span>
+        </a>
+
+        <a href="historia-foral.html#cap-3" class="film-frame">
+          <span class="film-year tabular">1881</span>
+          <span class="film-tag">Ordenanza Municipal</span>
+          <h3>Nace el nombre oficial</h3>
+          <p>Se aprueba la denominación oficial de «Alarde de San Marcial» y el reglamento de las compañías.</p>
+          <span class="film-cta">Leer crónica →</span>
+        </a>
+
+        <a href="historia-foral.html#cap-5" class="film-frame">
+          <span class="film-year tabular">1919</span>
+          <span class="film-tag">Renacimiento</span>
+          <h3>Revista El Alarde y el traje</h3>
+          <p>Tras la Gran Guerra resurge la fiesta y se confeccionan los 17 trajes icónicos de las Cantineras.</p>
+          <span class="film-cta">Leer crónica →</span>
+        </a>
+
+        <a href="historia-foral.html#cap-6" class="film-frame">
+          <span class="film-year tabular">1937</span>
+          <span class="film-tag">Frontón Moderno</span>
+          <h3>Festival Homenaje a Irun</h3>
+          <p>Cuatro hacheros y cinco o seis cantineras desfilan en San Sebastián para recaudar fondos tras el incendio de 1936.</p>
+          <span class="film-cta">Leer crónica →</span>
+        </a>
+
+        <a href="historia-contemporanea.html#cap-1" class="film-frame">
+          <span class="film-year tabular">1976</span>
+          <span class="film-tag">Hito de la Transición</span>
+          <h3>Protesta silenciosa</h3>
+          <p>Un Alarde marcado por la detención en Santa Elena, las boinas quitadas y el pulso histórico con el Ayuntamiento.</p>
+          <span class="film-cta">Leer crónica →</span>
+        </a>
+
+        <a href="historia-contemporanea.html#cap-3" class="film-frame">
+          <span class="film-year tabular">1997</span>
+          <span class="film-tag">Dunboa · Autogestión</span>
+          <h3>Recorrido alternativo y 1998</h3>
+          <p>Tras el conflicto iniciado en 1996, el Alarde desfila en 1997 por Dunboa y nace la autogestión popular.</p>
+          <span class="film-cta">Leer crónica →</span>
+        </a>
+
+        <a href="historia-contemporanea.html#cap-5" class="film-frame">
+          <span class="film-year tabular">2022</span>
+          <span class="film-tag">V Centenario</span>
+          <h3>500 años de Voto vivo</h3>
+          <p>Cinco siglos de memoria colectiva con más de 8.000 iruneses, 22 unidades y 19 Cantineras.</p>
+          <span class="film-cta">Leer crónica →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ESCENA 5 · TELONES EXPANSIBLES EN BLANCO · ROJO · NEGRO -->
+    <section class="tricolor-section" aria-label="Simbolismo de los tres colores del Alarde de Irun">
+      <div class="shell tricolor-head">
+        <div>
+          <span class="eyebrow">Código Ceremonial · Pasa sobre cada color</span>
+          <h2>Un pueblo entero vestido en <em>tres colores</em></h2>
+        </div>
+        <p>Cada prenda conserva cinco siglos de memoria foral, orgullo vecinal y rigor en la descarga.</p>
+      </div>
+
+      <div class="tricolor-stage">
+        <article class="tricolor-curtain tricolor-curtain--white">
+          <span class="tc-index">01 · BLANCO</span>
+          <h3>Paisanos libres bajo fuero</h3>
           <p>
-            Desplázate por los seis actos del 30 de junio —o pulsa cualquier hora en el panel— para recorrer Irun desde
-            los primeros toques de la Alborada hasta la Fagina nocturna en San Juan.
+            Camisa, pantalón, calcetines y alpargatas blancas. Heredero directo de las milicias forales guipuzcoanas,
+            que prescribían acudir de paisano para subrayar la condición civil del vecino armado.
           </p>
-        </div>
+        </article>
 
-        <div class="scrolly-layout">
-          <div class="scrolly-steps" id="scrolly-steps"></div>
-
-          <div class="scrolly-sticky-wrap">
-            <div class="scrolly-cinema-frame" aria-live="polite">
-              <div class="scrolly-cinema-header">
-                <span>EXPOSICIÓN 30 DE JUNIO · IRUN</span>
-                <strong id="scrolly-counter">01 / 06</strong>
-              </div>
-              <div class="scrolly-visual-stage">
-                <img id="scrolly-img" src="assets/images/musica-instrumentos.jpg" alt="Escena del 30 de junio en Irun" />
-                <div class="scrolly-visual-scrim" aria-hidden="true"></div>
-                <div class="scrolly-time-overlay">
-                  <div class="scrolly-time-giant tabular" id="scrolly-time">04:00</div>
-                  <div class="scrolly-time-sub">
-                    <span id="scrolly-place">Barrios de Irun</span>
-                    <strong id="scrolly-title">La Alborada rompe el silencio</strong>
-                  </div>
-                </div>
-              </div>
-              <div class="scrolly-cinema-footer">
-                <div class="scrolly-rail" id="scrolly-rail" role="tablist" aria-label="Saltar a una hora del 30 de junio"></div>
-                <div class="scrolly-audio-row">
-                  <span class="scrolly-audio-meta" id="scrolly-music-name">Música: La Alborada</span>
-                  <button type="button" class="scrolly-audio-btn" id="scrolly-play-btn">
-                    <span aria-hidden="true">▶</span> Escuchar marcha
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACTO 5 · INTERLUDIO CEREMONIAL EN BLANCO · ROJO · NEGRO -->
-    <section class="editorial-band editorial-band--ceremonial">
-      <div class="shell">
-        <div class="lore-head">
-          <div>
-            <span class="eyebrow">Identidad · Blanco, Rojo y Negro</span>
-            <h2>Un pueblo entero vestido en <em>tres colores</em></h2>
-          </div>
+        <article class="tricolor-curtain tricolor-curtain--red">
+          <span class="tc-index">02 · ROJO</span>
+          <h3>Txapela, faja y el ritual del pañuelo</h3>
           <p>
-            Cada prenda cuenta una historia de cinco siglos: el paisano libre del fuero guipuzcoano, la boina carmesí
-            de San Marcial y la sobriedad del negro en el instante de la descarga.
+            El color de San Marcial. Por la mañana el pañuelo reposa doblado en el bolsillo izquierdo de la chaqueta;
+            por la tarde se anuda al cuello para recibir la música del Rataplán y la Fagina.
           </p>
-        </div>
+        </article>
 
-        <div class="pillars-row">
-          <article class="pillar-item pillar-item--white">
-            <span class="pillar-num">01 · Blanco</span>
-            <h3>Paisanos libres bajo fuero</h3>
-            <p>
-              Camisa, pantalón, calcetines y alpargatas blancas. Heredero directo de las milicias forales guipuzcoanas,
-              que prescribían acudir de paisano para subrayar la condición civil del vecino armado.
-            </p>
-          </article>
-
-          <article class="pillar-item pillar-item--red">
-            <span class="pillar-num">02 · Rojo</span>
-            <h3>Txapela, faja y el ritual del pañuelo</h3>
-            <p>
-              El color de San Marcial. Por la mañana el pañuelo reposa doblado en el bolsillo izquierdo de la chaqueta;
-              por la tarde se anuda al cuello para recibir la música del Rataplán y la Fagina.
-            </p>
-          </article>
-
-          <article class="pillar-item pillar-item--gold">
-            <span class="pillar-num">03 · Negro</span>
-            <h3>Sobriedad y rigor en la descarga</h3>
-            <p>
-              Chaqueta negra y cintas negras en las alpargatas. La disciplina de cinco siglos convertida en silencio
-              absoluto en San Juan justo antes de que truene el cornetín y estallen los fusiles Remington.
-            </p>
-          </article>
-        </div>
+        <article class="tricolor-curtain tricolor-curtain--black">
+          <span class="tc-index">03 · NEGRO</span>
+          <h3>Sobriedad y rigor en la descarga</h3>
+          <p>
+            Chaqueta negra y cintas negras en las alpargatas. La disciplina de cinco siglos convertida en silencio
+            absoluto en San Juan justo antes de que truene el cornetín y estallen los fusiles Remington.
+          </p>
+        </article>
       </div>
     </section>
 
-    <!-- ACTO 6 · ADELANTO DEL ARCHIVO DE CANTINERAS -->
-    <section class="editorial-band" style="border-bottom:none; padding-bottom:1rem;">
+    <!-- ESCENA 6 · SALÓN NOCTURNO DE LAS 221 CANTINERAS -->
+    <section class="editorial-band cantineras-runway" style="border-bottom:none;">
       <div class="shell">
         <div class="lore-head">
           <div>
@@ -362,7 +496,7 @@
             <h2><em>221 Cantineras</em> con ficha y álbum propio</h2>
           </div>
           <div>
-            <a href="cantineras.html" class="btn btn--red btn--sm">Abrir buscador completo →</a>
+            <a href="cantineras.html" class="btn btn--red btn--sm" data-magnetic>Abrir buscador completo →</a>
           </div>
         </div>
 
@@ -394,8 +528,9 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=24"></script>
-  <script src="js/fx.js?v=24"></script>
-  <script src="js/app.js?v=24"></script>
+  <script src="js/data.js?v=25"></script>
+  <script src="js/webgl-bg.js?v=25"></script>
+  <script src="js/fx.js?v=25"></script>
+  <script src="js/app.js?v=25"></script>
 </body>
 </html>

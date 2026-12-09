@@ -412,10 +412,12 @@
       pointer.y = e.clientY - rect.top;
       pointer.active = true;
       if (isHome) {
-        const px = ((pointer.x / Math.max(1, rect.width)) * 100).toFixed(1);
-        const py = ((pointer.y / Math.max(1, rect.height)) * 100).toFixed(1);
-        host.style.setProperty('--mx', `${px}%`);
-        host.style.setProperty('--my', `${py}%`);
+        const nx = pointer.x / Math.max(1, rect.width);
+        const ny = pointer.y / Math.max(1, rect.height);
+        host.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+        host.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+        host.style.setProperty('--mx-n', ((nx - 0.5) * 2).toFixed(3));
+        host.style.setProperty('--my-n', ((ny - 0.5) * 2).toFixed(3));
       }
     }
 
@@ -841,6 +843,245 @@
   }
 
   /* ------------------------------------------------------------------------
+     8b. Acordeón Cinematográfico de 6 Monolitos (Portada)
+     ------------------------------------------------------------------------ */
+  function initCinemaAccordion() {
+    const acc = document.getElementById('cinema-accordion');
+    if (!acc) return;
+    const blades = Array.from(acc.querySelectorAll('[data-acc-blade]'));
+    if (!blades.length) return;
+
+    const sig = fxPageAbort ? { signal: fxPageAbort.signal } : undefined;
+    const isFine = window.matchMedia('(pointer: fine)').matches;
+
+    function openBlade(target) {
+      blades.forEach((b) => b.classList.toggle('is-open', b === target));
+    }
+
+    blades.forEach((blade) => {
+      if (isFine) {
+        blade.addEventListener('pointerenter', () => openBlade(blade), sig);
+      }
+      blade.addEventListener(
+        'click',
+        (e) => {
+          if (e.target.closest('a')) return;
+          openBlade(blade);
+        },
+        sig
+      );
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     8c. Botones Magnéticos + Halo de Cursor Suave (escritorio)
+     ------------------------------------------------------------------------ */
+  function initMagneticButtons() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    const btns = Array.from(document.querySelectorAll('[data-magnetic]'));
+    if (!btns.length) return;
+    const sig = fxPageAbort ? { signal: fxPageAbort.signal } : undefined;
+
+    btns.forEach((btn) => {
+      btn.addEventListener(
+        'pointermove',
+        (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        },
+        sig
+      );
+      btn.addEventListener(
+        'pointerleave',
+        () => {
+          btn.style.transform = '';
+        },
+        sig
+      );
+    });
+  }
+
+  function initMagneticCursor() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    const ring = document.createElement('div');
+    ring.className = 'nocturne-cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring);
+
+    let mx = -100;
+    let my = -100;
+    let rx = -100;
+    let ry = -100;
+    let visible = false;
+
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        if (!visible) {
+          visible = true;
+          ring.classList.add('is-visible');
+        }
+        const interactive = e.target && e.target.closest('a, button, [data-tilt-card], .acc-blade, .dial-node, .film-frame');
+        ring.classList.toggle('is-hover', Boolean(interactive));
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('pointerleave', () => {
+      visible = false;
+      ring.classList.remove('is-visible');
+    });
+
+    function tick() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ------------------------------------------------------------------------
+     8d. Reproductor Flotante Persistente («Banda Sonora del Alarde»)
+         No se corta al navegar entre páginas gracias a PJAX
+     ------------------------------------------------------------------------ */
+  function initSoundtrackDock() {
+    const marches = (window.ALARDE_DATA && Array.isArray(window.ALARDE_DATA.MARCHES) && window.ALARDE_DATA.MARCHES) || [];
+    if (!marches.length) return;
+
+    const dock = document.createElement('aside');
+    dock.className = 'soundtrack-dock';
+    dock.id = 'soundtrack-dock';
+    dock.setAttribute('aria-label', 'Banda Sonora persistente del Alarde de Irun');
+    dock.innerHTML = `
+      <button type="button" class="sd-play-btn" id="sd-play-btn" aria-label="Reproducir o pausar marcha">▶</button>
+      <div class="sd-info">
+        <span class="sd-eyebrow">Banda Sonora · Irun</span>
+        <span class="sd-title" id="sd-title">${marches[0].title}</span>
+      </div>
+      <span class="sd-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <button type="button" class="sd-step-btn" id="sd-prev-btn" aria-label="Marcha anterior">‹</button>
+      <button type="button" class="sd-step-btn" id="sd-next-btn" aria-label="Siguiente marcha">›</button>
+    `;
+    document.body.appendChild(dock);
+
+    const playBtn = dock.querySelector('#sd-play-btn');
+    const titleEl = dock.querySelector('#sd-title');
+    const prevBtn = dock.querySelector('#sd-prev-btn');
+    const nextBtn = dock.querySelector('#sd-next-btn');
+
+    const audio = new Audio();
+    audio.preload = 'none';
+
+    let trackIdx = 0;
+    let isPlaying = false;
+    let currentUrl = marches[0].audio || '';
+
+    function syncUI() {
+      dock.classList.toggle('is-playing', isPlaying);
+      if (playBtn) playBtn.textContent = isPlaying ? '❚❚' : '▶';
+      const heroBtn = document.getElementById('hero-soundtrack-btn');
+      if (heroBtn) {
+        heroBtn.classList.toggle('is-playing', isPlaying);
+        heroBtn.innerHTML = isPlaying
+          ? '<span aria-hidden="true">❚❚</span> Pausar Banda Sonora'
+          : '<span aria-hidden="true">♫</span> Escuchar Banda Sonora';
+      }
+      const wheelBtn = document.getElementById('wheel-play-btn');
+      if (wheelBtn) {
+        const same = isPlaying && wheelBtn.dataset.audio && wheelBtn.dataset.audio === currentUrl;
+        wheelBtn.classList.toggle('is-playing', Boolean(same));
+        const label = wheelBtn.dataset.label || 'marcha';
+        wheelBtn.innerHTML = same
+          ? `<span aria-hidden="true">❚❚</span> Pausar <em>${label}</em>`
+          : `<span aria-hidden="true">▶</span> Escuchar <em>${label}</em>`;
+      }
+    }
+
+    async function playUrl(url, customTitle) {
+      if (!url) return;
+      if (isPlaying && currentUrl === url) {
+        audio.pause();
+        isPlaying = false;
+        syncUI();
+        return;
+      }
+      const matchIdx = marches.findIndex((m) => m.audio === url);
+      if (matchIdx !== -1) trackIdx = matchIdx;
+      currentUrl = url;
+      if (titleEl) titleEl.textContent = customTitle || (marches[trackIdx] ? marches[trackIdx].title : 'Marcha del Alarde');
+
+      try {
+        if (audio.getAttribute('src') !== url) {
+          audio.src = url;
+        }
+        await audio.play();
+        isPlaying = true;
+      } catch (_) {
+        isPlaying = false;
+      }
+      syncUI();
+    }
+
+    function playIndex(nextIdx) {
+      trackIdx = (nextIdx + marches.length) % marches.length;
+      const m = marches[trackIdx];
+      currentUrl = m.audio || '';
+      if (titleEl) titleEl.textContent = m.title;
+      audio.src = currentUrl;
+      audio
+        .play()
+        .then(() => {
+          isPlaying = true;
+          syncUI();
+        })
+        .catch(() => {
+          isPlaying = false;
+          syncUI();
+        });
+    }
+
+    function toggleDefault() {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        syncUI();
+      } else {
+        playUrl(currentUrl || marches[trackIdx].audio, marches[trackIdx].title);
+      }
+    }
+
+    function stop() {
+      audio.pause();
+      isPlaying = false;
+      syncUI();
+    }
+
+    audio.addEventListener('ended', () => playIndex(trackIdx + 1));
+
+    playBtn.addEventListener('click', toggleDefault);
+    prevBtn.addEventListener('click', () => playIndex(trackIdx - 1));
+    nextBtn.addEventListener('click', () => playIndex(trackIdx + 1));
+
+    window.ALARDE_SOUNDTRACK = {
+      playUrl,
+      toggleDefault,
+      stop,
+      syncUI,
+      isPlaying: () => isPlaying,
+      currentUrl: () => currentUrl
+    };
+  }
+
+  /* ------------------------------------------------------------------------
      9. Re-inicialización de módulos FX por página y sincronización de menú
      ------------------------------------------------------------------------ */
   function reinitFxForPage() {
@@ -863,6 +1104,14 @@
     initScrollReveal();
     initNocturneEmbers();
     initTiltCards();
+    initCinemaAccordion();
+    initMagneticButtons();
+    if (typeof window.ALARDE_MOUNT_WEBGL === 'function') {
+      window.ALARDE_MOUNT_WEBGL();
+    }
+    if (window.ALARDE_SOUNDTRACK && typeof window.ALARDE_SOUNDTRACK.syncUI === 'function') {
+      window.ALARDE_SOUNDTRACK.syncUI();
+    }
   }
 
   function syncActiveNav(pathname) {
@@ -1153,6 +1402,8 @@
     initThemeAndHeaderTools();
     initGlobalSearch();
     initMobileNav();
+    initSoundtrackDock();
+    initMagneticCursor();
     reinitFxForPage();
 
     document.querySelectorAll('[data-scroll-top]').forEach((btn) => {

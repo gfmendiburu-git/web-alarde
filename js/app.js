@@ -110,6 +110,17 @@
     const cdHours = document.getElementById('cd-hours');
     const cdMins = document.getElementById('cd-mins');
     const cdSecs = document.getElementById('cd-secs');
+    const ringDays = document.getElementById('orbital-ring-days');
+    const ringSecs = document.getElementById('orbital-ring-secs');
+    const circDays = 2 * Math.PI * 146;
+    const circSecs = 2 * Math.PI * 126;
+
+    if (ringDays) {
+      ringDays.style.strokeDasharray = `${circDays.toFixed(1)}`;
+    }
+    if (ringSecs) {
+      ringSecs.style.strokeDasharray = `${circSecs.toFixed(1)}`;
+    }
 
     function tick() {
       const now = new Date();
@@ -123,6 +134,8 @@
         if (cdHours) cdHours.textContent = '00';
         if (cdMins) cdMins.textContent = '00';
         if (cdSecs) cdSecs.textContent = '00';
+        if (ringDays) ringDays.style.strokeDashoffset = '0';
+        if (ringSecs) ringSecs.style.strokeDashoffset = '0';
         return;
       }
       if (now > target) {
@@ -137,11 +150,20 @@
       const s = Math.floor((diff / 1000) % 60);
 
       if (chip) chip.innerHTML = `30 JUN · <b>${d}d ${String(h).padStart(2, '0')}h</b>`;
-      if (heroYear) heroYear.textContent = `Hasta la Alborada · 30 de junio de ${y} (04:00 h)`;
+      if (heroYear) heroYear.textContent = `Hasta la Alborada · 30 JUN ${y}`;
       if (cdDays) cdDays.textContent = String(d);
       if (cdHours) cdHours.textContent = String(h).padStart(2, '0');
       if (cdMins) cdMins.textContent = String(m).padStart(2, '0');
       if (cdSecs) cdSecs.textContent = String(s).padStart(2, '0');
+
+      if (ringDays) {
+        const yearPct = Math.min(1, Math.max(0.05, 1 - d / 365));
+        ringDays.style.strokeDashoffset = (circDays * (1 - yearPct)).toFixed(1);
+      }
+      if (ringSecs) {
+        const secPct = (60 - s) / 60;
+        ringSecs.style.strokeDashoffset = (circSecs * (1 - secPct)).toFixed(1);
+      }
     }
 
     tick();
@@ -521,6 +543,188 @@
       }
 
       setActiveScrolly(0, true);
+    }
+
+    /* 4c. Botón de Banda Sonora en Portada */
+    const heroSoundBtn = document.getElementById('hero-soundtrack-btn');
+    if (heroSoundBtn) {
+      heroSoundBtn.addEventListener('click', () => {
+        if (window.ALARDE_SOUNDTRACK && typeof window.ALARDE_SOUNDTRACK.toggleDefault === 'function') {
+          window.ALARDE_SOUNDTRACK.toggleDefault();
+        }
+      });
+      if (window.ALARDE_SOUNDTRACK && typeof window.ALARDE_SOUNDTRACK.syncUI === 'function') {
+        window.ALARDE_SOUNDTRACK.syncUI();
+      }
+    }
+
+    /* 4d. Reloj Orbital Interactivo del 30 de Junio (#chrono-wheel-30j) */
+    const dialNodesEl = document.getElementById('dial-nodes');
+    const dialHandEl = document.getElementById('dial-hand-group');
+    const dialArcEl = document.getElementById('dial-progress-arc');
+    const wheelStepEl = document.getElementById('wheel-step-num');
+    const wheelTimeEl = document.getElementById('wheel-time');
+    const wheelShortEl = document.getElementById('wheel-short');
+    const wheelPlaceEl = document.getElementById('wheel-place');
+    const wheelTitleEl = document.getElementById('wheel-title');
+    const wheelDescEl = document.getElementById('wheel-desc');
+    const wheelImgEl = document.getElementById('wheel-img');
+    const wheelPlayBtn = document.getElementById('wheel-play-btn');
+    const wheelPrevBtn = document.getElementById('wheel-prev');
+    const wheelNextBtn = document.getElementById('wheel-next');
+    const wheelAutoBtn = document.getElementById('wheel-auto');
+
+    if (dialNodesEl && Array.isArray(DATA.HOME_MOMENTS) && DATA.HOME_MOMENTS.length) {
+      const moments = DATA.HOME_MOMENTS;
+      const total = moments.length;
+      const arcCirc = 2 * Math.PI * 184;
+      let wheelIdx = 0;
+      let wheelAutoTimer = null;
+
+      if (dialArcEl) {
+        dialArcEl.style.strokeDasharray = `${arcCirc.toFixed(1)}`;
+      }
+
+      // Coloca los 6 botones orbitales alrededor del reloj circular
+      dialNodesEl.innerHTML = moments
+        .map((m, i) => {
+          const deg = (i * 360) / total - 90;
+          const rad = (deg * Math.PI) / 180;
+          const x = 50 + 44 * Math.cos(rad);
+          const y = 50 + 44 * Math.sin(rad);
+          return `
+            <button
+              type="button"
+              class="dial-node ${i === 0 ? 'is-active' : ''}"
+              data-wheel-i="${i}"
+              role="tab"
+              aria-selected="${i === 0 ? 'true' : 'false'}"
+              style="left:${x.toFixed(2)}%; top:${y.toFixed(2)}%;"
+            >
+              ${escapeHtml(m.shortTime || m.time)}
+            </button>
+          `;
+        })
+        .join('');
+
+      const nodeBtns = Array.from(dialNodesEl.querySelectorAll('.dial-node'));
+
+      function stopWheelAuto() {
+        if (wheelAutoTimer) {
+          clearInterval(wheelAutoTimer);
+          wheelAutoTimer = null;
+        }
+        if (wheelAutoBtn) {
+          wheelAutoBtn.classList.remove('is-active');
+          wheelAutoBtn.textContent = '▶ Recorrido automático';
+        }
+      }
+
+      function selectWheel(idx, immediate) {
+        wheelIdx = ((idx % total) + total) % total;
+        const m = moments[wheelIdx];
+
+        nodeBtns.forEach((b, i) => {
+          const active = i === wheelIdx;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+
+        const deg = (wheelIdx * 360) / total;
+        if (dialHandEl) {
+          dialHandEl.style.transform = `rotate(${deg}deg)`;
+        }
+        if (dialArcEl) {
+          const pct = (wheelIdx + 1) / total;
+          dialArcEl.style.strokeDashoffset = (arcCirc * (1 - pct)).toFixed(1);
+        }
+
+        if (wheelStepEl) wheelStepEl.textContent = `ACTO 0${wheelIdx + 1} / 0${total}`;
+        if (wheelTimeEl) wheelTimeEl.textContent = m.shortTime || m.time;
+        if (wheelShortEl) wheelShortEl.textContent = m.label || m.title;
+        if (wheelPlaceEl) wheelPlaceEl.textContent = m.place;
+        if (wheelTitleEl) wheelTitleEl.textContent = m.title;
+        if (wheelDescEl) wheelDescEl.textContent = m.description;
+
+        if (wheelPlayBtn) {
+          wheelPlayBtn.dataset.audio = m.audio || '';
+          wheelPlayBtn.dataset.label = m.music || 'marcha';
+          wheelPlayBtn.hidden = !m.audio;
+          if (window.ALARDE_SOUNDTRACK && typeof window.ALARDE_SOUNDTRACK.syncUI === 'function') {
+            window.ALARDE_SOUNDTRACK.syncUI();
+          } else {
+            wheelPlayBtn.innerHTML = `<span aria-hidden="true">▶</span> Escuchar <em>${escapeHtml(m.music || 'marcha')}</em>`;
+          }
+        }
+
+        if (wheelImgEl) {
+          if (immediate || wheelImgEl.getAttribute('src') === m.image) {
+            wheelImgEl.src = m.image;
+            wheelImgEl.alt = m.title;
+          } else {
+            wheelImgEl.classList.add('is-swapping');
+            setTimeout(() => {
+              wheelImgEl.src = m.image;
+              wheelImgEl.alt = m.title;
+              wheelImgEl.classList.remove('is-swapping');
+            }, 160);
+          }
+        }
+      }
+
+      dialNodesEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-wheel-i]');
+        if (!btn) return;
+        stopWheelAuto();
+        selectWheel(Number(btn.dataset.wheelI), false);
+      });
+
+      wheelPrevBtn?.addEventListener('click', () => {
+        stopWheelAuto();
+        selectWheel(wheelIdx - 1, false);
+      });
+
+      wheelNextBtn?.addEventListener('click', () => {
+        stopWheelAuto();
+        selectWheel(wheelIdx + 1, false);
+      });
+
+      wheelAutoBtn?.addEventListener('click', () => {
+        if (wheelAutoTimer) {
+          stopWheelAuto();
+          return;
+        }
+        wheelAutoBtn.classList.add('is-active');
+        wheelAutoBtn.textContent = '■ Pausar recorrido';
+        wheelAutoTimer = setInterval(() => selectWheel(wheelIdx + 1, false), 3200);
+      });
+
+      wheelPlayBtn?.addEventListener('click', () => {
+        const url = wheelPlayBtn.dataset.audio;
+        const label = wheelPlayBtn.dataset.label;
+        if (!url) return;
+        if (window.ALARDE_SOUNDTRACK && typeof window.ALARDE_SOUNDTRACK.playUrl === 'function') {
+          window.ALARDE_SOUNDTRACK.playUrl(url, label);
+        } else {
+          toggleHomeAudio(url);
+        }
+      });
+
+      registerPageCleanup(stopWheelAuto);
+      selectWheel(0, true);
+    }
+
+    /* 4e. Controles de la Película Horizontal de Cinco Siglos */
+    const filmRail = document.getElementById('filmstrip-rail');
+    const filmPrev = document.getElementById('film-prev');
+    const filmNext = document.getElementById('film-next');
+    if (filmRail) {
+      filmPrev?.addEventListener('click', () => {
+        filmRail.scrollBy({ left: -380, behavior: 'smooth' });
+      });
+      filmNext?.addEventListener('click', () => {
+        filmRail.scrollBy({ left: 380, behavior: 'smooth' });
+      });
     }
 
     /* 5. Acto 4 · Índice Editorial Vivo de los 7 Espacios */
@@ -1221,6 +1425,9 @@
     }
 
     async function startMarch(march) {
+      if (window.ALARDE_SOUNDTRACK && typeof window.ALARDE_SOUNDTRACK.stop === 'function') {
+        window.ALARDE_SOUNDTRACK.stop();
+      }
       const ready = ensureAudioGraph();
       loadToken += 1;
       const myToken = loadToken;
