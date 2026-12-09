@@ -1134,76 +1134,20 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Transiciones de página fluidas sin recarga («Cortina Museo Vivo» + PJAX)
+     10. Navegación fluida sin recarga (Fundido cinematográfico limpio + PJAX)
      ------------------------------------------------------------------------ */
   function initPageTransitions() {
     const html = document.documentElement;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const NAV_KEY = 'alarde_nav_tr';
-
-    const labelsByFile = {
-      'index.html': 'Portada · 30 de Junio',
-      'historia.html': 'Cinco Siglos de Historia',
-      'historia-1522.html': '1522, 1813 y la Ermita',
-      'historia-foral.html': 'Milicias y Siglos XVI–XX',
-      'historia-contemporanea.html': '1976, 1996–1998 y Hoy',
-      'historia-instituciones.html': 'Juntas, Símbolos y Mandos',
-      'historia-anecdotario.html': 'Anecdotario y Glosario',
-      'composicion.html': 'Las 22 Unidades Oficiales',
-      'musica.html': 'La Música del 30 de Junio',
-      'recorrido.html': 'Cartografía del Recorrido',
-      'fotografias.html': 'Álbum de Fotografías',
-      'cantineras.html': 'Salón de las Cantineras',
-      'fuentes.html': 'Fuentes y Bibliografía',
-      'sobre-mi.html': 'Sobre mí y Contacto'
-    };
-
-    const curtain = document.createElement('div');
-    curtain.className = 'museum-curtain';
-    curtain.setAttribute('aria-hidden', 'true');
-    curtain.innerHTML =
-      '<span class="museum-curtain-eyebrow">ALARDE TRADICIONAL · IRUN</span>' +
-      '<strong class="museum-curtain-title" id="museum-curtain-title">San Marcial</strong>';
-    document.body.appendChild(curtain);
-
-    const titleEl = curtain.querySelector('#museum-curtain-title');
-
-    function resetCurtainOffscreen() {
-      curtain.classList.add('is-resetting');
-      curtain.classList.remove('is-lifting', 'is-leaving', 'is-cover-instant');
-      void curtain.offsetHeight;
-      curtain.classList.remove('is-resetting');
-    }
-
-    // Limpieza inicial si venimos de una recarga completa con marcador previo
-    let incomingLabel = '';
+    html.classList.remove('is-entering');
     try {
-      incomingLabel = sessionStorage.getItem(NAV_KEY) || '';
-      sessionStorage.removeItem(NAV_KEY);
+      sessionStorage.removeItem('alarde_nav_tr');
     } catch (_) {}
 
-    if (!reduced && (incomingLabel || html.classList.contains('is-entering'))) {
-      if (titleEl && incomingLabel) titleEl.textContent = incomingLabel;
-      curtain.classList.add('is-cover-instant');
-      html.classList.remove('is-entering');
-      html.classList.add('is-entering-ready');
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          curtain.classList.remove('is-cover-instant');
-          curtain.classList.add('is-lifting');
-          setTimeout(resetCurtainOffscreen, 480);
-        });
-      });
-    } else {
-      html.classList.remove('is-entering');
-    }
-
-    window.addEventListener('pageshow', (ev) => {
-      if (!ev.persisted) return;
-      html.classList.remove('is-entering');
-      resetCurtainOffscreen();
-    });
+    const bar = document.createElement('div');
+    bar.className = 'pjax-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
 
     let isNavigating = false;
     const normPath = (p) => (p && p.endsWith('/') ? `${p}index.html` : p || '/index.html');
@@ -1250,14 +1194,11 @@
       if (closeMobileNavFn) closeMobileNavFn();
       document.body.style.overflow = '';
 
-      const label = labelsByFile[fileName] || 'Alarde de San Marcial';
-      if (titleEl) titleEl.textContent = label;
-
-      // 1. Sube la cortina mientras descarga la nueva sección en paralelo
+      const curMain = document.querySelector('main');
       if (!reduced) {
-        curtain.classList.remove('is-lifting', 'is-cover-instant', 'is-resetting');
-        void curtain.offsetHeight;
-        curtain.classList.add('is-leaving');
+        bar.classList.add('is-active');
+        bar.style.width = '58%';
+        if (curMain) curMain.classList.add('is-pjax-out');
       }
 
       try {
@@ -1266,7 +1207,7 @@
           return resp.text();
         });
 
-        const [htmlText] = await Promise.all([fetchPromise, reduced ? Promise.resolve() : wait(330)]);
+        const [htmlText] = await Promise.all([fetchPromise, reduced ? Promise.resolve() : wait(135)]);
 
         const parsed = new DOMParser().parseFromString(htmlText, 'text/html');
         const curHeader = document.querySelector('.site-header');
@@ -1301,6 +1242,11 @@
         });
         curFooter.parentNode.insertBefore(frag, curFooter);
 
+        const nextMain = document.querySelector('main');
+        if (!reduced && nextMain) {
+          nextMain.classList.add('is-pjax-enter');
+        }
+
         // Actualiza metadatos, estado del body, historial y enlace activo
         document.title = parsed.title || document.title;
         if (parsed.body && parsed.body.dataset.page) {
@@ -1330,26 +1276,25 @@
         }
         window.dispatchEvent(new Event('scroll'));
 
-        // 2. Levanta la cortina revelando la nueva sala con fluidez total
+        // Fundido suave de entrada y cierre del filamento superior
         if (!reduced) {
+          bar.style.width = '100%';
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-              curtain.classList.remove('is-leaving');
-              curtain.classList.add('is-lifting');
+              if (nextMain) nextMain.classList.remove('is-pjax-enter');
               setTimeout(() => {
-                resetCurtainOffscreen();
+                bar.classList.remove('is-active');
+                setTimeout(() => {
+                  bar.style.width = '0%';
+                }, 220);
                 isNavigating = false;
-              }, 470);
+              }, 160);
             });
           });
         } else {
           isNavigating = false;
         }
       } catch (_) {
-        // Respaldo transparente si fetch no está disponible (p. ej. apertura file://)
-        try {
-          sessionStorage.setItem(NAV_KEY, label);
-        } catch (__) {}
         isNavigating = false;
         window.location.href = dest.href;
       }
