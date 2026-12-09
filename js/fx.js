@@ -348,13 +348,192 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Selector de ambiente (Modo Editorial Claro / Modo Noche de San Marcial)
+     6b. Escenario vivo «Teatro Nocturno»: brasas de antorcha, pólvora y foco teatral
+     ------------------------------------------------------------------------ */
+  function initNocturneEmbers() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const host = document.querySelector('.nocturne-hero') || document.querySelector('.page-hero');
+    if (!host) return;
+
+    let canvas = host.querySelector('.nocturne-embers-canvas');
+    let injected = false;
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.className = 'nocturne-embers-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      host.appendChild(canvas);
+      injected = true;
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const isHome = host.classList.contains('nocturne-hero');
+    const count = isHome ? 64 : 28;
+    let w = 0;
+    let h = 0;
+    let rafId = null;
+    let alive = true;
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    function resize() {
+      const rect = host.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(1, Math.floor(rect.width));
+      h = Math.max(1, Math.floor(rect.height));
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnEmber(randomY) {
+      const isCrimson = Math.random() < 0.38;
+      return {
+        x: Math.random() * w,
+        y: randomY ? Math.random() * h : h + 10 + Math.random() * 80,
+        r: isHome ? 1.1 + Math.random() * 2.9 : 0.9 + Math.random() * 2.1,
+        vy: -(0.32 + Math.random() * 0.92),
+        vx: (Math.random() - 0.5) * 0.38,
+        driftPhase: Math.random() * Math.PI * 2,
+        driftSpeed: 0.012 + Math.random() * 0.022,
+        flickerPhase: Math.random() * Math.PI * 2,
+        alpha: 0.28 + Math.random() * 0.62,
+        color: isCrimson ? [255, 56, 86] : [245, 204, 122]
+      };
+    }
+
+    resize();
+    const embers = Array.from({ length: count }, () => spawnEmber(true));
+
+    function onPointerMove(e) {
+      const rect = host.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+      if (isHome) {
+        const px = ((pointer.x / Math.max(1, rect.width)) * 100).toFixed(1);
+        const py = ((pointer.y / Math.max(1, rect.height)) * 100).toFixed(1);
+        host.style.setProperty('--mx', `${px}%`);
+        host.style.setProperty('--my', `${py}%`);
+      }
+    }
+
+    function onPointerLeave() {
+      pointer.active = false;
+    }
+
+    const sig = fxPageAbort ? { signal: fxPageAbort.signal } : undefined;
+    window.addEventListener('resize', resize, sig);
+    host.addEventListener('pointermove', onPointerMove, sig);
+    host.addEventListener('pointerleave', onPointerLeave, sig);
+
+    function frame() {
+      if (!alive) return;
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < embers.length; i++) {
+        const p = embers[i];
+        p.driftPhase += p.driftSpeed;
+        p.flickerPhase += 0.06;
+
+        let pushX = 0;
+        let pushY = 0;
+        if (pointer.active) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 160 && dist > 1) {
+            const force = (1 - dist / 160) * 0.85;
+            pushX = (dx / dist) * force;
+            pushY = (dy / dist) * force * 0.5;
+          }
+        }
+
+        p.x += p.vx + Math.sin(p.driftPhase) * 0.35 + pushX;
+        p.y += p.vy + pushY;
+
+        if (p.y < -20 || p.x < -30 || p.x > w + 30) {
+          embers[i] = spawnEmber(false);
+          continue;
+        }
+
+        const edgeFade = Math.min(1, p.y / (h * 0.28), (h - p.y + 40) / 100);
+        const flicker = 0.72 + Math.sin(p.flickerPhase) * 0.28;
+        const a = Math.max(0, Math.min(1, p.alpha * edgeFade * flicker));
+        const [r, g, b] = p.color;
+
+        const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4.4);
+        glow.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${a})`);
+        glow.addColorStop(0.35, `rgba(${r}, ${g}, ${b}, ${(a * 0.45).toFixed(3)})`);
+        glow.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 4.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    rafId = requestAnimationFrame(frame);
+
+    registerFxCleanup(() => {
+      alive = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (injected && canvas && canvas.parentNode) {
+        canvas.parentNode.removeChild(canvas);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6c. Inclinación 3D táctil + brillo especular reactivo al ratón
+     ------------------------------------------------------------------------ */
+  function initTiltCards() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    const cards = Array.from(document.querySelectorAll('[data-tilt-card], .volume-card'));
+    if (!cards.length) return;
+
+    const sig = fxPageAbort ? { signal: fxPageAbort.signal } : undefined;
+
+    cards.forEach((card) => {
+      card.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / Math.max(1, rect.width);
+          const y = (e.clientY - rect.top) / Math.max(1, rect.height);
+          const rx = (0.5 - y) * 6.5;
+          const ry = (x - 0.5) * 7.5;
+          card.style.setProperty('--px', `${(x * 100).toFixed(1)}%`);
+          card.style.setProperty('--py', `${(y * 100).toFixed(1)}%`);
+          card.style.transform = `perspective(960px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        },
+        sig
+      );
+
+      card.addEventListener(
+        'pointerleave',
+        () => {
+          card.style.transform = '';
+        },
+        sig
+      );
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Selector de ambiente (Teatro Nocturno por defecto / Modo Día Editorial)
      ------------------------------------------------------------------------ */
   function initThemeAndHeaderTools() {
     const meta = document.querySelector('.site-header-meta');
     if (!meta) return;
 
-    const THEME_KEY = 'alarde_theme_v1';
+    const THEME_KEY = 'alarde_theme_v2';
     const toolsWrap = document.createElement('div');
     toolsWrap.className = 'header-tools';
 
@@ -376,7 +555,7 @@
     function syncThemeUI() {
       const isDark = document.documentElement.dataset.theme === 'dark';
       themeBtn.innerHTML = isDark ? '<span aria-hidden="true">☀</span>' : '<span aria-hidden="true">☾</span>';
-      themeBtn.title = isDark ? 'Cambiar a Modo Editorial Claro' : 'Cambiar a Modo Noche de San Marcial';
+      themeBtn.title = isDark ? 'Cambiar a Modo Día Editorial' : 'Volver a Teatro Nocturno de San Marcial';
       themeBtn.setAttribute('aria-label', themeBtn.title);
       themeBtn.setAttribute('aria-pressed', String(isDark));
     }
@@ -682,6 +861,8 @@
     initTocScrollSpy();
     initCinemaHero();
     initScrollReveal();
+    initNocturneEmbers();
+    initTiltCards();
   }
 
   function syncActiveNav(pathname) {
