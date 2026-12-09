@@ -2378,6 +2378,38 @@
     renderMosaic();
   }
 
+  /* ------------------------------------------------------------------------
+     SOBRE MÍ Y CONTACTO (sobre-mi.html) — Formulario directo de correo
+     ------------------------------------------------------------------------ */
+  function initSobreMi() {
+    const contactForm = document.getElementById('contact-form');
+    const contactStatus = document.getElementById('contact-status');
+    const submitBtn = document.getElementById('ct-submit-btn');
+    if (!contactForm || !contactStatus) return;
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('ct-name')?.value.trim();
+      const email = document.getElementById('ct-email')?.value.trim();
+      const message = document.getElementById('ct-message')?.value.trim();
+
+      if (!name || !email || !message) {
+        contactStatus.className = 'form-status is-err';
+        contactStatus.textContent = 'Completa tu nombre, correo electrónico y mensaje antes de enviar.';
+        return;
+      }
+
+      submitFormForReview({
+        form: contactForm,
+        fileInput: null,
+        statusEl: contactStatus,
+        submitBtn,
+        defaultLabel: 'Enviar mensaje →',
+        successMessage: `¡Gracias, ${name}! Tu mensaje se ha enviado correctamente. Te responderé lo antes posible.`
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initClock();
     const page = document.body.dataset.page;
@@ -2388,5 +2420,6 @@
     if (page === 'recorrido') initRecorrido();
     if (page === 'fotografias') initFotografias();
     if (page === 'cantineras') initCantineras();
+    if (page === 'sobre-mi') initSobreMi();
   });
 })();

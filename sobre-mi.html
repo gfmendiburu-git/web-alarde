@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,60,0;1,9..144,400..600,60,0&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-black.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=15" />
+  <link rel="stylesheet" href="css/styles.css?v=16" />
 </head>
 <body data-page="sobre-mi">
   <header class="site-header">
@@ -95,6 +95,10 @@
             <li><strong>Identidad:</strong> Blanco, rojo y negro</li>
             <li><strong>Propósito:</strong> Preservar y compartir la memoria del Alarde Tradicional y sus Cantineras</li>
           </ul>
+
+          <div style="margin-top:1.35rem; padding-top:1.15rem; border-top:1px solid var(--border);">
+            <a href="#contacto" class="btn btn--red btn--sm" style="width:100%;">Escribir un correo ↓</a>
+          </div>
         </aside>
 
         <article class="manifesto-box">
@@ -138,6 +142,87 @@
           </div>
         </article>
       </div>
+
+      <!-- Apartado integrado de Contacto -->
+      <div class="shell">
+        <div class="lore-section" id="contacto">
+          <div class="lore-head">
+            <div>
+              <span class="eyebrow">Contacto Directo · Desde Irun</span>
+              <h2>¿Quieres <em>escribirme</em> o aportar algo?</h2>
+            </div>
+            <p>
+              Si detectas algún dato que afinar, quieres compartir una anécdota o recuerdo familiar de tu compañía, o
+              simplemente saludar, escríbeme directamente desde aquí.
+            </p>
+          </div>
+
+          <div class="contact-stage">
+            <aside class="lore-card" style="grid-column:auto;">
+              <span class="lore-tag">¿En qué puedo ayudarte?</span>
+              <h3>Un proyecto abierto a todo Irun</h3>
+              <p>
+                Esta web crece gracias a la memoria compartida de quienes viven el Alarde cada 30 de junio. Puedes
+                escribirme para:
+              </p>
+              <ul class="lore-list">
+                <li><strong>Correcciones o fechas históricas:</strong> si tienes un acta, recorte o dato preciso de tu compañía.</li>
+                <li><strong>Anécdotas y recuerdos familiares:</strong> historias de antiguos mandos, músicos o vecinos.</li>
+                <li><strong>Consultas o sugerencias:</strong> ideas para mejorar cualquier sección de la web.</li>
+              </ul>
+              <div class="callout-box" style="margin:0.85rem 0 0;">
+                <p>
+                  <strong>¿Quieres enviar fotografías o una Cantinera?</strong> Tienes formularios específicos con
+                  adjunto y enlace a carpetas en <a href="fotografias.html">Fotografías</a> y
+                  <a href="cantineras.html">Cantineras</a>.
+                </p>
+              </div>
+            </aside>
+
+            <div class="manifesto-box" style="padding:2rem;">
+              <form id="contact-form" class="form-col" method="POST">
+                <input type="hidden" name="_subject" value="[Alarde de Irun] Nuevo mensaje desde Contacto" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+                <div class="field-col">
+                  <label for="ct-topic"><span>Motivo del mensaje</span></label>
+                  <select id="ct-topic" name="motivo" class="ctrl-select">
+                    <option value="Consulta general">Consulta general / Saludo</option>
+                    <option value="Corrección o dato histórico">Corrección o dato histórico</option>
+                    <option value="Anécdota o recuerdo familiar">Anécdota o recuerdo familiar</option>
+                    <option value="Colaboración">Colaboración con la web</option>
+                  </select>
+                </div>
+
+                <div class="form-split">
+                  <div class="field-col">
+                    <label for="ct-name"><span>Tu nombre</span></label>
+                    <input type="text" id="ct-name" name="nombre" class="ctrl-input" placeholder="Ej.: Iker Mendiburu" required />
+                  </div>
+                  <div class="field-col">
+                    <label for="ct-email"><span>Tu correo electrónico</span></label>
+                    <input type="email" id="ct-email" name="email" class="ctrl-input" placeholder="tu@correo.com" required />
+                  </div>
+                </div>
+
+                <div class="field-col">
+                  <label for="ct-message"><span>Mensaje</span></label>
+                  <textarea id="ct-message" name="mensaje" class="ctrl-textarea" rows="5" placeholder="Cuéntame lo que quieras compartir sobre el Alarde Tradicional de Irun..." required></textarea>
+                </div>
+
+                <div class="form-status" id="contact-status" role="status"></div>
+
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+                  <button type="submit" class="btn btn--red" id="ct-submit-btn">Enviar mensaje →</button>
+                  <span style="font-size:0.78rem; color:var(--muted);">Tu correo solo se usará para responderte.</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -155,6 +240,7 @@
           <p>
             Archivo documental, histórico y sonoro dedicado íntegramente al Alarde Tradicional de San Marcial de Irun.
           </p>
+          <a href="sobre-mi.html#contacto" class="footer-contact-cta">Contacto · Escríbeme un correo →</a>
         </div>
 
         <div class="site-footer-col">
@@ -166,7 +252,7 @@
             <li><a href="recorrido.html">El Recorrido</a></li>
             <li><a href="fotografias.html">Fotografías</a></li>
             <li><a href="cantineras.html">Las Cantineras</a></li>
-            <li><a href="sobre-mi.html">Sobre mí</a></li>
+            <li><a href="sobre-mi.html">Sobre mí y Contacto</a></li>
           </ul>
         </div>
 
@@ -194,8 +280,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=15"></script>
-  <script src="js/fx.js?v=15"></script>
-  <script src="js/app.js?v=15"></script>
+  <script src="js/data.js?v=16"></script>
+  <script src="js/fx.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
 </body>
 </html>
