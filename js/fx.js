@@ -1588,6 +1588,16 @@
     });
   }
 
+  function loadAlardeAssistant() {
+    if (document.documentElement.classList.contains('is-construction-locked')) return;
+    if (document.getElementById('alarde-assistant-script')) return;
+    const s = document.createElement('script');
+    s.id = 'alarde-assistant-script';
+    s.src = 'js/alarde-assistant.js?v=34';
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initPageTransitions();
     initAdaptiveHeader();
@@ -1597,6 +1607,7 @@
     initSoundtrackDock();
     initMagneticCursor();
     reinitFxForPage();
+    loadAlardeAssistant();
 
     document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
       btn.addEventListener('click', () => {
