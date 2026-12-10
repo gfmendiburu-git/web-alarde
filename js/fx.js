@@ -1507,7 +1507,18 @@
         if (dest.hash) {
           const targetEl = document.getElementById(dest.hash.slice(1));
           if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+            const parentPanel = targetEl.closest('[data-tab-panel]');
+            if (parentPanel && parentPanel.hidden) {
+              const tBtn = document.querySelector(`[data-tab-btn="${parentPanel.dataset.tabPanel}"]`);
+              if (tBtn) tBtn.click();
+            }
+            requestAnimationFrame(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              targetEl.classList.remove('is-search-hit');
+              void targetEl.offsetWidth;
+              targetEl.classList.add('is-search-hit');
+              setTimeout(() => targetEl.classList.remove('is-search-hit'), 2200);
+            });
           }
         }
         window.dispatchEvent(new Event('scroll'));
@@ -1577,6 +1588,16 @@
     });
   }
 
+  function loadCantineraGuide() {
+    if (document.documentElement.classList.contains('is-construction-locked')) return;
+    if (document.getElementById('cantinera-guide-script')) return;
+    const s = document.createElement('script');
+    s.id = 'cantinera-guide-script';
+    s.src = 'js/cantinera-guide.js?v=32';
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initPageTransitions();
     initAdaptiveHeader();
@@ -1586,6 +1607,7 @@
     initSoundtrackDock();
     initMagneticCursor();
     reinitFxForPage();
+    loadCantineraGuide();
 
     document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
       btn.addEventListener('click', () => {
