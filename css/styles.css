@@ -1633,36 +1633,105 @@ h1 em, h2 em, h3 em {
 }
 
 .source-ref {
-  margin-top: 1.4rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 0.65rem;
-  font-size: 0.8rem;
-  line-height: 1.55;
+  margin-top: 1.5rem;
+  padding: 0.95rem 1.25rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.65rem 1.05rem;
+  border-radius: 10px;
+  border: 1px solid rgba(176, 133, 60, 0.24);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(246, 242, 234, 0.78) 100%);
+  box-shadow: 0 2px 12px rgba(15, 13, 12, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-size: 0.81rem;
+  line-height: 1.66;
   color: var(--muted);
 }
 
 .source-ref strong {
-  font-size: 0.68rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background: #262830;
+  color: #f6f1e7;
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--gold);
+  line-height: 1.2;
+  margin-top: 0.1rem;
+  white-space: nowrap;
+}
+
+.source-ref strong::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-soft, #e6c684);
   flex-shrink: 0;
 }
 
+.source-ref > span {
+  min-width: 0;
+}
+
 .source-ref a {
-  color: var(--red);
-  text-decoration: underline;
-  text-decoration-color: rgba(192, 13, 43, 0.35);
-  text-underline-offset: 2px;
+  color: #a80b25;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(200, 13, 43, 0.28);
+  padding: 0.02rem 0.12rem;
+  border-radius: 3px;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 .source-ref a:hover {
-  text-decoration-color: var(--red);
+  background: rgba(200, 13, 43, 0.09);
+  border-bottom-color: var(--red);
+  color: var(--red);
+}
+
+.lore-card--dark .source-ref,
+.lore-card--crimson .source-ref {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(246, 241, 231, 0.2);
+  box-shadow: none;
+  color: rgba(246, 241, 231, 0.84);
+}
+
+.lore-card--dark .source-ref strong,
+.lore-card--crimson .source-ref strong {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(241, 211, 146, 0.36);
+  color: #ffffff;
+}
+
+.lore-card--dark .source-ref a,
+.lore-card--crimson .source-ref a {
+  color: #f1d392;
+  border-bottom-color: rgba(241, 211, 146, 0.42);
+}
+
+.lore-card--dark .source-ref a:hover,
+.lore-card--crimson .source-ref a:hover {
+  background: rgba(241, 211, 146, 0.16);
+  border-bottom-color: #ffffff;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .source-ref {
+    grid-template-columns: 1fr;
+    padding: 0.85rem 1rem;
+    gap: 0.5rem;
+  }
+  .source-ref strong {
+    justify-self: start;
+  }
 }
 
 .data-table-wrap {

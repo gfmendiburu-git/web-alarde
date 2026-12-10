@@ -1862,9 +1862,10 @@ html[data-theme="dark"] .cantineras-intro {
 }
 
 .source-ref {
-  border-radius: 3px;
-  border-left: 2px solid var(--red-bright);
-  background: var(--surface-alt);
+  border-radius: 10px;
+  border: 1px solid rgba(176, 133, 60, 0.24);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(246, 242, 234, 0.78) 100%);
+  box-shadow: 0 2px 12px rgba(15, 13, 12, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 html[data-theme="dark"] .editorial-band,
@@ -1936,11 +1937,38 @@ html[data-theme="dark"] .form-status.is-ok {
 }
 
 html[data-theme="dark"] .callout-box,
-html[data-theme="dark"] .callout-quote,
-html[data-theme="dark"] .source-ref {
+html[data-theme="dark"] .callout-quote {
   background: rgba(22, 20, 27, 0.86);
   border-color: rgba(212, 168, 83, 0.22);
   color: var(--ink-2);
+}
+
+html[data-theme="dark"] .source-ref {
+  background: rgba(26, 27, 34, 0.78);
+  border-color: rgba(212, 168, 83, 0.24);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .source-ref strong {
+  background: rgba(212, 168, 83, 0.14);
+  border: 1px solid rgba(212, 168, 83, 0.34);
+  color: var(--gold-soft);
+}
+
+html[data-theme="dark"] .source-ref strong::before {
+  background: var(--red-bright);
+}
+
+html[data-theme="dark"] .source-ref a {
+  color: var(--gold-soft);
+  border-bottom-color: rgba(241, 211, 146, 0.34);
+}
+
+html[data-theme="dark"] .source-ref a:hover {
+  background: rgba(212, 168, 83, 0.16);
+  border-bottom-color: #ffffff;
+  color: #ffffff;
 }
 
 html[data-theme="dark"] .data-table th,
