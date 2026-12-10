@@ -2177,6 +2177,8 @@ h1 em, h2 em, h3 em {
 
 .tv-item h3 { margin: 0 0 0.5rem; font-size: 1.28rem; }
 .tv-item p { margin: 0; font-size: 0.96rem; line-height: 1.76; color: var(--ink-2); }
+.tv-item p + p { margin-top: 0.72rem; }
+.tv-item .lore-list { margin-top: 0.85rem; }
 
 .anecdote-grid,
 .glossary-grid,

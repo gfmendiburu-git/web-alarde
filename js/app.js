@@ -1164,6 +1164,22 @@
       });
     });
 
+    // Filtro interactivo de Estado Mayor y unidades especiales en Composición
+    const specialFilterBtns = Array.from(document.querySelectorAll('[data-special-filter]'));
+    const specialCards = Array.from(document.querySelectorAll('[data-special-group]'));
+    if (specialFilterBtns.length && specialCards.length) {
+      specialFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.specialFilter;
+          specialFilterBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          specialCards.forEach((card) => {
+            card.hidden = target !== 'all' && card.dataset.specialGroup !== target;
+          });
+        });
+      });
+    }
+
     // Filtro interactivo de biografías históricas de las 15 Compañías en Composición
     const eraFilterBtns = Array.from(document.querySelectorAll('[data-company-era-filter]'));
     const eraCards = Array.from(document.querySelectorAll('[data-company-era]'));
@@ -1180,18 +1196,43 @@
       });
     }
 
-    // Compañías desaparecidas 1889-1957 en Composición
+    // Compañías desaparecidas 1889-1957 en Composición (mismo formato .timeline-vertical que Las 15 Compañías)
     const vanishedGrid = document.getElementById('vanished-grid');
     if (vanishedGrid && Array.isArray(DATA.COMPANIAS_DESAPARECIDAS)) {
-      vanishedGrid.innerHTML = DATA.COMPANIAS_DESAPARECIDAS.map(
-        (c) => `
-          <article class="vanished-card">
-            <time>${escapeHtml(c.years)}</time>
-            <strong>${escapeHtml(c.name)}</strong>
-            <p>${escapeHtml(c.desc)}</p>
-          </article>
-        `
-      ).join('');
+      const sortedVanished = DATA.COMPANIAS_DESAPARECIDAS.slice().sort((a, b) => {
+        const ya = parseInt((String(a.years).match(/\d{4}/) || ['9999'])[0], 10);
+        const yb = parseInt((String(b.years).match(/\d{4}/) || ['9999'])[0], 10);
+        return ya - yb;
+      });
+      vanishedGrid.innerHTML = sortedVanished
+        .map((c) => {
+          const firstYear = parseInt((String(c.years).match(/\d{4}/) || ['1925'])[0], 10);
+          const era = firstYear < 1920 ? 'tempranas' : 'entreguerras';
+          const eraLabel = era === 'tempranas' ? 'Primeras décadas (1889–1914)' : 'Entreguerras y posguerra (1921–1957)';
+          return `
+            <div class="tv-item" data-vanished-era="${era}">
+              <time>${escapeHtml(c.years)} · ${eraLabel}</time>
+              <h3>${escapeHtml(c.name)}</h3>
+              <p>${escapeHtml(c.desc)}</p>
+            </div>
+          `;
+        })
+        .join('');
+
+      const vanishedFilterBtns = Array.from(document.querySelectorAll('[data-vanished-filter]'));
+      const vanishedCards = Array.from(vanishedGrid.querySelectorAll('[data-vanished-era]'));
+      if (vanishedFilterBtns.length && vanishedCards.length) {
+        vanishedFilterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.vanishedFilter;
+            vanishedFilterBtns.forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            vanishedCards.forEach((card) => {
+              card.hidden = target !== 'all' && card.dataset.vanishedEra !== target;
+            });
+          });
+        });
+      }
     }
 
     render();

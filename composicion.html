@@ -12,8 +12,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <style>html.is-construction-locked body>*:not(#construction-gate){display:none!important}html.is-construction-locked body{background:#050507!important;overflow:hidden!important}</style>
   <script>try{if(localStorage.getItem('alarde_theme_v3')==='dark')document.documentElement.dataset.theme='dark';var p=new URLSearchParams(location.search),k='alarde_preview_unlocked_v1';if(p.get('salir')==='1'){localStorage.removeItem(k);p.delete('salir');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}else if((p.get('acceso')||'').toLowerCase()==='sanmarcial1522'){localStorage.setItem(k,'1');p.delete('acceso');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}if(localStorage.getItem(k)!=='1'){document.documentElement.classList.add('is-construction-locked');}}catch(e){}</script>
-  <link rel="stylesheet" href="css/styles.css?v=35" />
-  <link rel="stylesheet" href="css/avantgarde.css?v=35" />
+  <link rel="stylesheet" href="css/styles.css?v=36" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=36" />
 </head>
 <body data-page="composicion">
   <header class="site-header">
@@ -91,7 +91,7 @@
         <nav class="page-tabs" role="tablist" aria-label="Apartados de Composición">
           <button type="button" role="tab" class="is-active" data-tab-btn="orden">Orden y Explorador (22)</button>
           <button type="button" role="tab" data-tab-btn="indumentaria">Indumentaria y Fusil</button>
-          <button type="button" role="tab" data-tab-btn="unidades-especiales">Estado Mayor y Unidades (5)</button>
+          <button type="button" role="tab" data-tab-btn="unidades-especiales">Estado Mayor y unidades especiales</button>
           <button type="button" role="tab" data-tab-btn="historia-companias">Las 15 Compañías</button>
           <button type="button" role="tab" data-tab-btn="companias-desaparecidas">Desaparecidas (1889–1957)</button>
         </nav>
@@ -302,45 +302,66 @@
         </div>
 
         <div class="tab-panel" data-tab-panel="unidades-especiales" role="tabpanel" hidden>
-        <!-- 3. Escalafón de Mando y Estado Mayor a Caballo -->
-        <div class="lore-section">
+        <!-- 3 y 4. Estado Mayor a Caballo y las 5 Unidades Especiales (mismo formato editorial que Las 15 Compañías) -->
+        <div class="lore-section" id="unidades-especiales">
           <div class="lore-head">
             <div>
-              <span class="eyebrow">Estado Mayor a Caballo · Jerarquía y Protocolo</span>
-              <h2>El <em>Escalafón de Mando</em> y los cuatro Ayudantes</h2>
+              <span class="eyebrow">Estado Mayor a Caballo y Cuerpos Especiales · 1774 – 2026</span>
+              <h2>Estado Mayor y <em>unidades especiales</em></h2>
             </div>
             <p>
-              El mando del Alarde Tradicional sigue un escalafón estricto: el <strong>General</strong> es la autoridad
-              suprema; en caso de necesidad lo sustituye el <strong>Comandante de Infantería</strong> y, en tercer
-              lugar del escalafón, el <strong>Ayudante de Infantería</strong>.
+              El mando del Alarde Tradicional sigue un escalafón estricto —<strong>General</strong>,
+              <strong>Comandante de Infantería</strong> y <strong>Ayudante de Infantería</strong>, junto al
+              <strong>Cornetín de Órdenes</strong> y los <strong>cuatro Ayudantes a caballo</strong>—; precediendo o
+              cerrando a las quince compañías de infantería desfilan además las <strong>cinco unidades especiales</strong>
+              con Reglamento propio y más de dos siglos de historia material y sonora.
             </p>
           </div>
 
-          <div class="lore-grid" style="margin-bottom:1.5rem;">
-            <article class="lore-card lore-card--third lore-card--dark">
-              <span class="lore-tag">1.º en el escalafón · Mando Supremo</span>
+          <div class="comp-controls" style="margin-bottom:1.5rem;">
+            <div class="pill-switch" role="tablist" aria-label="Filtrar Estado Mayor y unidades especiales">
+              <button type="button" class="is-active" data-special-filter="all">Todos (9)</button>
+              <button type="button" data-special-filter="mando">Estado Mayor y Mandos (4)</button>
+              <button type="button" data-special-filter="especial">Unidades especiales (5)</button>
+            </div>
+          </div>
+
+          <div class="timeline-vertical">
+            <!-- ESTADO MAYOR Y MANDOS -->
+            <div class="tv-item" id="mando-general" data-special-group="mando">
+              <time>1.º en el escalafón · Mando Supremo · Separado del Alcalde en 1924</time>
               <h3>El General</h3>
               <p>
-                Elegido por la Junta de Mandos cada cuatro años (separado del cargo de Alcalde desde 1924), viste rigurosa
-                etiqueta al estilo de los antiguos alcaldes guipuzcoanos: frac y pantalón negros, fajín encarnado con
-                borlas doradas, guantes blancos, botas negras con espolines, bicornio negro y bastón de mando. En su
-                montura lleva dos pistoleras delanteras y un rulo trasero (antiguamente mantas enrolladas).
+                Autoridad suprema del Alarde Tradicional, elegido por la Junta de Mandos cada cuatro años (separado del
+                cargo de Alcalde desde 1924). Viste rigurosa etiqueta al estilo de los antiguos alcaldes guipuzcoanos:
+                frac y pantalón negros, fajín encarnado con borlas doradas, guantes blancos, botas negras con espolines,
+                bicornio negro y bastón de mando. En su montura lleva dos pistoleras delanteras y un rulo trasero
+                (antiguamente mantas enrolladas).
               </p>
-            </article>
+              <div class="source-ref">
+                <strong>Fuentes</strong>
+                <span>Reglamento y protocolo del Mando Supremo · <a href="https://www.alardedeirun.com/figuras-alarde-irun/" target="_blank" rel="noopener noreferrer">Las Figuras del Alarde — Web Oficial</a> · <a href="historia-instituciones.html#cap-4">Relación completa de los 29 Generales (1880–2026)</a></span>
+              </div>
+            </div>
 
-            <article class="lore-card lore-card--third">
-              <span class="lore-tag">2.º en el escalafón · Jefe de Infantería</span>
-              <h3>El Comandante</h3>
+            <div class="tv-item" id="mando-comandante" data-special-group="mando">
+              <time>2.º en el escalafón · Jefe de Infantería · A caballo desde 1903</time>
+              <h3>El Comandante de Infantería</h3>
               <p>
-                Nombrado por el General previa consulta al pleno de Capitanes de Infantería (hasta 1903 desfilaba a pie y
-                con alpargatas). Organiza la concentración de fuerzas en Urdanibia y Santa Elena y abre paso a las 15
-                compañías. Viste boina roja, chaqueta negra, pantalón de montar blanco, botas con espuelas, guantes
-                blancos, faja, corbata o pajarita roja y sable recto de Infantería.
+                Nombrado por el General previa consulta al pleno de Capitanes de Infantería (hasta <strong>1903</strong>
+                desfilaba a pie y con alpargatas). Sustituye al General en caso de necesidad, organiza la concentración de
+                fuerzas en Plaza Urdanibia y calle Santa Elena y abre paso a las quince compañías. Viste boina roja,
+                chaqueta negra, pantalón de montar blanco, botas con espuelas, guantes blancos, faja, corbata o pajarita
+                roja y sable recto de Infantería.
               </p>
-            </article>
+              <div class="source-ref">
+                <strong>Fuentes</strong>
+                <span>Escalafón oficial de Infantería · <a href="https://www.alardedeirun.com/figuras-alarde-irun/" target="_blank" rel="noopener noreferrer">Las Figuras del Alarde — Web Oficial</a> · <a href="historia-instituciones.html#cap-5">Relación de los 26 Comandantes (1881–2026)</a></span>
+              </div>
+            </div>
 
-            <article class="lore-card lore-card--third">
-              <span class="lore-tag">Voz del mando · En Ordenanza desde 1964</span>
+            <div class="tv-item" id="mando-cornetin" data-special-group="mando">
+              <time>Voz acústica del mando · En Ordenanza desde 1964</time>
               <h3>El Cornetín de Órdenes</h3>
               <p>
                 Nombrado directamente por el General, le acompaña en todo momento para emitir las llamadas que mueven a
@@ -348,62 +369,41 @@
                 toque de alto tras cada descarga. Viste como soldado de infantería con escopeta colgada al hombro y
                 cornetín.
               </p>
-            </article>
-          </div>
-
-          <div class="aides-grid">
-            <article class="aide-chip">
-              <span>Estado Mayor · Enlace del General</span>
-              <h4>Ayudante de Estado Mayor</h4>
-              <p>Guerrera y pantalón de montar azules con vivos verdes, fajín verde con borlas doradas, cordón dorado al pecho, botas negras con espuelas, guantes blancos y sable recto.</p>
-            </article>
-            <article class="aide-chip">
-              <span>Infantería · 3.º en el escalafón</span>
-              <h4>Ayudante de Infantería</h4>
-              <p>Guerrera y pantalón de montar rojos con vivos amarillos, cordón y bandolera dorados, portamensajes negro de cuero para partes de servicio y sable recto.</p>
-            </article>
-            <article class="aide-chip">
-              <span>Caballería · Enlace de Escolta</span>
-              <h4>Ayudante de Caballería</h4>
-              <p>Guerrera blanca con vivos azules, pantalón de montar azul con doble franja blanca lateral, cordón y cinturón dorados, guantes blancos y sable curvo de Caballería.</p>
-            </article>
-            <article class="aide-chip">
-              <span>Artillería · Enlace de Batería</span>
-              <h4>Ayudante de Artillería</h4>
-              <p>Guerrera azul con vivos rojos, pantalón de montar blanco con dos franjas rojas laterales, cinturón rojo, cordón dorado al pecho y sable recto.</p>
-            </article>
-          </div>
-
-          <p style="margin-top:1.1rem; font-size:0.9rem; color:var(--muted-dark);">
-            <strong>Nota histórica (1921–1944):</strong> estos cuatro uniformes de época y los de la Escolta de
-            Caballería se perdieron en el <strong>incendio municipal de 1921</strong>; por falta de recursos, durante
-            <strong>veintitrés años</strong> cabalgaron el 30 de junio vestidos con la indumentaria sobria de la
-            Revista de Armas (chaqueta negra, pantalón blanco y botas negras) hasta que la <strong>Ordenanza de
-            1944</strong> financió su reconstrucción fiel.
-          </p>
-          <div class="source-ref">
-            <strong>Fuentes</strong>
-            <span>Uniformidad oficial del Estado Mayor y los cuatro Ayudantes · <a href="https://www.alardedeirun.com/figuras-alarde-irun/" target="_blank" rel="noopener noreferrer">Las Figuras del Alarde — Web Oficial</a> · <a href="https://www.cofradia-anaka.com/Cofradia/Sabias/150ALARDESn.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka (Incendio de 1921 y reconstrucción de 1944)</a></span>
-          </div>
-        </div>
-
-
-        <!-- 4. Dossier Histórico de las 5 Unidades de Participación Restringida -->
-        <div class="lore-section" id="unidades-especiales">
-          <div class="lore-head">
-            <div>
-              <span class="eyebrow">Cuerpos Especiales del Alarde Tradicional (1804 – 2026)</span>
-              <h2>Historia y reglamento de las <em>cinco Unidades Restringidas</em></h2>
+              <div class="source-ref">
+                <strong>Fuentes</strong>
+                <span>Ordenanza de 1964 y protocolo de toques · <a href="https://www.alardedeirun.com/figuras-alarde-irun/" target="_blank" rel="noopener noreferrer">Las Figuras del Alarde — Web Oficial</a> · <a href="musica.html#directores">Cornetines de Órdenes históricos (1900–2026)</a></span>
+              </div>
             </div>
-            <p>
-              Precediendo o cerrando a las quince compañías de infantería, cinco cuerpos especializados se rigen por sus
-              propios Reglamentos de Régimen Interno y conservan más de dos siglos de memoria material y sonora.
-            </p>
-          </div>
 
-          <div class="lore-grid">
-            <article class="lore-card lore-card--full lore-card--dark" id="unidad-hacheros">
-              <span class="lore-tag">01 · Abre el Alarde · Ordenanzas de 1774/1804 y 1819</span>
+            <div class="tv-item" id="mando-ayudantes" data-special-group="mando">
+              <time>Estado Mayor a Caballo · 4 Ayudantes · Reconstruidos en 1944</time>
+              <h3>Los cuatro Ayudantes del Estado Mayor</h3>
+              <p>
+                Cuatro ayudantes a caballo enlazan al General con el conjunto del Alarde y con cada arma especial,
+                luciendo uniformes históricos diferenciados por color y divisa:
+              </p>
+              <ul class="lore-list">
+                <li><strong>Ayudante de Estado Mayor (Enlace del General):</strong> guerrera y pantalón de montar azules con vivos verdes, fajín verde con borlas doradas, cordón dorado al pecho, botas negras con espuelas, guantes blancos y sable recto.</li>
+                <li><strong>Ayudante de Infantería (3.º en el escalafón):</strong> guerrera y pantalón de montar rojos con vivos amarillos, cordón y bandolera dorados, portamensajes negro de cuero para partes de servicio y sable recto.</li>
+                <li><strong>Ayudante de Caballería (Enlace de Escolta):</strong> guerrera blanca con vivos azules, pantalón de montar azul con doble franja blanca lateral, cordón y cinturón dorados, guantes blancos y sable curvo de Caballería.</li>
+                <li><strong>Ayudante de Artillería (Enlace de Batería):</strong> guerrera azul con vivos rojos, pantalón de montar blanco con dos franjas rojas laterales, cinturón rojo, cordón dorado al pecho y sable recto.</li>
+              </ul>
+              <p>
+                <strong>Nota histórica (1921–1944):</strong> estos cuatro uniformes de época y los de la Escolta de
+                Caballería se perdieron en el <strong>incendio municipal de 1921</strong>; por falta de recursos, durante
+                <strong>veintitrés años</strong> cabalgaron el 30 de junio vestidos con la indumentaria sobria de la
+                Revista de Armas (chaqueta negra, pantalón blanco y botas negras) hasta que la <strong>Ordenanza de
+                1944</strong> financió su reconstrucción fiel.
+              </p>
+              <div class="source-ref">
+                <strong>Fuentes</strong>
+                <span>Uniformidad oficial del Estado Mayor y los cuatro Ayudantes · <a href="https://www.alardedeirun.com/figuras-alarde-irun/" target="_blank" rel="noopener noreferrer">Las Figuras del Alarde — Web Oficial</a> · <a href="https://www.cofradia-anaka.com/Cofradia/Sabias/150ALARDESn.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka (Incendio de 1921 y reconstrucción de 1944)</a></span>
+              </div>
+            </div>
+
+            <!-- 5 UNIDADES ESPECIALES (PARTICIPACIÓN RESTRINGIDA) -->
+            <div class="tv-item" id="unidad-hacheros" data-special-group="especial">
+              <time>Puesto 01 · Abre el Alarde · Ordenanzas de 1774/1804 y 1819 · Unidad especial</time>
               <h3>Escuadra de Hacheros (Gastadores)</h3>
               <p>
                 Herederos de los antiguos zapadores nacidos en tiempos del Gran Capitán para ir <em>«gastando»</em> las
@@ -434,10 +434,10 @@
                 <strong>Fuentes</strong>
                 <span>Archivo Municipal de Irun (1774, 1804, 1819 y 1849), <em>Irun 1912</em>, <a href="https://veteranosescoltadecaballeria.com/alarde-de-san-marcial-de-irun-homenaje-en-donosti/" target="_blank" rel="noopener noreferrer">Homenaje 1937 en Donostia (Veteranos Caballería)</a> y entrevista a Juan Carlos Errazquin en <a href="https://irunero.eus/juan-carlos-errazquin-alarde-tradizionaleko-hatxeroen-idazkaria-san-martzial-mendiko-desfilea-liluragarria-da/" target="_blank" rel="noopener noreferrer">Irunero (25 jun. 2015)</a> · <a href="https://www.hacherosirun.com/escuadra-hacheros/historia/" target="_blank" rel="noopener noreferrer">Escuadra de Hacheros (Historia)</a>, <a href="https://www.hacherosirun.com/escuadra-hacheros/indumentaria/" target="_blank" rel="noopener noreferrer">Indumentaria</a> y <a href="https://www.hacherosirun.com/escuadra-hacheros/componentes/" target="_blank" rel="noopener noreferrer">Componentes</a> · <a href="https://www.alardedeirun.com/figuras-alarde-irun/" target="_blank" rel="noopener noreferrer">Web Oficial del Alarde</a></span>
               </div>
-            </article>
+            </div>
 
-            <article class="lore-card" id="unidad-tamborrada">
-              <span class="lore-tag">02 · Independiente desde 1919 · ~115 integrantes</span>
+            <div class="tv-item" id="unidad-tamborrada" data-special-group="especial">
+              <time>Puesto 02 · Independiente desde 1919 · ~115 integrantes · Unidad especial</time>
               <h3>La Tamborrada (Banda de Pífanos y Tambores)</h3>
               <p>
                 Hasta <strong>1919</strong> formaba una sola unidad con la Banda de Música llamada popularmente <em>«la
@@ -459,10 +459,10 @@
                 <strong>Fuentes</strong>
                 <span>Archivo Municipal de Irun (<code>G56619</code>) en <a href="https://irunero.eus/zer-gertatu-zen-irunen-orain-dela-100-urte-71/" target="_blank" rel="noopener noreferrer">Irunero (16 jun. 2022)</a> · <a href="https://veteranosescoltadecaballeria.com/los-tambores-mayores-de-la-tamborrada-del-alarde-de-irun/" target="_blank" rel="noopener noreferrer">Tambores Mayores (1881–2026)</a> · <a href="https://www.alardedeirun.com/figuras-alarde-irun/" target="_blank" rel="noopener noreferrer">Figuras del Alarde (Tamborrada)</a> · <a href="https://www.alardedeirun.com/memorial-quique-escalante/" target="_blank" rel="noopener noreferrer">Memorial Quique Escalante</a></span>
               </div>
-            </article>
+            </div>
 
-            <article class="lore-card" id="unidad-banda">
-              <span class="lore-tag">03 · Desde 1823/1844 · Autónoma desde 1998 · +180 músicos</span>
+            <div class="tv-item" id="unidad-banda" data-special-group="especial">
+              <time>Puesto 03 · Desde 1823/1844 · Autónoma desde 1998 · +180 músicos · Unidad especial</time>
               <h3>La Banda de Música del Alarde</h3>
               <p>
                 Heredera de las bandas irunesas documentadas desde <strong>1823</strong> (Agustín Cayetano de Echaide) e
@@ -474,13 +474,13 @@
                 Iglesia</strong>.
               </p>
               <div class="source-ref">
-                <strong>Fuente</strong>
+                <strong>Fuentes</strong>
                 <span><a href="https://www.alardedeirun.com/figuras-alarde-irun/" target="_blank" rel="noopener noreferrer">Banda de Música del Alarde — Web Oficial</a> · <a href="https://veteranosescoltadecaballeria.com/directores-de-la-banda-de-musica-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Archivo de Directores (1823–2026)</a></span>
               </div>
-            </article>
+            </div>
 
-            <article class="lore-card" id="unidad-caballeria">
-              <span class="lore-tag">05 · Documentada en 1842/1849 · 21 jinetes · Pionera 1901</span>
+            <div class="tv-item" id="unidad-caballeria" data-special-group="especial">
+              <time>Puesto 05 · Documentada en 1842/1849 · 21 jinetes · Pionera 1901 · Unidad especial</time>
               <h3>Escolta de Caballería del General</h3>
               <p>
                 Conocida históricamente como <em>«Lanceros de Caballería»</em>, <em>«Escuadrón de Caballería del
@@ -504,10 +504,10 @@
                 <strong>Fuentes</strong>
                 <span>Archivo Municipal de Irun (<a href="https://www.irun.org/archivo/down/1970-1979/1978D.pdf" target="_blank" rel="noopener noreferrer">Crónica de Agustín Ansa, Programa 1978, PDF</a>) · <a href="https://veteranosescoltadecaballeria.com/capitanes-de-la-escolta-de-caballeria-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Capitanes e historia de Caballería (Veteranos)</a> · <a href="https://aunamendi.eusko-ikaskuntza.eus/es/alarde-de-irun-las-cantineras/ar-157164/" target="_blank" rel="noopener noreferrer">Crónica de 1849 (Auñamendi)</a> · <a href="https://www.alardedeirun.com/figuras-alarde-irun/" target="_blank" rel="noopener noreferrer">Escolta de Caballería — Web Oficial</a></span>
               </div>
-            </article>
+            </div>
 
-            <article class="lore-card lore-card--crimson" id="unidad-artilleria">
-              <span class="lore-tag">22 · Cierre del Alarde · Cuatro generaciones de cañones (1849 – 2026)</span>
+            <div class="tv-item" id="unidad-artilleria" data-special-group="especial">
+              <time>Puesto 22 · Cierre del Alarde · Cuatro generaciones de cañones (1849–2026) · Unidad especial</time>
               <h3>Batería de Artillería</h3>
               <p>
                 Documentada a lo largo de dos siglos —estudiados por <strong>Pedro Ballaz Ventura</strong> en <em>Cañones
@@ -535,7 +535,7 @@
                 <strong>Fuentes</strong>
                 <span><a href="https://www.alardedeirun.com/la-junta-de-mandos-edita-el-libro-canones-y-artilleria-en-el-alarde-tradicional-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Libro de Pedro Ballaz Ventura (2019) — Web Oficial</a> · <a href="https://veteranosescoltadecaballeria.com/capitanes-de-la-bateria-de-artilleria-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Capitanes de Artillería (Veteranos)</a> · Archivo Municipal (<code>G40978</code>) en <a href="https://irunero.eus/zer-gertatu-zen-irunen-orain-dela-100-urte-7/" target="_blank" rel="noopener noreferrer">Irunero (19 jun. 2019)</a> · <a href="https://www.noticiasdegipuzkoa.eus/gipuzkoa/2017/06/02/siglos-salvas-canon-irun-3999942.html" target="_blank" rel="noopener noreferrer">Noticias de Gipuzkoa (2 jun. 2017)</a></span>
               </div>
-            </article>
+            </div>
           </div>
         </div>
 
@@ -951,8 +951,18 @@
               descarga junto a las vías—:
             </p>
           </div>
-          <div class="vanished-grid" id="vanished-grid"></div>
-          <div class="source-ref">
+
+          <div class="comp-controls" style="margin-bottom:1.5rem;">
+            <div class="pill-switch" role="tablist" aria-label="Filtrar compañías desaparecidas por época">
+              <button type="button" class="is-active" data-vanished-filter="all">Todas las compañías (12)</button>
+              <button type="button" data-vanished-filter="tempranas">Siglo XIX y 1901–1914 (6)</button>
+              <button type="button" data-vanished-filter="entreguerras">Entreguerras y Posguerra · 1921–1957 (6)</button>
+            </div>
+          </div>
+
+          <div class="timeline-vertical" id="vanished-grid"></div>
+
+          <div class="source-ref" style="margin-top:1.75rem;">
             <strong>Fuentes</strong>
             <span>Archivo histórico de compañías irunesas (1889–1957) · <a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Archivo Veteranos Escolta de Caballería (Compañías desaparecidas)</a> · Compañía San Miguel (<a href="https://xn--compaiasanmiguel-bub.com/historia" target="_blank" rel="noopener noreferrer">Historia</a> y <a href="https://xn--compaiasanmiguel-bub.com/el-ferrocarril-y-el-alarde-de-san-marcial" target="_blank" rel="noopener noreferrer">El ferrocarril y el Alarde — RENFE 1949–1957</a>)</span>
           </div>
@@ -991,10 +1001,10 @@
     </div>
   </footer>
 
-  <script src="js/gate.js?v=35"></script>
-  <script src="js/data.js?v=35"></script>
-  <script src="js/webgl-bg.js?v=35"></script>
-  <script src="js/fx.js?v=35"></script>
-  <script src="js/app.js?v=35"></script>
+  <script src="js/gate.js?v=36"></script>
+  <script src="js/data.js?v=36"></script>
+  <script src="js/webgl-bg.js?v=36"></script>
+  <script src="js/fx.js?v=36"></script>
+  <script src="js/app.js?v=36"></script>
 </body>
 </html>
