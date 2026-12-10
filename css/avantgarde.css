@@ -4419,6 +4419,64 @@ html[data-theme="dark"] .section-door-sub {
   }
 }
 
+/* Filtros secundarios modernizados (.pill-switch, .tracks-filter, .mode-switch) */
+.pill-switch,
+.tracks-filter,
+.mode-switch {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.3rem;
+  gap: 0.28rem;
+  box-shadow: 0 2px 10px rgba(15, 13, 12, 0.04);
+}
+
+.pill-switch button,
+.tracks-filter button,
+.mode-switch button {
+  border-radius: 7px;
+  padding: 0.46rem 0.92rem;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.pill-switch button:hover,
+.tracks-filter button:hover,
+.mode-switch button:hover {
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+
+.pill-switch button.is-active,
+.tracks-filter button.is-active,
+.mode-switch button.is-active {
+  background: #262830;
+  color: #ffffff;
+  border-color: #262830;
+  box-shadow: 0 4px 12px rgba(15, 16, 22, 0.16);
+}
+
+html[data-theme="dark"] .pill-switch,
+html[data-theme="dark"] .tracks-filter,
+html[data-theme="dark"] .mode-switch {
+  background: rgba(18, 19, 25, 0.9);
+  border-color: rgba(246, 241, 231, 0.12);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .pill-switch button.is-active,
+html[data-theme="dark"] .tracks-filter button.is-active,
+html[data-theme="dark"] .mode-switch button.is-active {
+  background: var(--red);
+  border-color: var(--red-bright);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(229, 25, 55, 0.4);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nocturne-cursor-ring,
   .stage-webgl {

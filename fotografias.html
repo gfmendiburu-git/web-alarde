@@ -12,8 +12,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <style>html.is-construction-locked body>*:not(#construction-gate){display:none!important}html.is-construction-locked body{background:#050507!important;overflow:hidden!important}</style>
   <script>try{if(localStorage.getItem('alarde_theme_v3')==='dark')document.documentElement.dataset.theme='dark';var p=new URLSearchParams(location.search),k='alarde_preview_unlocked_v1';if(p.get('salir')==='1'){localStorage.removeItem(k);p.delete('salir');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}else if((p.get('acceso')||'').toLowerCase()==='sanmarcial1522'){localStorage.setItem(k,'1');p.delete('acceso');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}if(localStorage.getItem(k)!=='1'){document.documentElement.classList.add('is-construction-locked');}}catch(e){}</script>
-  <link rel="stylesheet" href="css/styles.css?v=42" />
-  <link rel="stylesheet" href="css/avantgarde.css?v=42" />
+  <link rel="stylesheet" href="css/styles.css?v=43" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=43" />
 </head>
 <body data-page="fotografias">
   <header class="site-header">
@@ -85,15 +85,38 @@
 
     <section class="page-body">
       <div class="shell">
-        <div class="gallery-toolbar">
-          <div class="pill-switch" role="tablist" aria-label="Filtrar fotografías por categoría">
-            <button type="button" class="is-active" data-gallery-cat="all">Todas</button>
-            <button type="button" data-gallery-cat="desfile">Desfile y Calles</button>
-            <button type="button" data-gallery-cat="cantineras">Cantineras</button>
-            <button type="button" data-gallery-cat="monte">Monte San Marcial</button>
-            <button type="button" data-gallery-cat="musica">Música y Detalles</button>
-          </div>
+        <nav class="section-doors section-doors--5" role="tablist" aria-label="Filtrar fotografías por categoría">
+          <button type="button" role="tab" class="section-door is-active" data-gallery-cat="all" aria-selected="true">
+            <span class="section-door-num">00</span>
+            <strong>Todas</strong>
+            <span class="section-door-sub">Álbum completo</span>
+          </button>
+          <button type="button" role="tab" class="section-door" data-gallery-cat="desfile" aria-selected="false">
+            <span class="section-door-num">01</span>
+            <strong>Desfile y Calles</strong>
+            <span class="section-door-sub">Arrancada y San Juan</span>
+          </button>
+          <button type="button" role="tab" class="section-door" data-gallery-cat="cantineras" aria-selected="false">
+            <span class="section-door-num">02</span>
+            <strong>Cantineras</strong>
+            <span class="section-door-sub">Retratos y ofrendas</span>
+          </button>
+          <button type="button" role="tab" class="section-door" data-gallery-cat="monte" aria-selected="false">
+            <span class="section-door-num">03</span>
+            <strong>Monte San Marcial</strong>
+            <span class="section-door-sub">Ermita y romería</span>
+          </button>
+          <button type="button" role="tab" class="section-door" data-gallery-cat="musica" aria-selected="false">
+            <span class="section-door-num">04</span>
+            <strong>Música y Detalles</strong>
+            <span class="section-door-sub">Instrumentos y Fagina</span>
+          </button>
+        </nav>
 
+        <div class="gallery-toolbar" style="margin-top:-0.8rem; margin-bottom:1.75rem;">
+          <span style="font-size:0.84rem; color:var(--muted);">
+            Pulsa cualquier imagen para verla a pantalla completa o colabora enviando tus fotos del Alarde.
+          </span>
           <button type="button" class="btn btn--red btn--sm" id="open-upload-photo">
             Enviar fotografía para revisión
           </button>
@@ -307,10 +330,10 @@
     </div>
   </footer>
 
-  <script src="js/gate.js?v=42"></script>
-  <script src="js/data.js?v=42"></script>
-  <script src="js/webgl-bg.js?v=42"></script>
-  <script src="js/fx.js?v=42"></script>
-  <script src="js/app.js?v=42"></script>
+  <script src="js/gate.js?v=43"></script>
+  <script src="js/data.js?v=43"></script>
+  <script src="js/webgl-bg.js?v=43"></script>
+  <script src="js/fx.js?v=43"></script>
+  <script src="js/app.js?v=43"></script>
 </body>
 </html>
