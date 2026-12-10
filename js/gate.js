@@ -65,7 +65,7 @@
       }
       #construction-gate h1 {
         margin: 0 0 0.9rem;
-        font-family: 'Fraunces', Georgia, serif;
+        font-family: 'Newsreader', Georgia, serif;
         font-weight: 500;
         font-size: clamp(2.2rem, 5vw, 3.5rem);
         line-height: 1.04;
@@ -109,7 +109,7 @@
       }
       #construction-gate .cg-unit strong {
         display: block;
-        font-family: 'Fraunces', Georgia, serif;
+        font-family: 'Newsreader', Georgia, serif;
         font-size: clamp(1.55rem, 3.4vw, 2.2rem);
         font-weight: 500;
         font-variant-numeric: tabular-nums;

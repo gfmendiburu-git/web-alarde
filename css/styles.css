@@ -33,7 +33,7 @@
   --border-dark: rgba(255, 255, 255, 0.14);
 
   /* Tipografía de autor */
-  --f-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --f-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --f-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Geometría */
@@ -60,7 +60,7 @@
   --muted-dark: #68625a;
   --muted-light: rgba(255, 255, 255, 0.76);
   --line-light: #e6e0d6;
-  --f-display: 'Fraunces', Georgia, serif;
+  --f-display: 'Newsreader', Georgia, serif;
   --f-mono: 'Plus Jakarta Sans', sans-serif;
 }
 
@@ -149,9 +149,9 @@ button {
 h1, h2, h3, h4 {
   font-family: var(--f-serif);
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  font-variation-settings: 'SOFT' 60, 'WONK' 0;
+  font-optical-sizing: auto;
 }
 
 h1 em, h2 em, h3 em {
