@@ -1199,25 +1199,25 @@
     // Compañías desaparecidas 1889-1957 en Composición (mismo formato .timeline-vertical que Las 15 Compañías)
     const vanishedGrid = document.getElementById('vanished-grid');
     if (vanishedGrid && Array.isArray(DATA.COMPANIAS_DESAPARECIDAS)) {
-      const sortedVanished = DATA.COMPANIAS_DESAPARECIDAS.slice().sort((a, b) => {
-        const ya = parseInt((String(a.years).match(/\d{4}/) || ['9999'])[0], 10);
-        const yb = parseInt((String(b.years).match(/\d{4}/) || ['9999'])[0], 10);
-        return ya - yb;
-      });
-      vanishedGrid.innerHTML = sortedVanished
-        .map((c) => {
-          const firstYear = parseInt((String(c.years).match(/\d{4}/) || ['1925'])[0], 10);
-          const era = firstYear < 1920 ? 'tempranas' : 'entreguerras';
-          const eraLabel = era === 'tempranas' ? 'Primeras décadas (1889–1914)' : 'Entreguerras y posguerra (1921–1957)';
-          return `
-            <div class="tv-item" data-vanished-era="${era}">
-              <time>${escapeHtml(c.years)} · ${eraLabel}</time>
+      vanishedGrid.innerHTML = DATA.COMPANIAS_DESAPARECIDAS.map((c) => {
+        const era = c.era || 'treinta';
+        const detailsHtml =
+          Array.isArray(c.details) && c.details.length
+            ? `<ul class="lore-list">${c.details.map((d) => `<li>${d}</li>`).join('')}</ul>`
+            : '';
+        const sourcesHtml = c.sources
+          ? `<div class="source-ref"><strong>Fuentes</strong><span>${c.sources}</span></div>`
+          : '';
+        return `
+            <div class="tv-item" id="${escapeHtml(c.id || '')}" data-vanished-era="${escapeHtml(era)}">
+              <time>${escapeHtml(c.years)}${c.type ? ` · ${escapeHtml(c.type)}` : ''}</time>
               <h3>${escapeHtml(c.name)}</h3>
               <p>${escapeHtml(c.desc)}</p>
+              ${detailsHtml}
+              ${sourcesHtml}
             </div>
           `;
-        })
-        .join('');
+      }).join('');
 
       const vanishedFilterBtns = Array.from(document.querySelectorAll('[data-vanished-filter]'));
       const vanishedCards = Array.from(vanishedGrid.querySelectorAll('[data-vanished-era]'));

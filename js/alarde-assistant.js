@@ -401,6 +401,19 @@
         _k: norm(`${ct.name} ${ct.company} ${ct.year} cantinera`)
       });
     });
+    (D.COMPANIAS_DESAPARECIDAS || []).forEach((v) => {
+      const detailsPlain = (v.details || []).join(' ').replace(/<[^>]+>/g, '');
+      pool.push({
+        title: `${v.name} (${v.years})`,
+        sub: `${v.desc}${detailsPlain ? ' ' + detailsPlain : ''}`,
+        tag: 'Compañía desaparecida',
+        url: v.id ? `composicion.html#${v.id}` : 'composicion.html#companias-desaparecidas',
+        prio: 3,
+        _t: norm(`${v.name} ${v.years}`),
+        _s: norm(v.desc),
+        _k: norm(`${v.name} ${v.years} ${v.type || ''} ${v.desc} ${detailsPlain} compania desaparecida`)
+      });
+    });
 
     const scored = [];
     for (let i = 0; i < pool.length; i++) {

@@ -893,20 +893,267 @@ window.ALARDE_DATA = {
 
   /**
    * Compañías desaparecidas del Alarde de San Marcial de Irun (1889–1957)
+   * Relación ampliada con fechas verificadas, cantineras, mandos, efectivos y fuentes de archivo.
    */
   COMPANIAS_DESAPARECIDAS: [
-    { years: '1889–1891 y 1895', name: 'Compañía Veteranos', desc: 'Agrupó a antiguos participantes del desfile irunés a finales del siglo XIX.' },
-    { years: '1901–1903', name: 'Compañía Cruz Roja', desc: 'Desfiló en los primeros años del siglo XX junto a las compañías de barrio.' },
-    { years: '1908–1936', name: 'Compañía Irungo Atsegiña', desc: 'Una de las más longevas entre las desaparecidas, impulsada por la histórica sociedad irunesa.' },
-    { years: '1909–1914', name: 'Compañía Sporting Club', desc: 'Vinculada al primer impulso deportivo de Irun; Luisa Moso fue su cantinera en 1914.' },
-    { years: '1909', name: 'Compañía Racing Club', desc: 'Hermana deportiva en el origen del fútbol irunés; Paula Tokiazabal fue su cantinera.' },
-    { years: '1909–1910', name: 'Compañía Endarlaza', desc: 'Representó a la zona fronteriza de Endarlaza junto al río Bidasoa.' },
-    { years: '1921–1935', name: 'Compañía Calle Mayor', desc: 'Corazón del casco histórico; Juana Olanda (1930) y María Luisa Zaporta (1935) fueron cantineras.' },
-    { years: '1921–1935', name: 'Círculo Tradicionalista y Jaimista', desc: 'Compañía de marcada vida social en el Irun de los años veinte y treinta.' },
-    { years: '1949–1957 (y 1921–24)', name: 'Depósito de Máquinas / RENFE y Ferroviarios', desc: 'Fundada en San Miguel por Saturnino Ibargoyen (1949–53) y seguida por Luis González «Potaje» (40–75 soldados y 9 cantineras de familias ferroviarias): rompía la cifra de 13 compañías, disparaba una descarga de honor junto a las vías y sus operarios fabricaban artesanalmente los barrilitos en los talleres; heredera de Estación (1921) y Fábrica de Vagones (1923–24).' },
-    { years: '1923–1935 y 1954', name: 'Compañía Paseo de Colón', desc: 'Representó a la gran arteria urbana del ensanche irunés durante más de una década, protagonizando un efímero regreso en 1954 como 15.ª compañía de infantería (8.ª del Pueblo).' },
-    { years: '1931–1946', name: 'Compañía Casino', desc: 'Ligada al histórico Casino de Irun, con cantineras documentadas como M.ª Luisa Arzac (1931) y M.ª Carmen Eceizabarrena (1946).' },
-    { years: '1930–1935', name: 'Plaza Urdanibia, Artaleku, Batzoki, Eguzkiza y Peña Irrintzi', desc: 'Compañías vecinales y societarias que enriquecieron el tejido del Alarde antes de la Guerra Civil.' }
+    {
+      id: 'desap-veteranos',
+      years: '1889–1891 y 1895',
+      era: 'tempranas',
+      type: 'Agrupación histórica',
+      name: 'Compañía Veteranos',
+      desc: 'Una de las compañías más tempranas documentadas fuera de los barrios fundacionales de 1881. Reunió entre 1889 y 1891 —con una reaparición en 1895— a antiguos participantes y veteranos del desfile irunés durante los primeros años de consolidación de las ordenanzas modernas del Alarde.',
+      details: [
+        '<strong>Años documentados:</strong> 1889, 1890, 1891 y 1895.',
+        '<strong>Contexto histórico:</strong> testimonio de cómo, apenas ocho años después del acta fundacional de 1881, empezaron a surgir compañías transversales más allá del reparto territorial por barrios.'
+      ],
+      sources: 'Archivo Veteranos Escolta de Caballería (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+    },
+    {
+      id: 'desap-cruz-roja',
+      years: '1901–1903',
+      era: 'tempranas',
+      type: 'Entidad benéfica',
+      name: 'Compañía Cruz Roja',
+      desc: 'Formó parte del Alarde en los albores del siglo XX (1901, 1902 y 1903), coincidiendo con el debut de la Compañía San Miguel (1901) y con la documentación de las primeras cantineras modernas del desfile irunés.',
+      details: [
+        '<strong>Años documentados:</strong> 1901, 1902 y 1903.',
+        '<strong>Trayectoria:</strong> tuvo una vida breve de tres ediciones antes de integrarse sus participantes en las compañías de barrio y del pueblo.'
+      ],
+      sources: 'Archivo Veteranos Escolta de Caballería (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+    },
+    {
+      id: 'desap-irungo-atsegina',
+      years: '1908–1936',
+      era: 'tempranas',
+      type: 'Sociedad recreativa y cultural',
+      name: 'Compañía Irungo Atsegiña',
+      desc: 'Una de las compañías desaparecidas más longevas y queridas del Alarde de Irun, ligada a la histórica Sociedad Benéfico Recreativa y Cultural Irungo Atsegiña (constituida formalmente el 26 de marzo de 1922 en la calle Mayor n.º 21 bajo la presidencia de Guillermo Divildos, con su célebre orfeón fundado por José Larruquert, trasladada en 1964 a la calle San Marcial n.º 9). Desfiló durante casi tres décadas hasta el 30 de junio de 1936, víspera de la Guerra Civil.',
+      details: [
+        '<strong>Años documentados:</strong> 1908–1936 (cerca de tres décadas de participación interrumpidas por la Guerra Civil).',
+        '<strong>Cantineras documentadas:</strong> Alejandra Emparan Aramendi (1923), Naty Barreda Gómez (1935) y Encarnación Hernández Jiménez (1936).',
+        '<strong>Huella viva hoy:</strong> aunque la compañía no volvió a salir tras 1936, su sede en la calle San Marcial sigue siendo punto entrañable del 30 de junio (donde Behobia despide a la Escuadra de Hacheros con un arco de herramientas).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas</a>) · <a href="https://cofradia-anaka.com/Cofradia/Historia/Irungo%20Atsegina/IrungoSAB.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka (Historia de Irungo Atsegiña)</a>'
+    },
+    {
+      id: 'desap-sporting-club',
+      years: '1909–1910 y 1913–1914',
+      era: 'tempranas',
+      type: 'Club deportivo',
+      name: 'Compañía Sporting Club',
+      desc: 'Impulsada por el histórico Irun Sporting Club —heredero del «Irun Football Club» de 1902 y constructor el 2 de enero de 1910 del primer campo reglamentario de fútbol de Gipuzkoa en Amute bajo planos del arquitecto Ángel Fernández de Casadevante y presidencia de Pedro Icardo—. Desfiló en cuatro ediciones previas a la I Guerra Mundial y dejó paso a la futura compañía del Real Unión cuando el Sporting y el Racing se reunificaron en 1915.',
+      details: [
+        '<strong>Años documentados:</strong> 1909, 1910, 1913 y 1914.',
+        '<strong>Cantinera documentada:</strong> Luisa Moso (1914).',
+        '<strong>Motivo de desaparición:</strong> en 1915 el Irun Sporting Club y el Racing Club de Irun se fusionaron para fundar el Real Unión Club, que crearía su propia compañía del Alarde en 1919.'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas</a>) · <a href="https://cofradia-anaka.com/Cofradia/RealUnionClub/098FOOTBALL.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka (Historia del fútbol en Irun)</a>'
+    },
+    {
+      id: 'desap-racing-club',
+      years: '1909',
+      era: 'tempranas',
+      type: 'Club deportivo',
+      name: 'Compañía Racing Club',
+      desc: 'Hermana y rival deportiva de la compañía del Sporting Club, nacida tras la escisión futbolística de 1908 que dio origen al Racing Club de Irun (club donde militó Patricio Arabolaza, autor del primer gol de la historia de la selección española en Amberes 1920). Su salida en el Alarde de 1909 plasmó el extraordinario arraigo social del fútbol pionero irunés antes de la fusión de 1915 en el Real Unión Club.',
+      details: [
+        '<strong>Año documentado:</strong> 1909.',
+        '<strong>Cantinera documentada:</strong> Paula Tokiazabal (o Tokizabal, 1909; fotografía conservada en el archivo J. M. Arina).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-compania-racing-club-del-alarde-de-irun-paula-tokizabal/" target="_blank" rel="noopener noreferrer">Ficha Racing Club 1909</a>) · <a href="https://cofradia-anaka.com/Cofradia/RealUnionClub/098FOOTBALL.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka</a>'
+    },
+    {
+      id: 'desap-endarlaza',
+      years: '1909–1910',
+      era: 'tempranas',
+      type: 'Paraje fronterizo (Bidasoa)',
+      name: 'Compañía Endarlaza',
+      desc: 'Representó durante dos ediciones al estratégico paraje fronterizo de Endarlaza —en el extremo oriental del barrio Bidasoa, junto al puente del río, la muga con Navarra y Francia y el histórico mojón de Txapitelako harria—. Sus vecinos y efectivos se integraron posteriormente en las compañías del entorno del Bidasoa.',
+      details: [
+        '<strong>Años documentados:</strong> 1909 y 1910 (no se conservan fotografías conocidas de la unidad).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas</a>) · <a href="https://cofradia-anaka.com/Cofradia/Calles/Endarlaza/End.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka (Paraje de Endarlaza)</a>'
+    },
+    {
+      id: 'desap-estacion',
+      years: '1921',
+      era: 'veinte',
+      type: 'Compañía ferroviaria pionera',
+      name: 'Compañía Estación',
+      desc: 'Primera compañía específicamente vinculada al entorno de la estación internacional ferroviaria de Irun, documentada en el Alarde de 1921. Constituyó el antecedente directo del vigoroso movimiento ferroviario en el Alarde que continuaría con Ferroviarios (1923), Fábrica de Vagones (1923–1924) y Depósito de Máquinas / RENFE (1949–1957).',
+      details: [
+        '<strong>Año documentado:</strong> 1921.',
+        '<strong>Entorno:</strong> zona de la estación internacional del Norte, corazón del barrio popularmente conocido como «el barrio» (San Miguel).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+    },
+    {
+      id: 'desap-calle-mayor',
+      years: '1921 y 1930–1935',
+      era: 'veinte',
+      type: 'Compañía vecinal (Casco Histórico)',
+      name: 'Compañía Calle Mayor',
+      desc: 'Representó al corazón del casco antiguo irunés —la arteria histórica que une la Plaza de San Juan Harria con la Casa Consistorial y los palacios del centro urbano—. Documentada primero en 1921 y de manera continuada entre 1930 y 1935 hasta el estallido de la Guerra Civil.',
+      details: [
+        '<strong>Años documentados:</strong> 1921 y de 1930 a 1935.',
+        '<strong>Cantineras documentadas:</strong> Juana Olanda Martínez (1930, archivo Rafa González), Encarnación Hernández (1933) y María Luisa Zaporta (1935).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-compania-calle-mayor-del-alarde-de-irun-juana-olanda-martinez/" target="_blank" rel="noopener noreferrer">Ficha Compañía Calle Mayor</a>)'
+    },
+    {
+      id: 'desap-circulo-tradicionalista',
+      years: '1921–1923 y 1925–1935',
+      era: 'veinte',
+      type: 'Círculo societario',
+      name: 'Círculo Tradicionalista y Círculo Jaimista',
+      desc: 'Una de las compañías societarias más estables del periodo de entreguerras en Irun. Aparece documentada bajo el nombre específico de Círculo Jaimista en 1922 y como Círculo Tradicionalista durante trece ediciones (1921–1923 y 1925–1935), desapareciendo con la ruptura de 1936.',
+      details: [
+        '<strong>Años documentados:</strong> 1921 a 1923 (Círculo Jaimista en 1922) y de 1925 a 1935.',
+        '<strong>Cantineras documentadas:</strong> Margarita Vázquez (1929, archivo Rafa González), M.ª Juncal Estomba (1933) y María Luz Niño (1935).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-compania-circulo-tradicionalista-del-alarde-de-irun-margarita-vazquez/" target="_blank" rel="noopener noreferrer">Ficha Círculo Tradicionalista</a>)'
+    },
+    {
+      id: 'desap-fabrica-vagones',
+      years: '1923–1924',
+      era: 'veinte',
+      type: 'Compañía industrial (CAF · Anaka)',
+      name: 'Compañía Fábrica de Vagones (CAF)',
+      desc: 'Formada por los trabajadores de los primeros talleres iruneses de la Compañía Auxiliar de Ferrocarriles (CAF) en el barrio de Anaka —empresa matriz nacida en Beasain en 1905 y conocida popularmente por los mayores de Irun como «la fábrica de vagones», cuyas primeras naves en Irun se levantaron precisamente en los años veinte—. Desfiló en los Alardes de 1923 y 1924.',
+      details: [
+        '<strong>Años documentados:</strong> 1923 y 1924.',
+        '<strong>Cantinera documentada:</strong> Emiliana Tejedor (1924).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-compania-fabrica-de-vagones-del-alarde-de-irun-emiliana-tejedor/" target="_blank" rel="noopener noreferrer">Ficha Fábrica de Vagones 1924</a>) · <a href="https://www.cofradia-anaka.com/Cofradia/Historia/CAF/CAF.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka (La Fábrica de Vagones — CAF)</a>'
+    },
+    {
+      id: 'desap-ferroviarios',
+      years: '1923',
+      era: 'veinte',
+      type: 'Compañía gremial ferroviaria',
+      name: 'Compañía Ferroviarios',
+      desc: 'Compañía gremial documentada en el Alarde de 1923, reflejo de la enorme comunidad de trabajadores del ferrocarril asentada en la frontera de Irun en los años veinte (la misma generación cuyos compañeros trasladados a Aravaca fundarían en 1928 el «Solar Irunés» y celebrarían su propio Alarde en Pozuelo de Alarcón).',
+      details: [
+        '<strong>Año documentado:</strong> 1923.'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+    },
+    {
+      id: 'desap-paseo-colon',
+      years: '1923, 1925–1935 y 1954',
+      era: 'veinte',
+      type: 'Compañía vecinal (Ensanche)',
+      name: 'Compañía Paseo de Colón',
+      desc: 'Representó durante más de una década a la gran avenida del ensanche moderno irunés (abierta en 1865 tras la llegada del ferrocarril). Tras participar ininterrumpidamente entre 1923 y 1935 —antes de que el incendio de septiembre de 1936 arrasase 51 edificios del paseo—, protagonizó un sonado y fugaz regreso casi veinte años después, en 1954, formando aquel único año como 15.ª compañía de Infantería (8.ª del Pueblo) por detrás de RENFE.',
+      details: [
+        '<strong>Años documentados:</strong> 1923, de 1925 a 1935 y reaparición extraordinaria en 1954.',
+        '<strong>Cantinera documentada:</strong> M.ª Antonia Amantegui Echezarreta (1954, archivo Rafa González).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-paseo-de-colon-del-alarde-de-irun-antonia-amantegui/" target="_blank" rel="noopener noreferrer">Ficha Paseo de Colón</a>) · <a href="https://xn--compaiasanmiguel-bub.com/el-ferrocarril-y-el-alarde-de-san-marcial" target="_blank" rel="noopener noreferrer">Crónica 1954 (Cía. San Miguel)</a>'
+    },
+    {
+      id: 'desap-plaza-urdanibia',
+      years: '1930',
+      era: 'treinta',
+      type: 'Compañía vecinal (Casco Viejo)',
+      name: 'Compañía Plaza de Urdanibia',
+      desc: 'Compañía vecinal documentada en el Alarde de 1930, nacida en torno a la histórica plaza ferial del casco antiguo («Mosku»), escenario tradicional de concentración de todas las tropas antes de la Arrancada.',
+      details: [
+        '<strong>Año documentado:</strong> 1930.'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+    },
+    {
+      id: 'desap-casino',
+      years: '1931–1946',
+      era: 'treinta',
+      type: 'Sociedad cultural (Casino de Irun)',
+      name: 'Compañía Casino (Casino Veteranos)',
+      desc: 'Ligada al centenario Casino de Irun del Paseo de Colón —sociedad decana del Bidasoa surgida el 24 de enero de 1909 de la fusión del Casino de la Amistad (1871) y el Irun Club (1904), cuyo edificio fue uno de los pocos en salvarse del incendio de 1936—. Conocida también como «Casino Veteranos», fue una de las escasas compañías societarias de preguerra que logró sobrevivir y reaparecer en la posguerra hasta 1946.',
+      details: [
+        '<strong>Años documentados:</strong> 1931 a 1946.',
+        '<strong>Mandos documentados:</strong> Capitán José / Juan Eceizabarrena y Banderín Fernando de León (1946).',
+        '<strong>Cantineras documentadas:</strong> M.ª Luisa Arzac (1931) y M.ª Carmen Eceizabarrena (1946, archivo Rafa González).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-casino-veteranos-del-alarde-de-irun-capitan-jose-eceizabarrena/" target="_blank" rel="noopener noreferrer">Casino Veteranos</a> y <a href="https://veteranosescoltadecaballeria.com/alarde-de-san-marcial-de-irun-compania-casino/" target="_blank" rel="noopener noreferrer">Compañía Casino 1946</a>) · <a href="https://www.cofradia-anaka.com/Cofradia/Historia/Casinoirun/Casirun.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka (Historia del Casino de Irun)</a>'
+    },
+    {
+      id: 'desap-batzoki',
+      years: '1932–1933',
+      era: 'treinta',
+      type: 'Entidad societaria',
+      name: 'Compañía Batzoki',
+      desc: 'Compañía societaria irunesa documentada en los Alardes de 1932 y 1933, en los años de máxima efervescencia asociativa de la ciudad durante la Segunda República.',
+      details: [
+        '<strong>Años documentados:</strong> 1932 y 1933 (se conserva fotografía histórica de su cantinera de 1932, aún sin identificar).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+    },
+    {
+      id: 'desap-eguzkiza',
+      years: '1932–1933',
+      era: 'treinta',
+      type: 'Compañía vecinal / societaria',
+      name: 'Compañía Eguzkiza',
+      desc: 'Compañía local documentada en las ediciones de 1932 y 1933, parte de la nutrida hornada de agrupaciones de barrio y sociedad que enriquecieron el desfile irunés en los primeros años treinta antes de la Guerra Civil.',
+      details: [
+        '<strong>Años documentados:</strong> 1932 y 1933.'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+    },
+    {
+      id: 'desap-pena-irrintzi',
+      years: '1932–1935',
+      era: 'treinta',
+      type: 'Peña recreativa',
+      name: 'Compañía Peña Irrintzi',
+      desc: 'Popular peña irunesa que formó compañía propia de forma ininterrumpida durante los cuatro Alardes previos a la Guerra Civil (1932, 1933, 1934 y 1935).',
+      details: [
+        '<strong>Años documentados:</strong> 1932 a 1935.',
+        '<strong>Cantinera documentada:</strong> Joaquina Álvarez Arregui (1933; archivo J. M. Arina).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-compapnia-eguzkiza-del-alarde-de-irun-joaquina-alvarez-arregui/" target="_blank" rel="noopener noreferrer">Ficha Peña Irrintzi 1932–1935</a>)'
+    },
+    {
+      id: 'desap-artaleku',
+      years: '1933',
+      era: 'treinta',
+      type: 'Compañía vecinal',
+      name: 'Compañía Artaleku',
+      desc: 'Compañía vecinal documentada en 1933 en representación del céntrico barrio de Artaleku —entorno donde entre 1930 y 1932 se acababa de inaugurar el Convento de las Siervas de Jesús de la Caridad, junto al recorrido vespertino del Alarde—.',
+      details: [
+        '<strong>Año documentado:</strong> 1933.'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+    },
+    {
+      id: 'desap-el-roca',
+      years: '1933',
+      era: 'treinta',
+      type: 'Club deportivo (C. D. Roca)',
+      name: 'Compañía El Roca',
+      desc: 'Compañía deportiva ligada al histórico Club Deportivo Roca de Irun —club de fútbol nacido entre 1926 y 1933 que se proclamó campeón de Gipuzkoa en 1934–35 y acabó convirtiéndose en el filial del Real Unión Club—. Desfiló documentadamente en el Alarde de 1933.',
+      details: [
+        '<strong>Año documentado:</strong> 1933.',
+        '<strong>Cantinera documentada:</strong> Conchita Urbia (1933; fotografía conservada en el archivo J. M.ª Arina).'
+      ],
+      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas</a>) · <a href="https://realunionclub.com/arranca-el-ano-del-centenario-de-la-fundacion-del-roca/" target="_blank" rel="noopener noreferrer">Historia del C. D. Roca (Real Unión Club)</a>'
+    },
+    {
+      id: 'desap-renfe',
+      years: '1949–1957',
+      era: 'treinta',
+      type: 'Compañía ferroviaria · San Miguel',
+      name: 'Compañía Depósito de Máquinas / RENFE',
+      desc: 'La última y más recordada compañía desaparecida de la historia del Alarde de Irun. Impulsada en el barrio de San Miguel por Saturnino Ibargoyen (jefe de taller del depósito y abuelo del futuro General Satur Ibargoyen), debutó el 30 de junio de 1949 como «Depósito de Máquinas» —rompiendo la superstición del número 13 al entrar como 14.ª compañía de Infantería y 7.ª del Pueblo— y desde 1950 adoptó el nombre de «Compañía de la RENFE». Reunió a maquinistas, fogoneros, guardaagujas, mozos y operarios de taller que se turnaban mañana y tarde según las salidas de los trenes, fabricaban artesanalmente los barrilitos en los talleres y marchaban junto a las vías para rendir una descarga de honor ante la casa del Jefe de Depósito. Como recordó su último teniente Alfonso Guevara, dejó de salir tras 1957 al consolidarse las compañías de barrio y dificultarse reunir el mínimo reglamentario de soldados.',
+      details: [
+        '<strong>Mandos documentados:</strong> Capitanes Saturnino Ibargoyen (1949–1953/54) y Luis González «Potaje» (1955–1957); Tenientes Pedro Susperregui, Mauricio Etxebeste y Alfonso Guevara.',
+        '<strong>Efectivos oficiales (Archivo Municipal de Irun):</strong> 65 soldados (1950), <strong>75 (récord en 1951)</strong>, ~65 (1952), 55 (1953), 45 (1954), 60 (1955), 49 (1956) y 40 (1957).',
+        '<strong>Las 9 cantineras (todas de familias ferroviarias):</strong> M.ª Juanita / M.ª Antonia Vergara Salaberria (1949), Carmen Gómez Artola (1950), Mercedes Alonso (1951), M.ª Rosario «Mary» Caballero Álvarez (1952), Ana M.ª Rodríguez García (1953), Julia «Julita» Sánchez Leiza (1954), Lucía Garballo / Carballo Bonilla (1955), M.ª Elena Larreta (1956) y Julia Domínguez Álvarez (1957).'
+      ],
+      sources: 'F. Sanz Rubio (29 jun. 1990) y Archivo Municipal de Irun en <a href="https://xn--compaiasanmiguel-bub.com/el-ferrocarril-y-el-alarde-de-san-marcial" target="_blank" rel="noopener noreferrer">Cía. San Miguel (El ferrocarril y el Alarde)</a> · Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-deposito-de-maquinas-renfe-ibargoyen-y-susperregui/" target="_blank" rel="noopener noreferrer">Mandos de RENFE</a>)'
+    }
   ],
 
   /**

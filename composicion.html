@@ -12,8 +12,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <style>html.is-construction-locked body>*:not(#construction-gate){display:none!important}html.is-construction-locked body{background:#050507!important;overflow:hidden!important}</style>
   <script>try{if(localStorage.getItem('alarde_theme_v3')==='dark')document.documentElement.dataset.theme='dark';var p=new URLSearchParams(location.search),k='alarde_preview_unlocked_v1';if(p.get('salir')==='1'){localStorage.removeItem(k);p.delete('salir');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}else if((p.get('acceso')||'').toLowerCase()==='sanmarcial1522'){localStorage.setItem(k,'1');p.delete('acceso');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}if(localStorage.getItem(k)!=='1'){document.documentElement.classList.add('is-construction-locked');}}catch(e){}</script>
-  <link rel="stylesheet" href="css/styles.css?v=36" />
-  <link rel="stylesheet" href="css/avantgarde.css?v=36" />
+  <link rel="stylesheet" href="css/styles.css?v=37" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=37" />
 </head>
 <body data-page="composicion">
   <header class="site-header">
@@ -940,31 +940,32 @@
         <div class="lore-section" id="companias-desaparecidas">
           <div class="lore-head">
             <div>
-              <span class="eyebrow">Memoria de las Unidades de Ayer · 1889 – 1957</span>
+              <span class="eyebrow">Memoria de las Unidades de Ayer · 20 Compañías Documentadas · 1889 – 1957</span>
               <h2>Compañías <em>desaparecidas</em> del Alarde de Irun</h2>
             </div>
             <p>
-              Antes de consolidarse las 15 compañías vigentes, entre 1889 y 1957 desfilaron en Irun cerca de una veintena
-              de compañías nacidas en sociedades recreativas, clubes deportivos, gremios ferroviarios y calles del casco
-              urbano —como la recordada <em>Compañía del Depósito de Máquinas / RENFE</em> (1949–1957) en San Miguel, cuyos
-              operarios turnaban mañana y tarde según los trenes, labraban los barrilitos en los talleres y rendían
-              descarga junto a las vías—:
+              Antes de consolidarse el mapa actual de quince compañías de barrio y pueblo, entre <strong>1889 y
+              1957</strong> desfilaron en Irun al menos <strong>veinte compañías hoy desaparecidas</strong>, nacidas en
+              sociedades culturales, clubes deportivos pioneros, talleres ferroviarios y calles del casco urbano. Unas
+              se fusionaron (como el Sporting y el Racing en el Real Unión), otras se truncaron en 1936 y la última —el
+              <em>Depósito de Máquinas / RENFE</em>— cerró esta etapa en 1957:
             </p>
           </div>
 
           <div class="comp-controls" style="margin-bottom:1.5rem;">
             <div class="pill-switch" role="tablist" aria-label="Filtrar compañías desaparecidas por época">
-              <button type="button" class="is-active" data-vanished-filter="all">Todas las compañías (12)</button>
-              <button type="button" data-vanished-filter="tempranas">Siglo XIX y 1901–1914 (6)</button>
-              <button type="button" data-vanished-filter="entreguerras">Entreguerras y Posguerra · 1921–1957 (6)</button>
+              <button type="button" class="is-active" data-vanished-filter="all">Todas las compañías (20)</button>
+              <button type="button" data-vanished-filter="tempranas">1889–1914 (6)</button>
+              <button type="button" data-vanished-filter="veinte">Años 20 · 1921–1929 (6)</button>
+              <button type="button" data-vanished-filter="treinta">1930–1957 (8)</button>
             </div>
           </div>
 
           <div class="timeline-vertical" id="vanished-grid"></div>
 
           <div class="source-ref" style="margin-top:1.75rem;">
-            <strong>Fuentes</strong>
-            <span>Archivo histórico de compañías irunesas (1889–1957) · <a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Archivo Veteranos Escolta de Caballería (Compañías desaparecidas)</a> · Compañía San Miguel (<a href="https://xn--compaiasanmiguel-bub.com/historia" target="_blank" rel="noopener noreferrer">Historia</a> y <a href="https://xn--compaiasanmiguel-bub.com/el-ferrocarril-y-el-alarde-de-san-marcial" target="_blank" rel="noopener noreferrer">El ferrocarril y el Alarde — RENFE 1949–1957</a>)</span>
+            <strong>Fuentes generales de este archivo</strong>
+            <span>Archivo histórico de compañías irunesas (1889–1957) · <a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Archivo Veteranos Escolta de Caballería (Compañías desaparecidas)</a> · Compañía San Miguel (<a href="https://xn--compaiasanmiguel-bub.com/historia" target="_blank" rel="noopener noreferrer">Historia</a> y <a href="https://xn--compaiasanmiguel-bub.com/el-ferrocarril-y-el-alarde-de-san-marcial" target="_blank" rel="noopener noreferrer">El ferrocarril y el Alarde — RENFE 1949–1957</a>) · Cofradía Anaka (<a href="https://www.cofradia-anaka.com/Cofradia/Historia/CAF/CAF.htm" target="_blank" rel="noopener noreferrer">CAF / Fábrica de Vagones</a>, <a href="https://cofradia-anaka.com/Cofradia/RealUnionClub/098FOOTBALL.htm" target="_blank" rel="noopener noreferrer">Sporting y Racing</a>, <a href="https://cofradia-anaka.com/Cofradia/Historia/Irungo%20Atsegina/IrungoSAB.htm" target="_blank" rel="noopener noreferrer">Irungo Atsegiña</a> y <a href="https://www.cofradia-anaka.com/Cofradia/Historia/Casinoirun/Casirun.htm" target="_blank" rel="noopener noreferrer">Casino de Irun</a>)</span>
           </div>
         </div>
 
@@ -1001,10 +1002,10 @@
     </div>
   </footer>
 
-  <script src="js/gate.js?v=36"></script>
-  <script src="js/data.js?v=36"></script>
-  <script src="js/webgl-bg.js?v=36"></script>
-  <script src="js/fx.js?v=36"></script>
-  <script src="js/app.js?v=36"></script>
+  <script src="js/gate.js?v=37"></script>
+  <script src="js/data.js?v=37"></script>
+  <script src="js/webgl-bg.js?v=37"></script>
+  <script src="js/fx.js?v=37"></script>
+  <script src="js/app.js?v=37"></script>
 </body>
 </html>

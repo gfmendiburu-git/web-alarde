@@ -782,20 +782,21 @@
           });
         });
 
-        (D.COMPANIAS_DESAPARECIDAS || []).forEach((cd) => {
+        (D.COMPANIAS_DESAPARECIDAS || []).forEach((v) => {
+          const detailsPlain = (v.details || []).join(' ').replace(/<[^>]+>/g, '');
           const entry = {
-            title: `${cd.name} (${cd.years || 'histórica'})`,
-            sub: cd.desc || cd.note || 'Compañía histórica desaparecida del Alarde de Irun',
+            title: `${v.name} (${v.years})`,
+            sub: v.desc,
             tag: 'Desaparecida',
             cat: 'composicion',
-            url: 'composicion.html#companias-desaparecidas',
-            prio: 2
+            url: v.id ? `composicion.html#${v.id}` : 'composicion.html#companias-desaparecidas',
+            prio: 3
           };
           items.push({
             ...entry,
             _t: norm(entry.title),
             _s: norm(entry.sub),
-            _hay: norm(`${entry.title} ${entry.sub} compania desaparecida historica`)
+            _hay: norm(`${entry.title} ${v.type || ''} ${entry.sub} ${detailsPlain} compania desaparecida historica`)
           });
         });
 
@@ -1593,7 +1594,7 @@
     if (document.getElementById('alarde-assistant-script')) return;
     const s = document.createElement('script');
     s.id = 'alarde-assistant-script';
-    s.src = 'js/alarde-assistant.js?v=34';
+    s.src = 'js/alarde-assistant.js?v=37';
     s.defer = true;
     document.body.appendChild(s);
   }
