@@ -535,7 +535,7 @@
     const meta = document.querySelector('.site-header-meta');
     if (!meta) return;
 
-    const THEME_KEY = 'alarde_theme_v2';
+    const THEME_KEY = 'alarde_theme_v3';
     const toolsWrap = document.createElement('div');
     toolsWrap.className = 'header-tools';
 
@@ -557,7 +557,7 @@
     function syncThemeUI() {
       const isDark = document.documentElement.dataset.theme === 'dark';
       themeBtn.innerHTML = isDark ? '<span aria-hidden="true">☀</span>' : '<span aria-hidden="true">☾</span>';
-      themeBtn.title = isDark ? 'Cambiar a Modo Día Editorial' : 'Volver a Teatro Nocturno de San Marcial';
+      themeBtn.title = isDark ? 'Volver a Modo Claro' : 'Cambiar a Modo Oscuro';
       themeBtn.setAttribute('aria-label', themeBtn.title);
       themeBtn.setAttribute('aria-pressed', String(isDark));
     }
