@@ -3250,11 +3250,31 @@ h1 em, h2 em, h3 em {
 }
 
 .c-plate-comp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--gold);
+}
+
+.c-plate-vanished-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.46rem;
+  border-radius: 999px;
+  border: 1px solid var(--red-border);
+  background: var(--red-tint);
+  color: var(--red);
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
 }
 
 .c-plate-name {

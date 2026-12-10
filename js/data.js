@@ -1365,7 +1365,7 @@ window.ALARDE_DATA = {
 
   /**
    * ARCHIVO HISTÓRICO Y CONTEMPORÁNEO DE CANTINERAS DEL ALARDE TRADICIONAL DE IRUN
-   * 221 registros reales verificados (2026–2015, 2003, 2001 y pioneras 1901–1954).
+   * 247 registros reales verificados (2026–2015, 2003, 2001, pioneras 1901–1954 y 26 cantineras de compañías desaparecidas 1909–1957).
    */
   CANTINERAS: [
     // ==================== 2026 ====================
@@ -1613,6 +1613,34 @@ window.ALARDE_DATA = {
     { year: 1922, company: 'Tamborrada', name: 'Josefa Cubero Linazasoro', note: 'Cantinera de la Tamborrada en 1922 y 1923.' },
     { year: 1921, company: 'Tamborrada', name: 'Mónica Artia Arocena', note: 'Cantinera de la Tamborrada en los primeros Alardes tras la recuperación de 1919.' },
     { year: 1920, company: 'Tamborrada', name: 'Mónica Artia Arocena', note: 'Desfiló como cantinera en 1920 y 1921, tras la unificación del vestuario de 1919.' },
-    { year: 1901, company: 'Escolta de Caballería', name: 'Paulina Saura', note: 'Primera cantinera documentada de la Escolta de Caballería; madre del posterior General Patxo Rodríguez.' }
+    { year: 1901, company: 'Escolta de Caballería', name: 'Paulina Saura', note: 'Primera cantinera documentada de la Escolta de Caballería; madre del posterior General Patxo Rodríguez.' },
+
+    // ==================== CANTINERAS DE COMPAÑÍAS DESAPARECIDAS (1909–1957) ====================
+    { year: 1957, company: 'Depósito de Máquinas / RENFE', name: 'Julia Domínguez Álvarez', vanished: true, companyAnchor: 'desap-renfe', note: 'Última cantinera de la Compañía de la RENFE (1949–1957), elegida entre las familias ferroviarias de San Miguel en la edición final de la compañía (40 soldados).' },
+    { year: 1956, company: 'Depósito de Máquinas / RENFE', name: 'M.ª Elena Larreta', vanished: true, companyAnchor: 'desap-renfe', note: 'Cantinera de la Compañía de la RENFE (49 soldados según el Archivo Municipal de Irun), bajo la capitanía de Luis González «Potaje».' },
+    { year: 1955, company: 'Depósito de Máquinas / RENFE', name: 'Lucía Carballo Bonilla', vanished: true, companyAnchor: 'desap-renfe', note: 'Cantinera de la Compañía de la RENFE (60 soldados en el Archivo Municipal); evocó en 1990 con enorme cariño aquella jornada ferroviaria de San Marcial.' },
+    { year: 1954, company: 'Depósito de Máquinas / RENFE', name: 'Julia «Julita» Sánchez Leiza', vanished: true, companyAnchor: 'desap-renfe', note: 'Cantinera de la Compañía de la RENFE (45 soldados), el año en que también reapareció brevemente la Compañía Paseo de Colón.' },
+    { year: 1954, company: 'Paseo de Colón', name: 'M.ª Antonia Amantegui Echezarreta', vanished: true, companyAnchor: 'desap-paseo-colon', note: 'Cantinera de la Compañía Paseo de Colón en su recordado regreso de 1954 como 15.ª compañía de Infantería (8.ª del Pueblo); fotografía conservada en el archivo Rafa González.' },
+    { year: 1953, company: 'Depósito de Máquinas / RENFE', name: 'Ana M.ª Rodríguez García', vanished: true, companyAnchor: 'desap-renfe', note: 'Cantinera de la Compañía de la RENFE (55 soldados), en la etapa de capitanía del fundador Saturnino Ibargoyen.' },
+    { year: 1952, company: 'Depósito de Máquinas / RENFE', name: 'M.ª Rosario «Mary» Caballero Álvarez', vanished: true, companyAnchor: 'desap-renfe', note: 'Cantinera de la Compañía de la RENFE (~65 soldados), elegida entre las familias ferroviarias del barrio de San Miguel.' },
+    { year: 1951, company: 'Depósito de Máquinas / RENFE', name: 'Mercedes Alonso', vanished: true, companyAnchor: 'desap-renfe', note: 'Cantinera de la Compañía de la RENFE en el año récord de efectivos de la unidad (75 soldados según el Archivo Municipal de Irun).' },
+    { year: 1950, company: 'Depósito de Máquinas / RENFE', name: 'Carmen Gómez Artola', vanished: true, companyAnchor: 'desap-renfe', note: 'Cantinera en el primer año en que la compañía del Depósito adoptó el nombre oficial de Compañía de la RENFE (65 soldados).' },
+    { year: 1949, company: 'Depósito de Máquinas / RENFE', name: 'M.ª Juanita Vergara Salaberria', vanished: true, companyAnchor: 'desap-renfe', note: 'Primera cantinera de la Compañía Depósito de Máquinas (futura RENFE), en su debut como 14.ª compañía de Infantería bajo el capitán Saturnino Ibargoyen y el teniente Pedro Susperregui.' },
+    { year: 1946, company: 'Casino (Casino Veteranos)', name: 'M.ª Carmen Eceizabarrena', vanished: true, companyAnchor: 'desap-casino', note: 'Cantinera de la histórica Compañía Casino (Casino Veteranos) en 1946, junto al capitán Juan/José Eceizabarrena y el banderín Fernando de León (archivo Rafa González).' },
+    { year: 1936, company: 'Irungo Atsegiña', name: 'Encarnación Hernández Jiménez', vanished: true, companyAnchor: 'desap-irungo-atsegina', note: 'Última cantinera documentada de la Compañía Irungo Atsegiña (1908–1936), el 30 de junio de 1936, víspera de la Guerra Civil.' },
+    { year: 1935, company: 'Irungo Atsegiña', name: 'Naty Barreda Gómez', vanished: true, companyAnchor: 'desap-irungo-atsegina', note: 'Cantinera de la Compañía Irungo Atsegiña en el Alarde de 1935.' },
+    { year: 1935, company: 'Calle Mayor', name: 'María Luisa Zaporta', vanished: true, companyAnchor: 'desap-calle-mayor', note: 'Cantinera de la Compañía vecinal de la Calle Mayor en su última edición documentada antes de la Guerra Civil.' },
+    { year: 1935, company: 'Círculo Tradicionalista', name: 'María Luz Niño', vanished: true, companyAnchor: 'desap-circulo-tradicionalista', note: 'Cantinera de la Compañía Círculo Tradicionalista en el último año documentado de la unidad (1921–1935).' },
+    { year: 1933, company: 'Calle Mayor', name: 'Encarnación Hernández', vanished: true, companyAnchor: 'desap-calle-mayor', note: 'Cantinera de la Compañía Calle Mayor en el Alarde de 1933.' },
+    { year: 1933, company: 'Círculo Tradicionalista', name: 'M.ª Juncal Estomba', vanished: true, companyAnchor: 'desap-circulo-tradicionalista', note: 'Cantinera de la Compañía Círculo Tradicionalista en el Alarde de 1933.' },
+    { year: 1933, company: 'Peña Irrintzi', name: 'Joaquina Álvarez Arregui', vanished: true, companyAnchor: 'desap-pena-irrintzi', note: 'Cantinera de la Compañía Peña Irrintzi (1932–1935); fotografía conservada en el archivo J. M. Arina.' },
+    { year: 1933, company: 'El Roca', name: 'Conchita Urbia', vanished: true, companyAnchor: 'desap-el-roca', note: 'Cantinera de la Compañía deportiva El Roca (vinculada al histórico C. D. Roca de Irun) en 1933; fotografía conservada en el archivo J. M.ª Arina.' },
+    { year: 1931, company: 'Casino (Casino Veteranos)', name: 'M.ª Luisa Arzac', vanished: true, companyAnchor: 'desap-casino', note: 'Primera cantinera documentada de la Compañía Casino, ligada al histórico Casino de Irun del Paseo de Colón.' },
+    { year: 1930, company: 'Calle Mayor', name: 'Juana Olanda Martínez', vanished: true, companyAnchor: 'desap-calle-mayor', note: 'Cantinera de la Compañía Calle Mayor en 1930; fotografía histórica conservada en el archivo Rafa González.' },
+    { year: 1929, company: 'Círculo Tradicionalista', name: 'Margarita Vázquez', vanished: true, companyAnchor: 'desap-circulo-tradicionalista', note: 'Cantinera de la Compañía Círculo Tradicionalista en 1929; retrato conservado en el archivo Rafa González.' },
+    { year: 1924, company: 'Fábrica de Vagones (CAF)', name: 'Emiliana Tejedor', vanished: true, companyAnchor: 'desap-fabrica-vagones', note: 'Cantinera de la Compañía Fábrica de Vagones (trabajadores de CAF en el barrio de Anaka, 1923–1924).' },
+    { year: 1923, company: 'Irungo Atsegiña', name: 'Alejandra Emparan Aramendi', vanished: true, companyAnchor: 'desap-irungo-atsegina', note: 'Cantinera de la Compañía Irungo Atsegiña en 1923, un año después de la inauguración de la sede social en la calle Mayor n.º 21.' },
+    { year: 1914, company: 'Sporting Club', name: 'Luisa Moso', vanished: true, companyAnchor: 'desap-sporting-club', note: 'Cantinera de la Compañía Sporting Club en su último Alarde antes de fusionarse el Sporting y el Racing en el Real Unión Club (1915).' },
+    { year: 1909, company: 'Racing Club', name: 'Paula Tokiazabal', vanished: true, companyAnchor: 'desap-racing-club', note: 'Cantinera de la Compañía deportiva Racing Club de Irun en 1909; fotografía conservada en el archivo J. M. Arina.' }
   ]
 };

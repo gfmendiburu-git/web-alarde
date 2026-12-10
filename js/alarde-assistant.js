@@ -54,7 +54,7 @@
       test: (q) => /\b(quien eres|que eres|que haces|como funcionas|ayuda)\b/.test(q),
       kicker: 'Sobre este consultor',
       answer:
-        'Este consultor busca en tiempo real dentro de los más de <strong>600 registros documentados</strong> de esta web (historia, 50 anécdotas, 15 compañías, 221 cantineras, 29 Generales, 26 Comandantes, 12 marchas, glosario y 171 fuentes) y te ofrece el dato verificado junto al enlace directo al apartado exacto.',
+        'Este consultor busca en tiempo real dentro de los más de <strong>650 registros documentados</strong> de esta web (historia, 50 anécdotas, 15 compañías, 20 compañías desaparecidas, 247 cantineras, 29 Generales, 26 Comandantes, 12 marchas, glosario y 171 fuentes) y te ofrece el dato verificado junto al enlace directo al apartado exacto.',
       links: [
         { label: 'Resumen de Historia', url: 'historia.html' },
         { label: 'Fuentes y Bibliografía (171)', url: 'fuentes.html' }

@@ -12,8 +12,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <style>html.is-construction-locked body>*:not(#construction-gate){display:none!important}html.is-construction-locked body{background:#050507!important;overflow:hidden!important}</style>
   <script>try{if(localStorage.getItem('alarde_theme_v3')==='dark')document.documentElement.dataset.theme='dark';var p=new URLSearchParams(location.search),k='alarde_preview_unlocked_v1';if(p.get('salir')==='1'){localStorage.removeItem(k);p.delete('salir');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}else if((p.get('acceso')||'').toLowerCase()==='sanmarcial1522'){localStorage.setItem(k,'1');p.delete('acceso');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}if(localStorage.getItem(k)!=='1'){document.documentElement.classList.add('is-construction-locked');}}catch(e){}</script>
-  <link rel="stylesheet" href="css/styles.css?v=37" />
-  <link rel="stylesheet" href="css/avantgarde.css?v=37" />
+  <link rel="stylesheet" href="css/styles.css?v=38" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=38" />
 </head>
 <body data-page="cantineras">
   <header class="site-header">
@@ -74,18 +74,19 @@
           <span class="eyebrow">Archivo Histórico · 1901 – 2026</span>
           <h1>El Salón de las <em>Cantineras</em></h1>
           <p>
-            Homenaje interactivo a todas las mujeres que han desfilado representando a las diecinueve compañías y
-            unidades de Irun. Busca al instante por nombre, apellidos, año o compañía (atajo rápido: pulsa <strong>/</strong> o <strong>Ctrl+K</strong>).
+            Homenaje interactivo a todas las mujeres que han desfilado representando tanto a las <strong>diecinueve
+            compañías y unidades actuales</strong> como a las <strong>compañías históricas desaparecidas (1909–1957)</strong>
+            de Irun. Busca al instante por nombre, apellidos, año o compañía (atajo rápido: pulsa <strong>/</strong> o <strong>Ctrl+K</strong>).
           </p>
 
           <div class="cantineras-kpi-row">
             <div class="kpi-cell">
-              <strong id="kpi-cantineras-count">221</strong>
+              <strong id="kpi-cantineras-count">247</strong>
               <span>Registros reales en archivo</span>
             </div>
             <div class="kpi-cell">
-              <strong>19</strong>
-              <span>Compañías y unidades</span>
+              <strong>19 + 10</strong>
+              <span>Actuales y desaparecidas</span>
             </div>
             <div class="kpi-cell">
               <strong>1901–2026</strong>
@@ -101,7 +102,7 @@
       <div class="shell" data-tab-group="cantineras">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:2rem;">
           <nav class="page-tabs" role="tablist" aria-label="Apartados de Cantineras" style="margin:0;">
-            <button type="button" role="tab" class="is-active" data-tab-btn="archivo">Archivo Histórico (221)</button>
+            <button type="button" role="tab" class="is-active" data-tab-btn="archivo">Archivo Histórico (247)</button>
             <button type="button" role="tab" data-tab-btn="figura">La figura de la Cantinera</button>
           </nav>
 
@@ -110,7 +111,7 @@
           </button>
         </div>
 
-        <!-- PESTAÑA 1: Buscador y Archivo de 221 Cantineras -->
+        <!-- PESTAÑA 1: Buscador y Archivo de 247 Cantineras -->
         <div class="tab-panel" data-tab-panel="archivo" role="tabpanel">
           <div class="cmd-search-panel" aria-label="Buscador de Cantineras">
             <div class="cmd-grid">
@@ -123,7 +124,7 @@
                   type="search"
                   id="cantinera-search"
                   class="ctrl-input"
-                  placeholder="Ej.: Elena, Eguiazabal, Paulina Saura, 2018..."
+                  placeholder="Ej.: Elena, RENFE, Paulina Saura, Casino, 1933..."
                   autocomplete="off"
                 />
               </div>
@@ -138,7 +139,7 @@
               <div class="field-col">
                 <label for="cantinera-company"><span>Compañía / Unidad</span></label>
                 <select id="cantinera-company" class="ctrl-select">
-                  <option value="all">Todas las compañías (19)</option>
+                  <option value="all">Todas las compañías y unidades</option>
                 </select>
               </div>
 
@@ -471,10 +472,10 @@
     </div>
   </footer>
 
-  <script src="js/gate.js?v=37"></script>
-  <script src="js/data.js?v=37"></script>
-  <script src="js/webgl-bg.js?v=37"></script>
-  <script src="js/fx.js?v=37"></script>
-  <script src="js/app.js?v=37"></script>
+  <script src="js/gate.js?v=38"></script>
+  <script src="js/data.js?v=38"></script>
+  <script src="js/webgl-bg.js?v=38"></script>
+  <script src="js/fx.js?v=38"></script>
+  <script src="js/app.js?v=38"></script>
 </body>
 </html>

@@ -2247,22 +2247,48 @@
       window.history.replaceState({}, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
     }
 
+    const vanishedCompaniesInArchive = Array.from(
+      new Set(records.filter((r) => r.vanished).map((r) => r.company))
+    );
+    const vanishedCount = records.filter((r) => r.vanished).length;
+
     function populateFilters() {
       const yKeep = yearSelect.value || 'all';
       const cKeep = compSelect.value || 'all';
 
+      const allVanishedNames = Array.from(
+        new Set([
+          ...vanishedCompaniesInArchive,
+          ...(DATA.COMPANIAS_DESAPARECIDAS || []).map((v) => v.name.replace(/^Compañía\s+/i, ''))
+        ])
+      );
+
       compSelect.innerHTML = [
-        '<option value="all">Todas las compañías (19)</option>',
+        `<option value="all">Todas las compañías y unidades (${DATA.COMPANIES_WITH_CANTINERA.length + vanishedCompaniesInArchive.length})</option>`,
+        `<option value="__vanished__">★ Solo compañías desaparecidas (${vanishedCount} · 1909–1957)</option>`,
+        `<optgroup label="19 Compañías y Unidades actuales">`,
         ...DATA.COMPANIES_WITH_CANTINERA.map(
           (c, i) => `<option value="${escapeHtml(c)}">${String(i + 1).padStart(2, '0')} · ${escapeHtml(c)}</option>`
-        )
+        ),
+        `</optgroup>`,
+        `<optgroup label="Compañías desaparecidas (1909–1957)">`,
+        ...vanishedCompaniesInArchive.map((c) => {
+          const n = records.filter((r) => r.company === c).length;
+          return `<option value="${escapeHtml(c)}">Histórica · ${escapeHtml(c)} (${n})</option>`;
+        }),
+        `</optgroup>`
       ].join('');
       compSelect.value = cKeep;
 
       if (addCompSelect) {
-        addCompSelect.innerHTML = DATA.COMPANIES_WITH_CANTINERA.map(
-          (c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`
-        ).join('');
+        addCompSelect.innerHTML = [
+          `<optgroup label="19 Compañías y Unidades actuales">`,
+          ...DATA.COMPANIES_WITH_CANTINERA.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`),
+          `</optgroup>`,
+          `<optgroup label="Compañías desaparecidas (1889–1957)">`,
+          ...allVanishedNames.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (desaparecida)</option>`),
+          `</optgroup>`
+        ].join('');
       }
 
       const years = Array.from(
@@ -2279,10 +2305,13 @@
       quickStrip.innerHTML = `
         <span class="quick-strip-lbl">Acceso rápido:</span>
         <button type="button" class="chip-btn" data-qy="all">Todos</button>
+        <button type="button" class="chip-btn" data-qvanished="1">Desaparecidas (${vanishedCount})</button>
         ${quickYears.map((y) => `<button type="button" class="chip-btn" data-qy="${y}">${y}</button>`).join('')}
       `;
 
       if (statCount) statCount.textContent = String(records.length);
+      const tabArchiveBtn = document.querySelector('[data-tab-btn="archivo"]');
+      if (tabArchiveBtn) tabArchiveBtn.textContent = `Archivo Histórico (${records.length})`;
     }
 
     function hydrateFromUrl() {
@@ -2291,7 +2320,7 @@
       if (p.get('year') && Array.from(yearSelect.options).some((o) => o.value === p.get('year'))) {
         yearSelect.value = p.get('year');
       }
-      if (p.get('company') && DATA.COMPANIES_WITH_CANTINERA.includes(p.get('company'))) {
+      if (p.get('company') && Array.from(compSelect.options).some((o) => o.value === p.get('company'))) {
         compSelect.value = p.get('company');
       }
     }
@@ -2304,8 +2333,10 @@
       const sortVal = sortSelect.value;
 
       quickStrip.querySelectorAll('[data-qy]').forEach((b) => {
-        b.classList.toggle('is-active', b.dataset.qy === yVal);
+        b.classList.toggle('is-active', cVal !== '__vanished__' && b.dataset.qy === yVal);
       });
+      const vanBtn = quickStrip.querySelector('[data-qvanished]');
+      if (vanBtn) vanBtn.classList.toggle('is-active', cVal === '__vanished__');
 
       const typedY = /^\d{4}$/.test(rawQ) ? Number(rawQ) : null;
       const checkY = yVal !== 'all' ? Number(yVal) : typedY;
@@ -2321,8 +2352,16 @@
       const list = records
         .filter((r) => {
           if (yVal !== 'all' && String(r.year) !== yVal) return false;
-          if (cVal !== 'all' && r.company !== cVal) return false;
-          if (q) return normalizeText(`${r.name} ${r.company} ${r.year} ${r.note || ''}`).includes(q);
+          if (cVal === '__vanished__') {
+            if (!r.vanished) return false;
+          } else if (cVal !== 'all' && r.company !== cVal) {
+            return false;
+          }
+          if (q) {
+            return normalizeText(
+              `${r.name} ${r.company} ${r.year} ${r.note || ''} ${r.vanished ? 'desaparecida historica' : ''}`
+            ).includes(q);
+          }
           return true;
         })
         .sort((a, b) => {
@@ -2364,8 +2403,10 @@
                     <tr data-open-id="${escapeHtml(c.id)}">
                       <td style="font-family:var(--f-mono); font-weight:700; color:var(--red);">${c.year}</td>
                       <td style="font-family:var(--f-display); font-weight:700; font-size:1.05rem;">${escapeHtml(c.name)}</td>
-                      <td>${escapeHtml(c.company)}</td>
-                      <td style="font-family:var(--f-mono);">#${String(getCompanyOrderIndex(c.company) + 1).padStart(2, '0')}</td>
+                      <td>${escapeHtml(c.company)}${c.vanished ? ' <span class="c-plate-vanished-tag">Desaparecida</span>' : ''}</td>
+                      <td style="font-family:var(--f-mono);">${
+                        c.vanished ? 'Histórica' : `#${String(getCompanyOrderIndex(c.company) + 1).padStart(2, '0')}`
+                      }</td>
                     </tr>
                   `
                   )
@@ -2394,7 +2435,10 @@
                     </div>
                     <div class="c-plate-content">
                       <h3 class="c-plate-name">${escapeHtml(c.name)}</h3>
-                      <div class="c-plate-comp">${escapeHtml(c.company)}</div>
+                      <div class="c-plate-comp">
+                        <span>${escapeHtml(c.company)}</span>
+                        ${c.vanished ? '<span class="c-plate-vanished-tag">Desaparecida</span>' : ''}
+                      </div>
                       ${c.note ? `<p class="c-plate-note">${escapeHtml(c.note)}</p>` : ''}
                       <span class="c-plate-album-cta">Ver álbum fotográfico y ficha →</span>
                     </div>
@@ -2436,7 +2480,9 @@
       detailCard.innerHTML = `
         <div class="modal-top">
           <div>
-            <span class="eyebrow" style="margin-bottom:0.25rem;">Álbum y Ficha · ${r.year}</span>
+            <span class="eyebrow" style="margin-bottom:0.25rem;">Álbum y Ficha · ${r.year}${
+        r.vanished ? ' · Compañía desaparecida' : ''
+      }</span>
             <h3>${escapeHtml(r.name)}</h3>
           </div>
           <button type="button" class="modal-close-btn" data-close-modal aria-label="Cerrar">✕</button>
@@ -2479,7 +2525,9 @@
           <div class="spec-grid-2">
             <div class="spec-tile"><span>Compañía / Unidad</span><strong>${escapeHtml(r.company)}</strong></div>
             <div class="spec-tile"><span>Jornada</span><strong>30 de junio de ${r.year}</strong></div>
-            <div class="spec-tile"><span>Orden oficial</span><strong>${order}.ª Cantinera</strong></div>
+            <div class="spec-tile"><span>${r.vanished ? 'Estado histórico' : 'Orden oficial'}</span><strong>${
+        r.vanished ? 'Compañía desaparecida' : `${order}.ª Cantinera`
+      }</strong></div>
             <div class="spec-tile"><span>Desfile</span><strong>${mounted ? 'A caballo · Fusta' : 'A pie · Abanico y barrilito'}</strong></div>
           </div>
 
@@ -2496,6 +2544,11 @@
             <button type="button" class="btn btn--outline-light btn--sm" data-m-comp="${escapeHtml(r.company)}">Ver ${escapeHtml(
         r.company
       )} (${cCount})</button>
+            ${
+              r.companyAnchor
+                ? `<a class="btn btn--black btn--sm" href="composicion.html#${escapeHtml(r.companyAnchor)}">Historia de la compañía →</a>`
+                : ''
+            }
           </div>
         </div>
       `;
@@ -2556,8 +2609,16 @@
     resetBtn.addEventListener('click', resetAll);
 
     quickStrip.addEventListener('click', (e) => {
+      const vBtn = e.target.closest('[data-qvanished]');
+      if (vBtn) {
+        yearSelect.value = 'all';
+        compSelect.value = compSelect.value === '__vanished__' ? 'all' : '__vanished__';
+        render();
+        return;
+      }
       const b = e.target.closest('[data-qy]');
       if (!b) return;
+      if (compSelect.value === '__vanished__') compSelect.value = 'all';
       yearSelect.value = b.dataset.qy;
       render();
     });
