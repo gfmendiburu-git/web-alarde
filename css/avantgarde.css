@@ -615,7 +615,8 @@ html[data-theme="dark"] .site-header.is-scrolled .nav-countdown b {
 .title-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
+  padding: 0.14em 0.04em 0.12em;
+  margin-top: -0.14em;
 }
 
 .title-line {
@@ -625,8 +626,8 @@ html[data-theme="dark"] .site-header.is-scrolled .nav-countdown b {
 
 .title-line--1 {
   font-size: clamp(3.6rem, 8.6vw, 7.8rem);
-  line-height: 0.92;
-  letter-spacing: -0.042em;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   color: #ffffff;
   animation-delay: 80ms;
 }
@@ -2216,8 +2217,8 @@ html[data-theme="dark"] .site-footer {
 
 .stage-title .title-line--1 {
   font-size: clamp(4rem, 9.6vw, 8.8rem);
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   color: #ffffff;
 }
 
