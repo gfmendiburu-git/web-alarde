@@ -12,8 +12,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <style>html.is-construction-locked body>*:not(#construction-gate){display:none!important}html.is-construction-locked body{background:#050507!important;overflow:hidden!important}</style>
   <script>try{if(localStorage.getItem('alarde_theme_v2')!=='light')document.documentElement.dataset.theme='dark';var p=new URLSearchParams(location.search),k='alarde_preview_unlocked_v1';if(p.get('salir')==='1'){localStorage.removeItem(k);p.delete('salir');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}else if((p.get('acceso')||'').toLowerCase()==='sanmarcial1522'){localStorage.setItem(k,'1');p.delete('acceso');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}if(localStorage.getItem(k)!=='1'){document.documentElement.classList.add('is-construction-locked');}}catch(e){document.documentElement.dataset.theme='dark';}</script>
-  <link rel="stylesheet" href="css/styles.css?v=28" />
-  <link rel="stylesheet" href="css/avantgarde.css?v=28" />
+  <link rel="stylesheet" href="css/styles.css?v=29" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=29" />
 </head>
 <body data-page="composicion">
   <header class="site-header">
@@ -402,7 +402,7 @@
           </div>
 
           <div class="lore-grid">
-            <article class="lore-card lore-card--full lore-card--dark">
+            <article class="lore-card lore-card--full lore-card--dark" id="unidad-hacheros">
               <span class="lore-tag">01 · Abre el Alarde · Ordenanzas de 1774/1804 y 1819</span>
               <h3>Escuadra de Hacheros (Gastadores)</h3>
               <p>
@@ -436,7 +436,7 @@
               </div>
             </article>
 
-            <article class="lore-card">
+            <article class="lore-card" id="unidad-tamborrada">
               <span class="lore-tag">02 · Independiente desde 1919 · ~115 integrantes</span>
               <h3>La Tamborrada (Banda de Pífanos y Tambores)</h3>
               <p>
@@ -461,7 +461,7 @@
               </div>
             </article>
 
-            <article class="lore-card">
+            <article class="lore-card" id="unidad-banda">
               <span class="lore-tag">03 · Desde 1823/1844 · Autónoma desde 1998 · +180 músicos</span>
               <h3>La Banda de Música del Alarde</h3>
               <p>
@@ -479,7 +479,7 @@
               </div>
             </article>
 
-            <article class="lore-card">
+            <article class="lore-card" id="unidad-caballeria">
               <span class="lore-tag">05 · Documentada en 1842/1849 · 21 jinetes · Pionera 1901</span>
               <h3>Escolta de Caballería del General</h3>
               <p>
@@ -506,7 +506,7 @@
               </div>
             </article>
 
-            <article class="lore-card lore-card--crimson">
+            <article class="lore-card lore-card--crimson" id="unidad-artilleria">
               <span class="lore-tag">22 · Cierre del Alarde · Cuatro generaciones de cañones (1849 – 2026)</span>
               <h3>Batería de Artillería</h3>
               <p>
@@ -570,7 +570,7 @@
 
           <div class="timeline-vertical">
             <!-- 7 BARRIOS HISTÓRICOS DE 1881 -->
-            <div class="tv-item" data-company-era="1881">
+            <div class="tv-item" id="cia-behobia" data-company-era="1881">
               <time>1888 (barrio segregado de Bidasoa en 1887) · Puesto 07 · Barrio histórico</time>
               <h3>Compañía Behobia</h3>
               <p>
@@ -595,7 +595,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="1881">
+            <div class="tv-item" id="cia-ventas" data-company-era="1881">
               <time>1881 · Puesto 08 · Barrio histórico</time>
               <h3>Compañía Ventas (Landetxa-Ventas)</h3>
               <p>
@@ -621,7 +621,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="1881">
+            <div class="tv-item" id="cia-meaka" data-company-era="1881">
               <time>1881 · Puesto 09 · Barrio histórico · Suplente de la Bandera</time>
               <h3>Compañía Meaka</h3>
               <p>
@@ -646,7 +646,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="1881">
+            <div class="tv-item" id="cia-bidasoa" data-company-era="1881">
               <time>1881 · Puesto 10 · Barrio histórico · Portadora de la Bandera</time>
               <h3>Compañía Bidasoa</h3>
               <p>
@@ -671,7 +671,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="xx">
+            <div class="tv-item" id="cia-san-miguel" data-company-era="xx">
               <time>1901 (125.º Aniversario en 2026) · Puesto 11 · 1.ª Compañía del Pueblo</time>
               <h3>Compañía San Miguel</h3>
               <p>
@@ -699,7 +699,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="1881">
+            <div class="tv-item" id="cia-olaberria" data-company-era="1881">
               <time>Barrio Ergoien → 1896 como Olaberria · Puesto 12 · Barrio histórico</time>
               <h3>Compañía Olaberria</h3>
               <p>
@@ -724,7 +724,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="xx">
+            <div class="tv-item" id="cia-ama-shantalen" data-company-era="xx">
               <time>1919 · Puesto 13 · 2.ª Compañía del Pueblo</time>
               <h3>Compañía Ama Shantalen</h3>
               <p>
@@ -746,7 +746,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="1881">
+            <div class="tv-item" id="cia-anaka" data-company-era="1881">
               <time>1881 (ininterrumpida desde 1929) · Puesto 14 · Barrio histórico</time>
               <h3>Compañía Anaka</h3>
               <p>
@@ -773,7 +773,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="xx">
+            <div class="tv-item" id="cia-buenos-amigos" data-company-era="xx">
               <time>1934 · Puesto 15 · 3.ª Compañía del Pueblo</time>
               <h3>Compañía Buenos Amigos</h3>
               <p>
@@ -793,7 +793,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="xx">
+            <div class="tv-item" id="cia-uranzu" data-company-era="xx">
               <time>1922 (IV Centenario de 1522) · Puesto 16 · Siglo XX</time>
               <h3>Compañía Uranzu</h3>
               <p>
@@ -817,7 +817,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="xx">
+            <div class="tv-item" id="cia-santiago" data-company-era="xx">
               <time>1930 · Puesto 17 · Siglo XX</time>
               <h3>Compañía Santiago</h3>
               <p>
@@ -836,7 +836,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="1881">
+            <div class="tv-item" id="cia-lapice" data-company-era="1881">
               <time>1881 · Restablecida en 1942 · Puesto 18 · Barrio histórico</time>
               <h3>Compañía Lapice</h3>
               <p>
@@ -863,7 +863,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="xx">
+            <div class="tv-item" id="cia-real-union" data-company-era="xx">
               <time>1919 · Regreso 1945 · Puesto 19 · 6.ª Compañía del Pueblo</time>
               <h3>Compañía Real Unión</h3>
               <p>
@@ -887,7 +887,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="xx">
+            <div class="tv-item" id="cia-azken-portu" data-company-era="xx">
               <time>1907–1923 · Refundada en 1980 · Puesto 20 · Siglo XX</time>
               <h3>Compañía Azken Portu</h3>
               <p>
@@ -910,7 +910,7 @@
               </div>
             </div>
 
-            <div class="tv-item" data-company-era="xx">
+            <div class="tv-item" id="cia-belaskoenea" data-company-era="xx">
               <time>1982 · Puesto 21 · Cierra la Infantería</time>
               <h3>Compañía Belaskoenea</h3>
               <p>
@@ -991,10 +991,10 @@
     </div>
   </footer>
 
-  <script src="js/gate.js?v=28"></script>
-  <script src="js/data.js?v=28"></script>
-  <script src="js/webgl-bg.js?v=28"></script>
-  <script src="js/fx.js?v=28"></script>
-  <script src="js/app.js?v=28"></script>
+  <script src="js/gate.js?v=29"></script>
+  <script src="js/data.js?v=29"></script>
+  <script src="js/webgl-bg.js?v=29"></script>
+  <script src="js/fx.js?v=29"></script>
+  <script src="js/app.js?v=29"></script>
 </body>
 </html>

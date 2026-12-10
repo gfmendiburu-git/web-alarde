@@ -981,6 +981,77 @@
       commandersInput?.addEventListener('input', () => renderFullCommanders(commandersInput.value));
       renderFullCommanders('');
     }
+
+    // Subpágina historia-anecdotario.html: Buscador y filtro por época/tema en las 50 anécdotas
+    const anecList = document.getElementById('anecdotas-list');
+    if (anecList) {
+      const anecInput = document.getElementById('anec-search');
+      const anecBtns = Array.from(document.querySelectorAll('[data-anec-filter]'));
+      const anecCount = document.getElementById('anec-count');
+      const anecEmpty = document.getElementById('anec-empty');
+      const anecItems = Array.from(anecList.querySelectorAll('.tv-item'));
+      let activeAnecCat = 'all';
+
+      const applyAnecFilter = () => {
+        const q = normalizeText(anecInput ? anecInput.value.trim() : '');
+        const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+        let visible = 0;
+
+        anecItems.forEach((item) => {
+          const cats = (item.dataset.anecCats || '').split(/\s+/).filter(Boolean);
+          const catOk = activeAnecCat === 'all' || cats.includes(activeAnecCat);
+          const hay = normalizeText(item.textContent);
+          const textOk = !terms.length || terms.every((t) => hay.includes(t));
+          const show = catOk && textOk;
+          item.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (anecCount) {
+          anecCount.textContent = `${visible} ${visible === 1 ? 'anécdota mostrada' : 'anécdotas mostradas'}`;
+        }
+        if (anecEmpty) {
+          anecEmpty.hidden = visible > 0;
+        }
+      };
+
+      anecBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeAnecCat = btn.dataset.anecFilter || 'all';
+          anecBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          applyAnecFilter();
+        });
+      });
+
+      anecInput?.addEventListener('input', applyAnecFilter);
+      applyAnecFilter();
+    }
+
+    // Subpágina historia-tradiciones.html: Buscador instantáneo en el Glosario A–Z
+    const glossaryGrid = document.getElementById('glossary-grid');
+    if (glossaryGrid) {
+      const glosInput = document.getElementById('glossary-search');
+      const glosCount = document.getElementById('glossary-count');
+      const glosCards = Array.from(glossaryGrid.querySelectorAll('.glossary-card'));
+
+      const applyGlosFilter = () => {
+        const q = normalizeText(glosInput ? glosInput.value.trim() : '');
+        const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+        let visible = 0;
+        glosCards.forEach((card) => {
+          const hay = normalizeText(card.textContent);
+          const show = !terms.length || terms.every((t) => hay.includes(t));
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        if (glosCount) {
+          glosCount.textContent = `${visible} ${visible === 1 ? 'término' : 'términos'}`;
+        }
+      };
+
+      glosInput?.addEventListener('input', applyGlosFilter);
+      applyGlosFilter();
+    }
   }
 
   /* ------------------------------------------------------------------------

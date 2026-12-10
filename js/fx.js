@@ -588,7 +588,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Buscador Global Instantáneo (⌘K / Ctrl+K) en toda la web
+     8. Buscador Global Instantáneo (⌘K / Ctrl+K) en toda la web (~630 registros)
      ------------------------------------------------------------------------ */
   function initGlobalSearch() {
     const trigger = document.getElementById('global-search-trigger');
@@ -610,91 +610,241 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Construye el índice completo combinando páginas/hitos clave y window.ALARDE_DATA
-    function buildIndex() {
-      const items = [
-        { title: 'I Batalla de San Marcial (30 de junio de 1522)', sub: 'Peña de Aldabe, Voto, 400 antorchas, Garibay y Anglería', tag: 'Historia', url: 'historia-1522.html#cap-1' },
-        { title: 'Independencia de Irun (1766) e Irun en 1785', sub: 'Real Cédula de Carlos III y retrato vecinal del siglo XVIII', tag: 'Historia', url: 'historia-1522.html#cap-3' },
-        { title: 'II Batalla de San Marcial (31 de agosto de 1813)', sub: 'Ejército español en la Guerra de la Independencia y Centenario de 1913', tag: 'Historia', url: 'historia-1522.html#cap-4' },
-        { title: 'Ermita de San Marcial y las Antorcheras', sub: 'Cinco siglos en la Peña de Aldabe y rememoración del 29 de junio', tag: 'Historia', url: 'historia-1522.html#cap-5' },
-        { title: 'Milicias Forales, 1804, 1849 y 1881', sub: 'De la muestra de armas foral al nombre oficial «Alarde de San Marcial»', tag: 'Historia', url: 'historia-foral.html#cap-3' },
-        { title: 'Revista EL ALARDE (1919) y IV Centenario (1922)', sub: 'Renacimiento tras la Gran Guerra, 17 trajes y separación Alcalde/General (1924)', tag: 'Historia', url: 'historia-foral.html#cap-5' },
-        { title: 'Festival Homenaje a Irun en el Frontón Moderno de San Sebastián (1937)', sub: 'Cuatro hacheros y cinco o seis cantineras recaudando fondos tras el incendio de 1936', tag: 'Historia', url: 'historia-foral.html#cap-6' },
-        { title: 'Exilio en Burdeos (1940), Ordenanza de 1944 y El Bidasoa (1946)', sub: 'Posguerra, prohibición del acordeón y paso a cinco filas en 1974', tag: 'Historia', url: 'historia-foral.html#cap-6' },
-        { title: 'El Alarde de 1976: tensión y protesta silenciosa', sub: 'Detención en Santa Elena, boinas quitadas y ruptura histórica con el Ayuntamiento franquista', tag: 'Historia', url: 'historia-contemporanea.html#cap-1' },
-        { title: 'Conflicto de 1996 y recorrido alternativo por Dunboa (1997)', sub: 'Hito histórico de 1996–1997, Plaza del Ensanche y nacimiento de la autogestión (1998)', tag: 'Historia', url: 'historia-contemporanea.html#cap-3' },
-        { title: 'V Centenario (2022) y actualidad (2025–2026)', sub: '6.825 soldados, 19 cantineras, 125.º aniversario de San Miguel y balance reciente', tag: 'Historia', url: 'historia-contemporanea.html#cap-5' },
-        { title: 'Junta de Mandos, Junta del Alarde, Bandera y El Pendón (1999)', sub: 'Autoorganización, Ordenanzas (2016) y las 4 asociaciones de mujeres (Pagoki, Emakume Irundarrak, GordeZAN, Mugarriluze)', tag: 'Instituciones', url: 'historia-instituciones.html' },
-        { title: '31 Anécdotas documentadas, Suspensiones y Glosario A–Z', sub: 'Makatza 1939, Frontón Moderno 1937, Marichu Pocino 1904, 13 huevos y diccionario sanmarcialero', tag: 'Anecdotario', url: 'historia-anecdotario.html' },
-        { title: 'Repertorio completo de Fuentes y Bibliografía', sub: 'Archivo Municipal de Irun, programas PDF desde 1906, Irunero, Diario Vasco, Noticias de Gipuzkoa y libros', tag: 'Fuentes', url: 'fuentes.html' },
-        { title: 'Recorrido del 30 de junio y Revista de Armas (29 de junio)', sub: 'Arrancada en Urdanibia, Plaza San Juan, Juncal, Monte San Marcial, Ensanche y Fagina', tag: 'Recorrido', url: 'recorrido.html' },
-        { title: 'Galería de Fotografías y envío de imágenes', sub: 'Álbum visual a pantalla completa y propuesta moderada de fotografías', tag: 'Fotografías', url: 'fotografias.html' },
-        { title: 'Sobre mí y Contacto directo', sub: 'Manifiesto del autor y formulario para correcciones, anécdotas o nuevas fuentes', tag: 'Contacto', url: 'sobre-mi.html#contacto' }
-      ];
-
-      const D = window.ALARDE_DATA;
-      if (!D) return items;
-
-      (D.UNITS || []).forEach((u) => {
-        items.push({
-          title: `${String(u.order).padStart(2, '0')} · ${u.name}`,
-          sub: `${u.category || 'Unidad oficial'} · ${u.founded || 'Alarde de Irun'}`,
-          tag: 'Unidad',
-          url: 'composicion.html'
-        });
-      });
-
-      (D.MARCHES || []).forEach((m) => {
-        items.push({
-          title: m.title,
-          sub: `${m.time || '30 de junio'} · ${m.place || ''} · ${m.performers || ''}`,
-          tag: 'Música',
-          url: 'musica.html'
-        });
-      });
-
-      (D.GENERALES_HISTORICOS || []).forEach((g) => {
-        items.push({
-          title: `General ${g.name}`,
-          sub: `${g.years || ''} · ${g.notes || 'Mando supremo del Alarde de Irun'}`,
-          tag: 'General',
-          url: 'historia-instituciones.html#cap-4'
-        });
-      });
-
-      (D.COMANDANTES_HISTORICOS || []).forEach((c) => {
-        items.push({
-          title: `Comandante ${c.name}`,
-          sub: `${c.years || ''} · ${c.notes || 'Comandante de Infantería'}`,
-          tag: 'Comandante',
-          url: 'historia-instituciones.html#cap-5'
-        });
-      });
-
-      (D.COMPANIAS_DESAPARECIDAS || []).forEach((cd) => {
-        items.push({
-          title: `${cd.name} (${cd.years || 'histórica'})`,
-          sub: cd.note || 'Compañía histórica desaparecida del Alarde de Irun',
-          tag: 'Histórica',
-          url: 'composicion.html#companias-desaparecidas'
-        });
-      });
-
-      (D.CANTINERAS || []).forEach((ct) => {
-        items.push({
-          title: `${ct.name} (${ct.year})`,
-          sub: `Cantinera · ${ct.company}`,
-          tag: 'Cantinera',
-          url: `cantineras.html?q=${encodeURIComponent(ct.name)}`
-        });
-      });
-
-      return items.map((it) => ({ ...it, _hay: norm(`${it.title} ${it.sub} ${it.tag}`) }));
+    function highlightText(text, terms) {
+      const safe = esc(text);
+      if (!terms.length) return safe;
+      // Highlight matching ASCII/accent-insensitive spans safely
+      const escapedTerms = terms
+        .filter((t) => t.length >= 2)
+        .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      if (!escapedTerms.length) return safe;
+      try {
+        const re = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
+        return safe.replace(re, '<mark class="gsearch-mark">$1</mark>');
+      } catch (_) {
+        return safe;
+      }
     }
 
+    function flashHashTarget() {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (!hash) return;
+      const el = document.getElementById(hash);
+      if (!el) return;
+      el.hidden = false;
+      const panel = el.closest('[data-tab-panel]');
+      if (panel && panel.hidden) {
+        const btn = document.querySelector(`[data-tab-btn="${panel.dataset.tabPanel}"]`);
+        if (btn) btn.click();
+      }
+      requestAnimationFrame(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('is-search-hit');
+        void el.offsetWidth;
+        el.classList.add('is-search-hit');
+        setTimeout(() => el.classList.remove('is-search-hit'), 2200);
+      });
+    }
+
+    window.addEventListener('hashchange', flashHashTarget);
+    if (window.location.hash) setTimeout(flashHashTarget, 220);
+
     let index = null;
+    let indexLoading = false;
     let selectedIdx = 0;
+    let activeCat = 'all';
     let rendered = [];
+
+    const CATEGORIES = [
+      { id: 'all', label: 'Todo' },
+      { id: 'historia', label: 'Historia' },
+      { id: 'anecdotario', label: '50 Anécdotas' },
+      { id: 'composicion', label: 'Compañías' },
+      { id: 'musica', label: 'Música' },
+      { id: 'cantineras', label: 'Cantineras' },
+      { id: 'glosario', label: 'Glosario' },
+      { id: 'fuentes', label: 'Fuentes' }
+    ];
+
+    const QUICK_SUGGESTIONS = [
+      '1522',
+      'Pozuelo',
+      '1937',
+      '1976',
+      'Dunboa',
+      'Alustiza',
+      'Fagina',
+      '13 huevos'
+    ];
+
+    const FEATURED_ITEMS = [
+      { title: '50 Anécdotas Documentadas del Alarde (con buscador)', sub: 'Del siglo XVI al XXI: cañón de madera, Pozuelo 1928, Frontón Moderno 1937, Makatza, calabozo de 1939 y barrios', tag: 'Anécdotas', cat: 'anecdotario', url: 'historia-anecdotario.html', prio: 4 },
+      { title: 'Tradiciones, Ciclo Anual, Suspensiones y Glosario A–Z', sub: 'De abril a otoño, origen de las cantinières, 13 huevos, todas las suspensiones y 24 términos iruneses', tag: 'Tradiciones', cat: 'historia', url: 'historia-tradiciones.html', prio: 4 },
+      { title: 'I Batalla de San Marcial (1522) y II Batalla (1813)', sub: 'Peña de Aldabe, Voto, 400 antorchas, Garibay vs. Anglería, independencia de 1766 y Ermita', tag: 'Historia', cat: 'historia', url: 'historia-1522.html#cap-1', prio: 4 },
+      { title: 'Milicias Forales, 1793, 1849, 1881 y Siglo XX (1901–1975)', sub: 'Alarde de 1793, carro blindado de 1874, EL ALARDE (1919), Programa 1936, Interés Turístico 1968 y carrozas', tag: 'Historia', cat: 'historia', url: 'historia-foral.html#cap-1', prio: 4 },
+      { title: '1976, Conflicto de 1996, Dunboa 1997 y V Centenario', sub: 'Protesta silenciosa de 1976, recorrido alternativo de 1997, autogestión y actualidad 2026', tag: 'Historia', cat: 'historia', url: 'historia-contemporanea.html#cap-1', prio: 4 },
+      { title: 'Las 15 Compañías de Infantería y 5 Unidades Restringidas', sub: 'Biografías, capitanes récord (Alustiza 46, Txantxot 33, Lecuona 32), indumentaria, Remington y desaparecidas', tag: 'Composición', cat: 'composicion', url: 'composicion.html#historia-companias', prio: 4 },
+      { title: 'Las 12 Marchas, Banda de 1708, Directores y Cornetines', sub: 'Repertorio del 30 de junio, Apolinar Gal Gainza, Fondo Eresbil A014, Tambores Mayores y Cornetines (1900–2026)', tag: 'Música', cat: 'musica', url: 'musica.html', prio: 4 },
+      { title: 'Salón de las Cantineras (221 fichas) y Recorrido del 30 de Junio', sub: 'Buscador por nombre, año y compañía · Arrancada, Plaza San Juan, Juncal, Monte y Revista de Armas', tag: 'Cantineras', cat: 'cantineras', url: 'cantineras.html', prio: 4 },
+      { title: 'Repertorio Completo de Fuentes y Bibliografía (171 enlaces)', sub: 'Archivo Municipal de Irun, Programas PDF (1906–1986), Eresbil, Cofradía Anaka, Veteranos, prensa y libros', tag: 'Fuentes', cat: 'fuentes', url: 'fuentes.html', prio: 4 }
+    ];
+
+    function buildIndex() {
+      const items = [];
+      const seenUrls = new Set();
+
+      // 1. Índice exhaustivo auto-generado de todas las páginas HTML (298+ entradas)
+      if (Array.isArray(window.ALARDE_SEARCH_INDEX)) {
+        window.ALARDE_SEARCH_INDEX.forEach((raw) => {
+          items.push({
+            title: raw.t,
+            sub: raw.s,
+            tag: raw.g,
+            cat: raw.c,
+            url: raw.u,
+            prio: raw.p || 1,
+            _t: norm(raw.t),
+            _s: norm(raw.s),
+            _hay: raw.k || norm(`${raw.t} ${raw.s} ${raw.g}`)
+          });
+          seenUrls.add(raw.u + '|' + norm(raw.t));
+        });
+      }
+
+      // 2. Datos estructurados de window.ALARDE_DATA (Generales, Comandantes, Directores, Marchas, Cantineras, Desaparecidas)
+      const D = window.ALARDE_DATA;
+      if (D) {
+        (D.MARCHES || []).forEach((m) => {
+          const entry = {
+            title: m.title,
+            sub: `${m.time || '30 de junio'} · ${m.place || ''} · ${m.performers || ''}`,
+            tag: 'Marcha',
+            cat: 'musica',
+            url: 'musica.html#marchas',
+            prio: 3
+          };
+          items.push({
+            ...entry,
+            _t: norm(entry.title),
+            _s: norm(entry.sub),
+            _hay: norm(`${entry.title} ${entry.sub} ${m.description || ''} ${m.author || ''} musica`)
+          });
+        });
+
+        (D.DIRECTORES_BANDA || []).forEach((d) => {
+          const entry = {
+            title: `Director ${d.name} (${d.years})`,
+            sub: d.note || 'Director de la Banda de Música del Alarde de Irun',
+            tag: 'Director',
+            cat: 'musica',
+            url: 'musica.html#directores',
+            prio: 2
+          };
+          items.push({
+            ...entry,
+            _t: norm(entry.title),
+            _s: norm(entry.sub),
+            _hay: norm(`${entry.title} ${entry.sub} banda musica director`)
+          });
+        });
+
+        (D.GENERALES_HISTORICOS || []).forEach((g) => {
+          const entry = {
+            title: `General ${g.name} (${g.years || ''})`,
+            sub: g.note || g.notes || 'Mando supremo del Alarde de San Marcial de Irun',
+            tag: 'General',
+            cat: 'historia',
+            url: 'historia-instituciones.html#cap-4',
+            prio: 3
+          };
+          items.push({
+            ...entry,
+            _t: norm(entry.title),
+            _s: norm(entry.sub),
+            _hay: norm(`${entry.title} ${entry.sub} general mando`)
+          });
+        });
+
+        (D.COMANDANTES_HISTORICOS || []).forEach((c) => {
+          const entry = {
+            title: `Comandante ${c.name} (${c.years || ''})`,
+            sub: c.note || c.notes || 'Comandante de Infantería del Alarde de Irun',
+            tag: 'Comandante',
+            cat: 'historia',
+            url: 'historia-instituciones.html#cap-5',
+            prio: 3
+          };
+          items.push({
+            ...entry,
+            _t: norm(entry.title),
+            _s: norm(entry.sub),
+            _hay: norm(`${entry.title} ${entry.sub} comandante infanteria`)
+          });
+        });
+
+        (D.COMPANIAS_DESAPARECIDAS || []).forEach((cd) => {
+          const entry = {
+            title: `${cd.name} (${cd.years || 'histórica'})`,
+            sub: cd.desc || cd.note || 'Compañía histórica desaparecida del Alarde de Irun',
+            tag: 'Desaparecida',
+            cat: 'composicion',
+            url: 'composicion.html#companias-desaparecidas',
+            prio: 2
+          };
+          items.push({
+            ...entry,
+            _t: norm(entry.title),
+            _s: norm(entry.sub),
+            _hay: norm(`${entry.title} ${entry.sub} compania desaparecida historica`)
+          });
+        });
+
+        (D.CANTINERAS || []).forEach((ct) => {
+          const entry = {
+            title: `${ct.name} (${ct.year})`,
+            sub: `Cantinera · ${ct.company}`,
+            tag: 'Cantinera',
+            cat: 'cantineras',
+            url: `cantineras.html?q=${encodeURIComponent(ct.name)}`,
+            prio: 2
+          };
+          items.push({
+            ...entry,
+            _t: norm(entry.title),
+            _s: norm(entry.sub),
+            _hay: norm(`${entry.title} ${entry.sub} cantinera`)
+          });
+        });
+      }
+
+      return items;
+    }
+
+    function ensureSearchIndexLoaded(cb) {
+      if (Array.isArray(window.ALARDE_SEARCH_INDEX)) {
+        if (!index) index = buildIndex();
+        cb();
+        return;
+      }
+      if (indexLoading) {
+        setTimeout(() => ensureSearchIndexLoaded(cb), 60);
+        return;
+      }
+      indexLoading = true;
+      const script = document.createElement('script');
+      script.src = 'js/search-index.js?v=29';
+      script.onload = () => {
+        indexLoading = false;
+        index = buildIndex();
+        cb();
+      };
+      script.onerror = () => {
+        indexLoading = false;
+        if (!index) index = buildIndex();
+        cb();
+      };
+      document.head.appendChild(script);
+    }
 
     const backdrop = document.createElement('div');
     backdrop.className = 'gsearch-backdrop';
@@ -706,32 +856,64 @@
       <div class="gsearch-dialog">
         <div class="gsearch-input-row">
           <span class="gsearch-icon" aria-hidden="true">⌕</span>
-          <input type="search" id="gsearch-input" class="gsearch-input" placeholder="Busca cantineras, generales, 1937, 1976, compañías, marchas, fuentes…" autocomplete="off" />
+          <input type="search" id="gsearch-input" class="gsearch-input" placeholder="Busca en toda la web: 1522, Pozuelo, Alustiza, 1937, cantineras, marchas, glosario…" autocomplete="off" />
           <button type="button" class="gsearch-close" id="gsearch-close">ESC</button>
+        </div>
+        <div class="gsearch-cats" id="gsearch-cats" role="tablist" aria-label="Filtrar resultados por sección">
+          ${CATEGORIES.map(
+            (c, i) => `<button type="button" class="gsearch-cat-btn ${i === 0 ? 'is-active' : ''}" data-gcat="${c.id}">${c.label}</button>`
+          ).join('')}
         </div>
         <div class="gsearch-results" id="gsearch-results" role="listbox"></div>
         <div class="gsearch-footer">
           <span>↑ ↓ navegar · Enter abrir · Esc cerrar</span>
-          <span id="gsearch-stats">Archivo completo de Irun</span>
+          <span id="gsearch-stats">Cargando archivo completo…</span>
         </div>
       </div>
     `;
     document.body.appendChild(backdrop);
 
     const inputEl = backdrop.querySelector('#gsearch-input');
+    const catsEl = backdrop.querySelector('#gsearch-cats');
     const resultsEl = backdrop.querySelector('#gsearch-results');
     const statsEl = backdrop.querySelector('#gsearch-stats');
     const closeBtn = backdrop.querySelector('#gsearch-close');
 
+    function scoreItem(it, q, terms) {
+      if (!terms.every((t) => it._hay.includes(t))) return -1;
+      let score = (it.prio || 1) * 4;
+      if (it._t === q) score += 140;
+      else if (it._t.includes(q)) score += 90;
+      else if (terms.every((t) => it._t.includes(t))) score += 55;
+      else if (terms.some((t) => it._t.includes(t))) score += 25;
+      if (it._s.includes(q)) score += 30;
+      else if (terms.every((t) => it._s.includes(t))) score += 18;
+      return score;
+    }
+
     function renderList(query) {
       if (!index) index = buildIndex();
       const q = norm(query);
-      let matches;
-      if (!q) {
-        matches = index.slice(0, 10);
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      let matches = [];
+      let totalMatches = 0;
+
+      if (!q && activeCat === 'all') {
+        matches = FEATURED_ITEMS;
+        totalMatches = index.length;
+      } else if (!q) {
+        matches = index.filter((it) => it.cat === activeCat).slice(0, 28);
+        totalMatches = index.filter((it) => it.cat === activeCat).length;
       } else {
-        const terms = q.split(/\s+/).filter(Boolean);
-        matches = index.filter((it) => terms.every((t) => it._hay.includes(t))).slice(0, 24);
+        const pool = activeCat === 'all' ? index : index.filter((it) => it.cat === activeCat);
+        const scored = [];
+        for (let i = 0; i < pool.length; i++) {
+          const sc = scoreItem(pool[i], q, terms);
+          if (sc >= 0) scored.push({ it: pool[i], sc });
+        }
+        scored.sort((a, b) => b.sc - a.sc);
+        totalMatches = scored.length;
+        matches = scored.slice(0, 32).map((x) => x.it);
       }
 
       rendered = matches;
@@ -739,21 +921,33 @@
 
       if (!matches.length) {
         resultsEl.innerHTML =
-          '<div class="gsearch-empty">Sin coincidencias. Prueba con un año (1522, 1937, 1976, 1997), una compañía (San Miguel, Bidasoa), una marcha (Joló, Fagina) o un nombre.</div>';
+          '<div class="gsearch-empty">Sin coincidencias en esta sección. Prueba a pulsar <strong>«Todo»</strong> o buscar un año (1522, 1937, 1976, 1997), una compañía (San Miguel, Uranzu, Bidasoa), una marcha (Fagina, Joló) o un nombre.</div>';
         statsEl.textContent = '0 resultados';
         return;
       }
 
-      const heading = q ? `Resultados para «${esc(query)}»` : 'Accesos destacados del archivo';
+      const quickBar = !q
+        ? `<div class="gsearch-quick-row"><span class="gsearch-quick-label">Sugerencias:</span>${QUICK_SUGGESTIONS.map(
+            (s) => `<button type="button" class="gsearch-quick-chip" data-gquick="${esc(s)}">${esc(s)}</button>`
+          ).join('')}</div>`
+        : '';
+
+      const heading = q
+        ? `${totalMatches} ${totalMatches === 1 ? 'resultado' : 'resultados'} para «${esc(query)}»`
+        : activeCat === 'all'
+        ? 'Accesos directos al archivo completo de Irun'
+        : `Sección: ${CATEGORIES.find((c) => c.id === activeCat)?.label || activeCat}`;
+
       resultsEl.innerHTML =
+        quickBar +
         `<div class="gsearch-group-label">${heading}</div>` +
         matches
           .map(
             (it, i) => `
           <a href="${esc(it.url)}" class="gsearch-item ${i === 0 ? 'is-selected' : ''}" data-gidx="${i}" role="option">
-            <span>
-              <span class="gsearch-item-title">${esc(it.title)}</span>
-              <span class="gsearch-item-sub">${esc(it.sub)}</span>
+            <span class="gsearch-item-body">
+              <span class="gsearch-item-title">${highlightText(it.title, terms)}</span>
+              <span class="gsearch-item-sub">${highlightText(it.sub, terms)}</span>
             </span>
             <span class="gsearch-item-tag">${esc(it.tag)}</span>
           </a>
@@ -761,7 +955,9 @@
           )
           .join('');
 
-      statsEl.textContent = q ? `${matches.length} resultados` : `${index.length} registros indexados`;
+      statsEl.textContent = q
+        ? `Mostrando ${matches.length} de ${totalMatches} resultados`
+        : `${index.length} registros indexados en toda la web`;
     }
 
     function updateSelection() {
@@ -772,11 +968,31 @@
       });
     }
 
+    function navigateToResult(targetUrl) {
+      closeModal();
+      const targetObj = new URL(targetUrl, window.location.href);
+      const samePath = targetObj.pathname === window.location.pathname && targetObj.search === window.location.search;
+      if (samePath && targetObj.hash) {
+        if (window.location.hash !== targetObj.hash) {
+          window.location.hash = targetObj.hash;
+        } else {
+          flashHashTarget();
+        }
+        return;
+      }
+      if (typeof navigatePjaxFn === 'function') {
+        navigatePjaxFn(targetUrl, true);
+      } else {
+        window.location.href = targetUrl;
+      }
+    }
+
     function openModal() {
       backdrop.classList.add('is-open');
       document.body.style.overflow = 'hidden';
       renderList(inputEl.value);
       setTimeout(() => inputEl.focus(), 40);
+      ensureSearchIndexLoaded(() => renderList(inputEl.value));
     }
 
     function closeModal() {
@@ -790,6 +1006,32 @@
     closeBtn.addEventListener('click', closeModal);
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop) closeModal();
+    });
+
+    catsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-gcat]');
+      if (!btn) return;
+      activeCat = btn.dataset.gcat || 'all';
+      catsEl.querySelectorAll('[data-gcat]').forEach((b) => b.classList.toggle('is-active', b === btn));
+      renderList(inputEl.value);
+      inputEl.focus();
+    });
+
+    resultsEl.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-gquick]');
+      if (chip) {
+        inputEl.value = chip.dataset.gquick || '';
+        activeCat = 'all';
+        catsEl.querySelectorAll('[data-gcat]').forEach((b) => b.classList.toggle('is-active', b.dataset.gcat === 'all'));
+        renderList(inputEl.value);
+        inputEl.focus();
+        return;
+      }
+      const item = e.target.closest('.gsearch-item');
+      if (item) {
+        e.preventDefault();
+        navigateToResult(item.getAttribute('href'));
+      }
     });
 
     inputEl.addEventListener('input', () => renderList(inputEl.value));
@@ -809,13 +1051,7 @@
         }
       } else if (e.key === 'Enter' && rendered[selectedIdx]) {
         e.preventDefault();
-        const targetUrl = rendered[selectedIdx].url;
-        closeModal();
-        if (typeof navigatePjaxFn === 'function') {
-          navigatePjaxFn(targetUrl, true);
-        } else {
-          window.location.href = targetUrl;
-        }
+        navigateToResult(rendered[selectedIdx].url);
       }
     });
 
