@@ -12,8 +12,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <style>html.is-construction-locked body>*:not(#construction-gate){display:none!important}html.is-construction-locked body{background:#050507!important;overflow:hidden!important}</style>
   <script>try{if(localStorage.getItem('alarde_theme_v3')==='dark')document.documentElement.dataset.theme='dark';var p=new URLSearchParams(location.search),k='alarde_preview_unlocked_v1';if(p.get('salir')==='1'){localStorage.removeItem(k);p.delete('salir');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}else if((p.get('acceso')||'').toLowerCase()==='sanmarcial1522'){localStorage.setItem(k,'1');p.delete('acceso');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}if(localStorage.getItem(k)!=='1'){document.documentElement.classList.add('is-construction-locked');}}catch(e){}</script>
-  <link rel="stylesheet" href="css/styles.css?v=41" />
-  <link rel="stylesheet" href="css/avantgarde.css?v=41" />
+  <link rel="stylesheet" href="css/styles.css?v=42" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=42" />
 </head>
 <body data-page="historia">
   <header class="site-header">
@@ -76,14 +76,42 @@
 
     <section class="page-body">
       <div class="shell">
-        <nav class="historia-subnav" aria-label="Apartados de Historia">
-          <a href="historia.html"><span class="sub-dot" aria-hidden="true"></span> Resumen</a>
-          <a href="historia-1522.html"><span class="sub-dot" aria-hidden="true"></span> 1522, 1813 y la Ermita</a>
-          <a href="historia-foral.html"><span class="sub-dot" aria-hidden="true"></span> Milicias y Siglos XVI–XX</a>
-          <a href="historia-contemporanea.html"><span class="sub-dot" aria-hidden="true"></span> 1976, 1996–1998 y Hoy</a>
-          <a href="historia-instituciones.html"><span class="sub-dot" aria-hidden="true"></span> Juntas, Símbolos y Mandos</a>
-          <a href="historia-anecdotario.html" class="is-current"><span class="sub-dot" aria-hidden="true"></span> 50 Anécdotas</a>
-          <a href="historia-tradiciones.html"><span class="sub-dot" aria-hidden="true"></span> Tradiciones y Glosario</a>
+        <nav class="section-doors section-doors--7" aria-label="Apartados de Historia">
+          <a href="historia.html" class="section-door">
+            <span class="section-door-num">00</span>
+            <strong>Resumen</strong>
+            <span class="section-door-sub">Índice general</span>
+          </a>
+          <a href="historia-1522.html" class="section-door">
+            <span class="section-door-num">01</span>
+            <strong>1522 y 1813</strong>
+            <span class="section-door-sub">Batallas y Ermita</span>
+          </a>
+          <a href="historia-foral.html" class="section-door">
+            <span class="section-door-num">02</span>
+            <strong>Siglos XVI–XX</strong>
+            <span class="section-door-sub">Milicias y 1881</span>
+          </a>
+          <a href="historia-contemporanea.html" class="section-door">
+            <span class="section-door-num">03</span>
+            <strong>1976–Hoy</strong>
+            <span class="section-door-sub">Dunboa y V Centenario</span>
+          </a>
+          <a href="historia-instituciones.html" class="section-door">
+            <span class="section-door-num">04</span>
+            <strong>Instituciones</strong>
+            <span class="section-door-sub">Juntas y Mandos</span>
+          </a>
+          <a href="historia-anecdotario.html" class="section-door is-active" aria-current="page">
+            <span class="section-door-num">05</span>
+            <strong>Anecdotario</strong>
+            <span class="section-door-sub">50 relatos</span>
+          </a>
+          <a href="historia-tradiciones.html" class="section-door">
+            <span class="section-door-num">06</span>
+            <strong>Tradiciones</strong>
+            <span class="section-door-sub">Ciclo y Glosario</span>
+          </a>
         </nav>
 
         <div class="sources-toolbar" style="margin-bottom:1.6rem;" role="region" aria-label="Buscar y filtrar las 50 anécdotas">
@@ -641,10 +669,10 @@
     </div>
   </footer>
 
-  <script src="js/gate.js?v=41"></script>
-  <script src="js/data.js?v=41"></script>
-  <script src="js/webgl-bg.js?v=41"></script>
-  <script src="js/fx.js?v=41"></script>
-  <script src="js/app.js?v=41"></script>
+  <script src="js/gate.js?v=42"></script>
+  <script src="js/data.js?v=42"></script>
+  <script src="js/webgl-bg.js?v=42"></script>
+  <script src="js/fx.js?v=42"></script>
+  <script src="js/app.js?v=42"></script>
 </body>
 </html>

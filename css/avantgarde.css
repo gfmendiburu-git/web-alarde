@@ -4263,12 +4263,30 @@ html[data-theme="dark"] .cantinera-door-cta {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
+.section-doors--7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.section-doors--7 .section-door {
+  padding: 0.82rem 0.85rem 0.88rem;
+}
+
+.section-doors--7 .section-door strong {
+  font-size: clamp(0.9rem, 1.12vw, 1.02rem);
+}
+
+.section-doors--7 .section-door-sub {
+  font-size: 0.71rem;
+}
+
 .section-door {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+  text-decoration: none;
   width: 100%;
   padding: 0.95rem 1.1rem 1rem;
   border-radius: 10px;
@@ -4362,6 +4380,12 @@ html[data-theme="dark"] .section-door-sub {
   color: var(--muted);
 }
 
+@media (max-width: 1180px) {
+  .section-doors--7 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1120px) {
   .section-doors--5 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4376,7 +4400,8 @@ html[data-theme="dark"] .section-door-sub {
 
 @media (max-width: 720px) {
   .section-doors--3,
-  .section-doors--5 {
+  .section-doors--5,
+  .section-doors--7 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -4384,7 +4409,8 @@ html[data-theme="dark"] .section-door-sub {
 @media (max-width: 520px) {
   .section-doors--3,
   .section-doors--4,
-  .section-doors--5 {
+  .section-doors--5,
+  .section-doors--7 {
     grid-template-columns: 1fr;
     gap: 0.65rem;
   }
