@@ -12,8 +12,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <style>html.is-construction-locked body>*:not(#construction-gate){display:none!important}html.is-construction-locked body{background:#050507!important;overflow:hidden!important}</style>
   <script>try{if(localStorage.getItem('alarde_theme_v3')==='dark')document.documentElement.dataset.theme='dark';var p=new URLSearchParams(location.search),k='alarde_preview_unlocked_v1';if(p.get('salir')==='1'){localStorage.removeItem(k);p.delete('salir');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}else if((p.get('acceso')||'').toLowerCase()==='sanmarcial1522'){localStorage.setItem(k,'1');p.delete('acceso');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}if(localStorage.getItem(k)!=='1'){document.documentElement.classList.add('is-construction-locked');}}catch(e){}</script>
-  <link rel="stylesheet" href="css/styles.css?v=39" />
-  <link rel="stylesheet" href="css/avantgarde.css?v=39" />
+  <link rel="stylesheet" href="css/styles.css?v=40" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=40" />
 </head>
 <body data-page="cantineras">
   <header class="site-header">
@@ -93,26 +93,45 @@
               <span>Alarde Tradicional de Irun</span>
             </div>
           </div>
+
+          <div class="cantineras-hero-actions">
+            <button type="button" class="btn btn--red btn--sm" data-jump-tab="archivo">
+              Explorar las 247 Cantineras →
+            </button>
+            <button type="button" class="btn btn--outline-light btn--sm" id="open-add-modal">
+              Proponer Cantinera o fotografía
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Buscador, Archivo y La Figura de la Cantinera (2 pestañas limpias) -->
+    <!-- Selector dual destacado: 01 La figura de la Cantinera (por defecto) | 02 Buscador y Archivo (247) -->
     <section class="page-body">
       <div class="shell" data-tab-group="cantineras">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:2rem;">
-          <nav class="page-tabs" role="tablist" aria-label="Apartados de Cantineras" style="margin:0;">
-            <button type="button" role="tab" class="is-active" data-tab-btn="archivo">Archivo Histórico (247)</button>
-            <button type="button" role="tab" data-tab-btn="figura">La figura de la Cantinera</button>
-          </nav>
-
-          <button type="button" class="btn btn--red btn--sm" id="open-add-modal">
-            Proponer Cantinera o fotografía
+        <nav class="cantineras-doors" role="tablist" aria-label="Apartados de Cantineras">
+          <button type="button" role="tab" class="cantinera-door is-active" data-tab-btn="figura" aria-selected="true">
+            <div class="cantinera-door-top">
+              <span class="cantinera-door-kicker">01 · Historia y Tradición</span>
+              <span class="cantinera-door-state" data-door-state="figura">Leyendo</span>
+            </div>
+            <strong>La figura de la Cantinera</strong>
+            <p>Origen histórico (1793–1849), elección, uniforme, abanico, barrilito, variantes a caballo y los 13 huevos.</p>
           </button>
-        </div>
 
-        <!-- PESTAÑA 1: Buscador y Archivo de 247 Cantineras -->
-        <div class="tab-panel" data-tab-panel="archivo" role="tabpanel">
+          <button type="button" role="tab" class="cantinera-door cantinera-door--archive" data-tab-btn="archivo" aria-selected="false">
+            <div class="cantinera-door-top">
+              <span class="cantinera-door-kicker">02 · Base de Datos Interactiva</span>
+              <span class="cantinera-door-badge"><span id="door-cantineras-count">247</span> registros</span>
+            </div>
+            <strong>Buscador y Archivo Histórico</strong>
+            <p>Consulta de 1901 a 2026 por nombre, año o compañía —incluidas 11 compañías desaparecidas— con álbumes y fotos.</p>
+            <span class="cantinera-door-cta">Abrir base de datos y buscador →</span>
+          </button>
+        </nav>
+
+        <!-- PESTAÑA 2 (DERECHA): Buscador y Archivo de 247 Cantineras -->
+        <div class="tab-panel" data-tab-panel="archivo" role="tabpanel" hidden>
           <div class="cmd-search-panel" aria-label="Buscador de Cantineras">
             <div class="cmd-grid">
               <div class="field-col">
@@ -176,8 +195,8 @@
           <div id="cantineras-results"></div>
         </div>
 
-        <!-- PESTAÑA 2: Tradición, Historia, Requisitos, Traje y Ritos -->
-        <div class="tab-panel" data-tab-panel="figura" role="tabpanel" hidden>
+        <!-- PESTAÑA 1 (IZQUIERDA · ACTIVA POR DEFECTO): Tradición, Historia, Requisitos, Traje y Ritos -->
+        <div class="tab-panel" data-tab-panel="figura" role="tabpanel">
           <div class="lore-section" id="figura-cantinera">
             <div class="lore-head">
               <div>
@@ -334,11 +353,13 @@
 
           <div class="archive-collab-bar">
             <p>
-              <strong>¿Falta una Cantinera o tienes fotografías históricas?</strong> Envíanos el nombre, año, compañía o
-              una fotografía familiar: todo pasa por revisión antes de incorporarse al archivo oficial de la web.
+              <strong>¿Buscas a una Cantinera en concreto o tienes fotografías familiares?</strong> Explora los
+              <strong>247 registros documentados</strong> (1901–2026, incluidas 11 compañías desaparecidas) o propón un
+              nuevo nombre o foto para su revisión y publicación en el archivo.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-              <button type="button" class="btn btn--outline-light btn--sm" data-tab-btn="archivo">← Volver al Archivo (221)</button>
+              <button type="button" class="btn btn--red btn--sm" data-jump-tab="archivo">Explorar las 247 Cantineras →</button>
+              <button type="button" class="btn btn--outline-light btn--sm" data-open-add-modal>Proponer Cantinera o foto</button>
             </div>
           </div>
         </div>
@@ -472,10 +493,10 @@
     </div>
   </footer>
 
-  <script src="js/gate.js?v=39"></script>
-  <script src="js/data.js?v=39"></script>
-  <script src="js/webgl-bg.js?v=39"></script>
-  <script src="js/fx.js?v=39"></script>
-  <script src="js/app.js?v=39"></script>
+  <script src="js/gate.js?v=40"></script>
+  <script src="js/data.js?v=40"></script>
+  <script src="js/webgl-bg.js?v=40"></script>
+  <script src="js/fx.js?v=40"></script>
+  <script src="js/app.js?v=40"></script>
 </body>
 </html>

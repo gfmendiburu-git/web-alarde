@@ -2310,18 +2310,67 @@
       `;
 
       if (statCount) statCount.textContent = String(records.length);
-      const tabArchiveBtn = document.querySelector('[data-tab-btn="archivo"]');
-      if (tabArchiveBtn) tabArchiveBtn.textContent = `Archivo Histórico (${records.length})`;
+      const doorCountEl = document.getElementById('door-cantineras-count');
+      if (doorCountEl) doorCountEl.textContent = String(records.length);
     }
+
+    function openArchiveTab(scrollToPanel) {
+      const btn = document.querySelector('[data-tab-btn="archivo"]');
+      if (btn && !btn.classList.contains('is-active')) {
+        btn.click();
+      }
+      if (scrollToPanel) {
+        const doors = document.querySelector('.cantineras-doors');
+        if (doors) {
+          doors.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (window.innerWidth > 900) {
+          setTimeout(() => searchInput.focus({ preventScroll: true }), 260);
+        }
+      }
+    }
+
+    const figuraDoorBtn = document.querySelector('[data-tab-btn="figura"]');
+    const archivoDoorBtn = document.querySelector('[data-tab-btn="archivo"]');
+    const figuraDoorState = document.querySelector('[data-door-state="figura"]');
+    function syncDoorLabels() {
+      if (figuraDoorState && figuraDoorBtn) {
+        figuraDoorState.textContent = figuraDoorBtn.classList.contains('is-active') ? 'Leyendo' : 'Leer dossier';
+      }
+    }
+    figuraDoorBtn?.addEventListener('click', () => requestAnimationFrame(syncDoorLabels));
+    archivoDoorBtn?.addEventListener('click', () => requestAnimationFrame(syncDoorLabels));
+
+    document.querySelectorAll('[data-jump-tab="archivo"]').forEach((el) => {
+      el.addEventListener('click', () => {
+        openArchiveTab(true);
+        requestAnimationFrame(syncDoorLabels);
+      });
+    });
+
+    document.querySelectorAll('[data-open-add-modal]').forEach((el) => {
+      el.addEventListener('click', () => {
+        if (openAddBtn) openAddBtn.click();
+      });
+    });
 
     function hydrateFromUrl() {
       const p = new URLSearchParams(window.location.search);
-      if (p.get('q')) searchInput.value = p.get('q');
+      let hasSearchFilter = false;
+      if (p.get('q')) {
+        searchInput.value = p.get('q');
+        hasSearchFilter = true;
+      }
       if (p.get('year') && Array.from(yearSelect.options).some((o) => o.value === p.get('year'))) {
         yearSelect.value = p.get('year');
+        hasSearchFilter = true;
       }
       if (p.get('company') && Array.from(compSelect.options).some((o) => o.value === p.get('company'))) {
         compSelect.value = p.get('company');
+        hasSearchFilter = true;
+      }
+      if (hasSearchFilter) {
+        openArchiveTab(false);
       }
     }
 
