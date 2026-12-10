@@ -12,8 +12,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <style>html.is-construction-locked body>*:not(#construction-gate){display:none!important}html.is-construction-locked body{background:#050507!important;overflow:hidden!important}</style>
   <script>try{if(localStorage.getItem('alarde_theme_v3')==='dark')document.documentElement.dataset.theme='dark';var p=new URLSearchParams(location.search),k='alarde_preview_unlocked_v1';if(p.get('salir')==='1'){localStorage.removeItem(k);p.delete('salir');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}else if((p.get('acceso')||'').toLowerCase()==='sanmarcial1522'){localStorage.setItem(k,'1');p.delete('acceso');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}if(localStorage.getItem(k)!=='1'){document.documentElement.classList.add('is-construction-locked');}}catch(e){}</script>
-  <link rel="stylesheet" href="css/styles.css?v=40" />
-  <link rel="stylesheet" href="css/avantgarde.css?v=40" />
+  <link rel="stylesheet" href="css/styles.css?v=41" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=41" />
 </head>
 <body data-page="recorrido">
   <header class="site-header">
@@ -86,10 +86,22 @@
 
     <section class="page-body">
       <div class="shell" data-tab-group="recorrido">
-        <nav class="page-tabs" role="tablist" aria-label="Apartados de El Recorrido">
-          <button type="button" role="tab" class="is-active" data-tab-btn="mapa">Mapa y Cronograma (30 de Junio)</button>
-          <button type="button" role="tab" data-tab-btn="escenarios">Historia de las Calles y Escenarios</button>
-          <button type="button" role="tab" data-tab-btn="previos">Ensayos, Revista de Armas y Antorcheras</button>
+        <nav class="section-doors section-doors--3" role="tablist" aria-label="Apartados de El Recorrido">
+          <button type="button" role="tab" class="section-door is-active" data-tab-btn="mapa" aria-selected="true">
+            <span class="section-door-num">01</span>
+            <strong>Mapa y Cronograma</strong>
+            <span class="section-door-sub">30 de junio · Mañana, Monte y Tarde</span>
+          </button>
+          <button type="button" role="tab" class="section-door" data-tab-btn="escenarios" aria-selected="false">
+            <span class="section-door-num">02</span>
+            <strong>Calles y Escenarios</strong>
+            <span class="section-door-sub">Urdanibia, San Juan, Juncal y Aldabe</span>
+          </button>
+          <button type="button" role="tab" class="section-door" data-tab-btn="previos" aria-selected="false">
+            <span class="section-door-num">03</span>
+            <strong>Ensayos, Revista y Antorcheras</strong>
+            <span class="section-door-sub">Actos previos y 29 de junio</span>
+          </button>
         </nav>
 
         <!-- PESTAÑA 1: Mapa Interactivo Animado -->
@@ -433,10 +445,10 @@
     </div>
   </footer>
 
-  <script src="js/gate.js?v=40"></script>
-  <script src="js/data.js?v=40"></script>
-  <script src="js/webgl-bg.js?v=40"></script>
-  <script src="js/fx.js?v=40"></script>
-  <script src="js/app.js?v=40"></script>
+  <script src="js/gate.js?v=41"></script>
+  <script src="js/data.js?v=41"></script>
+  <script src="js/webgl-bg.js?v=41"></script>
+  <script src="js/fx.js?v=41"></script>
+  <script src="js/app.js?v=41"></script>
 </body>
 </html>

@@ -12,8 +12,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <style>html.is-construction-locked body>*:not(#construction-gate){display:none!important}html.is-construction-locked body{background:#050507!important;overflow:hidden!important}</style>
   <script>try{if(localStorage.getItem('alarde_theme_v3')==='dark')document.documentElement.dataset.theme='dark';var p=new URLSearchParams(location.search),k='alarde_preview_unlocked_v1';if(p.get('salir')==='1'){localStorage.removeItem(k);p.delete('salir');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}else if((p.get('acceso')||'').toLowerCase()==='sanmarcial1522'){localStorage.setItem(k,'1');p.delete('acceso');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}if(localStorage.getItem(k)!=='1'){document.documentElement.classList.add('is-construction-locked');}}catch(e){}</script>
-  <link rel="stylesheet" href="css/styles.css?v=40" />
-  <link rel="stylesheet" href="css/avantgarde.css?v=40" />
+  <link rel="stylesheet" href="css/styles.css?v=41" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=41" />
 </head>
 <body data-page="musica">
   <header class="site-header">
@@ -87,11 +87,27 @@
 
     <section class="page-body">
       <div class="shell" data-tab-group="musica">
-        <nav class="page-tabs" role="tablist" aria-label="Apartados de Música">
-          <button type="button" role="tab" class="is-active" data-tab-btn="marchas">Escuchar las 12 Marchas</button>
-          <button type="button" role="tab" data-tab-btn="guion">Guion del 30 de Junio</button>
-          <button type="button" role="tab" data-tab-btn="partituras">Instrumentos y Partituras</button>
-          <button type="button" role="tab" data-tab-btn="directores">Directores (1823–2026)</button>
+        <nav class="section-doors section-doors--4" role="tablist" aria-label="Apartados de Música">
+          <button type="button" role="tab" class="section-door is-active" data-tab-btn="marchas" aria-selected="true">
+            <span class="section-door-num">01</span>
+            <strong>Las 12 Marchas</strong>
+            <span class="section-door-sub">Escucha y espectro en vivo</span>
+          </button>
+          <button type="button" role="tab" class="section-door" data-tab-btn="guion" aria-selected="false">
+            <span class="section-door-num">02</span>
+            <strong>Guion del 30 de Junio</strong>
+            <span class="section-door-sub">Toque exacto calle a calle</span>
+          </button>
+          <button type="button" role="tab" class="section-door" data-tab-btn="partituras" aria-selected="false">
+            <span class="section-door-num">03</span>
+            <strong>Instrumentos y Partituras</strong>
+            <span class="section-door-sub">Txilibito, Banda 1708 y autores</span>
+          </button>
+          <button type="button" role="tab" class="section-door" data-tab-btn="directores" aria-selected="false">
+            <span class="section-door-num">04</span>
+            <strong>Directores y Batutas</strong>
+            <span class="section-door-sub">Directores, Tambores y Cornetines</span>
+          </button>
         </nav>
 
         <div class="tab-panel" data-tab-panel="marchas" role="tabpanel">
@@ -683,10 +699,10 @@
     </div>
   </footer>
 
-  <script src="js/gate.js?v=40"></script>
-  <script src="js/data.js?v=40"></script>
-  <script src="js/webgl-bg.js?v=40"></script>
-  <script src="js/fx.js?v=40"></script>
-  <script src="js/app.js?v=40"></script>
+  <script src="js/gate.js?v=41"></script>
+  <script src="js/data.js?v=41"></script>
+  <script src="js/webgl-bg.js?v=41"></script>
+  <script src="js/fx.js?v=41"></script>
+  <script src="js/app.js?v=41"></script>
 </body>
 </html>
