@@ -1120,7 +1120,7 @@
     if (document.getElementById('alarde-assistant-script')) return;
     const s = document.createElement('script');
     s.id = 'alarde-assistant-script';
-    s.src = 'js/alarde-assistant.js?v=45';
+    s.src = 'js/alarde-assistant.js?v=47';
     s.defer = true;
     document.body.appendChild(s);
   }
