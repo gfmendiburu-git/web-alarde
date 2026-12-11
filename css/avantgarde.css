@@ -40,7 +40,7 @@
   --r-lg: 6px;
   --r-xl: 8px;
 
-  --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --f-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   --shadow-xs: none;
   --shadow-sm: 0 14px 34px rgba(8, 8, 10, 0.08);

@@ -56,7 +56,7 @@
       }
       #construction-gate .cg-eyebrow {
         display: inline-block;
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         font-size: 0.72rem;
         letter-spacing: 0.22em;
         text-transform: uppercase;
@@ -85,7 +85,7 @@
         border-radius: 999px;
         border: 1px solid rgba(229, 25, 55, 0.45);
         background: rgba(229, 25, 55, 0.14);
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         font-size: 0.72rem;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -122,7 +122,7 @@
       #construction-gate .cg-unit span {
         display: block;
         margin-top: 0.32rem;
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         font-size: 0.62rem;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -133,7 +133,7 @@
         align-items: center;
         gap: 0.45rem;
         margin-top: 1.8rem;
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         font-size: 0.68rem;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -154,7 +154,7 @@
         border: 1px solid rgba(246, 241, 231, 0.12);
         background: rgba(10, 9, 14, 0.65);
         color: rgba(246, 241, 231, 0.42);
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         font-size: 0.66rem;
         letter-spacing: 0.08em;
         cursor: pointer;
