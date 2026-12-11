@@ -4478,6 +4478,83 @@ html[data-theme="dark"] .mode-switch button.is-active {
   box-shadow: 0 0 18px rgba(229, 25, 55, 0.4);
 }
 
+/* Lista compacta de más coincidencias en el archivo dentro de ? Consultas */
+.assistant-more {
+  margin-top: 0.75rem;
+  padding-top: 0.62rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.assistant-more-title {
+  font-family: var(--f-mono);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-soft);
+  margin-bottom: 0.22rem;
+}
+
+.assistant-more-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.36rem 0.48rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.assistant-more-row:hover {
+  background: var(--red-tint);
+  color: var(--red);
+}
+
+.assistant-more-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assistant-more-tag {
+  flex-shrink: 0;
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.assistant-more-row:hover .assistant-more-tag {
+  color: var(--red);
+}
+
+html[data-theme="dark"] .assistant-more {
+  border-top-color: rgba(246, 241, 231, 0.1);
+}
+
+html[data-theme="dark"] .assistant-more-row {
+  color: var(--ink-2);
+}
+
+html[data-theme="dark"] .assistant-more-row:hover {
+  background: rgba(229, 25, 55, 0.16);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .assistant-more-row:hover .assistant-more-tag {
+  color: var(--gold-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nocturne-cursor-ring,
   .stage-webgl {

@@ -401,12 +401,48 @@
         _k: norm(`${ct.name} ${ct.company} ${ct.year} cantinera`)
       });
     });
+    (D.DIRECTORES_BANDA || []).forEach((d) => {
+      pool.push({
+        title: `Director ${d.name} (${d.years})`,
+        sub: d.note || 'Director de la Banda de Música del Alarde de Irun.',
+        tag: 'Director',
+        url: 'musica.html#directores',
+        prio: 2,
+        _t: norm(`${d.name} ${d.years}`),
+        _s: norm(d.note || ''),
+        _k: norm(`${d.name} ${d.years} ${d.note || ''} director banda musica`)
+      });
+    });
+    (D.GENERALES_HISTORICOS || []).forEach((g) => {
+      pool.push({
+        title: `General ${g.name} (${g.years || ''})`,
+        sub: g.note || g.notes || 'Mando supremo del Alarde de San Marcial de Irun.',
+        tag: 'General',
+        url: 'historia-instituciones.html#cap-4',
+        prio: 3,
+        _t: norm(`${g.name} ${g.years || ''}`),
+        _s: norm(g.note || g.notes || ''),
+        _k: norm(`${g.name} ${g.years || ''} ${g.note || g.notes || ''} general mando`)
+      });
+    });
+    (D.COMANDANTES_HISTORICOS || []).forEach((c) => {
+      pool.push({
+        title: `Comandante ${c.name} (${c.years || ''})`,
+        sub: c.note || c.notes || 'Comandante de Infantería del Alarde de Irun.',
+        tag: 'Comandante',
+        url: 'historia-instituciones.html#cap-5',
+        prio: 3,
+        _t: norm(`${c.name} ${c.years || ''}`),
+        _s: norm(c.note || c.notes || ''),
+        _k: norm(`${c.name} ${c.years || ''} ${c.note || c.notes || ''} comandante infanteria`)
+      });
+    });
     (D.COMPANIAS_DESAPARECIDAS || []).forEach((v) => {
       const detailsPlain = (v.details || []).join(' ').replace(/<[^>]+>/g, '');
       pool.push({
         title: `${v.name} (${v.years})`,
         sub: `${v.desc}${detailsPlain ? ' ' + detailsPlain : ''}`,
-        tag: 'Compañía desaparecida',
+        tag: 'Desaparecida',
         url: v.id ? `composicion.html#${v.id}` : 'composicion.html#companias-desaparecidas',
         prio: 3,
         _t: norm(`${v.name} ${v.years}`),
@@ -442,29 +478,33 @@
 
     if (scored.length) {
       const top = scored[0].it;
-      const extra = scored.slice(1, 3).map((x) => x.it);
-      const links = [
-        { label: `Leer artículo completo`, url: top.url },
-        ...extra
-          .filter((x) => x.url !== top.url)
-          .map((x) => ({ label: `${x.tag}: ${x.title}`, url: x.url }))
-      ];
+      const seenKeys = new Set([`${top.url}|${top.title}`]);
+      const more = [];
+      for (let i = 1; i < scored.length && more.length < 5; i++) {
+        const cand = scored[i].it;
+        const key = `${cand.url}|${cand.title}`;
+        if (seenKeys.has(key)) continue;
+        seenKeys.add(key);
+        more.push({ title: cand.title, tag: cand.tag, url: cand.url });
+      }
 
       return {
         kicker: `${top.tag} · Archivo verificado`,
         answer: `<strong>${esc(top.title)}</strong><br>${esc(top.sub)}`,
-        links
+        links: [{ label: 'Abrir apartado completo', url: top.url }],
+        more
       };
     }
 
     return {
       kicker: 'Sin coincidencia exacta',
       answer:
-        'No consta una coincidencia exacta para esa consulta en el archivo de la web. Prueba con un año concreto (<em>1522, 1813, 1937, 1976, 1997</em>), una compañía (<em>Bidasoa, San Miguel, Uranzu, Lapice</em>), una marcha (<em>Fagina, Joló</em>) o utiliza el buscador global <strong>⌘K</strong>.',
+        'No consta una coincidencia exacta para esa consulta en el archivo de la web. Prueba con un año concreto (<em>1522, 1813, 1937, 1976, 1997</em>), una compañía (<em>Bidasoa, San Miguel, Uranzu, Lapice, RENFE</em>), una marcha (<em>Fagina, Joló</em>) o un nombre de cantinera o mando.',
       links: [
         { label: 'Explorar 50 Anécdotas', url: 'historia-anecdotario.html' },
         { label: 'Glosario A–Z', url: 'historia-tradiciones.html#cap-5' }
-      ]
+      ],
+      more: []
     };
   }
 
@@ -486,7 +526,7 @@
   fab.className = 'assistant-fab';
   fab.setAttribute('aria-expanded', 'false');
   fab.setAttribute('aria-controls', 'assistant-panel');
-  fab.setAttribute('aria-label', 'Abrir consultas rápidas sobre el Alarde de Irun');
+  fab.setAttribute('aria-label', 'Abrir consultas y búsqueda en el archivo del Alarde de Irun');
   fab.innerHTML = `
     <span class="assistant-fab-glyph" aria-hidden="true">?</span>
     <span class="assistant-fab-label">Consultas</span>
@@ -496,14 +536,14 @@
   panel.id = 'assistant-panel';
   panel.className = 'assistant-panel';
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'Consultas del archivo del Alarde de San Marcial de Irun');
+  panel.setAttribute('aria-label', 'Consultas y buscador del archivo del Alarde de San Marcial de Irun');
   panel.hidden = true;
 
   function renderInitialBody() {
     return `
       <div class="assistant-welcome">
         <span class="assistant-kicker">Mesa de consulta · Archivo verificado</span>
-        <p>Pregunta cualquier dato sobre el <strong>Alarde Tradicional de San Marcial de Irun</strong> y te mostraré la respuesta exacta documentada en esta web.</p>
+        <p>Pregunta o busca cualquier dato sobre el <strong>Alarde Tradicional de San Marcial de Irun</strong> (años, compañías, cantineras, marchas, anécdotas o glosario) y te llevaré al apartado exacto.</p>
       </div>
       <div class="assistant-starters" aria-label="Consultas frecuentes">
         <span class="assistant-starters-title">Consultas frecuentes</span>
@@ -520,7 +560,7 @@
         <span class="assistant-head-glyph" aria-hidden="true">?</span>
         <div>
           <strong>Consultas del Alarde</strong>
-          <span>Archivo documental · Irun 1522–2026</span>
+          <span>Buscador y archivo · Irun 1522–2026</span>
         </div>
       </div>
       <div class="assistant-head-actions">
@@ -535,8 +575,8 @@
 
     <form class="assistant-form" id="assistant-form" autocomplete="off">
       <div class="assistant-input-wrap">
-        <label for="assistant-input" class="sr-only">Escribe tu pregunta sobre el Alarde de Irun</label>
-        <input type="text" id="assistant-input" class="assistant-input" placeholder="Escribe tu pregunta (ej.: 1937, Bidasoa, 13 huevos…)" maxlength="160" />
+        <label for="assistant-input" class="sr-only">Escribe tu pregunta o búsqueda sobre el Alarde de Irun</label>
+        <input type="text" id="assistant-input" class="assistant-input" placeholder="Pregunta o busca (ej.: 1937, Bidasoa, RENFE, Fagina…)" maxlength="160" />
         <button type="submit" class="assistant-send" aria-label="Consultar">→</button>
       </div>
       <span class="assistant-footnote">Respuestas basadas exclusivamente en el archivo de esta web</span>
@@ -580,6 +620,25 @@
         linksWrap.appendChild(a);
       });
       card.appendChild(linksWrap);
+    }
+
+    if (Array.isArray(res.more) && res.more.length) {
+      const moreWrap = document.createElement('div');
+      moreWrap.className = 'assistant-more';
+      moreWrap.innerHTML = `
+        <span class="assistant-more-title">Más coincidencias en el archivo</span>
+        ${res.more
+          .map(
+            (m) => `
+            <a href="${esc(m.url)}" class="assistant-more-row">
+              <span class="assistant-more-name">${esc(m.title)}</span>
+              <span class="assistant-more-tag">${esc(m.tag)} ↗</span>
+            </a>
+          `
+          )
+          .join('')}
+      `;
+      card.appendChild(moreWrap);
     }
 
     feedEl.appendChild(card);
@@ -634,7 +693,7 @@
       handleQuery(starter.dataset.astarter);
       return;
     }
-    const link = e.target.closest('.assistant-link');
+    const link = e.target.closest('.assistant-link, .assistant-more-row');
     if (link) {
       closePanel();
     }
