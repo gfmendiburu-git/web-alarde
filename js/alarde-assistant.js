@@ -620,15 +620,16 @@
   const backdrop = document.createElement('div');
   backdrop.id = 'assistant-backdrop';
   backdrop.className = 'assistant-backdrop';
-  backdrop.hidden = true;
+  backdrop.setAttribute('aria-hidden', 'true');
 
   const panel = document.createElement('aside');
   panel.id = 'assistant-panel';
   panel.className = 'assistant-panel';
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
+  panel.setAttribute('aria-hidden', 'true');
   panel.setAttribute('aria-label', 'Consultas y archivo del Alarde de San Marcial de Irun');
-  panel.hidden = true;
+  panel.inert = true;
 
   panel.innerHTML = `
     <div class="assistant-head">
@@ -839,33 +840,38 @@
     });
   }
 
+  let focusTimer = null;
+  renderHome();
+
   function openPanel() {
-    backdrop.hidden = false;
-    panel.hidden = false;
-    document.documentElement.classList.add('is-assistant-open');
-    if (!bodyEl.innerHTML.trim()) renderHome();
-    requestAnimationFrame(() => {
-      backdrop.classList.add('is-open');
-      panel.classList.add('is-open');
-    });
+    clearTimeout(focusTimer);
+    panel.inert = false;
+    panel.setAttribute('aria-hidden', 'false');
+    backdrop.setAttribute('aria-hidden', 'false');
+    backdrop.classList.add('is-open');
+    panel.classList.add('is-open');
     fab.setAttribute('aria-expanded', 'true');
     fab.classList.add('is-hidden');
-    ensureIndex(() => {});
-    setTimeout(() => inputEl.focus(), 160);
+    focusTimer = setTimeout(() => {
+      if (panel.classList.contains('is-open')) {
+        inputEl.focus({ preventScroll: true });
+        ensureIndex(() => {});
+      }
+    }, 250);
   }
 
   function closePanel() {
+    clearTimeout(focusTimer);
+    if (panel.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
     backdrop.classList.remove('is-open');
     panel.classList.remove('is-open');
-    document.documentElement.classList.remove('is-assistant-open');
+    panel.setAttribute('aria-hidden', 'true');
+    backdrop.setAttribute('aria-hidden', 'true');
+    panel.inert = true;
     fab.setAttribute('aria-expanded', 'false');
     fab.classList.remove('is-hidden');
-    setTimeout(() => {
-      if (!panel.classList.contains('is-open')) {
-        panel.hidden = true;
-        backdrop.hidden = true;
-      }
-    }, 240);
   }
 
   fab.addEventListener('click', openPanel);
