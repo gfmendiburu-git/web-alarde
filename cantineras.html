@@ -12,8 +12,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <style>html.is-construction-locked body>*:not(#construction-gate){display:none!important}html.is-construction-locked body{background:#050507!important;overflow:hidden!important}</style>
   <script>try{if(localStorage.getItem('alarde_theme_v3')==='dark')document.documentElement.dataset.theme='dark';var p=new URLSearchParams(location.search),k='alarde_preview_unlocked_v1';if(p.get('salir')==='1'){localStorage.removeItem(k);p.delete('salir');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}else if((p.get('acceso')||'').toLowerCase()==='sanmarcial1522'){localStorage.setItem(k,'1');p.delete('acceso');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);}if(localStorage.getItem(k)!=='1'){document.documentElement.classList.add('is-construction-locked');}}catch(e){}</script>
-  <link rel="stylesheet" href="css/styles.css?v=51" />
-  <link rel="stylesheet" href="css/avantgarde.css?v=51" />
+  <link rel="stylesheet" href="css/styles.css?v=52" />
+  <link rel="stylesheet" href="css/avantgarde.css?v=52" />
 </head>
 <body data-page="cantineras">
   <header class="site-header">
@@ -71,32 +71,32 @@
           <img src="assets/images/cantinera-homenaje.jpg" alt="Homenaje a la Cantinera del Alarde de San Marcial de Irun" />
         </figure>
         <div>
-          <span class="eyebrow">Archivo Histórico · 1901 – 2026</span>
+          <span class="eyebrow">Archivo Histórico Confirmado · 1887 – 2026</span>
           <h1>El Salón de las <em>Cantineras</em></h1>
           <p>
-            Homenaje interactivo a todas las mujeres que han desfilado representando tanto a las <strong>diecinueve
-            compañías y unidades actuales</strong> como a las <strong>compañías históricas desaparecidas (1909–1957)</strong>
-            de Irun. Busca al instante por nombre, apellidos, año o compañía.
+            Homenaje interactivo a las mujeres confirmadas en el archivo que han desfilado representando tanto a las
+            <strong>diecinueve compañías y unidades actuales</strong> como a las <strong>doce compañías históricas
+            desaparecidas (1900–1957)</strong> de Irun. Busca al instante por nombre, apellidos, año, compañía o fuente.
           </p>
 
           <div class="cantineras-kpi-row">
             <div class="kpi-cell">
-              <strong id="kpi-cantineras-count">247</strong>
-              <span>Registros reales en archivo</span>
+              <strong id="kpi-cantineras-count">1.664</strong>
+              <span>Registros confirmados</span>
             </div>
             <div class="kpi-cell">
-              <strong>19 + 11</strong>
+              <strong>19 + 12</strong>
               <span>Actuales y desaparecidas</span>
             </div>
             <div class="kpi-cell">
-              <strong>1901–2026</strong>
-              <span>Alarde Tradicional de Irun</span>
+              <strong>1887–2026</strong>
+              <span>118 ediciones documentadas</span>
             </div>
           </div>
 
           <div class="cantineras-hero-actions">
             <button type="button" class="btn btn--red btn--sm" data-jump-tab="archivo">
-              Explorar las 247 Cantineras →
+              Explorar las 1.664 Cantineras →
             </button>
             <button type="button" class="btn btn--outline-light btn--sm" id="open-add-modal">
               Proponer Cantinera o fotografía
@@ -106,7 +106,7 @@
       </div>
     </section>
 
-    <!-- Selector dual destacado: 01 La figura de la Cantinera (por defecto) | 02 Buscador y Archivo (247) -->
+    <!-- Selector dual destacado: 01 La figura de la Cantinera (por defecto) | 02 Buscador y Archivo (1.664) -->
     <section class="page-body">
       <div class="shell" data-tab-group="cantineras">
         <nav class="cantineras-doors" role="tablist" aria-label="Apartados de Cantineras">
@@ -122,15 +122,15 @@
           <button type="button" role="tab" class="cantinera-door cantinera-door--archive" data-tab-btn="archivo" aria-selected="false">
             <div class="cantinera-door-top">
               <span class="cantinera-door-kicker">02 · Base de Datos Interactiva</span>
-              <span class="cantinera-door-badge"><span id="door-cantineras-count">247</span> registros</span>
+              <span class="cantinera-door-badge"><span id="door-cantineras-count">1.664</span> registros</span>
             </div>
             <strong>Buscador y Archivo Histórico</strong>
-            <p>Consulta de 1901 a 2026 por nombre, año o compañía —incluidas 11 compañías desaparecidas— con álbumes y fotos.</p>
+            <p>Consulta de 1887 a 2026 por nombre, año o compañía —incluidas 12 compañías desaparecidas— con fuentes verificadas.</p>
             <span class="cantinera-door-cta">Abrir base de datos y buscador →</span>
           </button>
         </nav>
 
-        <!-- PESTAÑA 2 (DERECHA): Buscador y Archivo de 247 Cantineras -->
+        <!-- PESTAÑA 2 (DERECHA): Buscador y Archivo de 1.664 Cantineras confirmadas -->
         <div class="tab-panel" data-tab-panel="archivo" role="tabpanel" hidden>
           <div class="cmd-search-panel" aria-label="Buscador de Cantineras">
             <div class="cmd-grid">
@@ -240,7 +240,9 @@
                   <em>El Bidasoa</em> (4 jul. 1880) junto a <em>El Liberal</em> (16 jul. 1880) relataron cómo la
                   <strong>cantinera de la música del pueblo</strong> fue proclamada «Reina del baile» del <em>aurresku</em>
                   vespertino encabezado por el General Barón de Oña (aumentando su número en 1882 y citándose en 1885 sus
-                  «botas nuevas»).
+                  «botas nuevas»). En <strong>1887 y 1888</strong> aparece la <strong>primera cantinera con nombre propio
+                  confirmado</strong> de nuestro archivo: <strong>Manuela Josefa Arregui Amantegui</strong>, cantinera de la
+                  Banda de Música (cuyo barrilito de 1887 documentó <em>El Irunés</em> n.º 12 en 1991).
                 </p>
                 <p>
                   En <strong>1901</strong> la prensa y la etnografía ofrecen un retrato completísimo anterior a la unificación
@@ -252,11 +254,12 @@
                   costumbre de que cada compañía irunesa disparase al retirarse <strong>tres descargas frente a la casa de su
                   cantinera</strong>. Ese mismo 30 de junio de <strong>1901</strong> desfilaron bajo un diluvio
                   <strong>catorce cantineras</strong>, estrenándose la primera cantinera a caballo de la Escolta de
-                  Caballería —<strong>Paulina Saura</strong>, madre del futuro General Patxo Rodríguez, cuyo apellido
-                  imprimió <em>La Patria</em> (1 jul. 1901) como <em>Jaura</em> y cuya maestría ecuestre elogió <em>La Voz
-                  de Guipúzcoa</em> (1 jul. 1901)—. Años después, el número extraordinario de <strong><em>El Eco de
-                  Irún</em> (29 jun. 1909)</strong> le dedicó tanto un cuento como el poema <em>La Cantinera</em> de Luis Mas,
-                  describiendo su falda blanca con cintas de plata, gorrita encarnada y botines de lona blanca.
+                  Caballería —<strong>Paulina Saura</strong>, que repitió cinco Alardes consecutivos entre <strong>1901 y
+                  1905</strong>, madre del futuro General Patxo Rodríguez, cuyo apellido imprimió <em>La Patria</em>
+                  (1 jul. 1901) como <em>Jaura</em> y cuya maestría ecuestre elogió <em>La Voz de Guipúzcoa</em>
+                  (1 jul. 1901)—. Años después, el número extraordinario de <strong><em>El Eco de Irún</em> (29 jun.
+                  1909)</strong> le dedicó tanto un cuento como el poema <em>La Cantinera</em> de Luis Mas, describiendo su
+                  falda blanca con cintas de plata, gorrita encarnada y botines de lona blanca.
                 </p>
                 <p>
                   El gran hito estético llegó en <strong>1919</strong>, cuando el Ayuntamiento de Irun costeó la
@@ -368,11 +371,11 @@
           <div class="archive-collab-bar">
             <p>
               <strong>¿Buscas a una Cantinera en concreto o tienes fotografías familiares?</strong> Explora los
-              <strong>247 registros documentados</strong> (1901–2026, incluidas 11 compañías desaparecidas) o propón un
+              <strong>1.664 registros confirmados</strong> (1887–2026, incluidas 12 compañías desaparecidas) o propón un
               nuevo nombre o foto para su revisión y publicación en el archivo.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-              <button type="button" class="btn btn--red btn--sm" data-jump-tab="archivo">Explorar las 247 Cantineras →</button>
+              <button type="button" class="btn btn--red btn--sm" data-jump-tab="archivo">Explorar las 1.664 Cantineras →</button>
               <button type="button" class="btn btn--outline-light btn--sm" data-open-add-modal>Proponer Cantinera o foto</button>
             </div>
           </div>
@@ -507,10 +510,10 @@
     </div>
   </footer>
 
-  <script src="js/gate.js?v=51"></script>
-  <script src="js/data.js?v=51"></script>
-  <script src="js/webgl-bg.js?v=51"></script>
-  <script src="js/fx.js?v=51"></script>
-  <script src="js/app.js?v=51"></script>
+  <script src="js/gate.js?v=52"></script>
+  <script src="js/data.js?v=52"></script>
+  <script src="js/webgl-bg.js?v=52"></script>
+  <script src="js/fx.js?v=52"></script>
+  <script src="js/app.js?v=52"></script>
 </body>
 </html>

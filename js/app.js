@@ -2236,6 +2236,7 @@
     });
 
     let viewMode = 'cards';
+    let pageLimit = 60;
     const records = DATA.CANTINERAS.map((item, idx) => ({ ...item, id: `base-${idx}` }));
 
     function syncUrl() {
@@ -2247,10 +2248,13 @@
       window.history.replaceState({}, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
     }
 
+    const vanishedRecords = records.filter((r) => r.vanished);
     const vanishedCompaniesInArchive = Array.from(
-      new Set(records.filter((r) => r.vanished).map((r) => r.company))
-    );
-    const vanishedCount = records.filter((r) => r.vanished).length;
+      new Set(vanishedRecords.map((r) => r.company))
+    ).sort((a, b) => a.localeCompare(b, 'es'));
+    const vanishedCount = vanishedRecords.length;
+    const vanishedMinYear = vanishedRecords.length ? Math.min(...vanishedRecords.map((r) => r.year)) : 1900;
+    const vanishedMaxYear = vanishedRecords.length ? Math.max(...vanishedRecords.map((r) => r.year)) : 1957;
 
     function populateFilters() {
       const yKeep = yearSelect.value || 'all';
@@ -2265,13 +2269,13 @@
 
       compSelect.innerHTML = [
         `<option value="all">Todas las compañías y unidades (${DATA.COMPANIES_WITH_CANTINERA.length + vanishedCompaniesInArchive.length})</option>`,
-        `<option value="__vanished__">★ Solo compañías desaparecidas (${vanishedCount} · 1909–1957)</option>`,
+        `<option value="__vanished__">★ Solo compañías desaparecidas (${vanishedCount} · ${vanishedMinYear}–${vanishedMaxYear})</option>`,
         `<optgroup label="19 Compañías y Unidades actuales">`,
         ...DATA.COMPANIES_WITH_CANTINERA.map(
           (c, i) => `<option value="${escapeHtml(c)}">${String(i + 1).padStart(2, '0')} · ${escapeHtml(c)}</option>`
         ),
         `</optgroup>`,
-        `<optgroup label="Compañías desaparecidas (1909–1957)">`,
+        `<optgroup label="Compañías desaparecidas (${vanishedMinYear}–${vanishedMaxYear})">`,
         ...vanishedCompaniesInArchive.map((c) => {
           const n = records.filter((r) => r.company === c).length;
           return `<option value="${escapeHtml(c)}">Histórica · ${escapeHtml(c)} (${n})</option>`;
@@ -2296,12 +2300,12 @@
       ).sort((a, b) => b - a);
 
       yearSelect.innerHTML = [
-        '<option value="all">Todos los años</option>',
+        `<option value="all">Todos los años (${years.length})</option>`,
         ...years.map((y) => `<option value="${y}">${y}${DATA.SUSPENDED_YEARS[y] ? ' (Sin Alarde)' : ''}</option>`)
       ].join('');
       yearSelect.value = yKeep;
 
-      const quickYears = [2026, 2025, 2024, 2023, 2022, 2018, 2017, 2016, 2015, 2003, 2001, 1901];
+      const quickYears = [2026, 2025, 2024, 2022, 2019, 1997, 1980, 1954, 1936, 1919, 1901, 1887];
       quickStrip.innerHTML = `
         <span class="quick-strip-lbl">Acceso rápido:</span>
         <button type="button" class="chip-btn" data-qy="all">Todos</button>
@@ -2309,9 +2313,10 @@
         ${quickYears.map((y) => `<button type="button" class="chip-btn" data-qy="${y}">${y}</button>`).join('')}
       `;
 
-      if (statCount) statCount.textContent = String(records.length);
+      const fmtCount = records.length.toLocaleString('es-ES');
+      if (statCount) statCount.textContent = fmtCount;
       const doorCountEl = document.getElementById('door-cantineras-count');
-      if (doorCountEl) doorCountEl.textContent = String(records.length);
+      if (doorCountEl) doorCountEl.textContent = fmtCount;
     }
 
     function openArchiveTab(scrollToPanel) {
@@ -2374,12 +2379,15 @@
       }
     }
 
-    function render() {
+    function render(keepLimit = false) {
       const rawQ = searchInput.value.trim();
       const q = normalizeText(rawQ);
       const yVal = yearSelect.value;
       const cVal = compSelect.value;
       const sortVal = sortSelect.value;
+
+      const step = viewMode === 'table' ? 120 : 60;
+      if (!keepLimit) pageLimit = step;
 
       quickStrip.querySelectorAll('[data-qy]').forEach((b) => {
         b.classList.toggle('is-active', cVal !== '__vanished__' && b.dataset.qy === yVal);
@@ -2408,7 +2416,7 @@
           }
           if (q) {
             return normalizeText(
-              `${r.name} ${r.company} ${r.year} ${r.note || ''} ${r.vanished ? 'desaparecida historica' : ''}`
+              `${r.name} ${r.company} ${r.year} ${r.note || ''} ${r.source || ''} ${r.vanished ? 'desaparecida historica' : ''}`
             ).includes(q);
           }
           return true;
@@ -2421,9 +2429,15 @@
           return 0;
         });
 
-      summaryEl.innerHTML = `Mostrando <strong>${list.length}</strong> ${
-        list.length === 1 ? 'cantinera' : 'cantineras'
-      } de ${records.length} registros en el archivo`;
+      const shown = list.slice(0, pageLimit);
+      const remaining = list.length - shown.length;
+
+      summaryEl.innerHTML =
+        remaining > 0
+          ? `Mostrando <strong>${shown.length.toLocaleString('es-ES')}</strong> de <strong>${list.length.toLocaleString('es-ES')}</strong> cantineras encontradas (${records.length.toLocaleString('es-ES')} confirmadas en el archivo)`
+          : `Mostrando <strong>${list.length.toLocaleString('es-ES')}</strong> ${
+              list.length === 1 ? 'cantinera' : 'cantineras'
+            } de ${records.length.toLocaleString('es-ES')} registros confirmados`;
       syncUrl();
 
       if (!list.length) {
@@ -2438,6 +2452,22 @@
         return;
       }
 
+      const loadMoreHtml =
+        remaining > 0
+          ? `
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0.75rem; margin-top:2rem; padding-top:1.25rem; border-top:1px solid var(--border-light);">
+              <button type="button" class="btn btn--black btn--sm" id="cantineras-load-more">
+                Mostrar ${Math.min(step, remaining)} cantineras más (${remaining.toLocaleString('es-ES')} restantes)
+              </button>
+              ${
+                remaining <= 400
+                  ? `<button type="button" class="btn btn--outline-light btn--sm" id="cantineras-show-all">Mostrar las ${list.length.toLocaleString('es-ES')}</button>`
+                  : ''
+              }
+            </div>
+          `
+          : '';
+
       if (viewMode === 'table') {
         resultsEl.innerHTML = `
           <div class="c-table-shell">
@@ -2446,7 +2476,7 @@
                 <tr><th>Año</th><th>Cantinera</th><th>Compañía / Unidad</th><th>Orden</th></tr>
               </thead>
               <tbody>
-                ${list
+                ${shown
                   .map(
                     (c) => `
                     <tr data-open-id="${escapeHtml(c.id)}">
@@ -2463,11 +2493,12 @@
               </tbody>
             </table>
           </div>
+          ${loadMoreHtml}
         `;
       } else {
         resultsEl.innerHTML = `
           <div class="cantineras-cards">
-            ${list
+            ${shown
               .map((c) => {
                 const album = getCantineraAlbum(c);
                 const cover = album.photos[0];
@@ -2496,8 +2527,18 @@
               })
               .join('')}
           </div>
+          ${loadMoreHtml}
         `;
       }
+
+      document.getElementById('cantineras-load-more')?.addEventListener('click', () => {
+        pageLimit += step;
+        render(true);
+      });
+      document.getElementById('cantineras-show-all')?.addEventListener('click', () => {
+        pageLimit = list.length;
+        render(true);
+      });
     }
 
     function resetAll() {
@@ -2505,7 +2546,7 @@
       yearSelect.value = 'all';
       compSelect.value = 'all';
       sortSelect.value = 'year-desc';
-      render();
+      render(false);
     }
 
     let currentDetailId = null;
@@ -2525,11 +2566,22 @@
       const cCount = records.filter((x) => x.company === r.company).length;
       const mounted = r.company === 'Escolta de Caballería' || r.company === 'Batería de Artillería';
 
+      const sourceHtml = r.source
+        ? `<div class="source-ref" style="margin:0 0 1.25rem;">
+            <strong>Fuente verificada</strong>
+            <span>${
+              r.sourceUrl
+                ? `<a href="${escapeHtml(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.source)} ↗</a>`
+                : escapeHtml(r.source)
+            }</span>
+          </div>`
+        : '';
+
       detailCard.classList.add('modal-card--wide');
       detailCard.innerHTML = `
         <div class="modal-top">
           <div>
-            <span class="eyebrow" style="margin-bottom:0.25rem;">Álbum y Ficha · ${r.year}${
+            <span class="eyebrow" style="margin-bottom:0.25rem;">Álbum y Ficha Confirmada · ${r.year}${
         r.vanished ? ' · Compañía desaparecida' : ''
       }</span>
             <h3>${escapeHtml(r.name)}</h3>
@@ -2580,13 +2632,15 @@
             <div class="spec-tile"><span>Desfile</span><strong>${mounted ? 'A caballo · Fusta' : 'A pie · Abanico y barrilito'}</strong></div>
           </div>
 
-          <p style="margin:0 0 1.4rem; color:var(--muted-dark); font-size:0.92rem;">
+          <p style="margin:0 0 1.15rem; color:var(--muted-dark); font-size:0.92rem;">
             ${
               r.note
                 ? `<strong>Nota histórica:</strong> ${escapeHtml(r.note)}`
                 : `Representó con orgullo a <strong>${escapeHtml(r.company)}</strong> durante el Alarde de San Marcial de ${r.year}, recibiendo el aplauso de toda la ciudad de Irun.`
             }
           </p>
+
+          ${sourceHtml}
 
           <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
             <button type="button" class="btn btn--red btn--sm" data-m-year="${r.year}">Ver las ${yCount} de ${r.year}</button>

@@ -1,7 +1,7 @@
 /* ============================================================================
    CONSULTOR DOCUMENTAL DEL ALARDE DE SAN MARCIAL DE IRUN
    Panel editorial deslizable 100 % local y sin servidor: combina búsqueda
-   instantánea y fichas de respuesta sobre los más de 650 registros de la web.
+   instantánea y fichas de respuesta sobre los más de 2.000 registros de la web.
    ============================================================================ */
 (function () {
   'use strict';
@@ -62,7 +62,7 @@
       kicker: 'Sobre este consultor',
       title: 'Cómo funciona el archivo de consultas',
       answer:
-        'Este consultor busca en tiempo real dentro de los más de <strong>700 registros documentados</strong> de esta web (historia, 62 anécdotas, 76 ejemplares de prensa histórica primaria 1849–1909, 15 compañías, 24 compañías desaparecidas, 247 cantineras, 29 Generales, 26 Comandantes, 12 marchas, glosario de 27 términos y +170 fuentes) y te ofrece el dato verificado junto al enlace directo al apartado exacto.',
+        'Este consultor busca en tiempo real dentro de los más de <strong>2.000 registros documentados</strong> de esta web (historia, 62 anécdotas, 76 ejemplares de prensa histórica primaria 1849–1909, 15 compañías, 25 compañías desaparecidas, 1.664 cantineras confirmadas 1887–2026, 29 Generales, 26 Comandantes, 12 marchas, glosario de 27 términos y +170 fuentes) y te ofrece el dato verificado junto al enlace directo al apartado exacto.',
       links: [
         { label: 'Resumen de Historia', url: 'historia.html' },
         { label: 'Fuentes y Hemeroteca (1849–1909)', url: 'fuentes.html' }
@@ -78,7 +78,7 @@
       kicker: 'Hemeroteca Primaria · 10 de julio de 1849',
       title: 'Primera aparición documentada de las Cantineras (1849)',
       answer:
-        'La primera aparición directa documentada en prensa corresponde al <strong>30 de junio de 1849</strong>, recogida en <strong><em>El Clamor Público</em> (n.º 1.546, 10 de julio de 1849, «Fiesta Nacional»)</strong>, donde desfilaron <strong>dos «jóvenes lindas y garbosas vestidas de cantineras á la francesa»</strong> junto a tres compañías, la caballería, un cañón de madera tallado por un vecino de Irun y una música de aficionados. En 1880 ya se documentan cinco trajes de cantinera y en 1901 catorce (incluida la primera cantinera a caballo de Caballería, Paulina Saura).',
+        'La primera aparición directa documentada en prensa corresponde al <strong>30 de junio de 1849</strong>, recogida en <strong><em>El Clamor Público</em> (n.º 1.546, 10 de julio de 1849, «Fiesta Nacional»)</strong>, donde desfilaron <strong>dos «jóvenes lindas y garbosas vestidas de cantineras á la francesa»</strong> junto a tres compañías, la caballería, un cañón de madera tallado por un vecino de Irun y una música de aficionados. En 1880 constan cinco trajes; en <strong>1887–1888</strong> aparece la primera cantinera con nombre confirmado en archivo (<strong>Manuela Josefa Arregui Amantegui</strong>, Banda de Música), y en 1901 desfilan catorce, incluida la primera cantinera a caballo de Caballería (<strong>Paulina Saura</strong>, 1901–1905).',
       links: [
         { label: 'Historia de la Cantinera (1849–Hoy)', url: 'cantineras.html' },
         { label: 'Crónica de 1849 y siglo XIX', url: 'historia-foral.html#cap-2' }
@@ -349,7 +349,7 @@
     }
     indexLoading = true;
     const s = document.createElement('script');
-    s.src = 'js/search-index.js?v=51';
+    s.src = 'js/search-index.js?v=52';
     s.onload = () => {
       indexLoading = false;
       cachedPool = null;
@@ -394,15 +394,16 @@
       });
     });
     (D.CANTINERAS || []).forEach((ct) => {
+      const extra = ct.note ? ` ${ct.note}` : '';
       pool.push({
         title: `${ct.name} (${ct.year})`,
-        sub: `Cantinera de ${ct.company} en el Alarde de ${ct.year}.`,
+        sub: `Cantinera de ${ct.company} en el Alarde de ${ct.year}.${extra}`,
         tag: 'Cantinera',
         url: `cantineras.html?q=${encodeURIComponent(ct.name)}`,
         prio: 2,
         _t: norm(`${ct.name} ${ct.year}`),
-        _s: norm(`cantinera ${ct.company} ${ct.year}`),
-        _k: norm(`${ct.name} ${ct.company} ${ct.year} cantinera`)
+        _s: norm(`cantinera ${ct.company} ${ct.year}${extra}`),
+        _k: norm(`${ct.name} ${ct.company} ${ct.year} ${ct.note || ''} ${ct.source || ''} cantinera`)
       });
     });
     (D.DIRECTORES_BANDA || []).forEach((d) => {
@@ -740,7 +741,7 @@
 
     <div class="assistant-foot">
       <span class="assistant-foot-dot" aria-hidden="true"></span>
-      <span>Más de 700 registros verificados · Respuestas exclusivas de esta web</span>
+      <span>Más de 2.000 registros verificados · Respuestas exclusivas de esta web</span>
     </div>
   `;
 
