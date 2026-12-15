@@ -241,23 +241,23 @@ window.ALARDE_DATA = {
       title: 'De los alardes forales a la unificación de 1804',
       location: 'Irun-Uranzu y Ermita de San Marcial',
       summary: 'Durante siglos se celebraron dos actos distintos: el alarde foral obligatorio el día de San Pedro (29 de junio) y la procesión armada del Voto el día de San Marcial (30 de junio).',
-      detail: 'La palabra «alarde» deriva de la raíz «ard-» (revista de tropas). Bajo los fueros de Gipuzkoa, todos los varones de entre 18 y 60 años debían acudir periódicamente con sus armas a las muestras forales, enviándose certificación a la Diputación. Por privilegio tras la victoria de 1522, Irun trasladó su alarde del 24 de junio (San Juan) al 29 de junio (San Pedro), origen directo de la actual Revista de Armas. En 1804, los cabildos eclesiástico y secular unificaron la procesión y el alarde de armas en el 30 de junio; ese mismo año aparecen las primeras referencias a la Escuadra de Hacheros y en la primera mitad del siglo XIX consta ya la presencia de la Banda de Música.',
+      detail: 'La palabra «alarde» deriva de la raíz «ard-» (revista de tropas). Bajo los fueros de Gipuzkoa, todos los varones de entre 18 y 60 años debían acudir periódicamente con sus armas a las muestras forales, enviándose certificación a la Diputación. Por privilegio tras la victoria de 1522, Irun trasladó su alarde del 24 de junio (San Juan) al 29 de junio (San Pedro), origen directo de la actual Revista de Armas. En 1804, los cabildos eclesiástico y secular unificaron la procesión y el alarde de armas en el 30 de junio; ese mismo año aparecen las primeras referencias a la Escuadra de Hacheros, la banda civil irunesa consta ya desde 1708 (integrada en el Alarde en 1844) y en 1849 El Clamor Público (10 jul. 1849) documenta las dos primeras cantineras y el cañón de madera.',
       facts: [
         { label: 'Milicias forales', value: 'Varones de 18 a 60 años bajo los fueros' },
         { label: 'Unificación', value: 'Año 1804 (Cabildos secular y eclesiástico)' },
-        { label: 'Primeras unidades', value: 'Hacheros (1804) y Banda de Música (s. XIX)' }
+        { label: 'Primeras referencias', value: 'Banda (1708) · Hacheros (1804) · Cantineras (1849)' }
       ]
     },
     {
       id: '1881',
       year: '1881',
-      span: '1876 – 1901',
+      span: '1876 – 1909',
       title: 'Nacimiento del Alarde de San Marcial moderno',
       location: 'Plaza de San Juan Harria y Ayuntamiento',
-      summary: 'Abolidas las obligaciones forales tras la Segunda Guerra Carlista (1872–1876), el Alarde renace como patrimonio popular y adopta su estructura contemporánea.',
-      detail: 'Desde 1880 existen actas y permisos escritos que acreditan ya las figuras esenciales del desfile actual. En 1881 el Gobierno Civil expide la autorización oficial bajo la denominación «Alarde de San Marcial», y según el historiador local Antonio Aranburu, a partir de entonces comienzan a sumarse nuevas marchas a la histórica Marcha de San Marcial. En 1887 queda recogida en acta la Revista de Armas del 29 de junio a las cinco de la tarde. Al menos desde 1901 el Ayuntamiento obsequiaba a cada compañía con una peseta por soldado —o su equivalente en especie— que se entregaba a la cantinera; en 1901 Paulina Saura se convierte en la primera cantinera documentada de la Escolta de Caballería.',
+      summary: 'Abolidas las obligaciones forales tras la Tercera Guerra Carlista (1872–1876), el Alarde renace como patrimonio popular y adopta su estructura contemporánea.',
+      detail: 'En 1880 Irun restaura el desfile con gran boato —la prensa ya documenta la Diana de Villarrobledo, la escolta de la bandera por Bidasoa y cinco trajes de cantinera— y en 1881 el Gobierno Civil expide la autorización oficial bajo la denominación «Alarde de San Marcial». En 1887 queda recogida en acta la Revista de Armas del 29 de junio a las cinco de la tarde. En mayo de 1901 Serapio Múgica detalla en Euskal-Erria la peseta por soldado destinada a cada cantinera y las tres descargas ante su domicilio; ese 30 de junio desfilan 14 cantineras y Paulina Saura se convierte en la primera cantinera documentada a caballo de la Escolta de Caballería.',
       facts: [
-        { label: 'Denominación oficial', value: 'Alarde de San Marcial (1881)' },
+        { label: 'Restauración y nombre', value: 'Regreso (1880) · «Alarde de San Marcial» (1881)' },
         { label: 'Revista de Armas', value: 'Documentada en acta desde 1887' },
         { label: 'Pionera', value: 'Paulina Saura · Caballería (1901)' }
       ]
@@ -325,10 +325,10 @@ window.ALARDE_DATA = {
       title: '500 años de tradición viva (1522–2026)',
       location: 'Toda la ciudad de Irun y Monte San Marcial',
       summary: 'Superada la pausa sanitaria de 2020 y 2021, el Alarde Tradicional conmemoró el V Centenario (1522–2022) y mantiene hoy más viva que nunca la promesa heredada de generación en generación.',
-      detail: 'Tras dos años sin desfile armado por la pandemia de COVID-19 (2020 y 2021) en los que Irun siguió cumpliendo el Voto en el monte y engalanó sus balcones, el 500.º Aniversario de 2022 devolvió toda su fuerza a la ciudad. Hoy el Alarde Tradicional de San Marcial reúne cada 30 de junio a cerca de 8.000 participantes organizados en 22 unidades y 19 compañías con cantinera, regidos por la Ordenanza aprobada por la Junta de Mandos (revisión de noviembre de 2016) y equipados cada vez más con la escopeta histórica Remington homologada.',
+      detail: 'Tras dos años sin desfile armado por la pandemia de COVID-19 (2020 y 2021) en los que Irun siguió cumpliendo el Voto en el monte y engalanó sus balcones, el 500.º Aniversario de 2022 devolvió toda su fuerza a la ciudad. Hoy el Alarde Tradicional de San Marcial reúne cada 30 de junio a más de 7.000 participantes (6.825 soldados en el balance oficial de 2026) organizados en 22 unidades y 19 compañías con cantinera, regidos por la Ordenanza aprobada por la Junta de Mandos (revisión de noviembre de 2016) y equipados cada vez más con la escopeta histórica Remington homologada.',
       facts: [
         { label: 'V Centenario', value: '1522 – 2022 (500 años de Voto en Aldabe)' },
-        { label: 'Participación actual', value: '~8.000 participantes · 22 unidades · 19 cantineras' },
+        { label: 'Participación actual', value: '6.825 soldados (2026) · 22 unidades · 19 cantineras' },
         { label: 'Marco vigente', value: 'Ordenanza de 2016 · Junta de Mandos y Junta del Alarde' }
       ]
     }
@@ -383,7 +383,7 @@ window.ALARDE_DATA = {
       group: 'especial',
       groupLabel: 'Unidad de Participación Restringida',
       hasCantinera: false,
-      strength: '51 – 55 gastadores · Talla mín. 1,87 m · +21 años',
+      strength: '1 Cabo + 55 hacheros (11 filas de 5) · Talla mín. 1,87 m · +21 años',
       revista: 'Unidad de cabecera · Sin revista de barrio',
       uniform: 'Mandil de cuero cortado simulando piel animal, polainas negras abotonadas sobre el pantalón blanco, gorro de piel, sin corbata y pañuelo blanco al cuello (encarnado en el Cabo). Portan hachas, picos o palas; el Cabo porta serrucho.',
       description: 'Zapadores que abren solemnemente el Alarde desde sus primeras menciones documentadas en 1804, evocando a quienes abrían paso y trincheras al ejército. Es la única compañía que desfila sin cantinera y escolta también la recogida de la Bandera junto a la Compañía Bidasoa.'
@@ -410,7 +410,7 @@ window.ALARDE_DATA = {
       strength: '+180 músicos · Director, Subdirector y Cantinera',
       revista: 'Ensayo oficial: 26 de junio · 22:00 h en Plaza Urdanibia',
       uniform: 'Traje tradicional de infantería en blanco, rojo y negro con instrumentación completa de banda sinfónica de calle (flautas, oboes, clarinetes, saxos, trompas, trompetas, fliscornos, trombones, bombardinos, tubas y percusión).',
-      description: 'Con presencia documentada desde la primera mitad del siglo XIX y constituida en 1998 como Banda de Música del Alarde. Interpreta la Diana de Villarrobledo, el Himno de San Marcial, el Joló por la mañana, y el Rataplán, Descarga y Fagina por la tarde. Solo calla en la Arrancada y la Subida a la Iglesia.'
+      description: 'Heredera de la banda civil irunesa documentada desde 1708 (la más antigua de España), integrada en el Alarde desde 1844/1849 y constituida en 1998 como Banda de Música del Alarde. Interpreta la Diana de Villarrobledo, el Himno de San Marcial, el Joló por la mañana, y el Rataplán, Descarga y Fagina por la tarde. Solo calla en la Arrancada y la Subida a la Iglesia.'
     },
     {
       order: '04',
@@ -633,10 +633,10 @@ window.ALARDE_DATA = {
       groupLabel: 'Unidad de Participación Restringida · Cierre',
       hasCantinera: true,
       companyKey: 'Batería de Artillería',
-      strength: '28 – 31 artilleros y mandos · 2 cañones históricos de Lesaka (1954)',
+      strength: '28 – 31 artilleros y mandos · 2 obuses de 70 mm (Placencia de las Armas, 2001)',
       revista: '29 de junio · 19:00 h · Plaza de San Juan',
       uniform: 'Boina roja, guerrera de paño azul marino con botones dorados y dos bombitas en el cuello, pantalón blanco con franja azul, polaina negra, cinturón blanco y machete. Su cantinera monta a la amazona desde 1959 con corpiño azul marino, botas negras y fusta.',
-      description: 'Cierra solemnemente el Alarde Tradicional disparando las salvas de cañón que acompañan las descargas en San Juan, en la trasera de la Iglesia del Juncal y en el Monte San Marcial. Sus dos cañones traídos de Lesaka se estrenaron en 1954; hasta 1958 su cantinera desfilaba sentada en el primer armón.'
+      description: 'Cierra solemnemente el Alarde Tradicional disparando las salvas de cañón que acompañan las descargas en San Juan, en la trasera de la Iglesia del Juncal y en el Monte San Marcial. Su historia recorre cuatro juegos de piezas: el cañón de madera (1849–1958), los dos obuses de Lesaka (1954/59–1986), dos réplicas municipales (1987–1997) y los actuales dos obuses de 70 mm de la S. A. de Placencia de las Armas (desde 2001); hasta 1958 su cantinera desfilaba sentada en el armón.'
     }
   ],
 

@@ -108,10 +108,10 @@
     },
     {
       test: (q) => /\btamborrada\b/.test(q) && HAS_ORIGIN_INTENT.test(q),
-      kicker: 'Hemeroteca Primaria · 1881 y 1889',
-      title: 'Primeras referencias de la Tamborrada y sus Tambores Mayores',
+      kicker: 'Hemeroteca Primaria · 1881–1919',
+      title: 'Origen de la Tamborrada (independiente desde 1919) y primeros Tambores Mayores',
       answer:
-        'La <strong>Tamborrada</strong> se consolidó como unidad propia en la reorganización de <strong>1881</strong> (aunque ya en 1849 el Archivo Municipal documenta un Tambor Mayor con gorro de piel). La prensa primaria conserva los nombres de sus primeros Tambores Mayores: <strong>Luis Cavanilles</strong> (1889, <em>El Guipuzcoano</em>), <strong>Ascha Schurten</strong> (1892, <em>La Voz de Guipúzcoa</em>) y <strong>Vicente Zaragüeta</strong> (1908, <em>El Pueblo Vasco</em>).',
+        'Hasta <strong>1919</strong> la <strong>Tamborrada</strong> formaba una sola unidad con la Banda (<em>«la de la música»</em>), año en que se independizó como unidad propia bajo José Bellido Rodríguez. El cargo de Tambor Mayor ya consta mucho antes: en <strong>1849</strong> (Archivo Municipal), <strong>1881</strong> (Apolinar Gal Gainza), <strong>1889</strong> (<strong>Luis Cavanilles</strong>, <em>El Guipuzcoano</em>), <strong>1892</strong> (<strong>Ascha Schurten</strong>, <em>La Voz de Guipúzcoa</em>) y <strong>1908</strong> (<strong>Vicente Zaragüeta Camino</strong>, <em>El Pueblo Vasco</em>).',
       links: [
         { label: 'Ficha de la Tamborrada', url: 'composicion.html#unidad-tamborrada' },
         { label: 'Tambores Mayores históricos', url: 'musica.html#directores' }
@@ -206,7 +206,7 @@
       kicker: 'Composición · Indumentaria y Protocolo',
       title: 'Indumentaria foral, pañuelo rojo y Remington',
       answer:
-        'El soldado de infantería viste <strong>paisano foral</strong>: txapela roja, chaqueta negra, camisa y pantalón blancos, corbata y faja rojas y alpargatas blancas con cinta negra. El <strong>pañuelo rojo</strong> se lleva anudado al <strong>brazo izquierdo</strong> por la mañana y pasa al <strong>cuello</strong> por la tarde. Para las descargas reglamentarias se emplea el <strong>fusil Remington</strong> homologado, con estricta prohibición de tiros sueltos.',
+        'El soldado de infantería viste <strong>paisano foral</strong>: txapela roja, chaqueta negra, camisa y pantalón blancos, corbata y faja rojas y alpargatas blancas con cinta negra. El <strong>pañuelo rojo</strong> descansa doblado en el <strong>bolsillo superior izquierdo de la chaqueta</strong> por la mañana y se anuda al <strong>cuello</strong> por la tarde. Para las descargas reglamentarias se emplea el <strong>fusil Remington</strong> homologado, con estricta prohibición de tiros sueltos.',
       links: [
         { label: 'Indumentaria, pañuelo y Remington', url: 'composicion.html#indumentaria' }
       ]
@@ -349,7 +349,7 @@
     }
     indexLoading = true;
     const s = document.createElement('script');
-    s.src = 'js/search-index.js?v=49';
+    s.src = 'js/search-index.js?v=51';
     s.onload = () => {
       indexLoading = false;
       cachedPool = null;
@@ -740,7 +740,7 @@
 
     <div class="assistant-foot">
       <span class="assistant-foot-dot" aria-hidden="true"></span>
-      <span>Más de 650 registros verificados · Respuestas exclusivas de esta web</span>
+      <span>Más de 700 registros verificados · Respuestas exclusivas de esta web</span>
     </div>
   `;
 
