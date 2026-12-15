@@ -804,19 +804,19 @@ window.ALARDE_DATA = {
    * Cronología histórica completa de Generales del Alarde de San Marcial de Irun (1880–2026)
    */
   GENERALES_HISTORICOS: [
-    { years: '1880', name: 'Lino Rodríguez de Urreiztieta', note: 'Barón de Oña · Primer General documentado de la etapa moderna (Capitán a Guerra).' },
-    { years: '1881', name: 'Román Sainz de Vicuña', note: 'Año de la primera autorización oficial con el nombre de «Alarde de San Marcial» (8 compañías).' },
-    { years: '1882–1887 y 1890–1894', name: 'Pedro Baraibar Sein', note: '11 Alardes al frente del batallón irunés durante la consolidación de fines del XIX.' },
+    { years: '1880', name: 'Lino Rodríguez de Urreiztieta', note: 'Barón de Oña · Primer General de la etapa moderna; pasó revista en San Juan y presidió el aurresku vespertino con la cantinera de la música como Reina del baile (El Urumea 3 jul., El Bidasoa 4 jul. y El Liberal 16 jul. 1880).' },
+    { years: '1881', name: 'Román Sainz de Vicuña', note: 'Primer Alarde autorizado como «Alarde de San Marcial» (8 compañías); la crónica de El Bidasoa (3 jul. 1881) cita al primer Teniente-Alcalde y General en Jefe como Tomás S. de Vicuña.' },
+    { years: '1882–1887 y 1890–1893', name: 'Pedro Baraibar Sein', note: 'Jefe de Caballería en 1880 (El Liberal, 16 jul. 1880) y General durante una década de consolidación; pasó a la reserva en 1894 (La Voz de Guipúzcoa, 1890–1894).' },
     { years: '1886', name: 'Calixto Galarza', note: 'Desfiló como General en el Alarde de 1886.' },
-    { years: '1888', name: 'Santiago Gal', note: 'General en el año posterior al primer registro municipal de la Revista de Armas (1887).' },
-    { years: '1889', name: 'Juan Arana y Altuna', note: 'Alcalde de Irun (1888–1889 y 1894–1898) y General en 1889.' },
-    { years: '1895', name: 'Tadeo Camino Urbiquiain', note: 'Designado General en 1895; hubo de ser sustituido tras sufrir una caída del caballo.' },
-    { years: '1896–1897 y 1899–1902', name: 'Manuel Pedrós San Juan', note: '6 Alardes, salvando el paréntesis de 1898 por la suspensión de la Guerra de Cuba.' },
-    { years: '1903', name: 'Saturnino Lalanne Pérez', note: 'General en el Alarde de 1903.' },
-    { years: '1904–1906', name: 'José Indart Mutuverria', note: '3 Alardes consecutivos a comienzos del siglo XX.' },
-    { years: '1907–1909', name: 'Juan Urtizberea Lecuona', note: '3 Alardes en la década de expansión urbana y nuevas compañías.' },
+    { years: '1888', name: 'Santiago Gal', note: 'General en 1888; en 1889–1894 mandó además la Batería de Artillería (El Guipuzcoano 1 jul. 1889; La Voz de Guipúzcoa 1892–1894).' },
+    { years: '1888–1889', name: 'Juan Arana y Altuna', note: 'Coronel-Alcalde de Irun y héroe liberal de Behobia (1874); mandó el Alarde de 1889 a lomos de un caballo castaño oscuro (El Guipuzcoano y La Unión Liberal, 1 jul. 1889; Euskal-Erria, 21 may. 1901).' },
+    { years: '1894–1895 y 1904–1906', name: 'José Indart Mutuverria', note: 'Diputado provincial · Ejerció como General en 1894 y 1895 —trasladando el desfile a la Plaza del Ensanche por el gentío récord— y de 1904 a 1906 (lesionado por coz de yegua la víspera de 1903) (La Voz de Guipúzcoa 1894–1895 y 1903–1906; El Pueblo Vasco 1904–1905).' },
+    { years: '1895', name: 'Tadeo Camino Urbiquiain', note: 'Teniente Alcalde en 1880–1881; designado General en 1895, sufrió una caída del caballo que impidió ejercer el mando en la plaza (donde mandó José Indart según La Voz de Guipúzcoa, 1 jul. 1895).' },
+    { years: '1896–1897 y 1899–1902', name: 'Manuel Pedrós San Juan', note: 'Capitán de la Cía. Calle en 1889, Jefe de línea en 1895 y General 6 ediciones; impulsó en 1897 la carretera a San Marcial y encabezó el grito «¡al monte!» en el diluvio de 1901 (El Guipuzcoano 1889; La Voz de Guipúzcoa 1895–1901; Euskal-Erria 1901).' },
+    { years: '1903', name: 'Saturnino Lalanne Pérez', note: 'Primer Teniente-Alcalde · Asumió el mando como General nato el 30 de junio de 1903 al lesionarse José Indart la víspera por la coz de una yegua durante la revista (La Voz de Guipúzcoa, 30 jun. 1903).' },
+    { years: '1907–1909', name: 'Juan Urtizberea Lecuona', note: 'Comandante desde 1881 y General en 1907–1909, años en que el desfile final se trasladó a la Plaza de Urdanibia (El Pueblo Vasco, 1 jul. 1907 y 1 jul. 1908).' },
     { years: '1910', name: 'Teófilo Lamsfús Insausti', note: 'General el año en que se levantó la torre campanario de la Ermita de San Marcial.' },
-    { years: '1911–1952 (28 Alardes)', name: 'Eusebio Pedrós San Juan', note: 'Figura legendaria: 28 Alardes en diversas etapas (1911–12, 1914, 1919, 1921–24, 1926–31, 1935, 1939–46 y 1948–52). Hoy una calle de Irun lleva su nombre.', highlight: true },
+    { years: '1911–1952 (28 Alardes)', name: 'Eusebio Pedrós San Juan', note: 'Figura legendaria: debutó ya en 1899 como cabo de la Escolta de Caballería (El Correo de Guipúzcoa, 1 jul. 1899) y sumó 28 Alardes como General entre 1911 y 1952. Hoy una calle de Irun lleva su nombre.', highlight: true },
     { years: '1913 y 1947', name: 'Luis Rodríguez Rodríguez', note: 'Accedió al mando en 1913 con tan solo 27 años y volvió a ejercer como General en 1947.' },
     { years: '1920', name: 'Antonio Bengoetxea Iparraguirre', note: 'General del Alarde en 1920, tras el gran renacimiento de 1919.' },
     { years: '1925', name: 'Carlos Molinero Gamarra', note: 'Primer General tras la reforma municipal de 1924 que separó el cargo del de Alcalde.' },
@@ -841,8 +841,8 @@ window.ALARDE_DATA = {
   COMANDANTES_HISTORICOS: [
     { years: '1881 y 1900–1906', name: 'Juan Urtizberea Lecuona', note: '8 Alardes · Comandante en el histórico 1881 (desfilando a pie y con alpargatas hasta 1903); después fue General (1907–1909).', highlight: true },
     { years: '1887', name: 'Leoncio Esteban', note: 'Comandante en el año del primer acta municipal de la Revista de Armas (17 de junio de 1887).' },
-    { years: '1893 y 1895', name: 'Manuel Pedrós San Juan', note: 'Comandante antes de ejercer 6 Alardes como General (1896–1902).' },
-    { years: '1896', name: 'Joaquín Susperregui', note: 'Comandante de Infantería en el Alarde de 1896.' },
+    { years: '1893 y 1895', name: 'Manuel Pedrós San Juan', note: 'Comandante y Jefe de línea en 1895 (La Voz de Guipúzcoa, 1 jul. 1895) antes de ejercer 6 Alardes como General (1896–1902).' },
+    { years: '1896', name: 'Joaquín Susperregui', note: 'Jefe de Artillería en 1895 y Comandante General al mando de las tropas en 1896 (La Voz de Guipúzcoa, 1 jul. 1895 y 1 jul. 1896).' },
     { years: '1907–1909', name: 'Teófilo Lamsfús Insausti', note: '3 Alardes como Comandante antes de asumir el mando como General en 1910.' },
     { years: '1910–1946 (13 Alardes)', name: 'Luis Rodríguez Rodríguez', note: '13 Alardes en varias etapas (1910–14, 1923–24, 1933–34, 1936 y 1943–46); también fue General en 1913 (con 27 años) y 1947.', highlight: true },
     { years: '1919', name: 'Zacarías Goyenechea', note: 'Comandante en el gran renacimiento de 1919 tras el paréntesis de la Primera Guerra Mundial.' },
@@ -872,15 +872,15 @@ window.ALARDE_DATA = {
    */
   DIRECTORES_BANDA: [
     { years: '1823–1837', name: 'Agustín Cayetano de Echaide', note: 'Primer director documentado en Irun' },
-    { years: '1838–1859', name: 'J. J. Olazabal, R. Lardizabal y P. Gal', note: 'Primeras integraciones en el Alarde (1844)' },
+    { years: '1838–1859', name: 'J. J. Olazabal, R. Lardizabal y P. Gal', note: 'Primeras integraciones en el Alarde (1844 y El Clamor Público 1849)' },
     { years: '1860–1864', name: 'Rufino Echaide', note: 'Precedió al paréntesis 1865–1875' },
-    { years: '1876–1883', name: 'Apolinar Gal Gainza', note: 'Armonizador de las marchas y autor de Fagina' },
+    { years: '1876–1883', name: 'Apolinar Gal Gainza', note: 'Armonizador de las marchas, autor de Fagina y director elogiado en San Juan en 1881 (El Bidasoa, 3 jul. 1881)' },
     { years: '1884–1887', name: 'Manuel Figuerido', note: 'Saga musical ligada al origen de Joló' },
-    { years: '1890–1900', name: 'Anastasio Pérez Urdalleta', note: 'Con breve relevo de Luis de Tomás (1893)' },
-    { years: '1901–1906', name: 'Regino Ariz', note: 'Junto a José Larruquet (1888–89 y 1907–08)' },
-    { years: '1909–1913', name: 'César Figuerido', note: 'Hijo de Manuel Figuerido' },
+    { years: '1890–1900', name: 'Anastasio Pérez Urdalleta', note: 'Improvisó la banda del Alarde de 1894 en quince días (La Voz de Guipúzcoa, 1 jul. 1894); breve relevo de Luis de Tomás (1893)' },
+    { years: '1901–1906', name: 'Regino Ariz', note: 'Dirigió la aplaudida banda civil «Paz y Labor» (El Pueblo Vasco, 30 jun. 1905), junto a José Larruquet (1888–89 y 1907–08)' },
+    { years: '1909–1913', name: 'César Figuerido', note: 'Hijo de Manuel Figuerido · Dirigió la Banda Municipal en los actos de San Pedro de 1909 (El Pueblo Vasco, 30 jun. 1909)' },
     { years: '1914–1918', name: 'M. Gonzalo Soto-Pinto y José Franco Ribate', note: 'Soto-Pinto (1914) y Franco Ribate (1915–18, I Guerra Mundial)' },
-    { years: '1919–1961', name: 'Teodoro Murua Uranga', note: '42 años de batuta · Leyenda musical de Irun' },
+    { years: '1919–1961', name: 'Teodoro Murua Uranga', note: '42 años de batuta · Leyenda musical de Irun (ya destacaba como clarinetista solista en las fiestas de 1907, El Pueblo Vasco 30 jun. 1907)' },
     { years: '1962–1971', name: 'José M.ª González Bastida', note: 'Tras Luis Emparan (1961) · Medalla de Oro · Fondo Eresbil A014' },
     { years: '1972–1975', name: 'Primitivo Azpiazu Barandiaran', note: 'Creación de Banda Ciudad de Irun (1973)' },
     { years: '1976–1990', name: 'Antonio Canoura Echebeste', note: '15 años al frente de la Banda' },
@@ -893,7 +893,7 @@ window.ALARDE_DATA = {
 
   /**
    * Compañías desaparecidas del Alarde de San Marcial de Irun (1889–1957)
-   * Relación ampliada con fechas verificadas, cantineras, mandos, efectivos y fuentes de archivo.
+   * Relación ampliada con fechas verificadas, cantineras, mandos, efectivos y fuentes primarias de hemeroteca.
    */
   COMPANIAS_DESAPARECIDAS: [
     {
@@ -901,26 +901,79 @@ window.ALARDE_DATA = {
       years: '1889–1891 y 1895',
       era: 'tempranas',
       type: 'Agrupación histórica',
-      name: 'Compañía Veteranos',
-      desc: 'Una de las compañías más tempranas documentadas fuera de los barrios fundacionales de 1881. Reunió entre 1889 y 1891 —con una reaparición en 1895— a antiguos participantes y veteranos del desfile irunés durante los primeros años de consolidación de las ordenanzas modernas del Alarde.',
+      name: 'Compañía Los Veteranos',
+      desc: 'Una de las compañías más tempranas documentadas fuera de los barrios fundacionales de 1881. En el Alarde del 30 de junio de 1889 formó como una de las 7 compañías de infantería al mando del capitán D. Manuel Vicuña, y en 1895 los veteranos seguían encargándose de preparar la gran carroza-mausoleo alegórica.',
       details: [
         '<strong>Años documentados:</strong> 1889, 1890, 1891 y 1895.',
-        '<strong>Contexto histórico:</strong> testimonio de cómo, apenas ocho años después del acta fundacional de 1881, empezaron a surgir compañías transversales más allá del reparto territorial por barrios.'
+        '<strong>Mando verificado:</strong> Capitán <strong>D. Manuel Vicuña</strong> en 1889 (<em>El Guipuzcoano</em>, 1 jul. 1889).',
+        '<strong>Función en 1895:</strong> <em>La Voz de Guipúzcoa</em> (30 jun. 1895) reseña cómo «los veteranos quitan el polvo a la gran carroza» en vísperas de San Marcial.'
       ],
-      sources: 'Archivo Veteranos Escolta de Caballería (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+      sources: '<em>El Guipuzcoano</em> (1 jul. 1889) · <em>La Libertad</em> (1 jul. 1889) · <em>La Voz de Guipúzcoa</em> (30 jun. 1895) · <a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Archivo Veteranos</a>'
+    },
+    {
+      id: 'desap-calle-pueblo',
+      years: '1889–1901',
+      era: 'tempranas',
+      type: 'Compañía urbana primitiva',
+      name: 'Compañía Calle / Pueblo',
+      desc: 'Primitiva compañía del casco urbano de Irun antes del desdoblamiento moderno en San Miguel, Ama Shantalen, Uranzu, Santiago o Real Unión. En 1889 figuró como «Calle» bajo el mando de D. Manuel Pedrós —futuro General del Alarde— y en 1901 aparece como «Pueblo» entre las nueve compañías irunesas catalogadas por Serapio Múgica.',
+      details: [
+        '<strong>Años documentados en prensa:</strong> 1889 («Calle») y 1901 («Pueblo»).',
+        '<strong>Mando verificado:</strong> Capitán <strong>D. Manuel Pedrós</strong> en 1889 (<em>El Guipuzcoano</em>, 1 jul. 1889), quien entre 1896 y 1902 sería General del Alarde.'
+      ],
+      sources: '<em>El Guipuzcoano</em> (1 jul. 1889) · Serapio Múgica en <em>Euskal-Erria</em> (21 may. 1901)'
+    },
+    {
+      id: 'desap-pridenoa',
+      years: '1889',
+      era: 'tempranas',
+      type: 'Compañía de barrio histórica',
+      name: 'Compañía Pridenoa',
+      desc: 'Singular compañía documentada entre las siete unidades de infantería que subieron al monte en el Alarde de 1889, encabezada por el capitán D. Francisco Aramburo. Constituye un testimonio valioso de las denominaciones locales de barrio de finales del siglo XIX.',
+      details: [
+        '<strong>Año documentado:</strong> 30 de junio de 1889.',
+        '<strong>Mando verificado:</strong> Capitán <strong>D. Francisco Aramburo</strong>.'
+      ],
+      sources: '<em>El Guipuzcoano</em> (1 jul. 1889) · <em>La Libertad</em> (1 jul. 1889)'
+    },
+    {
+      id: 'desap-la-cadena',
+      years: '1893',
+      era: 'tempranas',
+      type: 'Compañía de barrio histórica',
+      name: 'Compañía de La Cadena',
+      desc: 'Compañía vecinal incorporada al Alarde en 1893 junto a la compañía de Behobia para ampliar el batallón de infantería irunés, según anunció la prensa guipuzcoana en la víspera de aquel San Marcial.',
+      details: [
+        '<strong>Año documentado:</strong> 1893 (incorporada el mismo año que Behobia).',
+        '<strong>Contexto:</strong> formó en el Alarde de 37 °C bajo el General Pedro Baraibar.'
+      ],
+      sources: '<em>La Voz de Guipúzcoa</em> (30 jun. 1893)'
+    },
+    {
+      id: 'desap-bandera',
+      years: '1901',
+      era: 'tempranas',
+      type: 'Compañía histórica de infantería',
+      name: 'Compañía Bandera',
+      desc: 'Consignada expresamente por Serapio Múgica en su estudio etnográfico de 1901 como la quinta de las nueve compañías irunesas (entre Pueblo y Anaka), con una plantilla de 24 a 30 plazas, oficial, sargento, dos cabos y cantinera.',
+      details: [
+        '<strong>Año documentado:</strong> 1901.',
+        '<strong>Orden de formación en 1901:</strong> Bidasoa, Ventas, Meacar o Minas, Pueblo, <strong>Bandera</strong>, Anaca, Lapitze, Olaberría y Behobia.'
+      ],
+      sources: 'Serapio Múgica en <em>Euskal-Erria</em> (21 may. 1901)'
     },
     {
       id: 'desap-cruz-roja',
-      years: '1901–1903',
+      years: '1901–1905',
       era: 'tempranas',
-      type: 'Entidad benéfica',
-      name: 'Compañía Cruz Roja',
-      desc: 'Formó parte del Alarde en los albores del siglo XX (1901, 1902 y 1903), coincidiendo con el debut de la Compañía San Miguel (1901) y con la documentación de las primeras cantineras modernas del desfile irunés.',
+      type: 'Unidad sanitaria y benéfica',
+      name: 'Sección / Compañía Cruz Roja',
+      desc: 'Estrenada en el histórico y diluviano Alarde del 30 de junio de 1901 —con su carro sanitario, mochilas blancas, camilleros y material de curas—, la prensa confirma que siguió formando parte oficial del ejército del Alarde todavía en 1905 junto a zapadores, 11 compañías de infantería, caballería y artillería.',
       details: [
-        '<strong>Años documentados:</strong> 1901, 1902 y 1903.',
-        '<strong>Trayectoria:</strong> tuvo una vida breve de tres ediciones antes de integrarse sus participantes en las compañías de barrio y del pueblo.'
+        '<strong>Años documentados:</strong> debut en <strong>1901</strong> (<em>La Voz de Guipúzcoa</em> y <em>La Patria</em>, 1 jul. 1901), presente en 1902–1903 y confirmada aún en <strong>1905</strong> (<em>El Pueblo Vasco</em>, 30 jun. 1905).',
+        '<strong>Despliegue original:</strong> en 1901 formó entre la Artillería y la Escolta de Caballería «con su carro correspondiente y la sección con sus mochilas blancas, sus camilleros y cuanto era objeto de sanidad».'
       ],
-      sources: 'Archivo Veteranos Escolta de Caballería (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+      sources: '<em>La Voz de Guipúzcoa</em> (1 jul. 1901) · <em>La Patria</em> (1 jul. 1901) · <em>El Pueblo Vasco</em> (30 jun. 1905) · <a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Archivo Veteranos</a>'
     },
     {
       id: 'desap-irungo-atsegina',

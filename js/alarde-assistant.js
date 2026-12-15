@@ -47,7 +47,7 @@
       answer:
         'Kaixo. Puedes consultar cualquier dato sobre el <strong>Alarde Tradicional de San Marcial de Irun</strong>: hitos históricos (1522, 1813, 1881, 1937, 1976, 1997…), compañías activas y desaparecidas, cantineras, marchas, horarios del 30 de junio o curiosidades documentadas.',
       links: [
-        { label: 'Explorar 50 Anécdotas', url: 'historia-anecdotario.html' },
+        { label: 'Explorar 62 Anécdotas', url: 'historia-anecdotario.html' },
         { label: 'Ver las 15 Compañías', url: 'composicion.html#historia-companias' }
       ]
     },
@@ -56,10 +56,52 @@
       kicker: 'Sobre este consultor',
       title: 'Cómo funciona el archivo de consultas',
       answer:
-        'Este consultor busca en tiempo real dentro de los más de <strong>650 registros documentados</strong> de esta web (historia, 50 anécdotas, 15 compañías, 20 compañías desaparecidas, 247 cantineras, 29 Generales, 26 Comandantes, 12 marchas, glosario y 171 fuentes) y te ofrece el dato verificado junto al enlace directo al apartado exacto.',
+        'Este consultor busca en tiempo real dentro de los más de <strong>700 registros documentados</strong> de esta web (historia, 62 anécdotas, 76 ejemplares de prensa histórica primaria 1849–1909, 15 compañías, 24 compañías desaparecidas, 247 cantineras, 29 Generales, 26 Comandantes, 12 marchas, glosario de 27 términos y +170 fuentes) y te ofrece el dato verificado junto al enlace directo al apartado exacto.',
       links: [
         { label: 'Resumen de Historia', url: 'historia.html' },
-        { label: 'Fuentes y Bibliografía (171)', url: 'fuentes.html' }
+        { label: 'Fuentes y Hemeroteca (1849–1909)', url: 'fuentes.html' }
+      ]
+    },
+    {
+      test: (q) => /\b(primeras? cantineras?|primeros? indicios?.*cantinera|1849|clamor publico|cuando aparecieron.*cantineras|origen.*cantineras)\b/.test(q),
+      kicker: 'Hemeroteca Primaria · 10 de julio de 1849',
+      title: 'Primeros indicios documentados de las Cantineras (1849)',
+      answer:
+        'La primera referencia directa documentada en prensa aparece en <strong><em>El Clamor Público</em> (n.º 1.546, 10 de julio de 1849, «Fiesta Nacional»)</strong>, que describe cómo en el Alarde del 30 de junio de 1849 desfilaron <strong>dos «jóvenes lindas y garbosas vestidas de cantineras á la francesa»</strong> junto a tres compañías, la caballería, un cañón de madera tallado por un vecino de Irun y una música de aficionados. En 1880 ya se documentan cinco trajes de cantinera y en 1901 catorce (incluida la primera cantinera a caballo de Caballería, Paulina Saura).',
+      links: [
+        { label: 'Historia de la Cantinera (1849–Hoy)', url: 'cantineras.html' },
+        { label: 'Crónica de 1849 y siglo XIX', url: 'historia-foral.html#cap-2' }
+      ]
+    },
+    {
+      test: (q) => /\b(gayarre|julian gayarre|haberla perdido)\b/.test(q),
+      kicker: 'Hemeroteca Primaria · La Voz de Guipúzcoa (1896)',
+      title: 'Julián Gayarre en San Marcial: «¡Pues ya podían haberla perdido!»',
+      answer:
+        'Según recogió <strong><em>La Voz de Guipúzcoa</em> (1 de julio de 1896)</strong>, durante una estancia del gran tenor <strong>Julián Gayarre</strong> en Irun el 30 de junio, el estruendo de los tambores, cohetes y descargas le despertó de madrugada. Al preguntarle a qué venía tanto estrépito y responderle que se celebraba una batalla ganada en 1522, Gayarre replicó con humor medio dormido: <strong>«¡Pues ya podían haberla perdido!»</strong>.',
+      links: [
+        { label: 'Leer anécdota completa', url: 'historia-anecdotario.html#anec-58' }
+      ]
+    },
+    {
+      test: (q) => /\b(diluvio|al monte|1901.*lluvia|1904.*lluvia|tormenta.*1901|tormenta.*1904)\b/.test(q),
+      kicker: 'Hemeroteca Primaria · 1901 y 1904',
+      title: 'Los diluvios de 1901 y 1904 y el grito unánime «¡Al monte!»',
+      answer:
+        'Tanto el 30 de junio de <strong>1901</strong> como el de <strong>1904</strong> amanecieron bajo tormentas torrenciales. Al consultarse a las compañías empapadas si preferían suspender la subida a la ermita de San Marcial, los soldados respondieron al unísono con un rotundo <strong>«¡Al monte!»</strong>, cumpliendo el Voto bajo el aguacero (<em>La Voz de Guipúzcoa</em>, <em>La Patria</em> y <em>El Pueblo Vasco</em>).',
+      links: [
+        { label: 'Anécdota de los diluvios (1901 y 1904)', url: 'historia-anecdotario.html#anec-61' },
+        { label: 'Crónica de 1901–1909', url: 'historia-foral.html#cap-5' }
+      ]
+    },
+    {
+      test: (q) => /\b(marsellesa|24 vagones|1895.*domingo|domingo.*1895|1895.*ensanche)\b/.test(q),
+      kicker: 'Hemeroteca Primaria · 30 de junio de 1895',
+      title: 'El domingo récord de 1895: La Marsellesa, Ensanche y 24 vagones',
+      answer:
+        'Al caer en domingo el <strong>30 de junio de 1895</strong>, Irun batió todos los récords decimonónicos de asistencia: llegó un <strong>tren especial de 24 vagones</strong>, en el monte San Marcial sonó incluso <strong><em>La Marsellesa</em></strong> en honor a los visitantes franceses, y la aglomeración en Plaza San Juan obligó a <strong>trasladar de urgencia el desfile vespertino a la Plaza del Ensanche</strong> (<em>La Voz de Guipúzcoa</em>, 1 jul. 1895).',
+      links: [
+        { label: 'Anécdota del domingo récord (1895)', url: 'historia-anecdotario.html#anec-57' }
       ]
     },
     {
@@ -247,7 +289,7 @@
   ];
 
   /* --------------------------------------------------------------------------
-     2. Carga perezosa + caché del índice completo (650+ registros)
+     2. Carga perezosa + caché del índice completo (700+ registros)
      -------------------------------------------------------------------------- */
   let indexLoading = false;
   let cachedPool = null;
@@ -263,7 +305,7 @@
     }
     indexLoading = true;
     const s = document.createElement('script');
-    s.src = 'js/search-index.js?v=47';
+    s.src = 'js/search-index.js?v=49';
     s.onload = () => {
       indexLoading = false;
       cachedPool = null;
