@@ -36,6 +36,12 @@
     'paso', 'ocurrio', 'historia', 'alarde', 'irun', 'san', 'marcial'
   ]);
 
+  const HAS_ORIGIN_INTENT =
+    /\b(primer\w*|aparici\w*|aparec\w*|indicio\w*|origen\w*|inicio\w*|comienzo\w*|nac\w*|surg\w*|empez\w*|mencion\w*|referencia\w*|constancia|documentad\w*|antigu\w*|cuando|ano|anio|fecha|desde cuando)\b/;
+
+  const HAS_SPECIFIC_UNIT =
+    /\b(caballeria|artilleria|tamborrada|banda|behobia|ventas|meaka|bidasoa|san miguel|olaberria|ama shantalen|buenos amigos|uranzu|santiago|lapice|real union|azken portu|belaskoenea|cruz roja)\b/;
+
   /* --------------------------------------------------------------------------
      1. Respuestas editoriales verificadas (100 % fieles al archivo web)
      -------------------------------------------------------------------------- */
@@ -63,14 +69,52 @@
       ]
     },
     {
-      test: (q) => /\b(primeras? cantineras?|primeros? indicios?.*cantinera|1849|clamor publico|cuando aparecieron.*cantineras|origen.*cantineras)\b/.test(q),
+      test: (q) =>
+        /\b(1849|clamor publico)\b/.test(q) ||
+        (/\bcantineras?\b/.test(q) &&
+          !HAS_SPECIFIC_UNIT.test(q) &&
+          !/\b(19\d\d|20\d\d)\b/.test(q) &&
+          HAS_ORIGIN_INTENT.test(q)),
       kicker: 'Hemeroteca Primaria · 10 de julio de 1849',
-      title: 'Primeros indicios documentados de las Cantineras (1849)',
+      title: 'Primera aparición documentada de las Cantineras (1849)',
       answer:
-        'La primera referencia directa documentada en prensa aparece en <strong><em>El Clamor Público</em> (n.º 1.546, 10 de julio de 1849, «Fiesta Nacional»)</strong>, que describe cómo en el Alarde del 30 de junio de 1849 desfilaron <strong>dos «jóvenes lindas y garbosas vestidas de cantineras á la francesa»</strong> junto a tres compañías, la caballería, un cañón de madera tallado por un vecino de Irun y una música de aficionados. En 1880 ya se documentan cinco trajes de cantinera y en 1901 catorce (incluida la primera cantinera a caballo de Caballería, Paulina Saura).',
+        'La primera aparición directa documentada en prensa corresponde al <strong>30 de junio de 1849</strong>, recogida en <strong><em>El Clamor Público</em> (n.º 1.546, 10 de julio de 1849, «Fiesta Nacional»)</strong>, donde desfilaron <strong>dos «jóvenes lindas y garbosas vestidas de cantineras á la francesa»</strong> junto a tres compañías, la caballería, un cañón de madera tallado por un vecino de Irun y una música de aficionados. En 1880 ya se documentan cinco trajes de cantinera y en 1901 catorce (incluida la primera cantinera a caballo de Caballería, Paulina Saura).',
       links: [
         { label: 'Historia de la Cantinera (1849–Hoy)', url: 'cantineras.html' },
         { label: 'Crónica de 1849 y siglo XIX', url: 'historia-foral.html#cap-2' }
+      ]
+    },
+    {
+      test: (q) => /\bhacheros?\b/.test(q) && HAS_ORIGIN_INTENT.test(q) && !/\b(1937|fronton)\b/.test(q),
+      kicker: 'Archivo Municipal · 1804 y 1819',
+      title: 'Primera aparición documentada de la Escuadra de Hacheros (1804)',
+      answer:
+        'La <strong>Escuadra de Hacheros (Gastadores)</strong> aparece documentada por primera vez en las ordenanzas municipales de <strong>1804</strong>; poco después, en <strong>octubre de 1819</strong>, el Archivo Municipal de Irun registra cinco gastadores al mando del <strong>Cabo Rafael Iribarren</strong> recibiendo a la reina María Amalia de Sajonia, y en 1849 constan tocados con altos gorros de piel antes de generalizarse la boina roja.',
+      links: [
+        { label: 'Ficha de la Escuadra de Hacheros', url: 'composicion.html#unidad-hacheros' },
+        { label: 'Anécdota de 1819 (Rafael Iribarren)', url: 'historia-anecdotario.html#anec-03' }
+      ]
+    },
+    {
+      test: (q) => /\b(artilleria|canon|canones)\b/.test(q) && HAS_ORIGIN_INTENT.test(q),
+      kicker: 'Hemeroteca Primaria · 1817 y 1849',
+      title: 'Primeros orígenes de la Artillería y el cañón de madera (1817–1849)',
+      answer:
+        'Por <strong>Real Orden de 28 de julio de 1817</strong> se autorizó enviar un cañón y cuatro artilleros desde San Sebastián para las salvas de San Marcial (<em>Euskal-Erria</em>, 21 may. 1901). La primera aparición documentada de un piquete de artillería propio en el desfile aparece en <strong><em>El Clamor Público</em> (10 jul. 1849)</strong> arrastrando «un cañón de madera perfectamente trabajado por un vecino de Irun», y en la década de 1860 destaca el primer artillero irunés con nombre propio, <strong>José María Urristiola</strong>.',
+      links: [
+        { label: 'Batería de Artillería', url: 'composicion.html#unidad-artilleria' },
+        { label: 'Anécdota del cañón de madera (1849)', url: 'historia-anecdotario.html#anec-05' }
+      ]
+    },
+    {
+      test: (q) => /\btamborrada\b/.test(q) && HAS_ORIGIN_INTENT.test(q),
+      kicker: 'Hemeroteca Primaria · 1881 y 1889',
+      title: 'Primeras referencias de la Tamborrada y sus Tambores Mayores',
+      answer:
+        'La <strong>Tamborrada</strong> se consolidó como unidad propia en la reorganización de <strong>1881</strong> (aunque ya en 1849 el Archivo Municipal documenta un Tambor Mayor con gorro de piel). La prensa primaria conserva los nombres de sus primeros Tambores Mayores: <strong>Luis Cavanilles</strong> (1889, <em>El Guipuzcoano</em>), <strong>Ascha Schurten</strong> (1892, <em>La Voz de Guipúzcoa</em>) y <strong>Vicente Zaragüeta</strong> (1908, <em>El Pueblo Vasco</em>).',
+      links: [
+        { label: 'Ficha de la Tamborrada', url: 'composicion.html#unidad-tamborrada' },
+        { label: 'Tambores Mayores históricos', url: 'musica.html#directores' }
       ]
     },
     {
@@ -763,6 +807,8 @@
 
   function renderLiveMatches(rawText) {
     currentMode = 'live';
+    const normQ = norm(rawText);
+    const directHit = DIRECT_QA.find((qa) => qa.test(normQ));
     const matches = scorePool(rawText, 7);
     const listHtml = matches.length
       ? matches
@@ -783,10 +829,10 @@
     bodyEl.innerHTML = `
       <button type="button" class="assistant-ask-banner" data-aquery="${esc(rawText)}">
         <div>
-          <span class="assistant-ask-kicker">Consulta editorial completa</span>
-          <strong>«${esc(rawText)}»</strong>
+          <span class="assistant-ask-kicker">${esc(directHit ? directHit.kicker : 'Consulta editorial completa')}</span>
+          <strong>${esc(directHit ? directHit.title : `«${rawText}»`)}</strong>
         </div>
-        <span class="assistant-ask-cta">Consultar →</span>
+        <span class="assistant-ask-cta">${directHit ? 'Ver respuesta →' : 'Consultar →'}</span>
       </button>
 
       <section class="assistant-section">
