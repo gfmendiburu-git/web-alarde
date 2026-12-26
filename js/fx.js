@@ -223,8 +223,8 @@
     const scenes = [
       {
         src: 'assets/images/hero-alarde.jpg',
-        alt: 'Escolta de Caballería y su cantinera desfilando a caballo el 30 de junio en el Alarde Tradicional de Irun',
-        label: 'Escolta de Caballería · 30 de Junio'
+        alt: 'Panorámica del Alarde de San Marcial formado en la Plaza de San Juan Harria ante la Casa Consistorial en 1919 (Ricardo Martín · Fondo Car – Kutxa Fototeka)',
+        label: 'Plaza de San Juan Harria · Alarde de 1919'
       },
       {
         src: 'assets/images/plaza-sanjuan-descarga.jpg',

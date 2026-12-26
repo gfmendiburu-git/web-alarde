@@ -117,7 +117,7 @@ window.ALARDE_DATA = {
   GALLERY_PHOTOS: [
     {
       id: 'ph-1',
-      src: 'assets/images/hero-alarde.jpg',
+      src: 'assets/images/escolta-caballeria.jpg',
       title: '«¡Rompan filas!» · La Escolta de Caballería y su cantinera',
       category: 'desfile',
       categoryLabel: 'Desfile y Calles',
