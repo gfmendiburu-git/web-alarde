@@ -223,8 +223,8 @@
     const scenes = [
       {
         src: 'assets/images/hero-alarde.jpg',
-        alt: 'Formación de txapelas rojas y camisas blancas durante el Alarde Tradicional de Irun (2019)',
-        label: 'Irun · Txapelas rojas, blanco y pólvora'
+        alt: 'Escolta de Caballería y su cantinera desfilando a caballo el 30 de junio en el Alarde Tradicional de Irun',
+        label: 'Escolta de Caballería · 30 de Junio'
       },
       {
         src: 'assets/images/plaza-sanjuan-descarga.jpg',

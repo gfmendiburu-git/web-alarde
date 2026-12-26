@@ -118,13 +118,13 @@ window.ALARDE_DATA = {
     {
       id: 'ph-1',
       src: 'assets/images/hero-alarde.jpg',
-      title: 'Marea de txapelas rojas en el Alarde de Irun',
+      title: '«¡Rompan filas!» · La Escolta de Caballería y su cantinera',
       category: 'desfile',
       categoryLabel: 'Desfile y Calles',
-      place: 'Irun · Víspera y 30 de Junio',
-      time: '2019 · Color',
+      place: 'Casco Histórico de Irun · 30 de Junio',
+      time: 'c. 2017 · Color',
       span: 'wide',
-      caption: 'Formación de infantería con boina roja, camisa blanca y fusiles Remington recorriendo las calles de Irun. Foto: Gabriel761 · Wikimedia Commons (CC BY-SA 4.0).'
+      caption: 'Jinetes de la Escolta de Caballería con dolmán blanco y boina roja, sable al hombro, junto a su cantinera de chaquetilla azul y banda roja, bajo los balcones engalanados de Irun. Foto: Balablanca · Wiki Loves Folk 2017 · Wikimedia Commons (CC BY-SA 4.0).'
     },
     {
       id: 'ph-2',
