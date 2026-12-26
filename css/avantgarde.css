@@ -4862,8 +4862,10 @@ html[data-theme="dark"] .mode-switch button.is-active {
 }
 
 /* ==========================================================================
-   MODO LIGERO / VISTA SENCILLA (html[data-lite="1"])
-   Botón icono en cabecera + diseño editorial limpio sin GPU/WebGL/blur/animaciones
+   MODO LIGERO · EDICIÓN PAPEL & TINTA (html[data-lite="1"])
+   Diseño editorial clásico radicalmente más ligero y distinto al modo teatral:
+   cero WebGL, cero Canvas, cero blur, cero sombras, cero fotos decorativas de fondo,
+   cabecera blanca con filete carmesí, rejillas planas y geometría suiza nítida.
    ========================================================================== */
 .header-tool-btn--lite {
   width: 34px;
@@ -4882,12 +4884,6 @@ html[data-theme="dark"] .mode-switch button.is-active {
 }
 
 .header-tool-btn--lite.is-active {
-  border-color: var(--gold-soft);
-  background: rgba(200, 13, 43, 0.9);
-  color: #ffffff;
-}
-
-.site-header.is-scrolled .header-tool-btn--lite.is-active {
   border-color: var(--red);
   background: var(--red);
   color: #ffffff;
@@ -4900,13 +4896,24 @@ html[data-theme="dark"] .site-header.is-scrolled .header-tool-btn--lite.is-activ
   color: var(--gold-soft);
 }
 
-/* 1. Desactivación total de capas pesadas de GPU, SVG fractalNoise, WebGL y blur */
+/* 1. Eliminación total de capas GPU, blur, animaciones, sombras y efectos decorativos */
 html[data-lite="1"] body::before,
 html[data-lite="1"] .stage-webgl,
 html[data-lite="1"] .nocturne-embers-canvas,
 html[data-lite="1"] .nocturne-spotlight,
 html[data-lite="1"] .nocturne-cursor-ring,
-html[data-lite="1"] .stage-ghost-year {
+html[data-lite="1"] .stage-ghost-year,
+html[data-lite="1"] .stage-photo-layer,
+html[data-lite="1"] .stage-scrim,
+html[data-lite="1"] .stage-reel-thumbs,
+html[data-lite="1"] .stage-scroll-cue,
+html[data-lite="1"] .nocturne-marquee,
+html[data-lite="1"] .page-hero::before,
+html[data-lite="1"] .page-hero-plate,
+html[data-lite="1"] .page-hero-bg-num,
+html[data-lite="1"] .orbital-rings-svg,
+html[data-lite="1"] .chrono-dial-svg,
+html[data-lite="1"] .filmstrip-nav {
   display: none !important;
 }
 
@@ -4915,92 +4922,649 @@ html[data-lite="1"] *::before,
 html[data-lite="1"] *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  animation: none !important;
   scroll-behavior: auto !important;
 }
 
 html[data-lite="1"] .curtain-reveal,
-html[data-lite="1"] .reveal-in {
+html[data-lite="1"] .reveal-in,
+html[data-lite="1"] .title-line {
   opacity: 1 !important;
   transform: none !important;
   clip-path: none !important;
 }
 
-html[data-lite="1"] .stage-photo-layer img,
-html[data-lite="1"] .cinema-hero-bg img,
-html[data-lite="1"] .bento-tile img,
-html[data-lite="1"] .acc-blade img {
-  mix-blend-mode: normal !important;
-  filter: none !important;
+/* 2. Lienzo papel blanco puro + tinta negra (y carbón plano en modo oscuro) */
+html[data-lite="1"] body {
+  background: #ffffff;
+  color: #161514;
 }
 
-/* 2. Cabecera editorial sólida y nítida */
-html[data-lite="1"] .site-header {
-  background: #23252d;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+html[data-lite="1"][data-theme="dark"] body {
+  background: #101116;
+  color: #f3efe7;
 }
 
+/* 3. Cabecera blanca clásica con filete carmesí continuo (sin cambio oscuro→claro) */
+html[data-lite="1"] .site-header,
 html[data-lite="1"] .site-header.is-scrolled {
-  background: #fbf8f3;
-  border-bottom: 1px solid rgba(20, 19, 18, 0.12);
-  box-shadow: 0 2px 10px rgba(15, 13, 12, 0.06);
+  background: #ffffff;
+  border-bottom: 2px solid var(--red);
+}
+
+html[data-lite="1"] .site-header .logo-light {
+  display: none !important;
+}
+
+html[data-lite="1"] .site-header .logo-dark {
+  display: block !important;
+}
+
+html[data-lite="1"] .site-header .site-brand-text strong {
+  color: #141312;
+}
+
+html[data-lite="1"] .site-header .site-brand-text span {
+  color: #6e685f;
+}
+
+html[data-lite="1"] .site-header .site-nav a {
+  color: #36332f;
+  border-radius: 3px;
+}
+
+html[data-lite="1"] .site-header .site-nav a:hover {
+  color: var(--red);
+  background: #f8f5f0;
+}
+
+html[data-lite="1"] .site-header .site-nav a.is-active {
+  color: var(--red);
+  background: rgba(200, 13, 43, 0.08);
+}
+
+html[data-lite="1"] .site-header .nav-countdown {
+  background: #f8f5f0;
+  border: 1px solid #e0dad0;
+  color: #55504a;
+  border-radius: 3px;
+}
+
+html[data-lite="1"] .site-header .nav-countdown b {
+  color: var(--red);
+}
+
+html[data-lite="1"] .site-header .header-tool-btn:not(.is-active),
+html[data-lite="1"] .site-header .nav-toggle {
+  background: #f8f5f0;
+  border: 1px solid #d9d3c8;
+  color: #1c1a18;
+  border-radius: 3px;
+}
+
+html[data-lite="1"] .site-header .header-tool-btn--lite.is-active {
+  border-radius: 3px;
 }
 
 html[data-lite="1"][data-theme="dark"] .site-header,
 html[data-lite="1"][data-theme="dark"] .site-header.is-scrolled {
-  background: #121318;
-  border-bottom: 1px solid rgba(246, 241, 231, 0.12);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  background: #14151b;
+  border-bottom: 2px solid var(--red-bright);
 }
 
-/* 3. Portada y cabeceras limpias, legibles y elegantes */
-html[data-lite="1"] .stage-hero,
-html[data-lite="1"] .nocturne-hero,
-html[data-lite="1"] .cinema-hero {
+html[data-lite="1"][data-theme="dark"] .site-header .logo-light {
+  display: block !important;
+}
+
+html[data-lite="1"][data-theme="dark"] .site-header .logo-dark {
+  display: none !important;
+}
+
+html[data-lite="1"][data-theme="dark"] .site-header .site-brand-text strong,
+html[data-lite="1"][data-theme="dark"] .site-header .site-nav a {
+  color: #f3efe7;
+}
+
+html[data-lite="1"][data-theme="dark"] .site-header .site-brand-text span {
+  color: #a39c90;
+}
+
+html[data-lite="1"][data-theme="dark"] .site-header .header-tool-btn:not(.is-active),
+html[data-lite="1"][data-theme="dark"] .site-header .nav-countdown,
+html[data-lite="1"][data-theme="dark"] .site-header .nav-toggle {
+  background: #1e2029;
+  border-color: rgba(246, 241, 231, 0.16);
+  color: #f3efe7;
+}
+
+/* 4. Portada (index.html) → Edición de diario/archivo blanca y ultraligera */
+html[data-lite="1"] .stage-hero {
   min-height: auto;
-  padding: calc(var(--header-h) + 3.5rem) 0 3.5rem;
-  background: linear-gradient(135deg, #1b1719 0%, #2b141a 55%, #16151a 100%);
+  padding: calc(var(--header-h) + 2.8rem) 0 3rem;
+  background: #faf9f6;
+  border-bottom: 1px solid #ded8ce;
+  color: #161514;
 }
 
-html[data-lite="1"] .stage-photo-layer {
-  opacity: 0.24;
+html[data-lite="1"] .stage-hero-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  gap: 2.5rem;
+  align-items: center;
 }
 
-html[data-lite="1"] .stage-scrim {
-  background: linear-gradient(180deg, rgba(16, 14, 16, 0.62) 0%, rgba(16, 14, 16, 0.84) 100%);
+html[data-lite="1"] .nocturne-kicker .eyebrow {
+  color: var(--red);
 }
 
-html[data-lite="1"] .page-hero {
-  background: linear-gradient(135deg, #1d191b 0%, #2a151b 60%, #17161b 100%);
+html[data-lite="1"] .nocturne-kicker-rule {
+  background: var(--red);
+  width: 28px;
 }
 
-html[data-lite="1"] .stage-title,
-html[data-lite="1"] .nocturne-title {
-  text-shadow: none;
+html[data-lite="1"] .stage-title {
+  color: #141312;
+  font-size: clamp(2.4rem, 4.8vw, 4rem);
+  line-height: 1.06;
+  margin-bottom: 1.1rem;
 }
 
-html[data-lite="1"] .orbital-stage,
-html[data-lite="1"] .hero-scene-card,
-html[data-lite="1"] .stage-glass-card {
-  background: rgba(24, 21, 24, 0.94);
-  border: 1px solid rgba(241, 211, 146, 0.28);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+html[data-lite="1"] .stage-title em {
+  color: var(--red);
 }
 
-html[data-lite="1"] .orbital-ring-progress,
-html[data-lite="1"] .dial-progress-arc {
-  filter: none !important;
+html[data-lite="1"] .stage-lead {
+  color: #46423d;
+  font-size: 1.02rem;
+  max-width: 58ch;
 }
 
-/* 4. Superficies sólidas, contraste alto y estados activos preservados */
-html[data-lite="1"] body {
-  background: #f7f4ee;
+html[data-lite="1"] .stage-lead strong {
+  color: #141312;
 }
 
-html[data-lite="1"][data-theme="dark"] body {
-  background: #0e0f14;
+html[data-lite="1"] .stage-actions .btn--glass {
+  background: #ffffff;
+  border: 1px solid #cfc8bc;
+  color: #1a1816;
+  border-radius: 3px;
+}
+
+html[data-lite="1"] .stage-actions .btn--glass:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+html[data-lite="1"] .stage-micro-stats {
+  border-top: 1px solid #ded8ce;
+  padding-top: 1.15rem;
+  margin-top: 1.6rem;
+}
+
+html[data-lite="1"] .stage-micro-stats strong {
+  color: #141312;
+}
+
+html[data-lite="1"] .stage-micro-stats span {
+  color: #6b655c;
+}
+
+/* Astrolabio 3D -> Recuadro tipográfico limpio de cuenta atrás */
+html[data-lite="1"] .orbital-medallion {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid #ded8ce;
+  border-top: 3px solid var(--red);
+  padding: 1.65rem 1.4rem;
+}
+
+html[data-lite="1"] .orbital-core {
+  position: static;
+  transform: none;
+  width: 100%;
+  padding: 0;
+}
+
+html[data-lite="1"] .orbital-eyebrow {
+  color: var(--red);
+}
+
+html[data-lite="1"] .orbital-days-wrap strong {
+  color: #141312;
+  font-size: 3.4rem;
+}
+
+html[data-lite="1"] .orbital-days-wrap span,
+html[data-lite="1"] .orbital-scene-caption {
+  color: #6b655c;
+}
+
+html[data-lite="1"] .orbital-hms {
+  color: #141312;
+  border-top: 1px solid #eae5dc;
+  border-bottom: 1px solid #eae5dc;
+  padding: 0.65rem 0;
+  margin: 0.85rem 0;
+}
+
+html[data-lite="1"] .orbital-hms small,
+html[data-lite="1"] .orbital-hms i {
+  color: #7d776d;
+}
+
+html[data-lite="1"] .orbital-hms .is-sec b {
+  color: var(--red);
+}
+
+/* Escena 2 (Acordeón de 6 fotos oscuras) -> Rejilla limpia 3×2 en papel */
+html[data-lite="1"] .accordion-section {
+  background: #ffffff;
+  padding: 3.2rem 0;
+  border-bottom: 1px solid #e6e1d8;
+}
+
+html[data-lite="1"] .accordion-head h2,
+html[data-lite="1"] .chrono-stage-head h2,
+html[data-lite="1"] .filmstrip-head h2,
+html[data-lite="1"] .tricolor-head h2 {
+  color: #141312;
+}
+
+html[data-lite="1"] .accordion-head p,
+html[data-lite="1"] .tricolor-head p {
+  color: #5b554e;
+}
+
+html[data-lite="1"] .cinema-accordion {
+  width: min(1260px, calc(100% - clamp(2.5rem, 6.5vw, 6.5rem)));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  height: auto;
+  min-height: 0;
+  border: none;
+}
+
+html[data-lite="1"] .acc-blade,
+html[data-lite="1"] .acc-blade.is-open {
+  flex: none;
+  min-height: 0;
+  height: auto;
+  background: #faf9f6;
+  border: 1px solid #ded8ce;
+  border-top: 3px solid var(--red);
+  border-radius: 3px;
+  padding: 1.4rem 1.35rem;
+  cursor: default;
+}
+
+html[data-lite="1"] .acc-blade img,
+html[data-lite="1"] .acc-blade-scrim,
+html[data-lite="1"] .acc-blade-spine {
+  display: none !important;
+}
+
+html[data-lite="1"] .acc-blade-roman {
+  position: static;
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--red);
+  opacity: 1;
+  margin-bottom: 0.35rem;
+  transform: none;
+}
+
+html[data-lite="1"] .acc-blade-body,
+html[data-lite="1"] .acc-blade.is-open .acc-blade-body {
+  position: static;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  padding: 0;
+  max-width: none;
+}
+
+html[data-lite="1"] .acc-blade-tag {
+  display: block;
+  color: #6e685f;
+  margin-bottom: 0.35rem;
+}
+
+html[data-lite="1"] .acc-blade-body h3 {
+  color: #141312;
+  font-size: 1.32rem;
+  margin: 0 0 0.55rem;
+}
+
+html[data-lite="1"] .acc-blade-body p {
+  color: #4d4842;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  margin: 0 0 1rem;
+}
+
+html[data-lite="1"] .acc-blade-cta {
+  display: inline-flex;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--red);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+html[data-lite="1"] .acc-blade-cta:hover {
+  background: transparent;
+  color: #8f0b21;
+  text-decoration: underline;
+}
+
+/* Escena 3 (Reloj Orbital oscuro) -> Panel horario limpio sobre papel */
+html[data-lite="1"] .chrono-stage-section {
+  background: #faf9f6;
+  padding: 3.2rem 0;
+  border-bottom: 1px solid #e6e1d8;
+  color: #141312;
+}
+
+html[data-lite="1"] .chrono-ctrl-btn {
+  background: #ffffff;
+  border: 1px solid #d4cec3;
+  color: #1c1a18;
+  border-radius: 3px;
+}
+
+html[data-lite="1"] .chrono-ctrl-btn:hover,
+html[data-lite="1"] .chrono-ctrl-btn.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+}
+
+html[data-lite="1"] .chrono-wheel-layout {
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+html[data-lite="1"] .chrono-dial {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  background: #ffffff;
+  border: 1px solid #ded8ce;
+  border-radius: 3px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+html[data-lite="1"] .dial-center-readout {
+  position: static;
+  transform: none;
+  text-align: left;
+  border-bottom: 1px solid #ebe6dd;
+  padding-bottom: 0.9rem;
+}
+
+html[data-lite="1"] .dial-center-step {
+  color: var(--red);
+}
+
+html[data-lite="1"] .dial-center-time {
+  color: #141312;
+  font-size: 2.4rem;
+}
+
+html[data-lite="1"] .dial-center-short {
+  color: #5b554e;
+}
+
+html[data-lite="1"] .dial-nodes {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+html[data-lite="1"] .dial-node {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border-radius: 3px;
+  background: #f8f5f0;
+  border: 1px solid #ded8ce;
+  color: #242220;
+  font-weight: 600;
+}
+
+html[data-lite="1"] .dial-node.is-active {
+  background: #1a1b20;
+  border-color: #1a1b20;
+  color: #ffffff;
+}
+
+html[data-lite="1"] .chrono-cinema-card {
+  background: #ffffff;
+  border: 1px solid #ded8ce;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+html[data-lite="1"] .chrono-cinema-body h3 {
+  color: #141312;
+}
+
+html[data-lite="1"] .chrono-cinema-body p {
+  color: #4d4842;
+}
+
+html[data-lite="1"] .chrono-link {
+  color: var(--red);
+}
+
+/* Escena 4 (Cinta oscura de 9 fotogramas) -> Cronología impresa 3×3 en papel */
+html[data-lite="1"] .filmstrip-section {
+  background: #ffffff;
+  padding: 3.2rem 0;
+  border-bottom: 1px solid #e6e1d8;
+}
+
+html[data-lite="1"] .filmstrip-rail {
+  width: min(1260px, calc(100% - clamp(2.5rem, 6.5vw, 6.5rem)));
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  overflow: visible;
+}
+
+html[data-lite="1"] .film-frame {
+  flex: none;
+  min-width: 0;
+  width: auto;
+  background: #faf9f6;
+  border: 1px solid #ded8ce;
+  border-left: 3px solid var(--red);
+  border-radius: 3px;
+  padding: 1.25rem;
+}
+
+html[data-lite="1"] .film-year {
+  color: var(--red);
+  font-size: 1.6rem;
+}
+
+html[data-lite="1"] .film-tag {
+  color: #6e685f;
+}
+
+html[data-lite="1"] .film-frame h3 {
+  color: #141312;
+  font-size: 1.15rem;
+}
+
+html[data-lite="1"] .film-frame p {
+  color: #4d4842;
+  font-size: 0.86rem;
+}
+
+html[data-lite="1"] .film-cta {
+  color: var(--red);
+}
+
+/* Escena 5 (Telones expansibles) -> 3 columnas planas limpias */
+html[data-lite="1"] .tricolor-section {
+  background: #faf9f6;
+  padding: 3.2rem 0;
+  border-bottom: 1px solid #e6e1d8;
+}
+
+html[data-lite="1"] .tricolor-stage {
+  width: min(1260px, calc(100% - clamp(2.5rem, 6.5vw, 6.5rem)));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  min-height: 0;
+}
+
+html[data-lite="1"] .tricolor-curtain,
+html[data-lite="1"] .tricolor-curtain:hover {
+  flex: none;
+  min-height: 0;
+  padding: 1.5rem 1.4rem;
+  border-radius: 3px;
+  border: 1px solid #ded8ce;
+  background: #ffffff;
+  color: #141312;
+}
+
+html[data-lite="1"] .tricolor-curtain--white {
+  border-top: 4px solid #c9c3b8;
+}
+
+html[data-lite="1"] .tricolor-curtain--red {
+  border-top: 4px solid var(--red);
+}
+
+html[data-lite="1"] .tricolor-curtain--black {
+  border-top: 4px solid #141312;
+}
+
+html[data-lite="1"] .tricolor-curtain .tc-index {
+  color: var(--red);
+}
+
+html[data-lite="1"] .tricolor-curtain h3 {
+  color: #141312;
+  font-size: 1.28rem;
+}
+
+html[data-lite="1"] .tricolor-curtain p {
+  color: #4d4842;
+  font-size: 0.9rem;
+}
+
+/* Escena 6 (Salón Cantineras en Portada) */
+html[data-lite="1"] .cantineras-runway {
+  background: #ffffff;
+}
+
+/* 5. Subpáginas: cabeceras .page-hero y .cantineras-intro compactas y claras (sin foto oscura) */
+html[data-lite="1"] .page-hero,
+html[data-lite="1"] .cantineras-intro {
+  min-height: 0;
+  padding: calc(var(--header-h) + 2.4rem) 0 2.2rem;
+  background: #faf9f6 !important;
+  background-image: none !important;
+  border-bottom: 2px solid #1a1918;
+  color: #141312;
+}
+
+html[data-lite="1"] .page-hero-split {
+  grid-template-columns: 1fr;
+}
+
+html[data-lite="1"] .page-hero .eyebrow,
+html[data-lite="1"] .cantineras-intro .eyebrow {
+  color: var(--red);
+}
+
+html[data-lite="1"] .page-hero h1,
+html[data-lite="1"] .cantineras-intro h1 {
+  color: #141312;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+}
+
+html[data-lite="1"] .page-hero h1 em,
+html[data-lite="1"] .cantineras-intro h1 em {
+  color: var(--red);
+}
+
+html[data-lite="1"] .page-hero p,
+html[data-lite="1"] .cantineras-intro p {
+  color: #4a4540;
+}
+
+html[data-lite="1"] .page-hero strong,
+html[data-lite="1"] .cantineras-intro strong {
+  color: #141312;
+}
+
+html[data-lite="1"] .cantineras-intro .kpi-cell {
+  background: #ffffff;
+  border: 1px solid #ded8ce;
+  border-radius: 3px;
+}
+
+html[data-lite="1"] .cantineras-intro .kpi-cell strong {
+  color: var(--red);
+}
+
+html[data-lite="1"] .cantineras-intro .kpi-cell span {
+  color: #5b554e;
+}
+
+html[data-lite="1"] .cantineras-intro .btn--outline-light {
+  background: #ffffff;
+  border-color: #cfc8bc;
+  color: #1a1816;
+}
+
+html[data-lite="1"] .cantinera-hero-frame {
+  border-radius: 3px;
+  border: 1px solid #ded8ce;
+}
+
+/* 6. Tarjetas, pestañas y superficies planas con bordes rectos (3px) y cero sombras */
+html[data-lite="1"] .btn,
+html[data-lite="1"] .pill-switch,
+html[data-lite="1"] .pill-switch button,
+html[data-lite="1"] .tracks-filter,
+html[data-lite="1"] .tracks-filter button,
+html[data-lite="1"] .mode-switch,
+html[data-lite="1"] .mode-switch button,
+html[data-lite="1"] .chip-btn,
+html[data-lite="1"] .ctrl-input,
+html[data-lite="1"] .ctrl-select,
+html[data-lite="1"] .ctrl-textarea,
+html[data-lite="1"] .source-ref {
+  border-radius: 3px;
 }
 
 html[data-lite="1"] .lore-card:not(.lore-card--dark):not(.lore-card--crimson),
@@ -5028,28 +5592,30 @@ html[data-lite="1"] .revista-item,
 html[data-lite="1"] .section-door:not(.is-active),
 html[data-lite="1"] .cantinera-door:not(.is-active) {
   background: #ffffff;
-  border-color: rgba(20, 19, 18, 0.12);
-  box-shadow: 0 2px 8px rgba(15, 13, 12, 0.05);
+  border: 1px solid #ded8ce;
+  border-radius: 3px;
 }
 
 html[data-lite="1"] .section-door.is-active,
 html[data-lite="1"] .cantinera-door.is-active,
 html[data-lite="1"] .stop-item.is-active {
-  background: #262830;
-  border-color: #262830;
-  border-top-color: var(--red);
+  background: #1a1b20;
+  border: 1px solid #1a1b20;
+  border-top: 3px solid var(--red);
+  border-radius: 3px;
   color: #f6f1e7;
-  box-shadow: 0 4px 14px rgba(15, 16, 22, 0.18);
 }
 
 html[data-lite="1"] .lore-card--dark {
   background: #1b1c22;
-  border-color: rgba(246, 241, 231, 0.14);
+  border-color: #2f313b;
+  border-radius: 3px;
 }
 
 html[data-lite="1"] .lore-card--crimson {
   background: #8f0b21;
-  border-color: rgba(241, 211, 146, 0.28);
+  border-color: #6e0819;
+  border-radius: 3px;
 }
 
 html[data-lite="1"] .volume-card:hover,
@@ -5057,11 +5623,91 @@ html[data-lite="1"] .lore-card:hover,
 html[data-lite="1"] .c-plate:hover,
 html[data-lite="1"] .cantinera-card:hover,
 html[data-lite="1"] .section-door:hover,
-html[data-lite="1"] .cantinera-door:hover {
+html[data-lite="1"] .cantinera-door:hover,
+html[data-lite="1"] .film-frame:hover {
   transform: none;
-  box-shadow: 0 4px 12px rgba(15, 13, 12, 0.08);
 }
 
+html[data-lite="1"] .soundtrack-dock {
+  background: #1a1b20;
+  border: 1px solid #383a44;
+  border-radius: 4px;
+}
+
+html[data-lite="1"] .assistant-panel {
+  background: #ffffff;
+  border-left: 1px solid #ded8ce;
+}
+
+html[data-lite="1"] .assistant-fab {
+  border-radius: 4px;
+}
+
+/* 7. Compatibilidad total con Modo Oscuro + Modo Ligero */
+html[data-lite="1"][data-theme="dark"] .stage-hero,
+html[data-lite="1"][data-theme="dark"] .page-hero,
+html[data-lite="1"][data-theme="dark"] .cantineras-intro,
+html[data-lite="1"][data-theme="dark"] .chrono-stage-section,
+html[data-lite="1"][data-theme="dark"] .tricolor-section {
+  background: #14151c !important;
+  border-bottom-color: rgba(246, 241, 231, 0.14);
+  color: #f3efe7;
+}
+
+html[data-lite="1"][data-theme="dark"] .accordion-section,
+html[data-lite="1"][data-theme="dark"] .filmstrip-section,
+html[data-lite="1"][data-theme="dark"] .cantineras-runway {
+  background: #101116;
+  border-bottom-color: rgba(246, 241, 231, 0.1);
+}
+
+html[data-lite="1"][data-theme="dark"] .stage-title,
+html[data-lite="1"][data-theme="dark"] .page-hero h1,
+html[data-lite="1"][data-theme="dark"] .cantineras-intro h1,
+html[data-lite="1"][data-theme="dark"] .stage-lead strong,
+html[data-lite="1"][data-theme="dark"] .page-hero strong,
+html[data-lite="1"][data-theme="dark"] .cantineras-intro strong,
+html[data-lite="1"][data-theme="dark"] .stage-micro-stats strong,
+html[data-lite="1"][data-theme="dark"] .orbital-days-wrap strong,
+html[data-lite="1"][data-theme="dark"] .orbital-hms,
+html[data-lite="1"][data-theme="dark"] .accordion-head h2,
+html[data-lite="1"][data-theme="dark"] .chrono-stage-head h2,
+html[data-lite="1"][data-theme="dark"] .filmstrip-head h2,
+html[data-lite="1"][data-theme="dark"] .tricolor-head h2,
+html[data-lite="1"][data-theme="dark"] .acc-blade-body h3,
+html[data-lite="1"][data-theme="dark"] .dial-center-time,
+html[data-lite="1"][data-theme="dark"] .chrono-cinema-body h3,
+html[data-lite="1"][data-theme="dark"] .film-frame h3,
+html[data-lite="1"][data-theme="dark"] .tricolor-curtain h3 {
+  color: #f6f1e7;
+}
+
+html[data-lite="1"][data-theme="dark"] .stage-lead,
+html[data-lite="1"][data-theme="dark"] .page-hero p,
+html[data-lite="1"][data-theme="dark"] .cantineras-intro p,
+html[data-lite="1"][data-theme="dark"] .accordion-head p,
+html[data-lite="1"][data-theme="dark"] .tricolor-head p,
+html[data-lite="1"][data-theme="dark"] .acc-blade-body p,
+html[data-lite="1"][data-theme="dark"] .chrono-cinema-body p,
+html[data-lite="1"][data-theme="dark"] .film-frame p,
+html[data-lite="1"][data-theme="dark"] .tricolor-curtain p,
+html[data-lite="1"][data-theme="dark"] .stage-micro-stats span,
+html[data-lite="1"][data-theme="dark"] .orbital-days-wrap span,
+html[data-lite="1"][data-theme="dark"] .orbital-scene-caption,
+html[data-lite="1"][data-theme="dark"] .dial-center-short,
+html[data-lite="1"][data-theme="dark"] .acc-blade-tag,
+html[data-lite="1"][data-theme="dark"] .film-tag {
+  color: #b4ada2;
+}
+
+html[data-lite="1"][data-theme="dark"] .orbital-medallion,
+html[data-lite="1"][data-theme="dark"] .acc-blade,
+html[data-lite="1"][data-theme="dark"] .acc-blade.is-open,
+html[data-lite="1"][data-theme="dark"] .chrono-dial,
+html[data-lite="1"][data-theme="dark"] .chrono-cinema-card,
+html[data-lite="1"][data-theme="dark"] .film-frame,
+html[data-lite="1"][data-theme="dark"] .tricolor-curtain,
+html[data-lite="1"][data-theme="dark"] .cantineras-intro .kpi-cell,
 html[data-lite="1"][data-theme="dark"] .lore-card:not(.lore-card--dark):not(.lore-card--crimson),
 html[data-lite="1"][data-theme="dark"] .volume-card,
 html[data-lite="1"][data-theme="dark"] .toc-box,
@@ -5085,44 +5731,52 @@ html[data-lite="1"][data-theme="dark"] .unit-detail-card,
 html[data-lite="1"][data-theme="dark"] .stop-item:not(.is-active),
 html[data-lite="1"][data-theme="dark"] .revista-item,
 html[data-lite="1"][data-theme="dark"] .section-door:not(.is-active),
-html[data-lite="1"][data-theme="dark"] .cantinera-door:not(.is-active) {
-  background: #16171e;
+html[data-lite="1"][data-theme="dark"] .cantinera-door:not(.is-active),
+html[data-lite="1"][data-theme="dark"] .assistant-panel {
+  background: #181a22;
   border-color: rgba(246, 241, 231, 0.13);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+html[data-lite="1"][data-theme="dark"] .dial-node,
+html[data-lite="1"][data-theme="dark"] .chrono-ctrl-btn,
+html[data-lite="1"][data-theme="dark"] .stage-actions .btn--glass,
+html[data-lite="1"][data-theme="dark"] .cantineras-intro .btn--outline-light {
+  background: #222530;
+  border-color: rgba(246, 241, 231, 0.16);
+  color: #f3efe7;
 }
 
 html[data-lite="1"][data-theme="dark"] .section-door.is-active,
 html[data-lite="1"][data-theme="dark"] .cantinera-door.is-active,
-html[data-lite="1"][data-theme="dark"] .stop-item.is-active {
-  background: #2b2e38;
+html[data-lite="1"][data-theme="dark"] .stop-item.is-active,
+html[data-lite="1"][data-theme="dark"] .dial-node.is-active {
+  background: #2a2d3a;
   border-color: rgba(212, 168, 83, 0.45);
   border-top-color: var(--red-bright);
-  color: #f6f1e7;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
+  color: #ffffff;
 }
 
-html[data-lite="1"] .soundtrack-dock {
-  background: #1d1e25;
-  border-color: rgba(241, 211, 146, 0.3);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+/* Adaptación móvil de las rejillas planas del Modo Ligero */
+@media (max-width: 980px) {
+  html[data-lite="1"] .stage-hero-grid,
+  html[data-lite="1"] .chrono-wheel-layout {
+    grid-template-columns: 1fr;
+  }
+  html[data-lite="1"] .cinema-accordion,
+  html[data-lite="1"] .filmstrip-rail,
+  html[data-lite="1"] .tricolor-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-html[data-lite="1"] .assistant-panel {
-  background: #fdfbf7;
-  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.16);
+@media (max-width: 640px) {
+  html[data-lite="1"] .cinema-accordion,
+  html[data-lite="1"] .filmstrip-rail,
+  html[data-lite="1"] .tricolor-stage {
+    grid-template-columns: 1fr;
+  }
 }
 
-html[data-lite="1"][data-theme="dark"] .assistant-panel {
-  background: #14151c;
-}
-
-html[data-lite="1"] .assistant-fab {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
-}
-
-html[data-lite="1"] .btn--glass {
-  background: rgba(255, 255, 255, 0.14);
-}
 
 
 
