@@ -964,6 +964,62 @@
     if (window.ALARDE_SOUNDTRACK && typeof window.ALARDE_SOUNDTRACK.syncUI === 'function') {
       window.ALARDE_SOUNDTRACK.syncUI();
     }
+    if (typeof window.ALARDE_SYNC_NAV_RAIL === 'function') {
+      window.ALARDE_SYNC_NAV_RAIL();
+    }
+  }
+
+  function initNavInkRail() {
+    const nav = document.querySelector('.site-nav');
+    if (!nav) return;
+
+    let rail = nav.querySelector('.nav-ink-rail');
+    if (!rail) {
+      rail = document.createElement('span');
+      rail.className = 'nav-ink-rail';
+      rail.setAttribute('aria-hidden', 'true');
+      nav.appendChild(rail);
+    }
+
+    function moveTo(link) {
+      if (isLiteMode() || !link || !link.offsetWidth) {
+        rail.style.opacity = '0';
+        return;
+      }
+      const pad = 8;
+      const w = Math.max(14, link.offsetWidth - pad * 2);
+      const x = link.offsetLeft + pad;
+      rail.style.width = `${w}px`;
+      rail.style.transform = `translate3d(${x}px, 0, 0)`;
+      rail.style.opacity = '1';
+    }
+
+    function syncActive() {
+      if (isLiteMode()) {
+        nav.classList.remove('has-ink-rail');
+        rail.style.opacity = '0';
+        return;
+      }
+      nav.classList.add('has-ink-rail');
+      const active = nav.querySelector('a.is-active');
+      moveTo(active);
+    }
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('pointerenter', () => moveTo(link));
+      link.addEventListener('focus', () => moveTo(link));
+    });
+    nav.addEventListener('pointerleave', syncActive);
+    nav.addEventListener('focusout', (e) => {
+      if (!nav.contains(e.relatedTarget)) syncActive();
+    });
+    window.addEventListener('resize', syncActive, { passive: true });
+
+    window.ALARDE_SYNC_NAV_RAIL = syncActive;
+    requestAnimationFrame(syncActive);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncActive).catch(() => {});
+    }
   }
 
   function syncActiveNav(pathname) {
@@ -983,6 +1039,10 @@
       if (href === file) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+
+    if (typeof window.ALARDE_SYNC_NAV_RAIL === 'function') {
+      requestAnimationFrame(window.ALARDE_SYNC_NAV_RAIL);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1218,6 +1278,7 @@
     initPageTransitions();
     initAdaptiveHeader();
     initThemeAndHeaderTools();
+    initNavInkRail();
     initHashHighlight();
     initMobileNav();
     initSoundtrackDock();
