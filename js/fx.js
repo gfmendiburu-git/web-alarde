@@ -8,9 +8,14 @@
 
   let fxPageAbort = null;
   let fxPageCleanups = [];
+  let cursorCleanupFn = null;
   let closeMobileNavFn = null;
   let closeGlobalSearchFn = null;
   let navigatePjaxFn = null;
+
+  function isLiteMode() {
+    return document.documentElement.dataset.lite === '1';
+  }
 
   function registerFxCleanup(fn) {
     if (typeof fn === 'function') fxPageCleanups.push(fn);
@@ -272,7 +277,7 @@
     }
 
     function startAuto() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (isLiteMode()) return;
       stopAuto();
       timer = setInterval(() => {
         idx = (idx + 1) % scenes.length;
@@ -313,7 +318,7 @@
      ------------------------------------------------------------------------ */
   function initScrollReveal() {
     if (!('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (isLiteMode()) return;
 
     const curtainTargets = Array.from(document.querySelectorAll('.bento-tile, .page-hero-plate'));
     const riseTargets = Array.from(document.querySelectorAll('.volume-card, .pillar-item, .metric-cell'));
@@ -351,7 +356,7 @@
      6b. Escenario vivo «Teatro Nocturno»: brasas de antorcha, pólvora y foco teatral
      ------------------------------------------------------------------------ */
   function initNocturneEmbers() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (isLiteMode()) return;
 
     const host = document.querySelector('.nocturne-hero') || document.querySelector('.page-hero');
     if (!host) return;
@@ -494,7 +499,7 @@
      6c. Inclinación 3D táctil + brillo especular reactivo al ratón
      ------------------------------------------------------------------------ */
   function initTiltCards() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (isLiteMode()) return;
     if (!window.matchMedia('(pointer: fine)').matches) return;
 
     const cards = Array.from(document.querySelectorAll('[data-tilt-card], .volume-card'));
@@ -529,17 +534,87 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Selector de ambiente (Teatro Nocturno por defecto / Modo Día Editorial)
+     7. Selector de ambiente (Claro/Oscuro) + Modo Ligero (Manual + Automático)
      ------------------------------------------------------------------------ */
   function initThemeAndHeaderTools() {
     const meta = document.querySelector('.site-header-meta');
     if (!meta) return;
 
     const THEME_KEY = 'alarde_theme_v3';
+    const LITE_KEY = 'alarde_lite_v1';
     const toolsWrap = document.createElement('div');
     toolsWrap.className = 'header-tools';
 
-    // Botón Selector de Ambiente
+    // Detección automática si el visitante no ha guardado preferencia manual
+    try {
+      const savedLite = localStorage.getItem(LITE_KEY);
+      if (savedLite === '1') {
+        document.documentElement.dataset.lite = '1';
+      } else if (savedLite === '0') {
+        delete document.documentElement.dataset.lite;
+      } else {
+        const prefersReduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+        if (prefersReduced || saveData) {
+          document.documentElement.dataset.lite = '1';
+        }
+      }
+    } catch (_) {}
+
+    // Botón Modo Ligero / Vista Sencilla
+    const liteBtn = document.createElement('button');
+    liteBtn.type = 'button';
+    liteBtn.id = 'lite-toggle-btn';
+    liteBtn.className = 'header-tool-btn header-tool-btn--lite';
+    const LITE_SVG =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>';
+
+    function syncLiteUI() {
+      const lite = isLiteMode();
+      liteBtn.classList.toggle('is-active', lite);
+      liteBtn.innerHTML = `${LITE_SVG}<span class="header-tool-label">${lite ? 'Ligero' : 'Ligero'}</span>`;
+      liteBtn.title = lite
+        ? 'Modo ligero activo (sin efectos 3D ni desenfoques) · Pulsar para volver al diseño completo'
+        : 'Activar Modo ligero (diseño sencillo más rápido para equipos modestos)';
+      liteBtn.setAttribute('aria-label', liteBtn.title);
+      liteBtn.setAttribute('aria-pressed', String(lite));
+    }
+
+    liteBtn.addEventListener('click', () => {
+      const nextLite = !isLiteMode();
+      if (nextLite) {
+        document.documentElement.dataset.lite = '1';
+      } else {
+        delete document.documentElement.dataset.lite;
+      }
+      try {
+        localStorage.setItem(LITE_KEY, nextLite ? '1' : '0');
+      } catch (_) {}
+      syncLiteUI();
+
+      // Reconfigura en vivo los efectos pesados sin recargar la página
+      if (nextLite) {
+        if (typeof cursorCleanupFn === 'function') {
+          cursorCleanupFn();
+          cursorCleanupFn = null;
+        }
+        if (typeof window.ALARDE_TEARDOWN_WEBGL === 'function') {
+          window.ALARDE_TEARDOWN_WEBGL();
+        }
+        document.querySelectorAll('[data-tilt-card], .volume-card, [data-magnetic]').forEach((el) => {
+          el.style.transform = '';
+        });
+      } else {
+        initMagneticCursor();
+      }
+      reinitFxForPage();
+    });
+
+    syncLiteUI();
+    toolsWrap.appendChild(liteBtn);
+
+    // Botón Selector de Ambiente (Claro / Oscuro)
     const themeBtn = document.createElement('button');
     themeBtn.type = 'button';
     themeBtn.id = 'theme-toggle-btn';
@@ -640,7 +715,7 @@
      8c. Botones Magnéticos + Halo de Cursor Suave (escritorio)
      ------------------------------------------------------------------------ */
   function initMagneticButtons() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (isLiteMode()) return;
     if (!window.matchMedia('(pointer: fine)').matches) return;
 
     const btns = Array.from(document.querySelectorAll('[data-magnetic]'));
@@ -669,7 +744,11 @@
   }
 
   function initMagneticCursor() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof cursorCleanupFn === 'function') {
+      cursorCleanupFn();
+      cursorCleanupFn = null;
+    }
+    if (isLiteMode()) return;
     if (!window.matchMedia('(pointer: fine)').matches) return;
 
     const ring = document.createElement('div');
@@ -682,34 +761,44 @@
     let rx = -100;
     let ry = -100;
     let visible = false;
+    let alive = true;
+    let rafId = null;
 
-    document.addEventListener(
-      'pointermove',
-      (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        if (!visible) {
-          visible = true;
-          ring.classList.add('is-visible');
-        }
-        const interactive = e.target && e.target.closest('a, button, [data-tilt-card], .acc-blade, .dial-node, .film-frame');
-        ring.classList.toggle('is-hover', Boolean(interactive));
-      },
-      { passive: true }
-    );
+    function onPointerMove(e) {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!visible) {
+        visible = true;
+        ring.classList.add('is-visible');
+      }
+      const interactive = e.target && e.target.closest('a, button, [data-tilt-card], .acc-blade, .dial-node, .film-frame');
+      ring.classList.toggle('is-hover', Boolean(interactive));
+    }
 
-    document.addEventListener('pointerleave', () => {
+    function onPointerLeave() {
       visible = false;
       ring.classList.remove('is-visible');
-    });
+    }
+
+    document.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('pointerleave', onPointerLeave);
 
     function tick() {
+      if (!alive) return;
       rx += (mx - rx) * 0.16;
       ry += (my - ry) * 0.16;
       ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-      requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
+
+    cursorCleanupFn = () => {
+      alive = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      document.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('pointerleave', onPointerLeave);
+      if (ring.parentNode) ring.parentNode.removeChild(ring);
+    };
   }
 
   /* ------------------------------------------------------------------------

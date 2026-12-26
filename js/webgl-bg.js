@@ -18,9 +18,13 @@
     }
   }
 
+  function isLiteMode() {
+    return document.documentElement.dataset.lite === '1';
+  }
+
   function mountFluidShader(canvas) {
     if (!canvas || canvas.dataset.webglMounted === '1') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (isLiteMode()) return;
 
     const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'high-performance' });
     if (!gl) return;
@@ -189,9 +193,11 @@
 
   function bootWebGL() {
     teardownWebGL();
+    if (isLiteMode()) return;
     document.querySelectorAll('.webgl-fluid-canvas').forEach(mountFluidShader);
   }
 
   window.ALARDE_MOUNT_WEBGL = bootWebGL;
+  window.ALARDE_TEARDOWN_WEBGL = teardownWebGL;
   document.addEventListener('DOMContentLoaded', bootWebGL);
 })();
