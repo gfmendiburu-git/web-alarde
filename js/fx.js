@@ -562,21 +562,21 @@
       }
     } catch (_) {}
 
-    // Botón Modo Ligero / Vista Sencilla
+    // Botón Modo Ligero / Vista Sencilla (solo icono, sin texto)
     const liteBtn = document.createElement('button');
     liteBtn.type = 'button';
     liteBtn.id = 'lite-toggle-btn';
-    liteBtn.className = 'header-tool-btn header-tool-btn--lite';
+    liteBtn.className = 'header-tool-btn header-tool-btn--icon header-tool-btn--lite';
     const LITE_SVG =
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>';
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>';
 
     function syncLiteUI() {
       const lite = isLiteMode();
       liteBtn.classList.toggle('is-active', lite);
-      liteBtn.innerHTML = `${LITE_SVG}<span class="header-tool-label">${lite ? 'Ligero' : 'Ligero'}</span>`;
+      liteBtn.innerHTML = LITE_SVG;
       liteBtn.title = lite
-        ? 'Modo ligero activo (sin efectos 3D ni desenfoques) · Pulsar para volver al diseño completo'
-        : 'Activar Modo ligero (diseño sencillo más rápido para equipos modestos)';
+        ? 'Modo ligero activo · Pulsar para volver al diseño completo'
+        : 'Activar modo ligero (diseño sencillo más rápido)';
       liteBtn.setAttribute('aria-label', liteBtn.title);
       liteBtn.setAttribute('aria-pressed', String(lite));
     }
