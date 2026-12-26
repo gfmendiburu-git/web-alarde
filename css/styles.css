@@ -1708,45 +1708,6 @@ h1 em, h2 em, h3 em {
   color: var(--red);
 }
 
-.lore-card--dark .source-ref,
-.lore-card--crimson .source-ref {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(246, 241, 231, 0.18);
-  border-left: 3px solid var(--gold-soft, #e6c684);
-  box-shadow: none;
-  color: rgba(246, 241, 231, 0.88);
-}
-
-.lore-card--dark .source-ref em,
-.lore-card--crimson .source-ref em {
-  color: #ffffff;
-}
-
-.lore-card--dark .source-ref > strong,
-.lore-card--crimson .source-ref > strong {
-  background: rgba(241, 211, 146, 0.16);
-  border: 1px solid rgba(241, 211, 146, 0.38);
-  color: #f8e5b8;
-}
-
-.lore-card--dark .source-ref > strong::before,
-.lore-card--crimson .source-ref > strong::before {
-  background: #f1d392;
-}
-
-.lore-card--dark .source-ref a,
-.lore-card--crimson .source-ref a {
-  color: #f1d392;
-  border-bottom-color: rgba(241, 211, 146, 0.42);
-}
-
-.lore-card--dark .source-ref a:hover,
-.lore-card--crimson .source-ref a:hover {
-  background: rgba(241, 211, 146, 0.16);
-  border-bottom-color: #ffffff;
-  color: #ffffff;
-}
-
 @media (max-width: 640px) {
   .source-ref {
     grid-template-columns: 1fr;

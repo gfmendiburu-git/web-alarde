@@ -5567,7 +5567,7 @@ html[data-lite="1"] .source-ref {
   border-radius: 3px;
 }
 
-html[data-lite="1"] .lore-card:not(.lore-card--dark):not(.lore-card--crimson),
+html[data-lite="1"] .lore-card,
 html[data-lite="1"] .volume-card,
 html[data-lite="1"] .toc-box,
 html[data-lite="1"] .fact-box,
@@ -5607,14 +5607,16 @@ html[data-lite="1"] .stop-item.is-active {
 }
 
 html[data-lite="1"] .lore-card--dark {
-  background: #1b1c22;
-  border-color: #2f313b;
+  background: #ffffff;
+  border: 1px solid #ded8ce;
+  border-top: 3px solid #1a1b20;
   border-radius: 3px;
 }
 
 html[data-lite="1"] .lore-card--crimson {
-  background: #8f0b21;
-  border-color: #6e0819;
+  background: #ffffff;
+  border: 1px solid #ded8ce;
+  border-top: 3px solid var(--red);
   border-radius: 3px;
 }
 
@@ -5708,7 +5710,9 @@ html[data-lite="1"][data-theme="dark"] .chrono-cinema-card,
 html[data-lite="1"][data-theme="dark"] .film-frame,
 html[data-lite="1"][data-theme="dark"] .tricolor-curtain,
 html[data-lite="1"][data-theme="dark"] .cantineras-intro .kpi-cell,
-html[data-lite="1"][data-theme="dark"] .lore-card:not(.lore-card--dark):not(.lore-card--crimson),
+html[data-lite="1"][data-theme="dark"] .lore-card,
+html[data-lite="1"][data-theme="dark"] .lore-card--dark,
+html[data-lite="1"][data-theme="dark"] .lore-card--crimson,
 html[data-lite="1"][data-theme="dark"] .volume-card,
 html[data-lite="1"][data-theme="dark"] .toc-box,
 html[data-lite="1"][data-theme="dark"] .fact-box,
