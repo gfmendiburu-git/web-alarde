@@ -56,28 +56,36 @@
   function getCantineraAlbum(rec) {
     const key = `${rec.year}::${rec.company}::${rec.name}`;
     const custom = loadCustomAlbums()[key] || [];
-    const mounted = rec.company === 'Escolta de Caballería' || rec.company === 'Batería de Artillería';
+    const isArtilleria = rec.company === 'Batería de Artillería';
+    const isCaballeria = rec.company === 'Escolta de Caballería';
     const hash = (rec.year + rec.name.length + getCompanyOrderIndex(rec.company)) % 2;
 
-    const defaults = mounted
+    const defaults = isArtilleria
       ? [
-          { src: 'assets/images/cantinera-caballo.jpg', label: `Desfile a caballo · ${rec.company} (${rec.year})` },
-          { src: 'assets/images/cantinera-homenaje.jpg', label: `Retrato tradicional · ${rec.name}` },
-          { src: 'assets/images/plaza-sanjuan-descarga.jpg', label: `Descargas en la Plaza de San Juan (${rec.year})` },
-          { src: 'assets/images/fagina-atardecer.jpg', label: `Cierre del 30 de junio · Fagina` }
+          { src: 'assets/images/artilleria-1919.jpg', label: `Batería de Artillería (Archivo 1919 · Fondo Car – Kutxa Fototeka)` },
+          { src: 'assets/images/cantinera-caballo.jpg', label: `Cantinera a caballo (Archivo 1935 · Fondo Car – Kutxa Fototeka)` },
+          { src: 'assets/images/cantinera-homenaje.jpg', label: `Monumento a la Cantinera del Alarde · Irun` },
+          { src: 'assets/images/plaza-sanjuan-descarga.jpg', label: `Descargas en la Plaza de San Juan (Archivo 1920)` }
+        ]
+      : isCaballeria
+      ? [
+          { src: 'assets/images/cantinera-caballo.jpg', label: `Escolta de Caballería a la amazona (Archivo 1935 · Fondo Car)` },
+          { src: 'assets/images/cantinera-homenaje.jpg', label: `Monumento a la Cantinera del Alarde · Irun` },
+          { src: 'assets/images/plaza-sanjuan-descarga.jpg', label: `Descargas en la Plaza de San Juan (Archivo 1920)` },
+          { src: 'assets/images/fagina-atardecer.jpg', label: `Alarde formado en San Juan Harria (Archivo 1919)` }
         ]
       : hash === 0
       ? [
-          { src: 'assets/images/cantinera-desfile.jpg', label: `Saludo con abanico · ${rec.company} (${rec.year})` },
-          { src: 'assets/images/cantinera-homenaje.jpg', label: `Retrato tradicional · ${rec.name}` },
-          { src: 'assets/images/arrancada-irun.jpg', label: `Subida en la Arrancada · Cuesta de San Marcial` },
-          { src: 'assets/images/ermita-san-marcial.jpg', label: `Renovación del Voto · Monte San Marcial` }
+          { src: 'assets/images/cantinera-desfile.jpg', label: `Cantinera en desfile ante el Café Irunés (Archivo 1926 · Fondo Car)` },
+          { src: 'assets/images/cantinera-homenaje.jpg', label: `Monumento a la Cantinera del Alarde · Plazoleta del Juncal` },
+          { src: 'assets/images/arrancada-irun.jpg', label: `Subida de compañía y Bandera de Irun (Archivo 1920)` },
+          { src: 'assets/images/ermita-san-marcial.jpg', label: `Ermita de San Marcial · Monte Aldabe` }
         ]
       : [
-          { src: 'assets/images/cantinera-homenaje.jpg', label: `Retrato oficial · ${rec.company} (${rec.year})` },
-          { src: 'assets/images/cantinera-desfile.jpg', label: `Recorrido por el Casco Histórico · ${rec.name}` },
-          { src: 'assets/images/plaza-sanjuan-descarga.jpg', label: `Descargas en Plaza San Juan` },
-          { src: 'assets/images/fagina-atardecer.jpg', label: `Despedida nocturna en San Juan` }
+          { src: 'assets/images/cantinera-homenaje.jpg', label: `Monumento a la Cantinera del Alarde · Irun` },
+          { src: 'assets/images/cantinera-desfile.jpg', label: `Cantinera en el Casco Histórico (Archivo 1926 · Fondo Car)` },
+          { src: 'assets/images/bandera-arkupes-1926.jpg', label: `La Bandera bajo los arkupes de San Juan (Archivo 1926)` },
+          { src: 'assets/images/fagina-atardecer.jpg', label: `Formación general en San Juan Harria (Archivo 1919)` }
         ];
 
     return {

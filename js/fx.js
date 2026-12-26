@@ -222,19 +222,19 @@
 
     const scenes = [
       {
-        src: 'assets/images/plaza-sanjuan-descarga.jpg',
-        alt: 'Descargas de fusilería en la Plaza de San Juan Harria durante el Alarde de Irun',
-        label: 'Plaza de San Juan Harria · Las descargas de la mañana'
+        src: 'assets/images/hero-alarde.jpg',
+        alt: 'Formación de txapelas rojas y camisas blancas durante el Alarde Tradicional de Irun (2019)',
+        label: 'Irun · Txapelas rojas, blanco y pólvora'
       },
       {
-        src: 'assets/images/arrancada-irun.jpg',
-        alt: 'La Arrancada en la Cuesta de San Marcial a las 07:40 de la mañana',
-        label: 'Cuesta de San Marcial · 07:40 h · La Arrancada'
+        src: 'assets/images/plaza-sanjuan-descarga.jpg',
+        alt: 'Descargas de fusilería en la Plaza de San Juan Harria durante el Alarde de Irun (1920)',
+        label: 'Plaza de San Juan Harria · Descargas (Archivo 1920)'
       },
       {
         src: 'assets/images/cantinera-desfile.jpg',
-        alt: 'Cantinera del Alarde Tradicional de San Marcial de Irun saludando con el abanico',
-        label: 'Las 19 Cantineras · Emoción y corazón del 30 de junio'
+        alt: 'Cantinera del Alarde Tradicional de San Marcial de Irun ante el Café Irunés (1926)',
+        label: 'Las 19 Cantineras · Desfile histórico (Archivo 1926)'
       },
       {
         src: 'assets/images/ermita-san-marcial.jpg',
