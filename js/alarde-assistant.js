@@ -53,7 +53,7 @@
       answer:
         'Kaixo. Puedes consultar cualquier dato sobre el <strong>Alarde Tradicional de San Marcial de Irun</strong>: hitos históricos (1522, 1813, 1881, 1937, 1976, 1997…), compañías activas y desaparecidas, cantineras, marchas, horarios del 30 de junio o curiosidades documentadas.',
       links: [
-        { label: 'Explorar 62 Anécdotas', url: 'historia-anecdotario.html' },
+        { label: 'Explorar 86 Anécdotas', url: 'historia-anecdotario.html' },
         { label: 'Ver las 15 Compañías', url: 'composicion.html#historia-companias' }
       ]
     },
@@ -62,10 +62,10 @@
       kicker: 'Sobre este consultor',
       title: 'Cómo funciona el archivo de consultas',
       answer:
-        'Este consultor busca en tiempo real dentro de los más de <strong>2.000 registros documentados</strong> de esta web (historia, 62 anécdotas, 76 ejemplares de prensa histórica primaria 1849–1909, 15 compañías, 25 compañías desaparecidas, 1.664 cantineras confirmadas 1887–2026, 29 Generales, 26 Comandantes, 12 marchas, glosario de 27 términos y +170 fuentes) y te ofrece el dato verificado junto al enlace directo al apartado exacto.',
+        'Este consultor busca en tiempo real dentro de los más de <strong>2.000 registros documentados</strong> de esta web (historia, 86 anécdotas, 931 documentos primarios de prensa, programas y obras 1738–2012, 15 compañías, 30 compañías desaparecidas, 1.664 cantineras confirmadas 1887–2026, 29 Generales, 26 Comandantes, 12 marchas, glosario de 27 términos y +170 fuentes) y te ofrece el dato verificado junto al enlace directo al apartado exacto.',
       links: [
         { label: 'Resumen de Historia', url: 'historia.html' },
-        { label: 'Fuentes y Hemeroteca (1849–1909)', url: 'fuentes.html' }
+        { label: 'Fuentes y Hemeroteca (1738–2012)', url: 'fuentes.html' }
       ]
     },
     {
@@ -227,7 +227,7 @@
       kicker: 'Historia Contemporánea · 1976',
       title: 'El Alarde silencioso de 1976',
       answer:
-        'El <strong>30 de junio de 1976</strong> marcó un punto de inflexión en plena Transición: la tensión acumulada, la presencia policial y una detención en la calle Santa Elena desembocaron en una sentada y una <strong>protesta silenciosa vespertina a las 18:40 h</strong>, con los soldados desfilando en silencio y con la <strong>txapela en la mano</strong> ante la Casa Consistorial.',
+        'El <strong>30 de junio de 1976</strong> (3.347 soldados) marcó un punto de inflexión en plena Transición sin llegar a suspenderse oficialmente: tras la detención de las <strong>17:40 h en la calle Santa Elena</strong>, el Alarde salió a las <strong>18:40 h</strong> —las 5 primeras unidades marcharon con normalidad hasta el Juncal y el resto desfiló sin boinas ni música hasta las 20:20 h—, culminando con una sentada de 45 minutos, según el <em>Informe Oficial de Mandos</em> (<em>Unidad</em>, 16 jul. 1976).',
       links: [
         { label: 'El conflictivo Alarde de 1976', url: 'historia-contemporanea.html#cap-1' }
       ]
@@ -244,11 +244,11 @@
       ]
     },
     {
-      test: (q) => /\b(1937|fronton moderno|reconstruccion|incendio|1936|donostia|san sebastian)\b/.test(q) && /\b(1937|fronton|reconstruccion|incendio|hacheros)\b/.test(q),
-      kicker: 'Archivo · 1937 (Frontón Moderno)',
-      title: 'Festival Homenaje a Irun en el Frontón Moderno (1937)',
+      test: (q) => /\b(1937|fronton moderno|reconstruccion|incendio|1936|donostia|san sebastian)\b/.test(q) && /\b(1937|fronton|reconstruccion|incendio|hacheros|gastadores|alabarderos)\b/.test(q),
+      kicker: 'Archivo · 6 de enero de 1937 (Frontón Moderno)',
+      title: 'Festival Homenaje a Irun en el Frontón Moderno (6 ene. 1937)',
       answer:
-        'Tras el devastador incendio de Irun del <strong>4 de septiembre de 1936</strong> (144 edificios destruidos), en <strong>1937</strong> se celebró en el desaparecido <strong>Frontón Moderno de San Sebastián</strong> un <em>Festival Homenaje a Irun</em> para recaudar fondos destinados a la reconstrucción de la ciudad, al que acudió una representación uniformada de <strong>cuatro hacheros y cinco o seis cantineras</strong>.',
+        'Tras el devastador incendio de Irun del <strong>4 de septiembre de 1936</strong> (144 edificios destruidos), el <strong>6 de enero de 1937</strong> se celebró en el desaparecido <strong>Frontón Moderno de San Sebastián</strong> un <em>Festival Homenaje a Irun</em> para recaudar fondos destinados a la reconstrucción de la ciudad (~1.000 pesetas), al que acudió una representación uniformada de <strong>seis cantineras y tres alabarderos/gastadores</strong> junto a la Banda Municipal (<em>El Diario Vasco</em>, <em>La Voz de España</em> y <em>Unidad</em>, 6–7 ene. 1937).',
       links: [
         { label: 'Festival del Frontón Moderno (1937)', url: 'historia-foral.html#cap-6' },
         { label: 'Anécdota documentada', url: 'historia-anecdotario.html#anec-26' }
@@ -289,10 +289,10 @@
     },
     {
       test: (q) => /\b(suspension|suspensiones|cuando no hubo|años sin alarde|anos sin alarde|covid|pandemia)\b/.test(q),
-      kicker: 'Registro Histórico · Suspensiones (1866–2021)',
+      kicker: 'Registro Histórico · Suspensiones (1717–2021)',
       title: 'Años en los que se suspendió el Alarde',
       answer:
-        'Únicamente guerras, duelos de Estado y la pandemia detuvieron las armas: <strong>1866–1877</strong> (Guerras Carlistas), <strong>1878–1879</strong> (duelo real y cautela posbélica), <strong>1898</strong> (Guerra de Cuba), <strong>1915–1918</strong> (I Guerra Mundial), <strong>1937–1938</strong> (Guerra Civil) y <strong>2020–2021</strong> (COVID-19). Aun así, el Voto de 1522 siguió vivo.',
+        'Únicamente guerras, crisis fronterizas, duelos de Estado y la pandemia detuvieron las armas: <strong>1717</strong> (cautela bélica), <strong>1807–1808</strong> (ocupación napoleónica), <strong>1866–1877</strong> (Guerras Carlistas), <strong>1878–1879</strong> (duelo real y cautela posbélica), <strong>1898</strong> (Guerra de Cuba), <strong>1915–1918</strong> (I Guerra Mundial), <strong>1937–1938</strong> (Guerra Civil) y <strong>2020–2021</strong> (COVID-19). Aun así, el Voto de 1522 siguió vivo.',
       links: [
         { label: 'Registro completo de suspensiones', url: 'historia-tradiciones.html#cap-3' }
       ]
@@ -349,7 +349,7 @@
     }
     indexLoading = true;
     const s = document.createElement('script');
-    s.src = 'js/search-index.js?v=52';
+    s.src = 'js/search-index.js?v=61';
     s.onload = () => {
       indexLoading = false;
       cachedPool = null;
@@ -657,7 +657,7 @@
       answer:
         'No consta una coincidencia exacta para esa consulta en el archivo de la web. Prueba con un año concreto (<em>1522, 1813, 1937, 1976, 1997</em>), una compañía (<em>Bidasoa, San Miguel, Uranzu, Lapice, RENFE</em>), una marcha (<em>Fagina, Joló</em>) o el nombre de una cantinera o mando.',
       links: [
-        { label: 'Explorar 50 Anécdotas', url: 'historia-anecdotario.html' },
+        { label: 'Explorar 86 Anécdotas', url: 'historia-anecdotario.html' },
         { label: 'Glosario A–Z', url: 'historia-tradiciones.html#cap-5' }
       ],
       more: []

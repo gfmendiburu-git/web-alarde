@@ -1269,7 +1269,7 @@
     if (document.getElementById('alarde-assistant-script')) return;
     const s = document.createElement('script');
     s.id = 'alarde-assistant-script';
-    s.src = 'js/alarde-assistant.js?v=52';
+    s.src = 'js/alarde-assistant.js?v=61';
     s.defer = true;
     document.body.appendChild(s);
   }

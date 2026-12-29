@@ -302,53 +302,53 @@ window.ALARDE_DATA = {
       title: 'Renacimiento de 1919, Tamborrada y Guerra Civil',
       location: 'Casco Histórico, Monte San Marcial y Hendaya',
       summary: 'Tras el paréntesis de la Primera Guerra Mundial (1915–1918), Irun rehabilita con fuerza su fiesta: nace la Tamborrada independiente, se fija el traje de Cantinera y el General se separa del cargo de Alcalde.',
-      detail: 'De 1915 a 1918 no hubo desfile armado por respeto a Francia durante la Gran Guerra. Impulsada por la publicación quincenal «El Alarde» (con Francisco Garayalde entre sus promotores), la fiesta regresó en 1919 invitando al Ayuntamiento de Hendaya a la misa del monte. Ese 1919 desfiló por primera vez la Tamborrada separada de la Banda («la de la música») y el Ayuntamiento sufragó 17 trajes y botas de cantinera. En 1921 un incendio destruyó los uniformes de Caballería y Ayudantes, y desde 1924 el General dejó de coincidir con el Alcalde. En 1937 y 1938 no hubo desfile armado por la Guerra Civil, pero el pueblo subió en procesión a las 10:00 h al monte para no romper el Voto. En 1939 se celebró el «Alarde de la Paz» y en 1940 regresó al completo (Lapice perdió su puesto anterior al no poder reunir efectivos en 1939, reflejo del estricto respeto a las Ordenanzas).',
+      detail: 'De 1915 a 1918 no hubo desfile armado durante la Gran Guerra. Impulsada por la publicación «EL ALARDE» (dirigida por José Elizalde) y la moción del concejal Federico Garayalde en el Pleno del 19 de abril de 1919, la fiesta regresó aquel año invitando a Hendaya a la misa del monte: debutó la Tamborrada separada de la Banda, el Ayuntamiento sufragó 17 trajes y botas de cantinera, y Ángel Martín presentó el 12 de mayo la solicitud escrita de Ama Shantalen. En 1921 ardieron los uniformes de Caballería y Ayudantes (reformados en 1922 y recuperados en 1945) y desde 1924 el General se separó del Alcalde. Tras el incendio de 1936, el 6 de enero de 1937 seis cantineras y tres gastadores abrieron el festival pro reconstrucción de Irun en el Frontón Moderno de San Sebastián (El Diario Vasco y La Voz de España, 6–7 ene. 1937); en junio de 1937–1938 se mantuvo la procesión votiva (devolviendo la imagen al monte el 30 jun. 1937), y el 30 de junio de 1939 se reanudó efectivamente el Alarde con 6 compañías.',
       facts: [
-        { label: 'Hitos de 1919', value: 'Tamborrada propia · 17 trajes de cantinera · Hendaya' },
-        { label: 'Cargo de General', value: 'Separado de la Alcaldía desde 1924' },
-        { label: 'Voto inquebrantable', value: 'Mantenido en procesión en 1937 y 1938' }
+        { label: 'Hitos de 1919', value: 'Tamborrada propia · 17 trajes · Ama Shantalen (12 may.)' },
+        { label: 'Frontón Moderno', value: '6 enero 1937 · 6 cantineras y 3 gastadores' },
+        { label: 'Reanudación', value: '30 de junio de 1939 (6 compañías en el Irun reconstruido)' }
       ]
     },
     {
       id: '1942',
-      year: '1942–72',
+      year: '1943–72',
       span: 'Mediados del siglo XX',
-      title: 'La Alborada, Ordenanza de 1944 y Cañones de Lesaka',
+      title: 'La Alborada, Ordenanza de 1944, Cañones de 1959 e Interés Turístico',
       location: 'Barrios de Irun y Plaza San Juan',
-      summary: 'Tres décadas decisivas que consolidan la música de madrugada, la estética histórica reconstruida y los símbolos más queridos de la Batería de Artillería.',
-      detail: 'En la madrugada de 1942–1943 nació de manera espontánea la tradicional Alborada cuando los toques de trompeta de Julio Esteban Tife fueron acompañados por el redoble de Dionisio Zabala. En 1944 se redactó la primera Ordenanza formal y se reconstruyeron los uniformes históricos de los Ayudantes del General y la Escolta de Caballería perdidos en el incendio de 1921. En 1954 la Batería de Artillería estrenó los dos célebres cañones traídos de Lesaka y en 1959 su cantinera —que hasta 1958 desfilaba sentada en el armón— comenzó a recorrer el Alarde montada a caballo a la amazona. En 1972 Irun celebró el 450.º aniversario de la batalla con retransmisión de Televisión Española.',
+      summary: 'Tres décadas decisivas que consolidan la música de madrugada, la estética reconstruida, la reforma de Artillería en 1959 y la declaración de Fiesta de Interés Turístico en 1968.',
+      detail: 'El 30 de junio de 1943 nació espontáneamente en la calle Santiago la Alborada (Julio Esteban Tife y Dionisio Zabala; 50.º aniversario celebrado en 1993). El 7 de junio de 1944 se aprobó la Ordenanza de 34 artículos y en 1945 se recuperaron los uniformes históricos de Caballería y Ayudantes. En 1948 Ricardo Rodríguez salvó la música comprando en París 25 pífanos «Atlas» en DO; en 1957 se despidió la Cía. Depósito de Máquinas/RENFE y se grabó el primer disco microsurco; y en 1959 se sustituyó el viejo cañón de madera (1849–1958) por dos cañones cedidos por el Ayuntamiento de Lesaka, mismo año en que M.ª Pilar García Diez desfiló por primera vez a caballo a la amazona en Artillería (El Bidasoa Mexicano, 1960; El Bidasoa, 28 jun. 1961). En 1966 se democratizó por votación la elección de cantineras, en 1968 el Alarde fue declarado Fiesta de Interés Turístico (2.088 hombres) y en 1972 celebró el 450.º aniversario.',
       facts: [
-        { label: 'La Alborada', value: 'Julio Esteban Tife y Dionisio Zabala (1942–43)' },
-        { label: 'Estética y norma', value: 'Reconstrucción de uniformes y Ordenanza (1944)' },
-        { label: 'Artillería', value: 'Cañones de Lesaka (1954) · Cantinera a caballo (1959)' }
+        { label: 'La Alborada', value: '30 de junio de 1943 (Tife y Zabala)' },
+        { label: 'Artillería (1959)', value: 'Cañones de Lesaka y 1.ª cantinera a caballo (M.ª Pilar García)' },
+        { label: 'Reconocimiento', value: 'Fiesta de Interés Turístico (1968) · 450.º Aniv. (1972)' }
       ]
     },
     {
       id: '1976',
       year: '1976',
       span: '30 de junio de 1976 · Transición',
-      title: 'El Alarde de 1976: tensión, sentada y txapelas en la mano',
+      title: 'El Alarde de 1976: tensión, desfile de protesta y txapelas en la mano',
       location: 'Plaza de San Juan y Calle Santa Elena',
-      summary: 'Uno de los 30 de junio más conflictivos y recordados del siglo XX: fuerte presencia policial, la «sentada» de San Juan, la detención de un soldado en Santa Elena y una marcha silenciosa con las txapelas en la mano.',
-      detail: 'El primer Alarde tras la muerte de Franco, en plena Transición política, estuvo marcado por un despliegue constante de policía armada flanqueando todo el recorrido y por la célebre «sentada» en la Plaza de San Juan. Por la tarde, durante la concentración en la calle Santa Elena, un jeep de la Guardia Civil trató de abrirse paso entre los soldados formados y uno de ellos, al no percatarse, fue detenido acusado de obstruir el paso. La Batería de Artillería avisó al General, quien medió para lograr la libertad del soldado y el permiso para salir. A las 18:40 h —con cuarenta minutos de retraso— las compañías de infantería iniciaron el desfile en señal de protesta: desfilaron con las txapelas en la mano, en absoluto silencio (sin música) y con las armas bajadas, recibiendo el aplauso cerrado y el respaldo emocionado de todo el público de Irun.',
+      summary: 'Uno de los 30 de junio más recordados del siglo XX (3.347 soldados): sobrevuelo de helicóptero, detención de un soldado en Santa Elena a las 17:40 y un sobrecogedor desfile de protesta con txapelas en la mano.',
+      detail: 'Según el Informe Oficial de Mandos (Unidad, 16 jul. 1976) y la carta del General Patxo Rodríguez Saura (La Voz de España, 21 jul. 1976), la jornada de 1976 —con 3.347 soldados y más de 80.000 personas— estuvo marcada por el sobrevuelo rasante de un helicóptero de la Guardia Civil y, a las 17:40 h, por la detención de un soldado en la calle Santa Elena. Tras las gestiones del General y del alcalde (que retiró el helicóptero y garantizó la inmunidad del detenido a las 18:20 h), el desfile vespertino no se suspendió: arrancó a las 18:40 h (40 minutos tarde). Las cinco primeras unidades (Hacheros, Tamborrada, Banda, Caballería y Behobia) marcharon normalmente hasta el Juncal y el resto del batallón desfiló en protesta sin boinas, sin música y con las escopetas a la funerala hasta devolver las banderas en San Juan a las 20:20 h, seguido de una sentada de 45 minutos. La prensa desmintió oficialmente el rumor de multas a los mandos (Unidad, 7 jul. 1976).',
       facts: [
-        { label: 'Incidente clave', value: '«Sentada» en San Juan y detención en Santa Elena' },
-        { label: 'Salida de la tarde', value: '18:40 h (40 min de retraso tras mediar el General)' },
-        { label: 'Gesto histórico', value: 'Txapelas en la mano, sin música y armas bajadas' }
+        { label: 'Efectivos y suceso', value: '3.347 soldados · Detención en Santa Elena (17:40 h)' },
+        { label: 'Desfile de protesta', value: '18:40–20:20 h · Sin suspensión oficial · Sentada 45 min' },
+        { label: 'Fuente primaria', value: 'Informe Oficial de Mandos (Unidad, 16 jul. 1976)' }
       ]
     },
     {
       id: '1996-98',
-      year: '1996–98',
-      span: '1996 · 1997 · 1998',
-      title: 'Conflicto de 1996, recorrido alternativo de 1997 y autoorganización',
+      year: '1996–2001',
+      span: '1996 · 1997 · 1998 · 2001',
+      title: 'Conflicto de 1996, Dunboa 1997, autoorganización y cañones del pueblo',
       location: 'Dunboa · Irun · Junta de Mandos y Junta del Alarde',
-      summary: 'En 1996 estalla el conflicto que dio lugar a dos desfiles en Irun; en 1997 el Alarde Tradicional desfiló por un recorrido alternativo desde Dunboa, y en 1998 nació su actual estructura autónoma.',
-      detail: 'En junio de 1996 comenzó el conflicto en torno a la configuración del Alarde de Irun, abriendo un periodo de gran tensión social y judicial. El momento más insólito llegó el 30 de junio de 1997: tras el auto cautelar del TSJPV del 24 de junio y la dimisión de mandos y miembros de la Junta en la víspera de San Pedro, las compañías y unidades tradicionales decidieron no acudir a la concentración habitual de la Plaza Urdanibia y realizaron un multitudinario desfile por un recorrido alternativo que partió a las 08:15 h desde el barrio de Dunboa, encabezado por el General Javier Vergara y el Comandante Beñardo Urtizberea. A partir de 1998, el Alarde Tradicional se reorganizó de forma plenamente ciudadana y autónoma bajo la Junta de Mandos y la Junta del Alarde, se independizó la Banda de Música del Alarde, nació el Alardealdia para su autofinanciación y la asociación Pagoki recuperó la Rememoración de las Antorcheras cada 29 de junio.',
+      summary: 'En 1996 estalla el conflicto; en 1997 el Alarde Tradicional desfila desde Dunboa (~8.000 participantes), en 1998 nace su estructura autónoma y en 2001 estrena los «cañones del pueblo».',
+      detail: 'En junio de 1996 comenzó el conflicto en torno a la configuración del Alarde (tras el Pleno del 24 de abril y la entrega de 4.500 firmas solicitando consulta popular). Tras el auto cautelar del TSJPV del 24 de junio de 1997, la noche del 29 los mandos decidieron unánimemente celebrar el Alarde Tradicional desde el barrio de Dunboa el 30 de junio de 1997 (~8.000 participantes bajo el General Javier Vergara y el Comandante Beñardo Urtizberea). En marzo de 1998 se constituyó la Junta del Alarde autónoma, el 24 de abril Lesaka prestó sus cañones, el 9 de mayo fue elegido General Beñardo Urtizberea, el 30 de mayo se entregó la bandera popular de Emakume Irundarrak y el 30 de junio de 1998 desfilaron 7.574 hombres y 19 cantineras en Urdanibia y San Juan (naciendo también la Banda del Alarde, el Alardealdia y las Antorcheras de Pagoki). El 30 de junio de 2001 se estrenaron los «cañones del pueblo» ensamblados altruistamente por José Carlos «Charly» Iribarren.',
       facts: [
-        { label: 'Inicio del conflicto', value: 'Junio de 1996 (origen de los dos desfiles en Irun)' },
-        { label: '30 de junio de 1997', value: 'Recorrido alternativo multitudinario desde Dunboa (08:15 h)' },
-        { label: 'Desde 1998', value: 'Junta de Mandos, Banda del Alarde, Alardealdia y Antorcheras' }
+        { label: '30 de junio de 1997', value: 'Recorrido desde Dunboa (~8.000 participantes)' },
+        { label: 'Consolidación 1998', value: 'Junta del Alarde · 7.574 hombres · Banda · Alardealdia' },
+        { label: '30 de junio de 2001', value: 'Estreno de los «cañones del pueblo» (Charly Iribarren)' }
       ]
     },
     {
@@ -669,7 +669,7 @@ window.ALARDE_DATA = {
       strength: '28 – 31 artilleros y mandos · 2 obuses de 70 mm (Placencia de las Armas, 2001)',
       revista: '29 de junio · 19:00 h · Plaza de San Juan',
       uniform: 'Boina roja, guerrera de paño azul marino con botones dorados y dos bombitas en el cuello, pantalón blanco con franja azul, polaina negra, cinturón blanco y machete. Su cantinera monta a la amazona desde 1959 con corpiño azul marino, botas negras y fusta.',
-      description: 'Cierra solemnemente el Alarde Tradicional disparando las salvas de cañón que acompañan las descargas en San Juan, en la trasera de la Iglesia del Juncal y en el Monte San Marcial. Su historia recorre cuatro juegos de piezas: el cañón de madera (1849–1958), los dos obuses de Lesaka (1954/59–1986), dos réplicas municipales (1987–1997) y los actuales dos obuses de 70 mm de la S. A. de Placencia de las Armas (desde 2001); hasta 1958 su cantinera desfilaba sentada en el armón.'
+      description: 'Cierra solemnemente el Alarde Tradicional disparando las salvas de cañón que acompañan las descargas en San Juan, en la trasera de la Iglesia del Juncal y en el Monte San Marcial. Su historia recorre cuatro juegos de piezas: el cañón de madera (1849–1958), los dos cañones cedidos por Lesaka (1959–1986, mismo año en que M.ª Pilar García Diez montó por vez primera a caballo), dos réplicas propias fabricadas en Irun (1987–1997) y —tras una cesión de Lesaka en 1998— los actuales «cañones del pueblo» de 70 mm (S. A. de Placencia de las Armas, estrenados el 30 jun. 2001 con planos y ensamblaje altruistas de José Carlos «Charly» Iribarren).'
     }
   ],
 
@@ -706,9 +706,9 @@ window.ALARDE_DATA = {
       time: '04:00 h',
       place: 'Barrios de Irun',
       performers: 'Trompetas y tambor',
-      origin: 'Nacida espontáneamente de madrugada en 1942–43 (Julio Esteban Tife y Dionisio Zabala)',
+      origin: 'Improvisada la madrugada del 30 de junio de 1943 en la calle Santiago (Julio Esteban Tife y Dionisio Zabala; 50.º aniv. en 1993)',
       audio: 'assets/audio/alborada.mp3',
-      description: 'Rompe el silencio de la madrugada por los barrios anunciando que ya es 30 de junio. Nació de forma improvisada cuando los toques de trompeta de Julio Esteban Tife fueron acompañados por el redoble de Dionisio Zabala.'
+      description: 'Rompe el silencio de la madrugada por los barrios anunciando que ya es 30 de junio. Nació de forma improvisada el 30 de junio de 1943 en la calle Santiago cuando los toques de trompeta de Julio Esteban Tife fueron acompañados por el redoble de Dionisio Zabala.'
     },
     {
       id: 'diana-villarrobledo',
@@ -717,9 +717,9 @@ window.ALARDE_DATA = {
       time: '06:00 h',
       place: 'Plaza de San Juan Harria',
       performers: 'Banda de Música del Alarde',
-      origin: 'Atribuida hacia 1844 a Cristóbal Oudrid (compases afines a «El sitio de Zaragoza»)',
+      origin: 'Diana de caballería anónima del s. XIX (aclarado por José Silguero en El Irunés, jun. 1989; documentada en Irun ya el 30 jun. 1880)',
       audio: 'assets/audio/diana-villarrobledo.mp3',
-      description: 'El despertar solemne de Irun al alba. La Banda de Música interpreta la Diana de Villarrobledo en la Plaza de San Juan marcando el inicio musical oficial de la gran jornada.'
+      description: 'El despertar solemne de Irun al alba en la Plaza de San Juan. Aunque tradicionalmente se atribuyó a Cristóbal Oudrid o Raimundo Sarriegui, el director José Silguero Iriazábal aclaró en 1989 que se trata de una diana de caballería anónima de mediados del siglo XIX.'
     },
     {
       id: 'diana-tamborrada',
@@ -848,20 +848,20 @@ window.ALARDE_DATA = {
     { years: '1896–1897 y 1899–1902', name: 'Manuel Pedrós San Juan', note: 'Capitán de la Cía. Calle en 1889, Jefe de línea en 1895 y General 6 ediciones; impulsó en 1897 la carretera a San Marcial y encabezó el grito «¡al monte!» en el diluvio de 1901 (El Guipuzcoano 1889; La Voz de Guipúzcoa 1895–1901; Euskal-Erria 1901).' },
     { years: '1903', name: 'Saturnino Lalanne Pérez', note: 'Primer Teniente-Alcalde · Asumió el mando como General nato el 30 de junio de 1903 al lesionarse José Indart la víspera por la coz de una yegua durante la revista (La Voz de Guipúzcoa, 30 jun. 1903).' },
     { years: '1907–1909', name: 'Juan Urtizberea Lecuona', note: 'Comandante desde 1881 y General en 1907–1909, años en que el desfile final se trasladó a la Plaza de Urdanibia (El Pueblo Vasco, 1 jul. 1907 y 1 jul. 1908).' },
-    { years: '1910', name: 'Teófilo Lamsfús Insausti', note: 'General el año en que se levantó la torre campanario de la Ermita de San Marcial.' },
-    { years: '1911–1952 (28 Alardes)', name: 'Eusebio Pedrós San Juan', note: 'Figura legendaria: debutó ya en 1899 como cabo de la Escolta de Caballería (El Correo de Guipúzcoa, 1 jul. 1899) y sumó 28 Alardes como General entre 1911 y 1952. Hoy una calle de Irun lleva su nombre.', highlight: true },
-    { years: '1913 y 1947', name: 'Luis Rodríguez Rodríguez', note: 'Accedió al mando en 1913 con tan solo 27 años y volvió a ejercer como General en 1947.' },
-    { years: '1920', name: 'Antonio Bengoetxea Iparraguirre', note: 'General del Alarde en 1920, tras el gran renacimiento de 1919.' },
-    { years: '1925', name: 'Carlos Molinero Gamarra', note: 'Primer General tras la reforma municipal de 1924 que separó el cargo del de Alcalde.' },
-    { years: '1932–1934', name: 'Jorge Segura Sagardia', note: '3 Alardes durante la Segunda República.' },
-    { years: '1936', name: 'Nicolás Guerendiain', note: 'General del último Alarde antes de la Guerra Civil (1937–1938 sin desfile armado).' },
-    { years: '1953–1961', name: 'Ricardo Rodríguez Martínez «Ricardito»', note: '9 Alardes · Antes fue Tambor Mayor (1945–1952 y 1969). Durante su mandato llegaron los cañones de Lesaka (1954) y la Cantinera de Artillería montó a caballo (1959).' },
-    { years: '1962–1968', name: 'José Ramón Costa Amantegui', note: '7 Alardes · Bajo su mandato se aprobó la importante Ordenanza de 1964.' },
-    { years: '1969–1981', name: 'Francisco Rodríguez Saura «Patxo»', note: '13 Alardes · Hijo de Paulina Saura (primera cantinera de Caballería en 1901). Medió decisivamente en el conflictivo Alarde de 1976 y presidió el 450.º aniversario (1972).', highlight: true },
-    { years: '1982–1993', name: 'José Antonio Apalategui «Beltza»', note: '12 Alardes · Miembro histórico de la Junta del Alarde.' },
+    { years: '1910', name: 'Teófilo Lamsfús Insausti', note: 'General en el lluvioso 1910 (año de las obras de la torre campanario de la Ermita y de la inauguración de la Plaza de Toros, La Voz de Guipúzcoa, 1 jul. 1910).' },
+    { years: '1911–1952 (28 Alardes)', name: 'Eusebio Pedrós San Juan', note: 'Nacido en mayo de 1876 y fallecido el 5 jun. 1953 a los 77 años (El Bidasoa Mexicano, 1953): debutó como cabo de Caballería en 1899, sumó 28 Alardes de General (sustituido por Molinero en 1925 y Luis Rodríguez en 1947; Cruz de San Marcial en 1942, AMI Caja 736) y se despidió en 1952 cabalgando a la clínica del Dr. Gallano.', highlight: true },
+    { years: '1913 y 1947', name: 'Luis Rodríguez Rodríguez', note: 'Accedió al mando en 1913 con 27 años y volvió a ejercer como General en 1947 sustituyendo a Pedrós en luto por su esposa (El Bidasoa, 28 jun. 1947); celebró sus Bodas de Oro en filas en 1950.' },
+    { years: '1920', name: 'Antonio Bengoetxea Iparraguirre', note: 'General en el lluvioso Alarde de 1920 (La Voz de Guipúzcoa, 1 jul. 1920; La Información citó al Sr. Villanueva).' },
+    { years: '1925', name: 'Carlos Molinero Gamarra «Mambís»', note: 'Primer General tras la reforma de 1924: sustituyó a Eusebio Pedrós en 1925 por grave desgracia familiar (Uranzu, jun.–jul. 1925) y fue Comandante en 1947–1952.' },
+    { years: '1932–1934', name: 'Jorge Segura Sagardia', note: '3 Alardes durante la Segunda República (relevando a Pedrós en 1932; célebre por interpretar al «Capitán Briones» en Zalacaín el Aventurero).' },
+    { years: '1936', name: 'Nicolás Guerendiain', note: 'General del último Alarde antes de la Guerra Civil (salvado el 29 jun. gracias a Manuel Cristóbal Errandonea; fusilado meses después en la cantera de Vera, El Irunés n.º 8).' },
+    { years: '1953–1961', name: 'Ricardo Rodríguez Martínez «Ricardito»', note: 'Nombrado el 6 may. 1953 (9 Alardes de General; antes Tambor Mayor 1945–52 y 1969; 60 años en filas 1924–1984). Durante su mandato llegaron los cañones de Lesaka y la Cantinera de Artillería montó a caballo por vez primera (1959).' },
+    { years: '1962–1968', name: 'José Ramón Costa Amantegui', note: '7 Alardes · Bajo su mandato se aprobó la Ordenanza de 1964, la reforma del Art. 27 (1967) y la declaración de Fiesta de Interés Turístico (1968).' },
+    { years: '1969–1981', name: 'Francisco Rodríguez Saura «Patxo»', note: '13 Alardes · Hijo de Paulina Saura (primera cantinera de Caballería en 1901). Medió decisivamente en el Alarde de 1976 (Informe Oficial en Unidad, 16 jul. 1976; carta en La Voz de España, 21 jul. 1976) y presidió el Centenario de 1981.', highlight: true },
+    { years: '1982–1993', name: 'José Antonio Apalategui «Beltza»', note: '12 Alardes · Asumió el mando de urgencia 48 horas antes del 30 de junio de 1982 e impulsó junto a José Carlos Iribarren el prototipo eibarrés de escopeta de salvas (1988, Bidasoan).' },
     { years: '1994–1997', name: 'Francisco Javier Vergara Iribarren', note: '4 Alardes · Mando supremo al estallar el conflicto en 1996 y en el histórico recorrido alternativo desde Dunboa el 30 de junio de 1997.', highlight: true },
-    { years: '1998–2001', name: 'Beñardo Urtizberea Zabala', note: 'Comandante (1995–1997) y primer General de la nueva etapa de autogestión ciudadana (1998–2001).', highlight: true },
-    { years: '2002–2011', name: 'Satur Ibargoyen Bea-Murgia', note: '10 Alardes · Década de consolidación institucional de la Junta de Mandos y la Junta del Alarde.' },
+    { years: '1998–2001', name: 'Beñardo Urtizberea Zabala', note: 'Comandante (1995–1997) y primer General elegido el 9 de mayo de 1998 para liderar la etapa de autogestión ciudadana (1998–2001).', highlight: true },
+    { years: '2002–2011', name: 'Satur Ibargoyen Bea-Murgia', note: '10 Alardes · Estrenado en 2002 (7.868 hombres en Urdanibia) y reelegido en 2006; década de consolidación institucional de ambas Juntas.' },
     { years: '2012–2015', name: 'Iñaki Arruabarrena Michelena', note: '4 Alardes · Impulsor de la modernización documental y organizativa.' },
     { years: '2016–2023', name: 'Paco Carrillo Etxeberria', note: '8 años de mandato · Aprobación de las Ordenanzas de 2016, pandemia 2020–2021 y V Centenario (1522–2022).', highlight: true },
     { years: '2024–2025', name: 'Asier Etxepare Iza', note: 'Recibió el bastón de mando en la Ermita de San Marcial y pilotó la adaptación de seguridad y armas de 2024.' },
@@ -925,10 +925,23 @@ window.ALARDE_DATA = {
   ],
 
   /**
-   * Compañías desaparecidas del Alarde de San Marcial de Irun (1889–1957)
+   * Compañías desaparecidas del Alarde de San Marcial de Irun (1571–1957 · 30 unidades documentadas)
    * Relación ampliada con fechas verificadas, cantineras, mandos, efectivos y fuentes primarias de hemeroteca.
    */
   COMPANIAS_DESAPARECIDAS: [
+    {
+      id: 'desap-forales-1571-1729',
+      years: '1571 y 1729',
+      era: 'tempranas',
+      type: 'Compañías forales primitivas',
+      name: 'Compañías forales de 1571 y 1729 (Caleyagoy, Calebe, Larrechipi, Contra-Cale…)',
+      desc: 'Los libros de actas del Archivo Municipal documentan ya en 1571 las primitivas compañías de Lapiza y Ergoyen, y en el Alarde de 1729 (transcrito por Esteban Sors en la revista EL ALARDE de 1919 bajo el mando de Juan Esteban Iparraguirre) nada menos que diez compañías: seis rurales y cuatro urbanas históricas desaparecidas —Caleyagoy (calle de arriba), Calebe (calle de abajo), Larrechipi y Contra-Cale—.',
+      details: [
+        '<strong>Años documentados:</strong> Actas de 1571 (Lapiza y Ergoyen) y Alarde de 1729 (10 compañías: 4 urbanas + 6 rurales).',
+        '<strong>Mando verificado en 1729:</strong> Juan Esteban Iparraguirre.'
+      ],
+      sources: '<em>EL ALARDE</em> (1919, transcripción de Esteban Sors del Archivo Municipal) · Antonio Aramburu en <em>El Irunés</em> (n.º 31, jun. 1995) · Aitor Puche en <em>Bidasoan</em> (jun. 1996)'
+    },
     {
       id: 'desap-veteranos',
       years: '1889–1891 y 1895',
@@ -1092,13 +1105,25 @@ window.ALARDE_DATA = {
       years: '1921–1923 y 1925–1936',
       era: 'veinte',
       type: 'Círculo societario',
-      name: 'Círculo Tradicionalista y Círculo Jaimista',
-      desc: 'Una de las compañías societarias más estables del periodo de entreguerras en Irun. Aparece documentada bajo el nombre específico de Círculo Jaimista en 1922 y como Círculo Tradicionalista durante catorce ediciones (1921–1923 y 1925–1936), desapareciendo con el estallido de la Guerra Civil.',
+      name: 'Círculo Tradicionalista / Carlista y Círculo Jaimista',
+      desc: 'Una de las compañías societarias más estables del periodo de entreguerras en Irun. Aparece documentada bajo el nombre específico de Círculo Jaimista en 1922, como «Quinta Compañía del Pueblo» (Círculo Carlista) en La Constancia (29 jun. 1934) y como Círculo Tradicionalista durante catorce ediciones (1921–1923 y 1925–1936), desapareciendo con el estallido de la Guerra Civil.',
       details: [
-        '<strong>Años documentados:</strong> 1921 a 1923 (Círculo Jaimista en 1922) y de 1925 a 1936.',
-        '<strong>Cantineras confirmadas:</strong> <strong>Margarita Vázquez</strong> (1929, archivo Rafa González) y <strong>Marichu Niño</strong> (1936, <em>La Voz de Guipúzcoa</em>, 26 jun. 1936).'
+        '<strong>Años documentados:</strong> 1921 a 1923 (Círculo Jaimista en 1922) y de 1925 a 1936 (clausura del Círculo el 28 jun. 1936).',
+        '<strong>Cantineras confirmadas:</strong> <strong>Margarita Vázquez</strong> (1929, archivo Rafa González) y <strong>Mari Luz «Marichu» Niño</strong> (1936, <em>La Voz de Guipúzcoa</em>, 26 jun. 1936; después cantinera de Ama Shantalen en 1940).'
       ],
-      sources: '<em>La Voz de Guipúzcoa</em> (26 jun. 1936) · Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-compania-circulo-tradicionalista-del-alarde-de-irun-margarita-vazquez/" target="_blank" rel="noopener noreferrer">Ficha Círculo Tradicionalista</a>)'
+      sources: '<em>La Constancia</em> (29 jun. 1934) · <em>La Voz de Guipúzcoa</em> (26 jun. 1936) · Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-compania-circulo-tradicionalista-del-alarde-de-irun-margarita-vazquez/" target="_blank" rel="noopener noreferrer">Ficha Círculo Tradicionalista</a>)'
+    },
+    {
+      id: 'desap-artilleria-atsegina',
+      years: '1922',
+      era: 'veinte',
+      type: 'Unidad efímera · IV Centenario',
+      name: 'Artillería de «Irungo Atsegiña»',
+      desc: 'Singular unidad efímera de artillería impulsada en el histórico año del IV Centenario (1922) por la recién constituida Sociedad Irungo Atsegiña, documentada en la crónica directa de El Pueblo Vasco (1 de julio de 1922) junto a la reforma del uniforme de Caballería.',
+      details: [
+        '<strong>Año documentado:</strong> 30 de junio de 1922 (IV Centenario de la Batalla de San Marcial).'
+      ],
+      sources: '<em>El Pueblo Vasco</em> (1 jul. 1922)'
     },
     {
       id: 'desap-fabrica-vagones',
@@ -1127,16 +1152,29 @@ window.ALARDE_DATA = {
     },
     {
       id: 'desap-paseo-colon',
-      years: '1923, 1925–1936 y 1954',
+      years: '1921, 1923, 1925–1936 y 1953–1954',
       era: 'veinte',
       type: 'Compañía vecinal (Ensanche)',
-      name: 'Compañía Paseo de Colón',
-      desc: 'Representó durante más de una década a la gran avenida del ensanche moderno irunés (abierta en 1865 tras la llegada del ferrocarril). Tras participar ininterrumpidamente entre 1923 y 1936 —meses antes de que el incendio de septiembre de 1936 arrasase 51 edificios del paseo—, protagonizó un sonado y fugaz regreso casi veinte años después, en 1954, formando aquel único año como 15.ª compañía de Infantería (8.ª del Pueblo) por detrás de RENFE.',
+      name: 'Compañía Paseo de Colón (8.ª del Pueblo)',
+      desc: 'Representó durante más de una década a la gran avenida del ensanche moderno irunés (abierta en 1865 tras la llegada del ferrocarril), mandada entre 1921 y 1936 por el capitán Ignacio Goñi. Tras el incendio de septiembre de 1936, protagonizó un sonado regreso en 1953–1954 formando como 15.ª compañía de Infantería (8.ª del Pueblo) bajo el capitán Vicente Salas por detrás de RENFE.',
       details: [
-        '<strong>Años documentados:</strong> 1923, de 1925 a 1936 y reaparición extraordinaria en 1954.',
+        '<strong>Años documentados:</strong> 1921–1936 y reaparición extraordinaria en 1953–1954 (cap. Vicente Salas en 1954).',
         '<strong>Cantineras confirmadas:</strong> <strong>Marichu Badiola</strong> (1928, <em>El País Vasco</em>, 1 jul. 1928), <strong>Margarita Álvarez</strong> (1936, <em>La Voz de Guipúzcoa</em>, 26 jun. 1936) y <strong>María Antonia Amantegui Echezarreta</strong> (1954, archivo Rafa González).'
       ],
-      sources: '<em>El País Vasco</em> (1 jul. 1928) · <em>La Voz de Guipúzcoa</em> (26 jun. 1936) · Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-paseo-de-colon-del-alarde-de-irun-antonia-amantegui/" target="_blank" rel="noopener noreferrer">Ficha Paseo de Colón</a>) · <a href="https://xn--compaiasanmiguel-bub.com/el-ferrocarril-y-el-alarde-de-san-marcial" target="_blank" rel="noopener noreferrer">Crónica 1954 (Cía. San Miguel)</a>'
+      sources: '<em>El País Vasco</em> (1 jul. 1928) · <em>La Voz de Guipúzcoa</em> (26 jun. 1936) · <em>El Bidasoa</em> (jun. 1954) · <em>Bidasoan</em> (jun. 1996, Aitor Puche) · Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-paseo-de-colon-del-alarde-de-irun-antonia-amantegui/" target="_blank" rel="noopener noreferrer">Ficha Paseo de Colón</a>)'
+    },
+    {
+      id: 'desap-cuarta-pueblo',
+      years: '1928',
+      era: 'veinte',
+      type: 'Compañía urbana histórica',
+      name: 'Cuarta Compañía del Pueblo',
+      desc: 'Compañía urbana documentada expresamente en la nómina completa del Alarde publicada por El País Vasco el 1 de julio de 1928 bajo el mando del capitán Ignacio Goñi, en pleno auge organizativo de las compañías del casco urbano irunés.',
+      details: [
+        '<strong>Año documentado:</strong> 30 de junio de 1928.',
+        '<strong>Mando verificado:</strong> Capitán <strong>Ignacio Goñi</strong> (<em>El País Vasco</em>, 1 jul. 1928).'
+      ],
+      sources: '<em>El País Vasco</em> (1 jul. 1928)'
     },
     {
       id: 'desap-quinta-pueblo',
@@ -1144,9 +1182,10 @@ window.ALARDE_DATA = {
       era: 'veinte',
       type: 'Compañía urbana histórica',
       name: 'Quinta Compañía del Pueblo',
-      desc: 'Compañía urbana documentada expresamente en la prensa guipuzcoana durante el Alarde de 1928, reflejo de la expansión numérica que vivieron las compañías del casco urbano de Irun a finales de los años veinte antes de la reorganización de barrios de la década de 1930.',
+      desc: 'Compañía urbana documentada expresamente en la prensa guipuzcoana durante el Alarde de 1928 con toda su oficialidad —capitán Antonio Arregui, teniente Pepito Echeveste y sargento Tomás Estomba—, reflejo de la expansión numérica que vivieron las compañías del casco urbano a finales de los años veinte.',
       details: [
         '<strong>Año documentado:</strong> 1928.',
+        '<strong>Mandos verificados:</strong> Capitán <strong>Antonio Arregui</strong>, teniente <strong>Pepito Echeveste</strong> y sargento <strong>Tomás Estomba</strong>.',
         '<strong>Cantinera confirmada:</strong> <strong>Mercedes Leijo</strong> (1928, <em>El País Vasco</em>, 1 jul. 1928).'
       ],
       sources: '<em>El País Vasco</em> (1 jul. 1928)'
@@ -1157,25 +1196,37 @@ window.ALARDE_DATA = {
       era: 'treinta',
       type: 'Compañía vecinal (Casco Viejo)',
       name: 'Compañía Plaza de Urdanibia',
-      desc: 'Compañía vecinal documentada en el Alarde de 1930, nacida en torno a la histórica plaza ferial del casco antiguo («Mosku»), escenario tradicional de concentración de todas las tropas antes de la Arrancada.',
+      desc: 'Compañía vecinal documentada en la expansión a 20 compañías del Alarde de 1930, nacida en torno a la histórica plaza ferial del casco antiguo («Mosku»), escenario tradicional de concentración de todas las tropas antes de la Arrancada.',
       details: [
         '<strong>Año documentado:</strong> 1930.'
       ],
-      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+      sources: '<em>El Bidasoa</em> (jun. 1930) · Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas del Alarde de Irun</a>)'
+    },
+    {
+      id: 'desap-artesanos',
+      years: '1930',
+      era: 'treinta',
+      type: 'Compañía gremial',
+      name: 'Compañía de Artesanos',
+      desc: 'Compañía gremial surgida en la histórica expansión a 20 compañías de 1930 (año en que también nacieron Santiago, Urdanibia y regresó Calle Mayor), reflejando la pujanza asociativa de los oficios tradicionales iruneses.',
+      details: [
+        '<strong>Año documentado:</strong> 30 de junio de 1930.'
+      ],
+      sources: 'Prensa local y provincial de junio–julio de 1930 (hemeroteca B3)'
     },
     {
       id: 'desap-casino',
-      years: '1931–1946',
+      years: '1931 y 1946',
       era: 'treinta',
       type: 'Sociedad cultural (Casino de Irun)',
       name: 'Compañía Casino (Casino Veteranos)',
-      desc: 'Ligada al centenario Casino de Irun del Paseo de Colón —sociedad decana del Bidasoa surgida el 24 de enero de 1909 de la fusión del Casino de la Amistad (1871) y el Irun Club (1904), cuyo edificio fue uno de los pocos en salvarse del incendio de 1936—. Conocida también como «Casino Veteranos», fue una de las escasas compañías societarias de preguerra que logró sobrevivir y reaparecer en la posguerra hasta 1946.',
+      desc: 'Ligada al centenario Casino de Irun del Paseo de Colón (1909). Fundada en 1931 como compañía de veteranos impulsada por Pepe Gil Rodrigo (desaparecida en 1932 tras su fallecimiento el 3 de marzo de 1932), protagonizó un entrañable regreso efímero en 1946 como 14.ª compañía bajo el capitán José Eceizabarrena y el teniente Juan Zamalloa (desapareciendo de nuevo en 1947).',
       details: [
-        '<strong>Años documentados:</strong> 1931 a 1946.',
-        '<strong>Mandos documentados:</strong> Capitán José / Juan Eceizabarrena y Banderín Fernando de León (1946).',
-        '<strong>Cantineras confirmadas:</strong> <strong>María Luisa Arzac</strong> (1931) y <strong>María Carmen Eceizabarrena</strong> (1946, archivo Rafa González).'
+        '<strong>Años documentados:</strong> 1931 (impulsada por Pepe Gil Rodrigo) y regreso en 1946 (14.ª compañía).',
+        '<strong>Mandos documentados (1946):</strong> Capitán <strong>José Eceizabarrena</strong>, teniente <strong>Juan Zamalloa</strong> y Banderín Fernando de León.',
+        '<strong>Cantineras confirmadas:</strong> <strong>María Luisa Arzac</strong> (1931) y <strong>María Carmen Eceizabarrena</strong> (1946, <em>El Bidasoa</em>, 28 jun. 1946).'
       ],
-      sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-casino-veteranos-del-alarde-de-irun-capitan-jose-eceizabarrena/" target="_blank" rel="noopener noreferrer">Casino Veteranos</a> y <a href="https://veteranosescoltadecaballeria.com/alarde-de-san-marcial-de-irun-compania-casino/" target="_blank" rel="noopener noreferrer">Compañía Casino 1946</a>) · <a href="https://www.cofradia-anaka.com/Cofradia/Historia/Casinoirun/Casirun.htm" target="_blank" rel="noopener noreferrer">Cofradía Anaka (Historia del Casino de Irun)</a>'
+      sources: '<em>El Bidasoa</em> (28 jun. 1931, mar. 1932 y 28 jun. 1946) · <em>Bidasoan</em> (1996 y 2002) · Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-casino-veteranos-del-alarde-de-irun-capitan-jose-eceizabarrena/" target="_blank" rel="noopener noreferrer">Casino Veteranos</a>)'
     },
     {
       id: 'desap-batzoki',
@@ -1207,12 +1258,12 @@ window.ALARDE_DATA = {
       era: 'treinta',
       type: 'Peña recreativa',
       name: 'Compañía Peña Irrintzi',
-      desc: 'Popular peña irunesa que formó compañía propia de forma ininterrumpida durante los cuatro Alardes previos a la Guerra Civil (1932, 1933, 1934 y 1935).',
+      desc: 'Popular peña irunesa —protagonista además de la Primera Gran Retreta de carrozas de 1934— que formó compañía propia de forma ininterrumpida durante los cuatro Alardes previos a la Guerra Civil (1932, 1933, 1934 y 1935).',
       details: [
         '<strong>Años documentados:</strong> 1932 a 1935.',
         '<strong>Cantineras confirmadas:</strong> <strong>Joaquina Álvarez Arregui</strong> (1933; archivo J. M. Arina) y <strong>María Juncal Fuertes</strong> (1935, <em>El Diario Vasco</em>, 29 jun. 1935).'
       ],
-      sources: '<em>El Diario Vasco</em> (29 jun. 1935) · Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-compapnia-eguzkiza-del-alarde-de-irun-joaquina-alvarez-arregui/" target="_blank" rel="noopener noreferrer">Ficha Peña Irrintzi 1932–1935</a>)'
+      sources: '<em>El Diario Vasco</em> (29 jun. 1935) · <em>Bidasoan</em> (1999–2002) · Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-compapnia-eguzkiza-del-alarde-de-irun-joaquina-alvarez-arregui/" target="_blank" rel="noopener noreferrer">Ficha Peña Irrintzi 1932–1935</a>)'
     },
     {
       id: 'desap-artaleku',
@@ -1240,18 +1291,31 @@ window.ALARDE_DATA = {
       sources: 'Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Compañías desaparecidas</a>) · <a href="https://realunionclub.com/arranca-el-ano-del-centenario-de-la-fundacion-del-roca/" target="_blank" rel="noopener noreferrer">Historia del C. D. Roca (Real Unión Club)</a>'
     },
     {
+      id: 'desap-diaspora',
+      years: '1924–1974',
+      era: 'treinta',
+      type: 'Alardes de la Diáspora Sanmarcialera',
+      name: 'Alardes del «Solar Irunés» (Pozuelo) y la Diáspora (Buenos Aires y México)',
+      desc: 'Más allá del Bidasoa, las colonias irunesas organizaron sus propias compañías y celebraciones con bandera y cantineras: el «Solar Irunés» de ferroviarios iruneses en Pozuelo de Alarcón (1928–1936, El Diario Vasco, 29 jun. 1935), la Agrupación Irunesa de Buenos Aires (fundada el 30 jun. 1924 por Casto Cantero, con bandera donada por Irun bendecida en 1949–1950 y programas impresos hasta 1974) y la colectividad de México D.F. (El Bidasoa Mexicano, 1951–1961, con primeras cantineras en 1953).',
+      details: [
+        '<strong>Pozuelo de Alarcón (1928–1936):</strong> Diana con txilibitos, tambores, bandera y salvas en la pradera de La Fuente de la Salud.',
+        '<strong>Buenos Aires (1924–1974) y México (1951–1961):</strong> primeras cantineras mexicanas en 1953 (M.ª Rosa Herranz y Maite Miquelajáuregui) y donación porteña de la Virgen de Luján al Juncal (1953).'
+      ],
+      sources: '<em>El Diario Vasco</em> (29 jun. 1935) · <em>El Bidasoa Mexicano</em> (1951–1961) · <em>Programas de Buenos Aires</em> (1952–1974) · Rodrigo Pumarejo (2012)'
+    },
+    {
       id: 'desap-renfe',
       years: '1948–1957',
       era: 'treinta',
       type: 'Compañía ferroviaria · San Miguel',
-      name: 'Compañía Depósito de Máquinas / RENFE',
-      desc: 'La última y más recordada compañía desaparecida de la historia del Alarde de Irun. Impulsada en el barrio de San Miguel por Saturnino Ibargoyen (jefe de taller del depósito y abuelo del futuro General Satur Ibargoyen), formó entre 1948 y 1957 como «Depósito de Máquinas» y «Compañía de la RENFE» —rompiendo en 1949 la superstición del número 13 al entrar como 14.ª compañía de Infantería y 7.ª del Pueblo—. Reunió a maquinistas, fogoneros, guardaagujas, mozos y operarios de taller que se turnaban mañana y tarde según las salidas de los trenes, fabricaban artesanalmente los barrilitos en los talleres y marchaban junto a las vías para rendir una descarga de honor ante la casa del Jefe de Depósito. Como recordó su último teniente Alfonso Guevara, dejó de salir tras 1957 al consolidarse las compañías de barrio y dificultarse reunir el mínimo reglamentario de soldados.',
+      name: 'Compañía Depósito de Máquinas / RENFE (7.ª del Pueblo)',
+      desc: 'La última y más recordada compañía desaparecida de la historia del Alarde de Irun. Impulsada en el barrio de San Miguel por Saturnino Ibargoyen (jefe de taller del depósito y abuelo del futuro General Satur Ibargoyen), formó entre 1948 y 1957 como «Depósito de Máquinas» y —desde 1952 impresa oficialmente en El Bidasoa— «R.E.N.F.E.» (14.ª compañía de Infantería y 7.ª del Pueblo). La prensa primaria confirma su despedida exacta en el Alarde de 1957 (cap. Luis González Gómez, tte. Alfonso Guevara y cantinera Julita Domínguez): desde 1958 el Alarde pasó de 14 a 13 compañías (y de 18 a 17 cantineras).',
       details: [
-        '<strong>Mandos documentados:</strong> Capitanes Saturnino Ibargoyen (1949–1953/54) y Luis González «Potaje» (1955–1957); Tenientes Pedro Susperregui, Mauricio Etxebeste y Alfonso Guevara.',
+        '<strong>Mandos documentados:</strong> Capitanes Saturnino Ibargoyen (1949–1954) y Luis González Gómez «Potaje» (1955–1957); Tenientes Pedro Susperregui, Mauricio Etxebeste y Alfonso Guevara.',
         '<strong>Efectivos oficiales (Archivo Municipal de Irun):</strong> 65 soldados (1950), <strong>75 (récord en 1951)</strong>, ~65 (1952), 55 (1953), 45 (1954), 60 (1955), 49 (1956) y 40 (1957).',
         '<strong>Las 10 cantineras confirmadas (1948–1957, todas de familias ferroviarias):</strong> Juanita Vergara Salaberria (1948), María Antonia Vergara (1949), Carmen Gómez Artola (1950), Mercedes Alonso (1951), Rosario Caballero Álvarez (1952), Ana María Rodríguez García (1953), Julia Sánchez Leiza (1954), Lucía Garballo Bonilla (1955), María Elena Larreta (1956) y Julita Domínguez Álvarez (1957).'
       ],
-      sources: 'F. Sanz Rubio (29 jun. 1990) y Archivo Municipal de Irun en <a href="https://xn--compaiasanmiguel-bub.com/el-ferrocarril-y-el-alarde-de-san-marcial" target="_blank" rel="noopener noreferrer">Cía. San Miguel (El ferrocarril y el Alarde)</a> · Archivo Veteranos (<a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-deposito-de-maquinas-renfe-ibargoyen-y-susperregui/" target="_blank" rel="noopener noreferrer">Mandos de RENFE</a>)'
+      sources: '<em>El Bidasoa</em> (Especiales San Marcial 1949–1958) · <em>Bidasoan</em> (1996 y 2002) · F. Sanz Rubio (29 jun. 1990) y Archivo Municipal en <a href="https://xn--compaiasanmiguel-bub.com/el-ferrocarril-y-el-alarde-de-san-marcial" target="_blank" rel="noopener noreferrer">Cía. San Miguel (RENFE 1948–1957)</a>'
     }
   ],
 
@@ -1438,15 +1502,15 @@ window.ALARDE_DATA = {
     },
     1937: {
       title: 'Año 1937 — Guerra Civil Española',
-      text: 'Al igual que en 1938, se suspendió el desfile armado pero el 29 de junio hubo misa mayor y el 30 se subió en procesión a la Ermita de San Marcial.'
+      text: 'Sin desfile armado en Irun tras el incendio de 1936, pero el 30 de junio se devolvió en procesión a la Ermita la imagen de San Marcial escondida durante la guerra (Bidasoan, jun. 2006). Antes, el 6 de enero de 1937, 6 cantineras y 3 gastadores con la Banda Municipal abrieron el festival pro reconstrucción de Irun en el Frontón Moderno de San Sebastián (El Diario Vasco y La Voz de España, 6–7 ene. 1937).'
     },
     1918: {
       title: 'Años 1915–1918 — Primera Guerra Mundial',
-      text: 'Por respeto al país vecino durante la Gran Guerra —pese a la neutralidad de España—, no hubo desfile armado hasta su gran recuperación en 1919.'
+      text: 'Cuarto año sin desfile armado por respeto a la frontera vecina durante la Gran Guerra; la impaciencia popular provocó en julio de 1918 una sonada cencerrada nocturna (El Bidasoa, 7 jul. 1918) antes del gran renacimiento de 1919.'
     },
     1917: {
       title: 'Años 1915–1918 — Primera Guerra Mundial',
-      text: 'No se celebró el desfile de armas durante la Primera Guerra Mundial; la fiesta se rehabilitaría con enorme impulso popular en 1919.'
+      text: 'No se celebró el desfile de armas durante la Primera Guerra Mundial —oficialmente «por no haber consignación» según El Bidasoa (24 jun. 1917)—; la fiesta regresaría con enorme impulso popular en 1919.'
     },
     1916: {
       title: 'Años 1915–1918 — Primera Guerra Mundial',
