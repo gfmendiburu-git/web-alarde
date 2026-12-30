@@ -783,9 +783,9 @@ window.ALARDE_DATA = {
       time: 'Mañana',
       place: 'San Juan → Juncal → Fermín Calbetón → Urdanibia',
       performers: 'Banda de Música y Tamborrada',
-      origin: 'Atribuida a Miguel o César Figuerido · Interpretada en el Alarde desde 1900',
+      origin: 'Atribuida a Miguel o César Figuerido · Interpretada desde 1900; impresa como «Iolo» por Serapio Múgica en 1901 y corregida a «Joló» en su Monografía de 1903',
       audio: 'assets/audio/jolo.mp3',
-      description: 'Estalla inmediatamente tras la tercera descarga de la mañana en la Plaza San Juan y acompaña a la Banda y la Tamborrada durante todo el recorrido matinal (salvo en la Subida de la Iglesia).'
+      description: 'Estalla inmediatamente tras la tercera descarga de la mañana en la Plaza San Juan y acompaña a la Banda y la Tamborrada durante todo el recorrido matinal (salvo en la Subida de la Iglesia). En 1901 Serapio Múgica la recogió como marcha de subida al monte bajo la grafía «Iolo», corrigiéndola a «Joló» en 1903.'
     },
     {
       id: 'subida-iglesia',
@@ -805,9 +805,9 @@ window.ALARDE_DATA = {
       time: 'Tarde',
       place: 'Larretxipi → Juncal → Paseo de Colón → Avda. Gipuzkoa → San Juan',
       performers: 'Banda de Música y Tamborrada',
-      origin: 'Atribuida a Apolinar Gal Gainza (n. 1843), director de la Banda (1876–1883) y armonizador histórico',
+      origin: 'Atribuida a Apolinar Gal Gainza (n. 1843) · Documentada en el descenso del monte por Serapio Múgica («Rataplan» en 1901, acentuado «Rataplán» en 1903)',
       audio: 'assets/audio/rataplan.mp3',
-      description: 'La gran marcha vespertina del Alarde. Con el pañuelo rojo ya anudado al cuello, el Rataplán envuelve la Parte Vieja, el Paseo de Colón, la Avenida de Gipuzkoa, Artaleku y la Calle Mayor en un clamor festivo.'
+      description: 'La gran marcha vespertina del Alarde (documentada ya al descender del monte en Serapio Múgica 1901 y 1903). Con el pañuelo rojo ya anudado al cuello, el Rataplán envuelve la Parte Vieja, el Paseo de Colón, la Avenida de Gipuzkoa, Artaleku y la Calle Mayor en un clamor festivo.'
     },
     {
       id: 'descarga',
@@ -1015,12 +1015,12 @@ window.ALARDE_DATA = {
       era: 'tempranas',
       type: 'Unidad sanitaria y benéfica',
       name: 'Sección / Compañía Cruz Roja',
-      desc: 'Estrenada en el histórico y diluviano Alarde del 30 de junio de 1901 —con su carro sanitario, mochilas blancas, camilleros y material de curas—, la prensa confirma que siguió formando parte oficial del ejército del Alarde todavía en 1905 junto a zapadores, 11 compañías de infantería, caballería y artillería.',
+      desc: 'Estrenada en el histórico y diluviano Alarde del 30 de junio de 1901 —con su carro sanitario, mochilas blancas, camilleros y material de curas—, la prensa confirma que siguió formando parte oficial del ejército del Alarde todavía en 1905. Su irrupción quedó reflejada incluso en los libros de Serapio Múgica: aún no figuraba en su opúsculo firmado el 21 de mayo de 1901 (40 días antes del debut), pero al reciclar y actualizar el mismo texto en su Monografía de 1903 añadió expresamente «una sección de la cruz roja» al elenco de fuerzas.',
       details: [
-        '<strong>Años documentados:</strong> debut en <strong>1901</strong> (<em>La Voz de Guipúzcoa</em> y <em>La Patria</em>, 1 jul. 1901), presente en 1902–1903 y confirmada aún en <strong>1905</strong> (<em>El Pueblo Vasco</em>, 30 jun. 1905).',
+        '<strong>Años documentados:</strong> debut en <strong>1901</strong> (<em>La Voz de Guipúzcoa</em> y <em>La Patria</em>, 1 jul. 1901), incorporada expresamente por <strong>Serapio Múgica</strong> en la <em>Monografía histórica de Irún</em> (<strong>1903</strong>) y confirmada aún en <strong>1905</strong> (<em>El Pueblo Vasco</em>, 30 jun. 1905).',
         '<strong>Despliegue original:</strong> en 1901 formó entre la Artillería y la Escolta de Caballería «con su carro correspondiente y la sección con sus mochilas blancas, sus camilleros y cuanto era objeto de sanidad».'
       ],
-      sources: '<em>La Voz de Guipúzcoa</em> (1 jul. 1901) · <em>La Patria</em> (1 jul. 1901) · <em>El Pueblo Vasco</em> (30 jun. 1905) · <a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Archivo Veteranos</a>'
+      sources: 'Serapio Múgica (<em>Alarde de San Marcial en Irún</em>, may. 1901 vs. <em>Monografía histórica de la villa de Irún</em>, 1903) · <em>La Voz de Guipúzcoa</em> (1 jul. 1901) · <em>La Patria</em> (1 jul. 1901) · <em>El Pueblo Vasco</em> (30 jun. 1905) · <a href="https://veteranosescoltadecaballeria.com/companias-desaparecidas-del-alarde-de-san-marcial-de-irun/" target="_blank" rel="noopener noreferrer">Archivo Veteranos</a>'
     },
     {
       id: 'desap-irungo-atsegina',

@@ -53,7 +53,7 @@
       answer:
         'Kaixo. Puedes consultar cualquier dato sobre el <strong>Alarde Tradicional de San Marcial de Irun</strong>: hitos históricos (1522, 1813, 1881, 1937, 1976, 1997…), compañías activas y desaparecidas, cantineras, marchas, horarios del 30 de junio o curiosidades documentadas.',
       links: [
-        { label: 'Explorar 86 Anécdotas', url: 'historia-anecdotario.html' },
+        { label: 'Explorar 87 Anécdotas', url: 'historia-anecdotario.html' },
         { label: 'Ver las 15 Compañías', url: 'composicion.html#historia-companias' }
       ]
     },
@@ -62,10 +62,24 @@
       kicker: 'Sobre este consultor',
       title: 'Cómo funciona el archivo de consultas',
       answer:
-        'Este consultor busca en tiempo real dentro de los más de <strong>2.000 registros documentados</strong> de esta web (historia, 86 anécdotas, 931 documentos primarios de prensa, programas y obras 1738–2012, 15 compañías, 30 compañías desaparecidas, 1.664 cantineras confirmadas 1887–2026, 29 Generales, 26 Comandantes, 12 marchas, glosario de 27 términos y +170 fuentes) y te ofrece el dato verificado junto al enlace directo al apartado exacto.',
+        'Este consultor busca en tiempo real dentro de los más de <strong>2.000 registros documentados</strong> de esta web (historia, 87 anécdotas, 933 documentos primarios de prensa, programas y obras 1738–2012, 15 compañías, 30 compañías desaparecidas, 1.664 cantineras confirmadas 1887–2026, 29 Generales, 26 Comandantes, 12 marchas, glosario de 27 términos y +170 fuentes) y te ofrece el dato verificado junto al enlace directo al apartado exacto.',
       links: [
         { label: 'Resumen de Historia', url: 'historia.html' },
         { label: 'Fuentes y Hemeroteca (1738–2012)', url: 'fuentes.html' }
+      ]
+    },
+    {
+      test: (q) =>
+        /\b(serapio|mugica|mujica)\b/.test(q) ||
+        (/\biolo\b/.test(q) && /\b(jolo|rataplan|1901|1903|monografia)\b/.test(q)),
+      kicker: 'Cotejo Editorial · Serapio Múgica (1901 vs. 1903)',
+      title: 'Cómo Serapio Múgica recicló y actualizó su libro de 1901 en la Monografía de 1903',
+      answer:
+        'Al comparar las transcripciones completas de <em>Alarde de San Marcial en Irún. Origen y detalles</em> (J. Baroja é Hijo, fechado el <strong>21 de mayo de 1901</strong>) y la <em>Monografía histórica de la villa de Irún</em> (Viuda de B. Valverde, <strong>1903</strong>), se comprueba que Múgica no redactó desde cero el capítulo del Alarde en 1903, sino que <strong>reutilizó ~82 % de su propio texto de 1901 casi palabra por palabra, poniéndolo al día</strong>: añadió <strong>«una sección de la cruz roja»</strong> entre las fuerzas (estrenada el 30 jun. 1901, 40 días después de firmar su opúsculo), corrigió las marchas de subida y descenso de <strong>«Iolo»</strong> y <strong>«Rataplan»</strong> (1901) a <strong>«Joló»</strong> y <strong>«Rataplán»</strong> acentuado (1903), actualizó el mando de Manuel Pedrós al relevo de <strong>Saturnino Lalanne (1903)</strong> y cambió el mandil de los Hacheros de <em>gamuza</em> a <em>cuero</em>.',
+      links: [
+        { label: 'Anécdota del cotejo (1901 → 1903)', url: 'historia-anecdotario.html#anec-87' },
+        { label: 'Cronistas y Serapio Múgica', url: 'historia-tradiciones.html#cap-4' },
+        { label: 'Evolución musical: Iolo → Joló', url: 'musica.html#partituras' }
       ]
     },
     {
@@ -349,7 +363,7 @@
     }
     indexLoading = true;
     const s = document.createElement('script');
-    s.src = 'js/search-index.js?v=61';
+    s.src = 'js/search-index.js?v=62';
     s.onload = () => {
       indexLoading = false;
       cachedPool = null;
@@ -657,7 +671,7 @@
       answer:
         'No consta una coincidencia exacta para esa consulta en el archivo de la web. Prueba con un año concreto (<em>1522, 1813, 1937, 1976, 1997</em>), una compañía (<em>Bidasoa, San Miguel, Uranzu, Lapice, RENFE</em>), una marcha (<em>Fagina, Joló</em>) o el nombre de una cantinera o mando.',
       links: [
-        { label: 'Explorar 86 Anécdotas', url: 'historia-anecdotario.html' },
+        { label: 'Explorar 87 Anécdotas', url: 'historia-anecdotario.html' },
         { label: 'Glosario A–Z', url: 'historia-tradiciones.html#cap-5' }
       ],
       more: []
